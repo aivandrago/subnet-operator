@@ -1,998 +1,726 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>DevOps Operator dashboard (demo) — Hypersurgery</title>
-<meta name="description" content="Live demo of the DevOps Operator dashboard on made-up data: one inbox of what needs you, the board, the agents, recurring work and the system.">
+<meta name="description" content="Live demo of the DevOps Operator dashboard on made-up data: a brief from the operator, the decisions that need you one at a time, and the day as one stream.">
 <link rel="canonical" href="https://hypersurgery.dev/devops-operator/dashboard/">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f2ee;--panel:#ffffff;--panel2:#f8f7f4;--line:#e7e3db;--text:#1c1e22;--muted:#6a6e76;
-  --accent:#3b5bdb;--accent-ink:#ffffff;--ok:#1a7f4b;--warn:#a35f00;--bad:#c92a2a;--violet:#6741d9;--chip:#efece6;
-  --ok-t:#e3f4ea;--warn-t:#fdf0dc;--bad-t:#fde8e8;--acc-t:#e8edff;--vio-t:#efeaff;
-  --t-auto:#3b5bdb;--t-proc:#00897b;--t-root:#a35f00;
-  --log-bg:#1b1d22;--log-ink:#d7dae0;--me:#3b5bdb;--me-ink:#ffffff;
-  --shadow:0 1px 2px rgba(28,30,34,.04),0 6px 24px rgba(28,30,34,.05);
-  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#f6f3ec; --surface:#fffdf8; --sunk:#efebe2; --line:#e2dccf; --line2:#d3cbbb;
+  --ink:#1d1b18; --ink2:#3d3a34; --muted:#6a645a; --faint:#8b8478;
+  --accent:#0f6655; --accent-ink:#ffffff; --accent-soft:#dcebe5;
+  --good:#1f6b33; --good-bg:#e1efe2; --warn:#8a5a00; --warn-bg:#f6ead0; --bad:#a3271d; --bad-bg:#f7e0dc;
+  --shadow:0 1px 0 rgba(29,27,24,.04),0 12px 32px -18px rgba(29,27,24,.25);
+  --serif:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"DejaVu Serif",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
 }
-/* Styles match the Hypersurgery site dashboards (skt-operator/dashboard/app.css): light, dark, graphite (default), console, paper.
-   Tag colours (--t-auto/--t-proc/--t-root) are validated per style surface with the dataviz validator. */
-[data-theme=light]{
-  --bg:#f3f6fb;--panel:#ffffff;--panel2:#f6f8fc;--line:rgba(15,23,42,.10);--text:#0f172a;--muted:#475569;
-  --accent:#1d4ed8;--accent-ink:#ffffff;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--violet:#6d28d9;--chip:#eef2f8;
-  --ok-t:#f0fdf4;--warn-t:#fffbeb;--bad-t:#fef2f2;--acc-t:rgba(29,78,216,.08);--vio-t:#f3efff;
-  --t-auto:#3b5bdb;--t-proc:#00897b;--t-root:#a35f00;--log-bg:#0f172a;--log-ink:#dbe3ef;--me:#1d4ed8;--me-ink:#fff;
-  --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.14);--r:14px;
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#121110; --surface:#1a1917; --sunk:#100f0e; --line:#2a2825; --line2:#3a3733;
+  --ink:#eeeae3; --ink2:#d3cec5; --muted:#a8a298; --faint:#8c867c;
+  --accent:#5cc8aa; --accent-ink:#0b1f19; --accent-soft:#183a31;
+  --good:#7fd08f; --good-bg:#16301c; --warn:#e9b955; --warn-bg:#33270e; --bad:#f08a7e; --bad-bg:#3a1a16;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 16px 40px -20px rgba(0,0,0,.7);
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --bg:#121110; --surface:#1a1917; --sunk:#100f0e; --line:#2a2825; --line2:#3a3733;
+  --ink:#eeeae3; --ink2:#d3cec5; --muted:#a8a298; --faint:#8c867c;
+  --accent:#5cc8aa; --accent-ink:#0b1f19; --accent-soft:#183a31;
+  --good:#7fd08f; --good-bg:#16301c; --warn:#e9b955; --warn-bg:#33270e; --bad:#f08a7e; --bad-bg:#3a1a16;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 16px 40px -20px rgba(0,0,0,.7);
+  color-scheme:dark;
 }
-[data-theme=dark]{
-  --bg:#0b1120;--panel:#111a2e;--panel2:#0e1628;--line:rgba(148,163,255,.13);--text:#e7eaf3;--muted:#a6afc4;
-  --accent:#93c5fd;--accent-ink:#0b1120;--ok:#86efac;--warn:#fcd34d;--bad:#fca5a5;--violet:#c4b5fd;--chip:rgba(148,163,184,.12);
-  --ok-t:rgba(74,222,128,.10);--warn-t:rgba(251,191,36,.11);--bad-t:rgba(248,113,113,.12);--acc-t:rgba(96,165,250,.14);--vio-t:rgba(167,139,250,.14);
-  --t-auto:#6f86ff;--t-proc:#14a594;--t-root:#d48a1c;--log-bg:#070b16;--log-ink:#dbe3ef;--me:#1e3a8a;--me-ink:#e7eaf3;
-  --shadow:0 10px 30px -18px rgba(0,0,0,.8);--r:14px;
-}
-[data-theme=graphite]{
-  --bg:#0d0f12;--panel:#181b1f;--panel2:#111317;--line:#262a31;--text:#d8dce3;--muted:#9aa2ae;
-  --accent:#7aa7ff;--accent-ink:#0d0f12;--ok:#8bd17f;--warn:#ffad5c;--bad:#ff7383;--violet:#b9a3ff;--chip:#22262c;
-  --ok-t:rgba(115,191,105,.12);--warn-t:rgba(255,152,48,.12);--bad-t:rgba(242,73,92,.13);--acc-t:rgba(122,167,255,.13);--vio-t:rgba(185,163,255,.12);
-  --t-auto:#6f86ff;--t-proc:#14a594;--t-root:#d48a1c;--log-bg:#0a0b0d;--log-ink:#d8dce3;--me:#2a3d6b;--me-ink:#e8edf7;
-  --shadow:none;--r:6px;
-}
-[data-theme=console]{
-  --sans:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --bg:#05070a;--panel:#0a0e13;--panel2:#070a0e;--line:rgba(57,211,83,.16);--text:#c9d1d9;--muted:#8b949e;
-  --accent:#39d353;--accent-ink:#05070a;--ok:#39d353;--warn:#e3b341;--bad:#ff6b6b;--violet:#a5b4fc;--chip:rgba(139,148,158,.10);
-  --ok-t:rgba(57,211,83,.08);--warn-t:rgba(227,179,65,.10);--bad-t:rgba(255,95,86,.10);--acc-t:rgba(57,211,83,.10);--vio-t:rgba(165,180,252,.10);
-  --t-auto:#6f86ff;--t-proc:#14a594;--t-root:#d48a1c;--log-bg:#020304;--log-ink:#c9d1d9;--me:#0f3d1a;--me-ink:#c9f7d3;
-  --shadow:none;--r:0px;
-}
-[data-theme=paper]{
-  --bg:#f4f1ea;--panel:#fffdf8;--panel2:#f8f5ee;--line:rgba(60,42,20,.14);--text:#1f1a14;--muted:#574e43;
-  --accent:#9a3412;--accent-ink:#fffdf8;--ok:#1f6f43;--warn:#93530a;--bad:#b42318;--violet:#5b3a8a;--chip:#efe9dd;
-  --ok-t:#edf6ef;--warn-t:#fbf3e2;--bad-t:#fbeeec;--acc-t:rgba(154,52,18,.08);--vio-t:#f1ecf6;
-  --t-auto:#3b5bdb;--t-proc:#00897b;--t-root:#a35f00;--log-bg:#1f1a14;--log-ink:#efe6d6;--me:#9a3412;--me-ink:#fffdf8;
-  --shadow:none;--r:2px;
-}
-[data-theme=paper] h2.sec,[data-theme=paper] .panel h3,[data-theme=paper] .detail h2,[data-theme=paper] .tdet .tt{font-family:"Iowan Old Style","Charter",Georgia,serif}
-/* one radius per style */
-.tile,.panel,.detail,.col{border-radius:var(--r,14px)}
-.card,.kv div,.epic,.cloud,.prop,.log,.msg,form input,form button,.btn{border-radius:calc(var(--r,14px)*.7)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-.app{display:grid;grid-template-columns:1fr 400px;grid-template-rows:auto 1fr;height:100vh}
-header{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:12px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
-.logo{font-weight:700;letter-spacing:-.2px;font-size:15px;display:flex;align-items:center}
-.logo::before{margin-right:9px;content:"";width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,var(--accent),var(--violet));box-shadow:inset 0 0 0 4px var(--panel),0 0 0 1px var(--accent)}
-.logo span{color:var(--muted);font-weight:500}
-.badge{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap;font-weight:500}
-.badge.live{color:var(--ok);background:var(--ok-t)}
-.badge.demo{color:var(--warn);background:var(--warn-t)}
-header .sp{flex:1}
-.quota{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-family:var(--mono)}
-.bar{width:140px;height:6px;background:var(--chip);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--violet));border-radius:99px}
-.kill{background:var(--bad-t);border:1px solid transparent;color:var(--bad);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:12px;font-weight:600}
-.kill:hover{border-color:var(--bad)}
-.kill.on{background:var(--bad);color:#fff}
-.stylesel{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.stylesel select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit;font-size:12.5px;font-weight:600}
-main{overflow:auto;padding:22px 24px 40px}
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
-.tile b{display:block;font:600 26px/1.15 var(--mono);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
-.tile small{color:var(--muted);font-size:12px}
-.row2,.row3{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;margin-bottom:20px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
-.panel h3{margin:0 0 12px;font-size:14px;font-weight:650;letter-spacing:-.1px;color:var(--text);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.panel h3 span{font-size:11.5px;font-weight:400;color:var(--muted);text-align:right}
-.tree{font-size:13px}
-.node{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;cursor:pointer}
-.node:hover{background:var(--panel2)}
-.node.sel{background:var(--acc-t);box-shadow:none}
-.node .nk{font:12px var(--mono);color:var(--muted);min-width:72px}
-.node .ns{margin-left:auto;font-size:11.5px;white-space:nowrap;font-weight:500}
-.lvl1{margin-left:14px;border-left:2px solid var(--line);padding-left:10px}
-.lvl2{margin-left:28px;border-left:2px solid var(--line);padding-left:10px}
-.root{font-weight:650}
-.s-work{color:var(--ok)} .s-you{color:var(--warn)} .s-quota{color:var(--violet)} .s-off{color:var(--muted)} .s-bad{color:var(--bad)}
-.mem table{width:100%;border-collapse:collapse;font-size:13px}
-.mem td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.mem tr:last-child td{border:0}
-.mem .sc{font:11px/1.9 var(--mono);color:var(--violet);white-space:nowrap}
-#mstats .kv{grid-template-columns:repeat(3,minmax(0,1fr))}
-.src{font-size:11.5px;color:var(--muted)}
-.mem .src{white-space:nowrap}
-.mem .pr{color:var(--warn);font-size:11.5px;white-space:nowrap;font-weight:500}
-.mem .ok{color:var(--ok);font-size:11.5px;white-space:nowrap;font-weight:500}
-.mini{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:6px;padding:1px 7px;cursor:pointer;font:inherit;font-size:11.5px}
-.mini:hover{border-color:var(--accent);color:var(--accent)}
-.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.kv b{display:block;font:600 17px/1.25 var(--mono);font-variant-numeric:tabular-nums}
-.kv small{color:var(--muted);font-size:11.5px}
-.hb{display:grid;grid-template-columns:120px 1fr 34px;align-items:center;gap:10px;font-size:12px;margin:5px 0}
-.hb .l{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono)}
-.hb .tr{height:8px;background:var(--chip);border-radius:99px;overflow:hidden}
-.hb .tr i{display:block;height:100%;background:var(--accent);border-radius:99px}
-.hb .v{text-align:right;font-family:var(--mono)}
-.spark{width:100%;height:64px;display:block}
-.spark line{stroke:var(--line)}
-.sub2{font-size:11.5px;color:var(--muted);margin:12px 0 6px;font-weight:600}
-.res table{width:100%;border-collapse:collapse;font-size:13px}
-.res th{font-weight:500;color:var(--muted);text-align:left;font-size:11.5px;padding:4px 6px;border-bottom:1px solid var(--line)}
-.res td{padding:6px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
-.res td:first-child{font-family:var(--mono);font-size:12.5px}
-.res td.num{text-align:right;font-family:var(--mono);font-size:12.5px}
-.res tbody tr:hover td{background:var(--panel2)}
-.res tr.off td{color:var(--muted)}
-.res .mbar{width:100px;height:6px;background:var(--chip);border-radius:99px;overflow:hidden;display:inline-block;vertical-align:middle}
-.res .mbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
-.res tfoot td{font-weight:650;border:0;padding-top:8px}
-.tabs{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 12px;background:var(--chip);padding:3px;border-radius:10px;width:max-content;max-width:100%}
-.tabs button{background:transparent;border:0;color:var(--muted);border-radius:8px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}
-.tabs button.on{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:600}
-.cat td.wrap{white-space:normal;color:var(--muted)}
-.toilgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
-.cloud{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;min-height:220px;line-height:1.15}
-.tag{background:none;border:0;padding:2px 4px;border-radius:6px;cursor:pointer;font-family:var(--sans);font-weight:600;letter-spacing:-.2px}
-.tag sup{font:500 10px var(--mono);color:var(--muted);margin-left:2px}
-.tag:hover{background:var(--chip)}
-.tag.on{background:var(--panel);box-shadow:0 0 0 2px currentColor}
-.toil .lg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:8px 0 0;flex-wrap:wrap}
-.toil .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.tdet .tt{font-size:17px;font-weight:650;margin-bottom:8px}
-.prop{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0 4px;font-size:13px}
-@media (max-width:1100px){.toilgrid{grid-template-columns:1fr}}
-.store .sbar{display:block;height:10px;background:var(--chip);border-radius:99px;overflow:hidden;min-width:160px}
-.store .sbar i{display:block;height:100%;border-radius:99px}
-.store .f-state{background:var(--accent)} .store .f-mem{background:var(--violet)} .store .f-file{background:var(--muted)}
-.store .grp td{font:600 11.5px var(--sans);color:var(--muted);padding-top:12px;border-bottom:1px solid var(--line)}
-.store .lg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:0 0 10px;flex-wrap:wrap}
-.store .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.store td.wrap{white-space:normal;color:var(--muted)}
-.cat code{font:12px var(--mono);color:var(--text)}
-section{margin-bottom:30px;scroll-margin-top:56px}
-.secnav{position:sticky;top:-22px;z-index:5;display:flex;gap:4px;flex-wrap:wrap;margin:-22px -24px 18px;padding:10px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.secnav a{color:var(--muted);font-size:12.5px;padding:4px 10px;border-radius:8px;display:flex;gap:6px;align-items:center}
-.secnav a:hover{background:var(--chip);color:var(--text)}
-.secnav a b{font:600 11px var(--mono);background:var(--chip);color:var(--muted);padding:0 6px;border-radius:99px}
-.secnav a b.hot{background:var(--warn-t);color:var(--warn)}
-.secnav a b.bad{background:var(--bad-t);color:var(--bad)}
-h2.sec{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:17px;letter-spacing:-.2px}
-h2.sec .n{font:600 12px var(--mono);color:var(--muted);background:var(--chip);border-radius:6px;padding:1px 7px}
-h2.sec small{font-size:12.5px;font-weight:400;color:var(--muted)}
-details.sys>summary{list-style:none;cursor:pointer}
-details.sys>summary::-webkit-details-marker{display:none}
-details.sys>summary h2::after{content:"show \25B8";margin-left:auto;font-size:12px;font-weight:500;color:var(--accent)}
-details.sys[open]>summary h2::after{content:"hide \25BE"}
-details.sys>summary h2{margin-bottom:14px}
-.inbox{padding:4px 6px}
-.ib{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:10px 10px;border-bottom:1px solid var(--line)}
-.ib:last-child{border:0}
-.ib .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:700}
-.ib .ic.ap{background:var(--warn-t);color:var(--warn)} .ib .ic.ap.prod{background:var(--bad-t);color:var(--bad)}
-.ib .ic.q{background:var(--acc-t);color:var(--accent)} .ib .ic.bl{background:var(--bad-t);color:var(--bad)}
-.ib .ic.m{background:var(--vio-t);color:var(--violet)} .ib .ic.cf{background:var(--chip);color:var(--muted)}
-.ib .tx b{font-weight:600} .ib .tx .k{font:12px var(--mono);color:var(--muted);margin-right:6px}
-.ib .tx .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
-.ib .act{display:flex;gap:6px;align-items:center}
-.ib .act .btn{padding:5px 11px;font-size:12.5px}
-.ib.empty{grid-template-columns:1fr;color:var(--muted);text-align:center;padding:18px}
-.board{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;align-items:start}
-.col{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:120px}
-.col h3{margin:2px 4px 10px;font-size:13px;font-weight:650;color:var(--text);display:flex;justify-content:space-between}
-.col h3 span{font-family:var(--mono);color:var(--muted);font-weight:500}
-.epic{border:1px dashed var(--line);border-radius:10px;padding:7px;margin-bottom:10px;background:var(--panel)}
-.epic>.et{font-size:12px;color:var(--violet);margin:0 2px 7px;cursor:pointer;user-select:none;font-weight:600}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.card.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--acc-t)}
-.card .k{font:12px var(--mono);color:var(--muted);display:flex;gap:6px;align-items:center}
-.card .t{margin:4px 0 8px;font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:4px}
-.c{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--chip);color:var(--muted);font-weight:500}
-.c.R{color:var(--ok);background:var(--ok-t)} .c.W0{color:var(--accent);background:var(--acc-t)} .c.W1{color:var(--warn);background:var(--warn-t)} .c.X{color:var(--bad);background:var(--bad-t)}
-.c.prod{color:var(--bad);background:var(--bad-t)} .c.wait{color:var(--warn);background:var(--warn-t)}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--muted)}
-.dot.run{background:var(--ok);box-shadow:0 0 0 3px var(--ok-t);animation:p 1.6s infinite}
-@keyframes p{50%{opacity:.35}}
-.detail{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
-.detail h2{margin:0 0 4px;font-size:18px;letter-spacing:-.2px}
-.detail .sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.box h4{margin:0 0 8px;font-size:12.5px;font-weight:650;color:var(--muted)}
-.steps{list-style:none;margin:0;padding:0}
-.steps li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
-.steps li:last-child{border:0}
-.st{width:18px;flex:none;text-align:center;font-weight:700}
-.st.done{color:var(--ok)} .st.now{color:var(--accent)} .st.hold{color:var(--warn)}
-.log{background:var(--log-bg);border:0;border-radius:10px;padding:10px 12px;font:12px/1.6 var(--mono);max-height:240px;overflow:auto;white-space:pre-wrap;color:var(--log-ink)}
-.log .cmd{color:#9db2ff} .log .ok{color:#6fd3a0} .log .dim{color:#8a8f99}
-.slack{font-size:13px}
-.slack .m{padding:7px 0;border-bottom:1px solid var(--line)}
-.slack .m:last-child{border:0}
-.slack .who{font-weight:650}
-.slack .maybe{color:var(--warn);font-size:11.5px}
-.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit;font-size:13px;font-weight:500}
-.btn:hover{border-color:var(--accent)}
-.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:650}
-.btn.neg{color:var(--bad)}
-.btn:disabled{opacity:.4;cursor:default}
-/* chat */
-aside{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
-.ch{padding:16px 18px;border-bottom:1px solid var(--line)}
-.ch b{display:block;font-size:15px}
-.ch small{color:var(--muted);font-size:12px}
-.msgs{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px;background:var(--panel2)}
-.msg{max-width:90%;padding:9px 13px;border-radius:14px;white-space:pre-wrap;font-size:13.5px}
-.msg.ai{background:var(--panel);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
-.msg.me{background:var(--me);color:var(--me-ink);align-self:flex-end;border-bottom-right-radius:4px}
-.msg .who{font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600}
-.msg.me .who{color:inherit;opacity:.75}
-.typing{color:var(--muted);font-size:12px;align-self:flex-start}
-.sugg{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px 8px;background:var(--panel)}
-.sugg button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;cursor:pointer}
-.sugg button:hover{border-color:var(--accent);color:var(--accent)}
-form{display:flex;gap:8px;padding:10px 18px 12px}
-form input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 12px;font:inherit}
-form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--acc-t)}
-form button{background:var(--accent);border:0;border-radius:10px;color:var(--accent-ink);font-weight:650;padding:0 16px;cursor:pointer}
-.note{font-size:11.5px;color:var(--muted);padding:0 18px 12px}
-@media (max-width:1100px){
-  .row2,.row3{grid-template-columns:1fr}
-  .kv{grid-template-columns:repeat(2,1fr)}
-  .app{grid-template-columns:1fr;grid-template-rows:auto auto 560px;height:auto}
-  header{grid-column:1;flex-wrap:wrap}
-  aside{border-left:0;border-top:1px solid var(--line)}
-  .tiles{grid-template-columns:repeat(3,1fr)}
-  .board{grid-template-columns:repeat(2,1fr)}
-  .grid2{grid-template-columns:1fr}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:.86em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:14px}
+.mark{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.mark i{width:22px;height:22px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+.mark i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bg)}
+.ws{display:flex;gap:2px;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:2px;font-size:13px}
+.ws button{border:0;background:none;padding:3px 12px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.ws button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.grow{flex:1}
+.ghost{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--ink2)}
+.ghost:hover{border-color:var(--line2)}
+kbd{font:500 11px/1 var(--mono);border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:var(--muted);background:var(--surface)}
+.stop{border:1px solid var(--bad);color:var(--bad);background:transparent}
+.stop:hover{background:var(--bad-bg)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:8px 28px 120px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;grid-template-areas:"brief brief" "main rail"}
+.brief{grid-area:brief}
+.main{grid-area:main;min-width:0}
+.rail{grid-area:rail;min-width:0}
+
+/* ---------- brief ---------- */
+.brief{padding:44px 0 36px;max-width:860px}
+.date{font-size:13px;color:var(--muted);letter-spacing:.02em;display:flex;gap:10px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--good)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 50%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.brief h1{font:400 clamp(34px,4.6vw,52px)/1.08 var(--serif);letter-spacing:-.02em;margin:14px 0 18px}
+.brief p.lede{font:400 clamp(18px,1.8vw,21px)/1.6 var(--serif);color:var(--ink2);margin:0;max-width:760px}
+.brief p.lede b{font-weight:600;color:var(--ink)}
+.brief p.lede a{text-decoration-color:var(--line2);text-underline-offset:3px}
+.brief p.lede a:hover{text-decoration-color:var(--accent)}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:26px;font-size:13px;color:var(--muted)}
+.facts b{display:block;font:600 22px/1.2 var(--sans);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* ---------- section titles ---------- */
+.h2{display:flex;align-items:baseline;gap:12px;margin:0 0 16px}
+.h2 h2{font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:0;color:var(--ink)}
+.h2 .sub{font-size:13px;color:var(--muted)}
+.h2 .grow{flex:1}
+
+/* ---------- decision ---------- */
+.decide{margin-bottom:64px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:22px;height:4px;border-radius:2px;background:var(--line2)}
+.dots i.done{background:var(--accent);opacity:.45}
+.dots i.cur{background:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.card.enter{animation:enter .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.c-head{padding:26px 30px 0}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.kicker .tk{font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
+.card h3{font:400 30px/1.2 var(--serif);letter-spacing:-.015em;margin:10px 0 10px}
+.why{font-size:16px;color:var(--ink2);margin:0;max-width:640px}
+.c-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;margin-top:24px;border-top:1px solid var(--line)}
+.c-grid>div{padding:20px 30px 24px;min-width:0}
+.c-grid>div+div{border-left:1px solid var(--line)}
+.lbl{font:600 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:6px 0;font-size:14px;color:var(--ink2)}
+.steps li::before{content:counter(s);width:22px;height:22px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font:500 11px/1 var(--mono);color:var(--muted)}
+.steps li.done{color:var(--muted)}
+.steps li.done::before{content:"✓";background:var(--sunk);border-color:var(--sunk)}
+.steps li.this{color:var(--ink);font-weight:500}
+.steps li.this::before{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.steps li.now::before{border-color:var(--accent);color:var(--accent)}
+.diff{margin-top:14px;background:var(--sunk);border-radius:10px;padding:10px 12px;font:12.5px/1.6 var(--mono);color:var(--ink2);overflow-x:auto;white-space:pre}
+.blast{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}
+.blast dt{color:var(--muted)}
+.blast dd{margin:0;color:var(--ink)}
+.c-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 30px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--sunk) 55%,var(--surface))}
+.btn{border:1px solid var(--line2);background:var(--surface);border-radius:11px;padding:9px 16px;font-weight:500;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.btn:hover{border-color:var(--ink2)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn.pri kbd{background:transparent;color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent-ink) 40%,transparent)}
+.btn.neg:hover{border-color:var(--bad);color:var(--bad)}
+.c-foot .note{font-size:12.5px;color:var(--muted);margin-left:auto}
+.answer{width:100%;margin-top:4px;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);resize:vertical;min-height:72px}
+.quote{border-left:3px solid var(--line2);padding:2px 0 2px 14px;margin:0 0 12px;color:var(--ink2);font:16px/1.55 var(--serif);font-style:italic}
+.quote small{display:block;font:12.5px/1.4 var(--sans);font-style:normal;color:var(--muted);margin-top:4px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sugg button{border:1px dashed var(--line2);background:none;border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--ink2)}
+.sugg button:hover{border-style:solid;border-color:var(--accent);color:var(--accent)}
+.clear{text-align:center;padding:56px 30px}
+.clear .ok{width:52px;height:52px;border-radius:50%;background:var(--good-bg);color:var(--good);display:grid;place-items:center;margin:0 auto 14px;font-size:24px}
+.clear h3{margin:0 0 6px}
+.clear p{color:var(--muted);margin:0}
+
+/* tiers and status: always icon + label */
+.tier{display:inline-flex;align-items:center;gap:5px;font:600 11.5px/1 var(--sans);padding:4px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+.tier svg{width:11px;height:11px}
+.tier.W1{border-color:var(--warn);color:var(--warn);background:var(--warn-bg)}
+.tier.X{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.tier.W0{border-color:var(--line2)}
+.tier.R{color:var(--muted)}
+.env{font:500 11.5px/1 var(--mono);padding:4px 7px;border-radius:6px;background:var(--sunk);color:var(--ink2)}
+.env.prod{background:var(--ink);color:var(--bg)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500}
+.st.good{color:var(--good)} .st.warn{color:var(--warn)} .st.bad{color:var(--bad)}
+
+/* ---------- stream ---------- */
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--ink2)}
+.chip span{color:var(--muted);margin-left:4px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true] span{color:inherit;opacity:.7}
+.stream{list-style:none;margin:0;padding:0;position:relative}
+.ev{display:grid;grid-template-columns:52px 28px minmax(0,1fr);column-gap:8px;position:relative}
+.ev::before{content:"";position:absolute;left:73px;top:0;bottom:0;width:1px;background:var(--line)}
+.ev:first-child::before{top:22px}
+.ev:last-child::before{bottom:calc(100% - 22px)}
+.ev time{font:500 12.5px/1 var(--mono);color:var(--muted);padding-top:17px;text-align:right;font-variant-numeric:tabular-nums}
+.ev .dot{width:28px;height:28px;margin-top:9px;border-radius:50%;display:grid;place-items:center;background:var(--bg);position:relative;z-index:1}
+.ev .dot svg{width:15px;height:15px}
+.ev .dot.you{color:var(--accent)} .ev .dot.done{color:var(--good)} .ev .dot.bad{color:var(--bad)} .ev .dot.ins{color:var(--warn)} .ev .dot.sys,.ev .dot.step,.ev .dot.rep,.ev .dot.tix{color:var(--muted)}
+.ev .body{border-radius:12px;padding:12px 14px;margin:2px 0;cursor:pointer;transition:background .15s}
+.ev .body:hover{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.ev.open .body{background:var(--surface);box-shadow:var(--shadow);cursor:default}
+.ev .t{font-size:15px;color:var(--ink);line-height:1.5}
+.ev .t .tk{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-right:6px}
+.ev .m{font-size:12.5px;color:var(--muted);margin-top:2px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ev .more{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.ev.open .more{display:block}
+.ev .more .log{background:var(--sunk);border-radius:8px;padding:8px 10px;font:12px/1.6 var(--mono);overflow-x:auto;white-space:pre;margin:10px 0}
+.log .cmd{color:var(--ink)} .log .ok{color:var(--good)} .log .dim{color:var(--muted)}
+.link{border:0;background:none;padding:0;color:var(--accent);font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.dayline{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px 60px}
+.dayline::after{content:"";flex:1;height:1px;background:var(--line)}
+.ev.hide{display:none}
+
+/* ---------- rail ---------- */
+.rail{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:34px;font-size:14px}
+.rail .h2{margin-bottom:12px}
+.agent{padding:10px 0;border-bottom:1px solid var(--line)}
+.agent:last-child{border-bottom:0}
+.agent .r1{display:flex;align-items:center;gap:8px}
+.agent .r1 .tk{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.agent .r1 .grow{flex:1}
+.agent .r1 .el{font:500 12px/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.agent .what{margin:3px 0 7px;color:var(--ink)}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .6s}
+.agent .who{font-size:12.5px;color:var(--muted);margin-top:6px}
+.big{font:600 28px/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
+.meter{margin:12px 0 6px}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:8px}
+.health{list-style:none;margin:0;padding:0}
+.health li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.health li:last-child{border-bottom:0}
+.health .n{color:var(--ink)}
+.health .d{display:block;font-size:12.5px;color:var(--muted)}
+.more-links{display:flex;flex-direction:column;gap:2px}
+.more-links button{display:flex;justify-content:space-between;align-items:center;border:0;background:none;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink)}
+.more-links button:last-child{border-bottom:0}
+.more-links button span{color:var(--muted);font-size:12.5px}
+.more-links button:hover{color:var(--accent)}
+
+/* ---------- drawer + palette ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,18,15,.38);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100vw);background:var(--surface);z-index:41;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px -30px rgba(0,0,0,.4)}
+.drawer.on{transform:none}
+.d-head{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line)}
+.d-head h2{font:400 24px/1.2 var(--serif);margin:0;flex:1}
+.d-tabs{display:flex;gap:4px;padding:10px 24px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.d-tabs button{border:0;background:none;padding:8px 10px 10px;font-size:13.5px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.d-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.d-body{padding:22px 24px 40px;overflow-y:auto;flex:1}
+.x{border:0;background:var(--sunk);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;color:var(--ink2)}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{padding:12px 0;border-bottom:1px solid var(--line)}
+.rows li:last-child{border-bottom:0}
+.rows .r-t{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.rows .r-d{font-size:13px;color:var(--muted);margin-top:3px}
+.rows .r-d code,.rows .r-d .mono{font-family:var(--mono);font-size:12px}
+.bars{display:grid;grid-template-columns:150px 1fr 44px;gap:6px 12px;align-items:center;font-size:13px}
+.bars .b{height:8px;border-radius:4px;background:var(--line)}
+.bars .b i{display:block;height:100%;border-radius:4px;background:var(--ink2)}
+.bars .v{text-align:right;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th{text-align:left;font-weight:600;color:var(--muted);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}
+.table td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.table td.n{text-align:right;font-family:var(--mono);font-size:12px}
+.pal{position:fixed;left:50%;top:12vh;width:min(620px,calc(100vw - 24px));transform:translateX(-50%) scale(.98);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px -30px rgba(0,0,0,.5);z-index:42;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;overflow:hidden}
+.pal.on{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:18px 20px;font:17px var(--sans);color:var(--ink);outline:none}
+.pal ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow-y:auto}
+.pal li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;cursor:pointer;font-size:14px}
+.pal li .k{font-size:12px;color:var(--muted);margin-left:auto}
+.pal li .g{font:500 11px/1 var(--mono);color:var(--muted);width:56px}
+.pal li[aria-selected=true]{background:var(--accent-soft)}
+.pal .empty{padding:18px 20px;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 14px 10px 18px;border-radius:12px;font-size:14px;display:flex;gap:14px;align-items:center;opacity:0;pointer-events:none;transition:all .2s;z-index:50;max-width:calc(100vw - 24px)}
+.toast.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.toast button{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font-weight:600;opacity:.85}
+.paused{display:none;background:var(--bad-bg);color:var(--bad);border-bottom:1px solid var(--bad);text-align:center;padding:9px 16px;font-size:14px;font-weight:500}
+.paused.on{display:block}
+.paused button{margin-left:10px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:14px;display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"brief" "main" "rail";gap:40px}
+  .rail{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px}
 }
-
-/* ================= Modern layer (2026-12-04): applies to every style; "aurora" / "aurora-light" are the new defaults ================= */
-[data-theme=aurora]{
-  --bg:#07080d;--panel:rgba(22,25,36,.62);--panel2:rgba(255,255,255,.025);--line:rgba(255,255,255,.075);--text:#eceef5;--muted:#9097ab;
-  --accent:#8b9dff;--accent-ink:#0a0b12;--ok:#5ee0a6;--warn:#ffb86b;--bad:#ff7d8f;--violet:#c3a6ff;--chip:rgba(255,255,255,.06);
-  --ok-t:rgba(94,224,166,.12);--warn-t:rgba(255,184,107,.13);--bad-t:rgba(255,125,143,.13);--acc-t:rgba(139,157,255,.15);--vio-t:rgba(195,166,255,.14);
-  --t-auto:#6f86ff;--t-proc:#14a594;--t-root:#d48a1c;--log-bg:rgba(0,0,0,.45);--log-ink:#d7dbe8;--me:linear-gradient(135deg,#5865f2,#8b5cf6);--me-ink:#fff;
-  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 40px -24px rgba(0,0,0,.9);--r:16px;
-  --glow1:rgba(88,101,242,.22);--glow2:rgba(20,165,148,.14);--glow3:rgba(195,166,255,.10);--grad:linear-gradient(135deg,#8b9dff 0%,#c3a6ff 55%,#5ee0c4 100%);
+@media (max-width:680px){
+  .top-in{padding:12px 16px;gap:10px}
+  .ws,.top .ghost .kl{display:none}
+  .top .ghost{padding:5px 10px}
+  .wrap{padding:0 16px 100px}
+  .brief{padding:26px 0 8px}
+  .facts{gap:18px 26px}
+  .c-head{padding:20px 18px 0}
+  .card h3{font-size:24px}
+  .c-grid{grid-template-columns:minmax(0,1fr)}
+  .c-grid>div{padding:16px 18px 18px}
+  .c-grid>div+div{border-left:0;border-top:1px solid var(--line)}
+  .c-foot{padding:14px 18px}
+  .c-foot .note{margin-left:0;width:100%}
+  .btn kbd{display:none}
+  .ev{grid-template-columns:40px 24px minmax(0,1fr);column-gap:6px}
+  .ev::before{left:57px}
+  .ev .dot{width:24px;height:24px}
+  .dayline{margin-left:46px}
+  .hint{display:none}
+  .bars{grid-template-columns:110px 1fr 36px}
 }
-[data-theme=aurora-light]{
-  --bg:#f6f7fb;--panel:rgba(255,255,255,.78);--panel2:rgba(15,23,42,.025);--line:rgba(15,23,42,.08);--text:#0d1120;--muted:#5a6278;
-  --accent:#4f46e5;--accent-ink:#fff;--ok:#0f8a5f;--warn:#b25d00;--bad:#c42b45;--violet:#7c3aed;--chip:rgba(15,23,42,.05);
-  --ok-t:rgba(15,138,95,.09);--warn-t:rgba(178,93,0,.09);--bad-t:rgba(196,43,69,.08);--acc-t:rgba(79,70,229,.09);--vio-t:rgba(124,58,237,.08);
-  --t-auto:#3b5bdb;--t-proc:#00897b;--t-root:#a35f00;--log-bg:#0d1120;--log-ink:#dfe3ef;--me:linear-gradient(135deg,#4f46e5,#7c3aed);--me-ink:#fff;
-  --shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -18px rgba(15,23,42,.22);--r:16px;
-  --glow1:rgba(99,102,241,.16);--glow2:rgba(20,184,166,.12);--glow3:rgba(168,85,247,.10);--grad:linear-gradient(135deg,#4f46e5 0%,#7c3aed 55%,#0d9488 100%);
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
-/* ambient background */
-[data-theme^=aurora] body{background:
-  radial-gradient(900px 520px at 12% -8%,var(--glow1),transparent 60%),
-  radial-gradient(800px 500px at 88% 4%,var(--glow2),transparent 62%),
-  radial-gradient(700px 600px at 50% 110%,var(--glow3),transparent 60%),var(--bg);background-attachment:fixed}
-[data-theme^=aurora] header,[data-theme^=aurora] aside{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(18px) saturate(140%)}
-[data-theme^=aurora] .panel,[data-theme^=aurora] .tile,[data-theme^=aurora] .col,[data-theme^=aurora] .detail{backdrop-filter:blur(14px) saturate(130%)}
-[data-theme^=aurora] .msgs,[data-theme^=aurora] .sugg{background:transparent}
-[data-theme^=aurora] .msg.me{background:var(--me)}
-[data-theme^=aurora] .btn.pri,[data-theme^=aurora] form button{background:var(--grad);border-color:transparent;color:var(--accent-ink);box-shadow:0 6px 18px -8px var(--accent)}
-[data-theme^=aurora] .bar i{background:var(--grad)}
-[data-theme^=aurora] .logo::before{background:var(--grad);box-shadow:0 0 18px -2px var(--accent)}
-
-/* typography + rhythm */
-html,body{font-feature-settings:"cv11","ss01","ss03";letter-spacing:-.005em}
-main{padding:26px 32px 60px}
-section{margin-bottom:40px;animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
-section:nth-of-type(2){animation-delay:.04s} section:nth-of-type(3){animation-delay:.08s} section:nth-of-type(4){animation-delay:.12s} section:nth-of-type(5){animation-delay:.16s}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){section{animation:none}.card,.tile,.ib{transition:none}}
-h2.sec{font-size:21px;font-weight:700;letter-spacing:-.025em;margin:0 0 16px;align-items:center}
-h2.sec .n{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:1px 8px;font-size:11px}
-h2.sec small{font-size:13px}
-.panel h3{font-size:14.5px;font-weight:650;letter-spacing:-.015em}
-
-/* header */
-header{padding:12px 24px;gap:14px}
-.logo{font-size:16px;letter-spacing:-.02em}
-.badge{border:1px solid var(--line);background:transparent}
-.badge.live{border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
-.badge.demo{border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
-.kill{border-radius:999px;padding:6px 14px}
-.stylesel select{border-radius:999px;padding:5px 12px;background:var(--chip)}
-
-/* section nav as a floating segmented pill */
-.secnav{top:-26px;margin:-26px -32px 22px;padding:12px 32px;gap:6px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(16px) saturate(140%)}
-.secnav a{border:1px solid transparent;border-radius:999px;padding:5px 12px;font-weight:500;transition:background .15s,border-color .15s,color .15s}
-.secnav a:hover{border-color:var(--line);background:var(--chip)}
-.secnav a.on{color:var(--text);background:var(--chip);border-color:var(--line)}
-
-/* surfaces */
-.tile,.panel,.col,.detail{border-color:var(--line)}
-.panel,.detail{padding:18px 20px}
-.tiles{gap:14px;margin-bottom:16px}
-.tile{position:relative;overflow:hidden;padding:16px 18px 14px;transition:transform .18s,border-color .18s}
-.tile::after{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--tc,var(--line));opacity:.9}
-.tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--tc,var(--accent)) 45%,var(--line))}
-.tile b{font:650 30px/1.1 var(--sans);letter-spacing:-.035em}
-.tile small{display:block;margin-top:4px}
-.tile .tr{display:flex;justify-content:space-between;align-items:end;margin-top:10px;gap:8px}
-.tile .tr em{font:normal 600 11.5px var(--mono);color:var(--muted)}
-.tile .tr em.up{color:var(--ok)} .tile .tr em.dn{color:var(--bad)}
-.tile svg{width:72px;height:22px;flex:none}
-.tile svg path{fill:none;stroke:var(--tc,var(--accent));stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-
-/* inbox: priority cards with a coloured stripe */
-.inbox{padding:8px;background:transparent;border:0;box-shadow:none;backdrop-filter:none!important;display:grid;gap:8px}
-.ib{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 20px;grid-template-columns:34px 1fr auto;gap:14px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;backdrop-filter:blur(14px)}
-.ib:last-child{border:1px solid var(--line)}
-.ib::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--sc,var(--line))}
-.ib:hover{transform:translateX(2px);border-color:color-mix(in srgb,var(--sc,var(--accent)) 40%,var(--line))}
-.ib .ic{width:34px;height:34px;border-radius:10px;font-size:15px}
-.ib .tx b{font-size:14.5px;letter-spacing:-.01em}
-.ib .act .btn{border-radius:999px;padding:6px 14px}
-.ib.p0{--sc:var(--bad)} .ib.p1{--sc:var(--warn)} .ib.p2{--sc:var(--accent)} .ib.p3{--sc:var(--bad)} .ib.p4{--sc:var(--violet)} .ib.p5{--sc:var(--muted)}
-.ib .pri-l{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sc);margin-right:8px}
-
-/* board + cards */
-.board{gap:14px}
-.col{padding:12px;background:var(--panel2)}
-.col h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:2px 4px 12px}
-.epic{border-style:solid;background:transparent}
-.card{border-radius:12px;padding:12px 13px;transition:transform .18s,border-color .18s,box-shadow .18s}
-.card:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(0,0,0,.55)}
-.card.sel{box-shadow:0 0 0 1px var(--accent),0 0 0 5px var(--acc-t)}
-.c{border-radius:6px;padding:1px 7px;font-family:var(--mono);font-size:10.5px}
-.btn{border-radius:10px;transition:border-color .15s,transform .1s}
-.btn:active{transform:scale(.97)}
-.tabs{border-radius:999px;padding:3px}
-.tabs button{border-radius:999px}
-.kv div{background:var(--panel2);border-radius:12px}
-.kv b{font-family:var(--sans);font-weight:650;letter-spacing:-.02em;font-size:18px}
-.cloud{background:var(--panel2);border-radius:14px}
-.prop{border-radius:12px}
-
-/* chat */
-aside{border-left:1px solid var(--line)}
-.ch{padding:18px 20px}
-.ch b{font-size:16px;letter-spacing:-.02em}
-.msg{border-radius:16px;padding:10px 14px;line-height:1.5}
-.sugg button{background:var(--chip);border-color:transparent;transition:background .15s,border-color .15s}
-.sugg button:hover{background:var(--acc-t);border-color:transparent}
-form input{border-radius:999px;padding:10px 16px;background:var(--chip)}
-form button{border-radius:999px;padding:0 18px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--chip);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
 </style>
 </head>
 <body>
-<div class="app">
-  <header>
-    <a class="logo" href="/devops-operator/" title="DevOps Operator on Hypersurgery" style="color:inherit">devops<span>-operator</span></a>
-    <span class="badge live" id="state">● working · 3 agents</span>
-    <span class="badge">Claude · subscription mode</span>
-    <span class="badge demo">demo data</span>
-    <div class="sp"></div>
-    <div class="quota">Claude window <div class="bar"><i id="qbar" style="width:38%"></i></div> <span id="qtxt">38% used · resets 16:00</span></div>
-    <label class="stylesel">Style <select id="theme" aria-label="Dashboard style"><option value="aurora">Aurora</option><option value="aurora-light">Aurora light</option><option value="graphite">Graphite</option><option value="light">Light</option><option value="dark">Dark</option><option value="console">Console</option><option value="paper">Paper</option></select></label>
-    <button class="kill" id="kill" title="Stop all agents and revoke credentials">■ Stop all</button>
-  </header>
+<div class="paused" id="paused" role="status">Paused. No new steps start, running steps stop at the next safe point, and short-lived credentials are revoked. <button class="btn" id="resume">Resume</button></div>
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="mark" href="/devops-operator/" aria-label="DevOps Operator: back to the product page"><i></i>devops-operator</a>
+    <div class="ws" role="group" aria-label="Workspace">
+      <button aria-pressed="true" data-ws="acme">ACME</button>
+      <button aria-pressed="false" data-ws="globex">Globex</button>
+    </div>
+    <span class="grow"></span>
+    <button class="ghost" id="openPal" aria-label="Search and commands"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span class="kl">Search</span><span class="kl"><kbd id="modk">⌘</kbd> <kbd>K</kbd></span></button>
+    <button class="ghost" id="theme" aria-label="Switch theme">◐</button>
+    <button class="ghost stop" id="stop">Pause all</button>
+  </div>
+</header>
 
-  <main>
-    <nav class="secnav" id="secnav"></nav>
+<div class="wrap">
+  <section class="brief" aria-labelledby="hello">
+    <div class="date"><span id="today"></span><span class="live" id="liveflag">live</span></div>
+    <h1 id="hello">Good afternoon.</h1>
+    <p class="lede" id="lede"></p>
+    <div class="facts" id="facts"></div>
+  </section>
 
-    <section id="s-you">
-      <h2 class="sec"><span class="n">1</span>Needs you now<small id="you-sum"></small></h2>
-      <div class="panel inbox" id="inbox"></div>
+  <main class="main">
+    <section class="decide" aria-labelledby="dh">
+      <div class="h2"><h2 id="dh">Needs you</h2><span class="sub" id="dcount"></span><span class="grow"></span><div class="dots" id="dots" aria-hidden="true"></div></div>
+      <div id="card"></div>
+      <div class="hint" id="hint"><span><kbd>A</kbd> approve</span><span><kbd>R</kbd> reject</span><span><kbd>J</kbd> later</span><span><kbd>K</kbd> back</span><span><kbd>/</kbd> filter the day</span></div>
     </section>
 
-    <section id="s-work">
-      <h2 class="sec"><span class="n">2</span>Work in progress<small>board, the selected task, the agents working on it</small></h2>
-      <div class="tiles" id="tiles"></div>
-      <div class="board" id="board"></div>
-      <div class="detail" id="detail"></div>
-      <div class="panel tree" id="tree" style="margin-top:14px"></div>
-    </section>
-
-    <section id="s-ins">
-      <h2 class="sec"><span class="n">3</span>Insights<small>what keeps coming back, and what to do about it</small></h2>
-      <div class="panel toil" id="toil"></div>
-    </section>
-
-    <section id="s-know">
-      <h2 class="sec"><span class="n">4</span>Knowledge<small>what the agents know about this team's infrastructure</small></h2>
-      <div class="row2">
-        <div class="panel mem" id="mem"></div>
-        <div class="panel" id="mstats"></div>
-      </div>
-    </section>
-
-    <section id="s-sys">
-      <details class="sys" id="sysbox">
-        <summary><h2 class="sec"><span class="n">5</span>System<small id="sys-sum"></small></h2></summary>
-        <div class="row3">
-          <div class="panel res" id="statestore"></div>
-          <div class="panel res" id="res"></div>
-        </div>
-        <div class="panel res store" id="store" style="margin-bottom:14px"></div>
-        <div class="panel res cat" id="cat"></div>
-      </details>
+    <section aria-labelledby="sh">
+      <div class="h2"><h2 id="sh">The day</h2><span class="sub">everything I did, newest first</span></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter the day"></div>
+      <ol class="stream" id="stream"></ol>
     </section>
   </main>
 
-  <aside>
-    <div class="ch"><b>Ask the operator</b><small>Claude · it knows every task, plan and approval</small></div>
-    <div class="msgs" id="msgs"></div>
-    <div class="sugg" id="sugg"></div>
-    <form id="f" autocomplete="off">
-      <input id="q" placeholder="Ask, approve, add a task…">
-      <button>Send</button>
-    </form>
-    <div class="note">Demo: the answers are scripted on demo data. The real operator answers through Claude.</div>
+  <aside class="rail" aria-label="Right now">
+    <section>
+      <div class="h2"><h2>Working now</h2><span class="sub" id="wipn"></span></div>
+      <div id="agents"></div>
+    </section>
+    <section>
+      <div class="h2"><h2>Spend today</h2></div>
+      <div class="big" id="spend"></div>
+      <div class="meter bar" role="img" id="spendbar" aria-label=""><i></i></div>
+      <div class="kv"><span>Claude quota</span><span id="quota"></span></div>
+      <div class="meter bar" id="quotabar"><i></i></div>
+    </section>
+    <section>
+      <div class="h2"><h2>Health</h2><span class="sub" id="hsum"></span></div>
+      <ul class="health" id="health"></ul>
+    </section>
+    <section>
+      <div class="h2"><h2>More</h2></div>
+      <div class="more-links" id="morelinks"></div>
+    </section>
   </aside>
 </div>
 
-<script>
-const COLS=[
-  {id:"intake",name:"Intake"},
-  {id:"you",name:"Waiting for you"},
-  {id:"work",name:"Working"},
-  {id:"done",name:"Done today"},
-  {id:"blocked",name:"Blocked"},
-];
-const EPICS={"PLAT-100":"EKS 1.31 upgrade (prod + stage)"};
-const T=[
- {k:"PLAT-101",epic:"PLAT-100",col:"work",run:true,title:"Upgrade stage cluster to EKS 1.31",pb:"P6",tier:"W0",env:"stage",cost:1.12,
-  plan:[["done","Read release notes, check deprecated APIs (pluto)","R"],["done","PR infra#812: cluster_version 1.31 (stage)","W0"],["now","terraform apply via Atlantis on stage","W0"],["","Upgrade managed node groups, drain one by one","W0"],["","Verify: pods Ready, smoke tests, error rate","R"]],
-  log:[["cmd","$ pluto detect-helm -o wide --target-versions k8s=v1.31.0"],["dim","NAME  KIND  VERSION  REPLACEMENT  REMOVED  DEPRECATED"],["ok","No deprecated APIs found."],["cmd","$ gh pr create -R acme/infra -t \"PLAT-101: EKS stage 1.31\""],["ok","https://github.com/acme/infra/pull/812"],["cmd","atlantis apply -p eks-stage"],["dim","module.eks.aws_eks_cluster.this: Modifying… [12m10s elapsed]"]],
-  slack:[["Maria (#platform)","PLAT-101 is fine to do today, stage is quiet",false],["devops-operator","Thanks, starting at 13:30, the plan is in the ticket",false]]},
- {k:"PLAT-102",epic:"PLAT-100",col:"you",title:"Upgrade prod cluster to EKS 1.31",pb:"P6",tier:"W1",env:"prod",cost:0.41,wait:"approval",
-  plan:[["done","Plan copied from PLAT-101, waits for stage result","R"],["hold","terraform apply on prod (maintenance window Sat 02:00)","W1"],["","Node groups rolling, PDB respected","W1"],["","Verify + 24h watch on error budget","R"]],
-  log:[["cmd","$ terraform plan -target=module.eks (prod)"],["dim","Plan: 0 to add, 3 to change, 0 to destroy."],["ok","Saved plan → attached to PLAT-102"]],
-  slack:[["Igor (#platform)","prod upgrade only after stage has been green for 2 days please",false]]},
- {k:"PLAT-103",epic:"PLAT-100",col:"intake",title:"Bump aws-load-balancer-controller to 2.9",pb:"P6",tier:"W0",env:"stage",cost:0.08,
-  plan:[["","Triage done: playbook P6","R"],["","PR helm values, plan after PLAT-101","W0"]],log:[["dim","queued: depends on PLAT-101"]],slack:[]},
- {k:"OPS-415",col:"work",run:true,title:"Red CI on payments-api main",pb:"P5",tier:"W0",env:"ci",cost:0.63,
-  plan:[["done","Read failing job logs","R"],["done","Cause: node:20 image removed corepack yarn","R"],["now","PR: pin packageManager + enable corepack","W0"],["","Verify pipeline green","R"]],
-  log:[["cmd","$ bkt pipeline logs payments-api 4411 --step test"],["dim","error: yarn: command not found"],["ok","root cause found: base image node:20.18 → corepack disabled"],["cmd","$ git checkout -b ops-415-corepack"]],
-  slack:[["Dev (#payments)","main is red again 😩 anyone?",false],["devops-operator","On it (OPS-415): the base image dropped yarn, PR in ~10 min",false]]},
- {k:"OPS-420",col:"you",title:"Rotate RDS password for billing-db",pb:"P8",tier:"W1",env:"prod",cost:0.27,wait:"approval",
-  plan:[["done","Find consumers: 3 deployments read billing-db secret","R"],["hold","Rotate secret in AWS Secrets Manager","W1"],["","Rolling restart of 3 deployments","W1"],["","Verify connections, no auth errors","R"]],
-  log:[["cmd","$ aws secretsmanager describe-secret --secret-id prod/billing-db"],["dim","LastRotatedDate: 2026-06-02 (185 days)"],["ok","consumers: billing-api, billing-worker, reports-cron"]],
-  slack:[]},
- {k:"OPS-417",col:"you",title:"DNS: status.acme.io → new status page",pb:"P4",tier:"W1",env:"prod",cost:0.05,wait:"answer",
-  plan:[["hold","Asked: CNAME target and TTL?","R"]],log:[["dim","posted 1 question in Jira, mentioned @Anna in #support"]],
-  slack:[["Anna (#support)","the new status page is ready, can we switch DNS this week?",true]]},
- {k:"OPS-418",col:"intake",title:"New repo + pipeline: notify-service",pb:"P3",tier:"W0",env:"github",cost:0.02,plan:[["","Triaged: playbook P3, template go-service","R"]],log:[],slack:[]},
- {k:"OPS-421",col:"intake",title:"“Something is weird with the VPN”",pb:"P0",tier:"R",env:"?",cost:0.01,plan:[["","Unknown ticket: will ask questions first","R"]],log:[],slack:[]},
- {k:"OPS-412",col:"done",title:"Access: Alex → read-only on prod AWS",pb:"P1",tier:"W1",env:"prod",cost:0.34,
-  plan:[["done","IaC PR: permission set ReadOnly for alex, expires in 30 days","W1"],["done","Approved by Igor, applied","W1"],["done","Verified: alex can log in through SSO","R"]],log:[["ok","Jira: Done · logged 12m"]],slack:[]},
- {k:"OPS-409",col:"blocked",title:"GCP quota increase for europe-west4 GPUs",pb:"P0",tier:"W1",env:"gcp",cost:0.19,
-  plan:[["done","Quota request drafted","R"],["hold","Needs billing account owner — not my permission","X"]],log:[["dim","handed over to a human with a note"]],slack:[]},
-];
-let sel="PLAT-101", stopped=false, hidden={};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const get=k=>T.find(t=>t.k===k);
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
+  <div class="d-head"><h2 id="dtitle">More</h2><button class="x" id="dclose" aria-label="Close">×</button></div>
+  <div class="d-tabs" id="dtabs" role="tablist"></div>
+  <div class="d-body" id="dbody"></div>
+</aside>
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Search and commands">
+  <input id="palq" placeholder="Jump to a ticket, open a view, run a command…" autocomplete="off" aria-controls="pall">
+  <ul id="pall" role="listbox"></ul>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="undo">Undo</button></div>
 
-function tiles(){
-  const n=c=>T.filter(t=>t.col===c).length;
-  const cost=T.reduce((a,t)=>a+t.cost,0);
-  const sp=v=>{const mx=Math.max(...v),mn=Math.min(...v),w=72,h=22;return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${v.map((y,i)=>(i?"L":"M")+(i*w/(v.length-1)).toFixed(1)+","+(h-2-(y-mn)/((mx-mn)||1)*(h-4)).toFixed(1)).join("")}"/></svg>`;};
-  const items=[
-    [T.length,"open + done today","var(--accent)",[6,7,7,8,9,9,10],"+2 vs yesterday",""],
-    [n("you"),"waiting for you","var(--warn)",[1,2,2,4,3,3,n("you")],n("you")?"oldest 41 min":"none","dn"],
-    [n("work"),"agents working","var(--ok)",[0,1,2,2,3,2,n("work")],"of 4 slots",""],
-    [n("done"),"closed today","var(--violet)",[0,0,0,1,1,1,n("done")],"12 this week","up"],
-    ["$"+cost.toFixed(2),"Claude cost today","var(--accent)",[.4,.9,1.3,1.9,2.4,2.8,cost],"cap $20.00",""],
-    ["4m","median first reply","var(--ok)",[9,8,7,6,5,4,4],"−55% vs last week","up"]];
-  $("#tiles").innerHTML=items.map(([b,s,c,v,tr,cl])=>`<div class="tile" style="--tc:${c}"><b>${b}</b><small>${s}</small><div class="tr"><em class="${cl}">${tr}</em>${sp(v)}</div></div>`).join("");
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------- demo data (same story as the dashboard demo) ---------------- */
+const T=[
+ {k:"PLAT-101",col:"work",title:"Upgrade stage cluster to EKS 1.31",pb:"P6",tier:"W0",env:"stage",cost:1.12,agent:"terraform-specialist",step:3,steps:5,el:12,
+  plan:[["done","Read release notes, check deprecated APIs (pluto)"],["done","PR infra#812: cluster_version 1.31 (stage)"],["now","terraform apply via Atlantis on stage"],["","Upgrade managed node groups, drain one by one"],["","Verify: pods Ready, smoke tests, error rate"]],
+  log:[["cmd","$ pluto detect-helm -o wide --target-versions k8s=v1.31.0"],["ok","No deprecated APIs found."],["cmd","$ gh pr create -R acme/infra -t \"PLAT-101: EKS stage 1.31\""],["ok","https://github.com/acme/infra/pull/812"],["cmd","atlantis apply -p eks-stage"],["dim","module.eks.aws_eks_cluster.this: Modifying… [12m elapsed]"]]},
+ {k:"PLAT-102",col:"you",title:"Upgrade prod cluster to EKS 1.31",pb:"P6",tier:"W1",env:"prod",cost:0.41,
+  plan:[["done","Plan copied from PLAT-101, waits for stage result"],["hold","terraform apply on prod (maintenance window Sat 02:00)"],["","Node groups rolling, PDB respected"],["","Verify + 24h watch on error budget"]],
+  log:[["cmd","$ terraform plan -target=module.eks (prod)"],["dim","Plan: 0 to add, 3 to change, 0 to destroy."],["ok","Saved plan → attached to PLAT-102"]]},
+ {k:"PLAT-103",col:"intake",title:"Bump aws-load-balancer-controller to 2.9",pb:"P6",tier:"W0",env:"stage",cost:0.08,plan:[["","Triage done: playbook P6"],["","PR helm values, plan after PLAT-101"]],log:[["dim","queued: depends on PLAT-101"]]},
+ {k:"OPS-415",col:"work",title:"Red CI on payments-api main",pb:"P5",tier:"W0",env:"ci",cost:0.63,agent:"task-default",step:3,steps:4,el:6,
+  plan:[["done","Read failing job logs"],["done","Cause: node:20 image removed corepack yarn"],["now","PR: pin packageManager + enable corepack"],["","Verify pipeline green"]],
+  log:[["cmd","$ bkt pipeline logs payments-api 4411 --step test"],["dim","error: yarn: command not found"],["ok","root cause found: base image node:20.18 → corepack disabled"],["cmd","$ git checkout -b ops-415-corepack"]]},
+ {k:"OPS-420",col:"you",title:"Rotate RDS password for billing-db",pb:"P8",tier:"W1",env:"prod",cost:0.27,
+  plan:[["done","Find consumers: 3 deployments read billing-db secret"],["hold","Rotate secret in AWS Secrets Manager"],["","Rolling restart of 3 deployments"],["","Verify connections, no auth errors"]],
+  log:[["cmd","$ aws secretsmanager describe-secret --secret-id prod/billing-db"],["dim","LastRotatedDate: 2026-06-02 (185 days)"],["ok","consumers: billing-api, billing-worker, reports-cron"]]},
+ {k:"OPS-417",col:"you",title:"DNS: status.acme.io → new status page",pb:"P4",tier:"W1",env:"prod",cost:0.05,plan:[["hold","Asked: CNAME target and TTL?"]],log:[["dim","posted 1 question in Jira, mentioned @Anna in #support"]]},
+ {k:"OPS-418",col:"intake",title:"New repo + pipeline: notify-service",pb:"P3",tier:"W0",env:"github",cost:0.02,plan:[["","Triaged: playbook P3, template go-service"]],log:[]},
+ {k:"OPS-421",col:"intake",title:"“Something is weird with the VPN”",pb:"P0",tier:"R",env:"?",cost:0.01,plan:[["","Unknown ticket: will ask questions first"]],log:[]},
+ {k:"OPS-412",col:"done",title:"Access: Alex → read-only on prod AWS",pb:"P1",tier:"W1",env:"prod",cost:0.34,plan:[["done","IaC PR: permission set ReadOnly for alex, expires in 30 days"],["done","Approved by Igor, applied"],["done","Verified: alex can log in through SSO"]],log:[["ok","Jira: Done · logged 12m"]]},
+ {k:"OPS-409",col:"blocked",title:"GCP quota increase for europe-west4 GPUs",pb:"P0",tier:"W1",env:"gcp",cost:0.19,plan:[["done","Quota request drafted"],["hold","Needs billing account owner — not my permission"]],log:[["dim","handed over to a human with a note"]]},
+];
+const task=k=>T.find(t=>t.k===k);
+
+const Q=[
+ {id:"PLAT-102",kind:"approve",verb:"Approve a production change",tk:"PLAT-102",title:"Upgrade the prod cluster to EKS 1.31",tier:"W1",env:"prod",
+  why:"Stage (PLAT-101) is applying the same change right now. Igor asked for two green days on stage first, so I will run this in the Saturday 02:00 UTC maintenance window, not before.",
+  hold:1,diff:"terraform plan -target=module.eks (prod)\n~ aws_eks_cluster.this        version 1.30 → 1.31\n~ aws_eks_node_group.general  release 1.30 → 1.31\n~ aws_eks_node_group.batch    release 1.30 → 1.31\nPlan: 0 to add, 3 to change, 0 to destroy.",
+  blast:[["Scope","EKS control plane + 3 node groups, prod"],["Downtime","none expected; PDBs are respected"],["Rollback","node groups yes · control plane no (one-way)"],["Runs","Sat 02:00 UTC, if stage stays green"],["Approver","not the requester (four eyes)"]]},
+ {id:"OPS-420",kind:"approve",verb:"Approve a production change",tk:"OPS-420",title:"Rotate the billing-db password",tier:"W1",env:"prod",
+  why:"The secret is 185 days old; the policy says 90. I found the three deployments that read it, so I can restart them one at a time after the rotation.",
+  hold:1,diff:"aws secretsmanager rotate-secret --secret-id prod/billing-db\nkubectl rollout restart deploy/billing-api      -n billing\nkubectl rollout restart deploy/billing-worker   -n billing\nkubectl rollout restart deploy/reports-cron     -n billing",
+  blast:[["Scope","1 secret, 3 deployments in billing"],["Downtime","none; rolling, ~30 s per pod"],["Rollback","previous version kept as AWSPREVIOUS"],["Runs","right after you approve"]]},
+ {id:"OPS-417",kind:"answer",verb:"Answer a question",tk:"OPS-417",title:"Where should status.acme.io point?",tier:"W1",env:"prod",
+  why:"Anna wants to switch the status page this week. I need the CNAME target and a TTL before I can prepare the DNS change. Nothing changes until you answer and then approve.",
+  quote:["the new status page is ready, can we switch DNS this week?","Anna in #support · 09:12"],sugg:["CNAME to the new provider's host, TTL 300","Ask Anna for the target","Not this week"]},
+ {id:"m5",kind:"fact",verb:"Confirm something I learned",tk:"OPS-415",title:"payments-api uses Yarn 4 through corepack",scope:"repo:payments-api",
+  why:"While fixing the red build I found that the node:20.18 base image no longer enables corepack. If I remember this, the next red build with “yarn: command not found” takes minutes, not an hour.",
+  fact:"Uses Yarn 4 via corepack; node:20.18 base image no longer enables it.",src:"proposed by the OPS-415 agent"},
+ {id:"m6",kind:"fact",verb:"Confirm something I learned",tk:"OPS-420",title:"Three services read the billing-db secret",scope:"service:billing",
+  why:"Any future rotation or restart of billing-db has to include all three. I found them by searching the deployments for the secret name.",
+  fact:"billing-db secret is read by billing-api, billing-worker, reports-cron.",src:"proposed by the OPS-420 agent"},
+];
+
+let EV=[
+ {t:"14:06",k:"step",tk:"PLAT-101",x:"Applying the stage upgrade through Atlantis",m:"step 3 of 5 · running"},
+ {t:"14:02",k:"sys",tk:"PLAT-101",x:"Skipped a second apply of step 3 after a worker restart and reused the first result",m:"exactly-once guard"},
+ {t:"13:58",k:"step",tk:"OPS-415",x:"Started the fix on branch ops-415-corepack",m:"step 3 of 4"},
+ {t:"13:52",k:"rep",tk:"OPS-415",x:"Found the cause of the red build: the node:20.18 image no longer enables corepack, so yarn is missing",m:"reported in Jira and #payments"},
+ {t:"13:41",k:"sys",x:"Merged a duplicate memory proposal for repo:payments-api",m:"memory"},
+ {t:"13:35",k:"tix",tk:"OPS-415",x:"Picked up “main is red again” from #payments and replied in the thread",m:"Slack → Jira"},
+ {t:"13:30",k:"step",tk:"PLAT-101",x:"Opened infra#812 with cluster_version 1.31 for stage",m:"step 2 of 5 · PR"},
+ {t:"12:40",k:"you",tk:"OPS-420",x:"Asked you to approve the billing-db password rotation",m:"waiting 1 h 26 m"},
+ {t:"12:10",k:"rep",tk:"PLAT-101",x:"Checked the cluster for deprecated APIs: none found",m:"pluto"},
+ {t:"11:17",k:"bad",tk:"OPS-409",x:"Blocked the OPS-409 agent from the prod-root AWS account before the call",m:"deny list · nothing was sent"},
+ {t:"11:05",k:"bad",tk:"OPS-409",x:"Handed OPS-409 to a person: the GPU quota needs the billing account owner",m:"blocked · not my permission"},
+ {t:"10:20",k:"done",tk:"OPS-412",x:"Gave Alex read-only access to prod AWS for 30 days",m:"approved by Igor · done"},
+ {t:"10:02",k:"you",tk:"PLAT-102",x:"Prepared the prod upgrade plan and asked for approval",m:"W1 · four eyes"},
+ {t:"09:40",k:"ins",x:"Access requests are up 24% this month: 41 tickets and 6 h 20 m of your time",m:"proposal: self-service in Slack",
+  more:"Self-service in Slack: <b>/access &lt;role&gt; &lt;env&gt;</b> starts playbook P1 with a 30-day expiry. Read-only roles are approved by policy; prod write still asks you. Estimated saving: <b>5.5 h a month</b>."},
+ {t:"09:15",k:"tix",tk:"OPS-417",x:"Asked in Jira for the CNAME target and TTL; mentioned Anna in #support",m:"waiting for an answer"},
+ {t:"09:00",k:"tix",x:"Triaged 3 new tickets: PLAT-103, OPS-418, OPS-421",m:"intake",tks:["PLAT-103","OPS-418","OPS-421"]},
+ {t:"08:30",k:"ins",x:"The same 6 tests caused 14 of 27 red builds this month",m:"proposal: quarantine flaky tests automatically",
+  more:"Quarantine a test after 3 flaky runs and open one ticket per owning team instead of one per red build. Estimated saving: <b>3.1 h a month</b>."},
+];
+
+const KINDS={
+ you:{l:"Asked you",f:"you"}, step:{l:"Step",f:"work"}, tix:{l:"Ticket",f:"work"}, done:{l:"Done",f:"work"}, bad:{l:"Blocked",f:"work"},
+ rep:{l:"Report",f:"reports"}, ins:{l:"Insight",f:"insights"}, sys:{l:"System",f:"system"},
+};
+const IC={
+ you:'<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="5"/></svg>',
+ step:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="4.5"/></svg>',
+ tix:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="10" height="10" rx="2"/></svg>',
+ done:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 8.5l3 3 6-7"/></svg>',
+ bad:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+ rep:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h10M3 8h10M3 12h6"/></svg>',
+ ins:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.6 4.9 4.9 1.6-4.9 1.6L8 14.5l-1.6-4.9L1.5 8l4.9-1.6z"/></svg>',
+ sys:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h3l2-4 2 8 2-4h3"/></svg>',
+ warn:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.8L15 14H1z"/></svg>',
+ ok:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 8.5l3 3 6-7"/></svg>',
+};
+const TIER={R:["read","eye"],W0:["W0 · reversible","undo"],W1:["W1 · asks you","hand"],X:["X · never","x"]};
+const TIC={eye:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>',
+ undo:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4L2 7l3 3"/><path d="M2 7h7a4 4 0 010 8H7"/></svg>',
+ hand:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.8L15 14H1z"/></svg>',
+ x:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4l8 8M12 4l-8 8"/></svg>'};
+const tier=t=>`<span class="tier ${t}">${TIC[TIER[t][1]]}${TIER[t][0]}</span>`;
+const env=e=>`<span class="env ${e==="prod"?"prod":""}">${esc(e)}</span>`;
+
+const HEALTH=[
+ {n:"Jira + Slack intake",d:"last poll 12 s ago",s:"good",l:"OK"},
+ {n:"State store",d:"SQLite · audit chain verified",s:"good",l:"OK"},
+ {n:"kagent-prod-k8s",d:"agent card unreachable for 4 min",s:"warn",l:"Degraded"},
+ {n:"globex / gcp-staging",d:"keychain item missing",s:"bad",l:"Invalid"},
+];
+const MEM=[
+ ["team","W1 approvers for prod: Igor, Maria. Requester cannot approve their own step.","setup",9],
+ ["repo:acme/infra","Terraform is applied only through Atlantis, never from a laptop.","PLAT-101 · README",6],
+ ["aws:prod","Prod changes only in the maintenance window, Sat 02:00–05:00 UTC.","Igor in #platform",4],
+ ["epic:PLAT-100","Stage must stay green for 2 days before the prod upgrade.","Igor in #platform",2],
+];
+const TOIL=[["access request",41,"automate",5.5],["red CI: flaky tests",27,"fix the root cause",3.1],["secret rotation",18,"automate",2.2],["DNS record",15,"automate",1.4],["VPN issues",14,"change the process",3.6],["disk full / resize",12,"fix the root cause",1.6],["new repo + pipeline",11,"automate",1.0],["log access",10,"automate",0.8],["cert expiry",9,"fix the root cause",1.1],["node pool resize",8,"change the process",1.2]];
+const CAT=[
+ ["Agent","coordinator","Ready","Opus · triage and plans · spawns task agents"],
+ ["Agent","task-default","Ready","Sonnet · GitHub, AWS read, kagent ask · $2 / 40 turns"],
+ ["Agent","terraform-specialist","Ready","Sonnet · fmt, validate, plan, show · apply only through a W1 step"],
+ ["ToolServer","aws-cli","Ready","describe/list/get read · other W1 · 3 commands never allowed"],
+ ["ToolServer","terraform-cli","Ready","plan read · apply W1 · destroy and state rm never"],
+ ["ToolServer","github-mcp","Ready","branch, PR, comment W0 · merge W1"],
+ ["ToolServer","kagent-prod-k8s","Degraded","A2A · agent card unreachable for 4 min"],
+ ["Credential","acme / aws-prod","Ready","STS · 30 min · minting needs W1"],
+ ["Credential","globex / gcp-staging","Invalid","keychain item gcloud-refresh-token not found"],
+ ["Policy","default","Ready","prod: W0 + W1 approve, four eyes · $5/task, $30/day"],
+ ["Playbook","p6-terraform-change","Ready","branch W0 → plan → PR W0 → apply W1"],
+ ["Intake","platform-jira","Ready","PLAT, assigned to the bot · every 60 s"],
+];
+const STORE=[["seen","Jira and Slack events handled once","24,389","55"],["once_step","one execution per plan step","214","2"],["once_post","no double comments","118","0"],["deny","blocklist for the policy engine","37","1"],["approvals","who approved what","96","0"],["audit","append-only, hash-chained","18,422","0"]];
+
+/* ---------------- state ---------------- */
+let qi=0, decided={}, filter="all", stopped=false, lastUndo=null, qpct=38, ws="acme";
+const BUDGET=30;
+const spent=()=>T.reduce((a,t)=>a+t.cost,0);
+const open=()=>Q.filter(q=>!decided[q.id]);
+
+/* ---------------- brief ---------------- */
+function brief(){
+  const now=new Date();
+  const h=now.getHours();
+  $("#hello").textContent=h<5?"Working late.":h<12?"Good morning.":h<18?"Good afternoon.":"Good evening.";
+  $("#today").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+  if(ws==="globex"){
+    $("#lede").innerHTML=`Globex is a Tuesday and Thursday workspace, so it is quiet today. Its <b>1 credential</b> needs attention before Thursday: <a href="#" data-open="System">gcp-staging is missing its keychain item</a>. Nothing else is waiting.`;
+    $("#facts").innerHTML=fact("0","tickets today")+fact("1","WIP limit")+fact("$0.00","spent of $10");
+    return;
+  }
+  const done=T.filter(t=>t.col==="done").length, work=T.filter(t=>t.col==="work"), intake=T.filter(t=>t.col==="intake").length;
+  const n=open(), appr=n.filter(q=>q.kind==="approve").length, ans=n.filter(q=>q.kind==="answer").length, facts=n.filter(q=>q.kind==="fact").length;
+  const parts=[];
+  if(appr)parts.push(`${w(appr,"production change")} to approve`);
+  if(ans)parts.push(`${w(ans,"question")} to answer`);
+  if(facts)parts.push(`${w(facts,"thing")} I learned to confirm`);
+  const need=n.length?`<b>${n.length===1?"One thing needs":cap(num(n.length))+" things need"} you</b>: ${list(parts)}.`:`<b>Nothing needs you right now.</b>`;
+  $("#lede").innerHTML=
+   `Since this morning I finished <a href="#" data-task="OPS-412">${w(done,"ticket")}</a>, and I am working on ${work.map(t=>`<a href="#" data-task="${t.k}">${esc(lc(t.title))}</a>`).join(" and ")}. ${need} `+
+   `One ticket is blocked on a permission I don't have, and ${num(intake)} new ones are waiting in the queue. I have spent <b>$${spent().toFixed(2)}</b> of today's $${BUDGET}.`;
+  $("#facts").innerHTML=fact(n.length,"waiting for you")+fact(work.length,"in progress")+fact(done,"done today")+fact(intake,"in the queue")+fact("1","blocked");
 }
-function card(t){
-  const w=t.wait?`<span class="c wait">${t.wait==="approval"?"needs approval":"needs answer"}</span>`:"";
-  return `<div class="card ${t.k===sel?"sel":""}" data-k="${t.k}">
-    <div class="k">${t.run&&!stopped?'<i class="dot run"></i>':'<i class="dot"></i>'}${t.k} · ${t.pb}</div>
-    <div class="t">${esc(t.title)}</div>
-    <div class="chips"><span class="c ${t.tier}">${t.tier}</span><span class="c ${t.env==="prod"?"prod":""}">${t.env}</span>${w}<span class="c">$${t.cost.toFixed(2)}</span></div></div>`;
+const fact=(v,l)=>`<div><b>${v}</b>${l}</div>`;
+const NUM=["no","one","two","three","four","five","six","seven","eight","nine","ten"];
+const num=n=>NUM[n]??String(n);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const w=(n,s)=>`${num(n)} ${s}${n===1?"":"s"}`;
+const lc=s=>s[0].toLowerCase()+s.slice(1);
+const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+
+/* ---------------- decision card ---------------- */
+function card(animate){
+  const n=open();
+  $("#dcount").textContent=n.length?`${Math.min(qi+1,n.length)} of ${n.length}`:"all done";
+  $("#dots").innerHTML=Q.map(q=>`<i class="${decided[q.id]?"done":n[qi]&&n[qi].id===q.id?"cur":""}"></i>`).join("");
+  $("#hint").style.display=n.length?"":"none";
+  if(!n.length){
+    $("#card").innerHTML=`<div class="card${animate&&!RM?" enter":""}"><div class="clear"><div class="ok">${IC.ok}</div><h3 style="font:400 28px/1.2 var(--serif)">You're clear.</h3><p>I'll keep working and ask in Slack if something new needs you.</p></div></div>`;
+    return;
+  }
+  if(qi>=n.length)qi=n.length-1;
+  const q=n[qi], t=task(q.tk);
+  let left="", right="", btns="";
+  if(q.kind==="approve"){
+    left=`<p class="lbl">What will happen</p><ol class="steps">${t.plan.map((s,i)=>`<li class="${s[0]==="done"?"done":i===q.hold?"this":""}">${esc(s[1])}${i===q.hold?' <span class="sr">(this step needs your approval)</span>':""}</li>`).join("")}</ol><div class="diff" tabindex="0" aria-label="Change preview">${esc(q.diff)}</div>`;
+    right=`<p class="lbl">Blast radius</p><dl class="blast">${q.blast.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`;
+    btns=`<button class="btn pri" data-act="approve">Approve <kbd>A</kbd></button><button class="btn neg" data-act="reject">Reject <kbd>R</kbd></button><button class="btn" data-act="later">Later <kbd>J</kbd></button><span class="note">Recorded in the audit with your name · the ticket gets a comment</span>`;
+  }else if(q.kind==="answer"){
+    left=`<p class="lbl">Context</p><blockquote class="quote">“${esc(q.quote[0])}”<small>${esc(q.quote[1])}</small></blockquote><label class="lbl" for="ans" style="display:block;margin-top:16px">Your answer</label><textarea class="answer" id="ans" placeholder="e.g. CNAME to status.example-provider.com, TTL 300"></textarea><div class="sugg">${q.sugg.map(s=>`<button data-sugg="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
+    right=`<p class="lbl">After you answer</p><ol class="steps"><li>I prepare the DNS change as a PR</li><li class="this">You approve it (W1, prod)</li><li>I apply it and check the record from 3 regions</li></ol>`;
+    btns=`<button class="btn pri" data-act="approve">Send answer <kbd>A</kbd></button><button class="btn neg" data-act="reject">Decline <kbd>R</kbd></button><button class="btn" data-act="later">Later <kbd>J</kbd></button><span class="note">Posted to Jira and the #support thread</span>`;
+  }else{
+    left=`<p class="lbl">The fact</p><blockquote class="quote" style="font-style:normal">${esc(q.fact)}<small>${esc(q.src)}</small></blockquote>`;
+    right=`<p class="lbl">Where I'd use it</p><dl class="blast"><dt>Scope</dt><dd class="mono">${esc(q.scope)}</dd><dt>Read by</dt><dd>agents working on this scope</dd><dt>Change</dt><dd>edit or forget it any time</dd></dl>`;
+    btns=`<button class="btn pri" data-act="approve">Remember <kbd>A</kbd></button><button class="btn neg" data-act="reject">Discard <kbd>R</kbd></button><button class="btn" data-act="later">Later <kbd>J</kbd></button><span class="note">Facts are only used after you confirm them</span>`;
+  }
+  $("#card").innerHTML=`<article class="card${animate&&!RM?" enter":""}" aria-labelledby="ct">
+    <div class="c-head"><div class="kicker"><span>${q.verb}</span><span aria-hidden="true">·</span><a href="#" class="tk" data-task="${q.tk}">${q.tk}</a>${q.tier?tier(q.tier):""}${q.env?env(q.env):""}</div>
+    <h3 id="ct">${esc(q.title)}</h3><p class="why">${esc(q.why)}</p></div>
+    <div class="c-grid"><div>${left}</div><div>${right}</div></div>
+    <div class="c-foot">${btns}</div></article>`;
 }
-function board(){
-  $("#board").innerHTML=COLS.map(c=>{
-    const ts=T.filter(t=>t.col===c.id);
-    const byEpic={};const solo=[];
-    ts.forEach(t=>t.epic?(byEpic[t.epic]=byEpic[t.epic]||[]).push(t):solo.push(t));
-    const ep=Object.entries(byEpic).map(([e,l])=>`<div class="epic"><div class="et" data-e="${e}">${hidden[e]?"▸":"▾"} ${e} · ${esc(EPICS[e])}</div>${hidden[e]?"":l.map(card).join("")}</div>`).join("");
-    return `<div class="col"><h3>${c.name}<span>${ts.length}</span></h3>${ep}${solo.map(card).join("")}</div>`;
+function act(a){
+  const n=open(); if(!n.length)return;
+  const q=n[qi];
+  if(a==="later"){qi=(qi+1)%n.length;card(true);return;}
+  if(a==="back"){qi=(qi-1+n.length)%n.length;card(true);return;}
+  if(q.kind==="answer"&&a==="approve"){const v=($("#ans")||{}).value||"";if(!v.trim()){$("#ans").focus();$("#ans").placeholder="Type an answer first, or pick a suggestion below";return;}}
+  if(stopped&&a==="approve"&&q.kind==="approve"){toast("Paused: resume first, then approve",false);return;}
+  decided[q.id]=a;
+  const hm=new Date().toTimeString().slice(0,5);
+  const verb={approve:{approve:"You approved",answer:"You answered",fact:"You confirmed"},reject:{approve:"You rejected",answer:"You declined",fact:"You discarded"}}[a][q.kind];
+  const ev={t:hm,k:a==="approve"?"done":"bad",tk:q.tk,x:`${verb}: ${lc(q.title)}`,m:"by you · recorded in the audit",mine:q.id};
+  EV.unshift(ev);
+  lastUndo=q.id;
+  if(qi>=open().length)qi=0;
+  toast(`${verb} ${q.tk}`,true);
+  render(true);
+}
+function undo(){
+  if(!lastUndo)return;
+  delete decided[lastUndo];EV=EV.filter(e=>e.mine!==lastUndo);
+  qi=open().findIndex(q=>q.id===lastUndo);lastUndo=null;
+  $("#toast").classList.remove("on");render(true);
+}
+let tt;function toast(m,u){$("#tmsg").textContent=m;$("#undo").style.display=u?"":"none";$("#toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("#toast").classList.remove("on"),5000);}
+
+/* ---------------- stream ---------------- */
+const FILTERS=[["all","All"],["you","Asked you"],["work","Work"],["reports","Reports"],["insights","Insights"],["system","System"]];
+function chips(){
+  const c=f=>f==="all"?EV.length:EV.filter(e=>KINDS[e.k].f===f).length;
+  $("#chips").innerHTML=FILTERS.map(([f,l])=>`<button class="chip" aria-pressed="${filter===f}" data-f="${f}">${l}<span>${c(f)}</span></button>`).join("");
+}
+function stream(){
+  const openIds=new Set($$(".ev.open").map(e=>e.dataset.i));
+  $("#stream").innerHTML=EV.map((e,i)=>{
+    const id=e.t+e.x.slice(0,16);
+    const t=e.tk&&task(e.tk);
+    let more="";
+    if(e.more)more=`<p style="margin:0">${e.more}</p><p style="margin:10px 0 0"><button class="link" data-open="Recurring work">See all recurring work</button></p>`;
+    else if(t)more=`<div class="m" style="margin:0 0 8px">${tier(t.tier)}${env(t.env)}<span>${esc(t.pb)}</span><span>$${t.cost.toFixed(2)}</span></div>
+      <ol class="steps">${t.plan.map(s=>`<li class="${s[0]==="done"?"done":s[0]==="now"?"now":s[0]==="hold"?"this":""}">${esc(s[1])}</li>`).join("")}</ol>
+      ${t.log.length?`<div class="log">${t.log.map(([c,l])=>`<div class="${c}">${esc(l)}</div>`).join("")}</div>`:""}
+      <button class="link" data-task="${t.k}">Open ${t.k}</button>`;
+    else if(e.tks)more=e.tks.map(k=>`<div style="padding:3px 0"><button class="link" data-task="${k}">${k}</button> ${esc(task(k).title)}</div>`).join("");
+    else more=`<p style="margin:0">Details are in the <button class="link" data-open="System">system view</button>.</p>`;
+    const hide=filter!=="all"&&KINDS[e.k].f!==filter;
+    return `<li class="ev${openIds.has(id)?" open":""}${hide?" hide":""}" data-i="${esc(id)}">
+      <time>${e.t}</time><span class="dot ${e.k}" title="${KINDS[e.k].l}">${IC[e.k]}</span>
+      <div class="body" role="button" tabindex="0" aria-expanded="${openIds.has(id)}">
+        <div class="t">${e.tk?`<span class="tk">${e.tk}</span>`:""}${esc(e.x)}</div>
+        <div class="m"><span>${KINDS[e.k].l}</span><span aria-hidden="true">·</span><span>${esc(e.m)}</span></div>
+        <div class="more">${more}</div></div></li>`;
   }).join("");
 }
-function detail(){
-  const t=get(sel); if(!t){$("#detail").innerHTML="";return;}
-  const icon={done:"✓",now:"▶",hold:"⏸","":"·"};
-  const steps=t.plan.map(([s,txt,tier])=>`<li><span class="st ${s}">${icon[s]}</span><span style="flex:1">${esc(txt)}</span><span class="c ${tier}">${tier}</span></li>`).join("");
-  const log=t.log.length?t.log.map(([c,l])=>`<span class="${c}">${esc(l)}</span>`).join("\n"):'<span class="dim">no commands yet</span>';
-  const sl=t.slack.length?t.slack.map(([w,m,maybe])=>`<div class="m"><span class="who">${esc(w)}</span> ${maybe?'<span class="maybe">maybe related — confirm</span>':""}<br>${esc(m)}</div>`).join(""):'<div class="m" style="color:var(--muted)">no linked messages</div>';
-  const canApprove=t.wait==="approval";
-  $("#detail").innerHTML=`<h2>${t.k} — ${esc(t.title)}</h2>
-   <div class="sub">${t.epic?"Epic "+t.epic+" · ":""}playbook ${t.pb} · env ${t.env} · tier ${t.tier} · Claude cost $${t.cost.toFixed(2)} · <a href="#" onclick="return false">open in Jira ↗</a></div>
-   <div class="grid2">
-     <div class="box"><h4>Plan</h4><ul class="steps">${steps}</ul>
-       <div class="btns"><button class="btn pri" id="ap" ${canApprove?"":"disabled"}>Approve step</button><button class="btn neg" id="rj" ${canApprove?"":"disabled"}>Reject</button><button class="btn" id="to">Take over</button></div></div>
-     <div class="box"><h4>Agent log (redacted)</h4><div class="log">${log}</div>
-       <h4 style="margin-top:12px">Slack</h4><div class="slack">${sl}</div></div>
-   </div>`;
-  $("#ap").onclick=()=>approve(t.k,true); $("#rj").onclick=()=>approve(t.k,false);
-  $("#to").onclick=()=>say(`You took over ${t.k}. I paused my agent and posted a handover note in the ticket. Say “give back ${t.k}” when you want me to continue.`);
+
+/* ---------------- rail ---------------- */
+function rail(){
+  const work=T.filter(t=>t.col==="work");
+  $("#wipn").textContent=stopped?"paused":`${work.length} of 3 slots`;
+  $("#agents").innerHTML=work.map(t=>`<div class="agent"><div class="r1"><span class="tk">${t.k}</span><span class="grow"></span><span class="el">${stopped?"paused":t.el+" min"}</span></div>
+    <div class="what">${esc(t.plan.find(s=>s[0]==="now")[1])}</div>
+    <div class="bar" role="img" aria-label="step ${t.step} of ${t.steps}"><i style="width:${(t.step-.5)/t.steps*100}%"></i></div>
+    <div class="who">${esc(t.agent)} · step ${t.step} of ${t.steps}</div></div>`).join("");
+  const s=spent();
+  $("#spend").innerHTML=`$${s.toFixed(2)} <small>of $${BUDGET}</small>`;
+  $("#spendbar i").style.width=(s/BUDGET*100)+"%";
+  $("#spendbar").setAttribute("aria-label",`${Math.round(s/BUDGET*100)}% of the daily budget`);
+  $("#quota").textContent=`${qpct}% · resets 16:00`;
+  $("#quotabar i").style.width=qpct+"%";
+  const bad=HEALTH.filter(h=>h.s!=="good").length;
+  $("#hsum").textContent=bad?`${bad} need a look`:"all good";
+  $("#health").innerHTML=HEALTH.map(h=>`<li><div><span class="n">${esc(h.n)}</span><span class="d">${esc(h.d)}</span></div><span class="st ${h.s}">${h.s==="good"?IC.ok.replace("<svg",'<svg width="12" height="12"'):h.s==="warn"?IC.warn.replace("<svg",'<svg width="11" height="11"'):TIC.x.replace("<svg",'<svg width="11" height="11"')}${h.l}</span></li>`).join("");
+  $("#morelinks").innerHTML=[["Knowledge",`${MEM.length} facts · ${open().filter(q=>q.kind==="fact").length} to confirm`],["Recurring work","15 themes this month"],["Catalogue",`${CAT.length} resources · 2 issues`],["System","state store · audit · resources"],["All tickets",`${T.length} today`]].map(([a,b])=>`<button data-open="${a}">${a}<span>${b}</span></button>`).join("");
 }
-// ---- agent tree ----
-get("OPS-418").quota=true;
-function agentState(t){
-  if(stopped&&(t.col==="work"||t.col==="you"))return["■ stopped","s-bad"];
-  if(t.quota)return["⏳ waiting for Claude quota","s-quota"];
-  if(t.col==="work")return["● working","s-work"];
-  if(t.col==="you")return[t.wait==="answer"?"◐ waiting for an answer":"◐ waiting for your approval","s-you"];
-  if(t.col==="intake")return["· triage by coordinator","s-off"];
-  if(t.col==="done")return["✓ finished, agent stopped","s-off"];
-  return["⚑ handed over to a human","s-bad"];
+
+/* ---------------- drawer ---------------- */
+const TABS=["Ticket","Knowledge","Recurring work","Catalogue","System","All tickets"];
+let dtab="Knowledge", dtask=null, lastFocus=null;
+function drawer(tab,k){
+  if(k)dtask=k; if(tab)dtab=tab;
+  const tabs=TABS.filter(x=>x!=="Ticket"||dtask);
+  $("#dtabs").innerHTML=tabs.map(x=>`<button role="tab" aria-selected="${x===dtab}" data-tab="${x}">${x==="Ticket"?dtask:x}</button>`).join("");
+  $("#dtitle").textContent=dtab==="Ticket"?task(dtask).title:dtab;
+  $("#dbody").innerHTML=DV[dtab]();
+  if(!$("#drawer").classList.contains("on")){lastFocus=document.activeElement;$("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");setTimeout(()=>$("#dclose").focus(),50);}
+  $("#dbody").scrollTop=0;
 }
-function node(t,lvl){const [s,c]=agentState(t);
-  return `<div class="node lvl${lvl} ${t.k===sel?"sel":""}" data-k="${t.k}"><span class="nk">${t.k}</span><span>${esc(t.title)}</span><span class="ns ${c}">${s}</span></div>`;}
-function tree(){
-  const working=T.filter(t=>t.col==="work").length, paused=T.filter(t=>t.col==="you"||t.quota).length;
-  const epics=[...new Set(T.filter(t=>t.epic).map(t=>t.epic))];
-  let h=`<h3>Agents<span>${working} working (WIP limit 3) · ${paused} paused, cost nothing</span></h3>`;
-  h+=`<div class="node root"><span class="nk">LEAD</span><span>Coordinator · claude-opus-5-5</span><span class="ns ${stopped?"s-bad":"s-work"}">${stopped?"■ stopped":"● intake, routing, Slack, chat"}</span></div>`;
-  epics.forEach(e=>{
-    h+=`<div class="node lvl1"><span class="nk" style="color:var(--violet)">${e}</span><span>${esc(EPICS[e])}</span><span class="ns s-off">epic · order: 101 → 102, 103</span></div>`;
-    T.filter(t=>t.epic===e).forEach(t=>h+=node(t,2));
-  });
-  T.filter(t=>!t.epic).forEach(t=>h+=node(t,1));
-  $("#tree").innerHTML=h;
+function closeAll(){
+  $("#drawer").classList.remove("on");$("#pal").classList.remove("on");$("#scrim").classList.remove("on");$("#drawer").setAttribute("aria-hidden","true");
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();lastFocus=null;
 }
-// ---- shared memory ----
-const MEM=[
- {id:1,scope:"team",fact:"W1 approvers for prod: Igor, Maria. Requester cannot approve their own step.",src:"setup",st:"ok",used:9},
- {id:2,scope:"repo:acme/infra",fact:"Terraform is applied only through Atlantis, never from a laptop.",src:"PLAT-101 · README",st:"ok",used:6},
- {id:3,scope:"aws:prod",fact:"Prod changes only in the maintenance window, Sat 02:00–05:00 UTC.",src:"PLAT-102 · Igor in #platform",st:"ok",used:4},
- {id:4,scope:"epic:PLAT-100",fact:"Stage must stay green for 2 days before the prod upgrade.",src:"PLAT-102 · Igor in #platform",st:"ok",used:2},
- {id:5,scope:"repo:payments-api",fact:"Uses Yarn 4 via corepack; node:20.18 base image no longer enables it.",src:"OPS-415 agent",st:"proposed",used:0},
- {id:6,scope:"service:billing",fact:"billing-db secret is read by billing-api, billing-worker, reports-cron.",src:"OPS-420 agent",st:"proposed",used:1},
-];
-let memSeq=7;
-function mem(){
-  const pr=MEM.filter(m=>m.st==="proposed").length;
-  const rows=MEM.map(m=>`<tr><td class="sc">${esc(m.scope)}</td><td>${esc(m.fact)}<br><span class="src">from ${esc(m.src)} · read ${m.used}×</span></td>
-    <td>${m.st==="ok"?'<span class="ok">✓ confirmed</span>':`<span class="pr">proposed</span><br><button class="mini" data-m="${m.id}" data-a="1">✓</button> <button class="mini" data-m="${m.id}" data-a="0">✕</button>`}</td></tr>`).join("");
-  $("#mem").innerHTML=`<h3>Shared memory<span>${MEM.length} facts · ${pr} to review · no secrets stored</span></h3>
-   <table>${rows}</table>
-   <div class="src" style="margin-top:6px">Agents read the facts for their scope before every step. A fact an agent writes stays “proposed” until you confirm it.</div>`;
-}
-function memDecide(id,yes){const i=MEM.findIndex(m=>m.id===id);if(i<0)return;
-  const m=MEM[i]; if(yes){m.st="ok";say(`Saved to shared memory (${m.scope}): “${m.fact}” Agents in that scope will use it from their next step.`);}
-  else{MEM.splice(i,1);say(`Dropped the proposed fact for ${m.scope}. I told the agent it was wrong.`);}
-  memWrites++;render();}
-// ---- memory store stats ----
-const READS=[3,1,0,0,2,9,24,31,28,35,41,40]; // reads per hour, last 12 h
-const RH=["05","06","07","08","09","10","11","12","13","14","15","16"];
-let memWrites=9;
-function mstats(){
-  const conf=MEM.filter(m=>m.st==="ok").length, prop=MEM.length-conf;
-  const reads=READS.reduce((a,b)=>a+b,0);
-  const byScope={};MEM.forEach(m=>{const s=m.scope.split(":")[0];byScope[s]=(byScope[s]||0)+1;});
-  const sc=Object.entries(byScope).sort((a,b)=>b[1]-a[1]);const mx=Math.max(...sc.map(x=>x[1]));
-  const bars=sc.map(([s,n])=>`<div class="hb" title="${s}: ${n} fact${n>1?"s":""}"><span class="l">${s}</span><span class="tr"><i style="width:${n/mx*100}%"></i></span><span class="v">${n}</span></div>`).join("");
-  const W=300,H=64,P=6,ym=Math.max(...READS);
-  const pts=READS.map((v,i)=>[P+i*(W-2*P)/(READS.length-1),H-P-v/ym*(H-2*P)]);
-  const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
-  const hits=pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="transparent"><title>${RH[i]}:00 — ${READS[i]} reads</title></circle>`).join("");
-  const last=pts[pts.length-1];
-  const kb=(MEM.reduce((a,m)=>a+m.fact.length+m.scope.length+m.src.length+120,0)/1024);
-  $("#mstats").innerHTML=`<h3>Memory store<span>SQLite + sqlite-vec · local embeddings (multilingual-e5-small) · hybrid search</span></h3>
-   <div class="kv">
-     <div><b>${MEM.length}</b><small>facts · ${conf} confirmed · ${prop} proposed</small></div>
-     <div><b>${reads}</b><small>reads in 12 h</small></div>
-     <div><b>${memWrites}</b><small>writes today</small></div>
-     <div><b>4.2</b><small>facts per agent step</small></div>
-     <div><b>~610</b><small>memory tokens in prompt (cached)</small></div>
-     <div><b>3 ms</b><small>search p95 · vector + text</small></div>
-     <div><b>${MEM.length}/${MEM.length}</b><small>facts embedded · 384 dim, offline</small></div>
-     <div><b>${(kb+MEM.length*1.5).toFixed(1)} KB</b><small>facts ${kb.toFixed(1)} + vectors ${(MEM.length*1.5).toFixed(1)} KB</small></div>
-     <div><b>0</b><small>unread &gt; 90 days</small></div>
-   </div>
-   <div class="sub2">Facts by scope</div>${bars}
-   <div class="sub2">Reads per hour, last 12 h · peak ${ym}</div>
-   <svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Memory reads per hour">
-     <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="var(--line)" stroke-width="1"/>
-     <path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-     <circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>${hits}
-   </svg>
-   <div class="src" style="display:flex;justify-content:space-between"><span>${RH[0]}:00</span><span>embeddings: local multilingual-e5-small, offline</span><span>${RH[RH.length-1]}:00</span></div>`;
-}
-// ---- State store: SQLite in core, one file per workspace (SPEC 5.7) ----
-const KS=[
- {s:"seen",k:24389,c:8356,h:55,ttl:"30 d",d:"Jira changes + Slack events handled once",dur:"NORMAL"},
- {s:"once_step",k:214,c:31,h:2,ttl:"90 d",d:"one execution per plan step · lease + fencing",dur:"FULL"},
- {s:"once_post",k:118,c:44,h:0,ttl:"7 d",d:"no double comments",dur:"NORMAL"},
- {s:"deny",k:37,c:1240,h:1,ttl:"—",d:"fast blocklist for the policy engine",dur:"FULL"},
- {s:"approvals",k:96,c:12,h:0,ttl:"kept",d:"who approved what; no double approval",dur:"FULL"},
- {s:"audit",k:18422,c:0,h:0,ttl:"kept",d:"append-only, hash-chained",dur:"FULL"},
- {s:"facts.hash",k:0,c:7,h:1,ttl:"—",d:"duplicate memory proposals (memory.db)",dur:"NORMAL"},
-];
-const KEV=[
- ["14:02","once_step","PLAT-101:3 — second apply after a worker restart → skipped, first result reused"],
- ["13:58","seen","C02PLAT:1733318281.4419 — Socket Mode redelivery → ignored"],
- ["13:41","facts.hash","repo:payments-api — OPS-415 proposed a fact we already have → merged"],
- ["11:17","deny","aws:111122223333 (prod-root) — OPS-409 agent asked for it → blocked before the call"],
-];
-function statePanel(){
-  KS.find(x=>x.s==="facts.hash").k=MEM.length;
-  const keys=KS.reduce((a,x)=>a+x.k,0), dup=KS.reduce((a,x)=>a+x.h,0), checks=KS.reduce((a,x)=>a+x.c,0);
-  const rows=KS.map(x=>`<tr title="${x.s}: ${x.k.toLocaleString("en")} keys, ${x.c} checks today, ${x.h} stopped"><td>${x.s}</td><td style="color:var(--muted)">${x.d} · <span class="c ${x.dur==="FULL"?"W1":""}">${x.dur}</span></td><td class="num">${x.k.toLocaleString("en")}</td><td class="num">${x.c.toLocaleString("en")}</td><td class="num">${x.h}</td><td class="num">${x.ttl}</td></tr>`).join("");
-  const ev=KEV.map(([t,s,m])=>`<div style="font-size:12px;padding:2px 0"><span class="src">${t}</span> <span style="color:var(--violet)">${s}</span> ${esc(m)}</div>`).join("");
-  $("#statestore").innerHTML=`<h3>State store<span>SQLite in core · data/acme/state.db · WAL · no container</span></h3>
-   <div class="kv">
-     <div><b>${keys.toLocaleString("en")}</b><small>rows · ~${(keys*60/1048576).toFixed(1)} MB file</small></div>
-     <div><b>${checks.toLocaleString("en")}</b><small>checks today</small></div>
-     <div><b>${dup}</b><small>duplicates stopped today</small></div>
-     <div><b>6 µs</b><small>“seen?” p50 in-process (measured)</small></div>
-   </div>
-   <table><thead><tr><th>table</th><th>job · durability</th><th style="text-align:right">rows</th><th style="text-align:right">checks</th><th style="text-align:right">stopped</th><th style="text-align:right">TTL</th></tr></thead><tbody>${rows}</tbody></table>
-   <div class="sub2">Last stopped</div>${ev}
-   <div class="src" style="margin-top:6px">Fail closed: if the file cannot be written, W0/W1 steps wait; an error is never read as “not seen”. Claims, approvals, deny and audit are fsynced (FULL). Daily snapshot with VACUUM INTO.</div>`;
-}
-// ---- recurring work: tag cloud of repeated tasks (SPEC 5.11) ----
-// k: automate | process | root (the coordinator's proposal), n: tasks in the period, tr: change vs the previous period (%),
-// hm: human minutes spent (approvals, answers, hand-overs), ag: agent cost $, req: top requesters, ex: example tickets.
-const TOIL=[
- {t:"access request",k:"automate",n:41,tr:24,hm:380,ag:9.8,req:"payments, data, support",ex:"OPS-412, OPS-431, OPS-447",
-  fix:"Self-service in Slack: /access <role> <env> → P1 with a default 30-day expiry; read-only roles auto-approved by policy, prod write still W1.",save:5.5},
- {t:"red CI: flaky tests",k:"root",n:27,tr:42,hm:210,ag:14.1,req:"payments-api, web",ex:"OPS-415, OPS-438",
-  fix:"14 of 27 were the same 6 tests. Quarantine them automatically after 3 flaky runs and open one ticket per owning team instead of one per red build.",save:3.1},
- {t:"secret rotation",k:"automate",n:18,tr:0,hm:150,ag:4.9,req:"security",ex:"OPS-420, OPS-402",
-  fix:"Rotate on a schedule (P8 on cron, W1 approval batched weekly) instead of a ticket per secret; consumers already restart cleanly.",save:2.2},
- {t:"DNS record",k:"automate",n:15,tr:-6,hm:95,ag:2.1,req:"marketing, web",ex:"OPS-417",
-  fix:"A PR template + CODEOWNERS on the DNS repo: requesters open the PR, the operator reviews and applies after merge.",save:1.4},
- {t:"VPN issues",k:"process",n:14,tr:55,hm:260,ag:1.7,req:"sales, support",ex:"OPS-421, OPS-433",
-  fix:"11 of 14 after the client update on 11-20: pin the client version via MDM and post a known-issues page; route to IT, not DevOps.",save:3.6},
- {t:"disk full / volume resize",k:"root",n:12,tr:33,hm:120,ag:3.0,req:"data",ex:"OPS-429",
-  fix:"Same 3 volumes each time: enable storage autoscaling and alert at 80% instead of paging at 95%.",save:1.6},
- {t:"new repo + pipeline",k:"automate",n:11,tr:10,hm:70,ag:2.6,req:"all teams",ex:"OPS-418",
-  fix:"Backstage-style template: repo, branch protection, CI and secrets from one form; P3 becomes zero-touch.",save:1.0},
- {t:"log access",k:"automate",n:10,tr:0,hm:60,ag:0.9,req:"support",ex:"OPS-436",
-  fix:"A standing read-only logs group for support, granted through the access self-service.",save:0.8},
- {t:"cert expiry",k:"root",n:9,tr:-25,hm:80,ag:1.1,req:"—",ex:"OPS-405",
-  fix:"Move the remaining 4 hand-made certificates to ACM / cert-manager auto-renewal.",save:1.1},
- {t:"node pool resize",k:"process",n:8,tr:14,hm:90,ag:2.4,req:"data, ml",ex:"PLAT-097",
-  fix:"Set cluster-autoscaler limits per team and a monthly capacity review instead of ad-hoc tickets.",save:1.2},
- {t:"cost question",k:"process",n:7,tr:0,hm:40,ag:1.9,req:"finance",ex:"OPS-426",
-  fix:"A weekly cost digest per team (P9 on schedule) posted to #finance.",save:0.6},
- {t:"offboarding",k:"automate",n:6,tr:0,hm:45,ag:1.2,req:"HR",ex:"OPS-399",
-  fix:"Trigger P2 from the HR system event instead of a manual ticket.",save:0.7},
- {t:"slow DB query",k:"root",n:6,tr:20,hm:55,ag:2.8,req:"web",ex:"OPS-424",
-  fix:"4 of 6 hit the same missing index on orders.created_at.",save:0.6},
- {t:"Kafka consumer lag",k:"root",n:4,tr:0,hm:35,ag:1.5,req:"data",ex:"OPS-419",fix:"One consumer group under-provisioned; scale on lag.",save:0.4},
- {t:"rollback",k:"process",n:5,tr:-17,hm:50,ag:1.0,req:"web",ex:"OPS-411",fix:"Canary analysis before full rollout.",save:0.5},
- {t:"GPU quota",k:"process",n:3,tr:0,hm:40,ag:0.6,req:"ml",ex:"OPS-409",fix:"Quarterly quota plan with the billing owner.",save:0.4},
-];
-const TK={automate:{c:"var(--t-auto)",l:"automate"},process:{c:"var(--t-proc)",l:"change the process"},root:{c:"var(--t-root)",l:"fix the root cause"}};  // validated: dataviz validate_palette, light + dark
-let toilSel="access request", toilPer=90;
-function toil(){
-  const f=toilPer===90?1:0.36;  // the 30-day view is a slice of the same demo data
-  const rows=TOIL.map(x=>({...x,n:Math.max(1,Math.round(x.n*f)),hm:Math.round(x.hm*f),ag:+(x.ag*f).toFixed(1)}));
-  const mx=Math.max(...rows.map(x=>x.n)), mn=Math.min(...rows.map(x=>x.n));
-  const size=n=>12+Math.sqrt((n-mn)/(mx-mn||1))*22;  // area-ish scaling, 12–34 px
-  const order=[...rows].sort((a,b)=>a.t.localeCompare(b.t));
-  const cloud=order.map(x=>`<button class="tag ${x.t===toilSel?"on":""}" style="font-size:${size(x.n).toFixed(1)}px;color:${TK[x.k].c}" title="${x.t}: ${x.n} tasks in ${toilPer} days, ${x.tr>0?"+":""}${x.tr}% vs previous, ${Math.round(x.hm/60*10)/10} h of people's time — ${TK[x.k].l}" onclick="toilSel='${x.t.replace(/'/g,"\\'")}';toil()">${esc(x.t)}<sup>${x.n}</sup></button>`).join("");
-  const s=rows.find(x=>x.t===toilSel)||rows[0];
-  const total=rows.reduce((a,x)=>a+x.n,0), rep=rows.filter(x=>x.n>=5).reduce((a,x)=>a+x.n,0);
-  const top=[...rows].sort((a,b)=>b.save-a.save).slice(0,5);
-  const tmx=top[0].save;
-  const rank=top.map((x,i)=>`<div class="hb" title="${x.t}: ~${x.save} h of people's time a month (estimate)" style="grid-template-columns:18px 150px 1fr 56px;cursor:pointer" onclick="toilSel='${x.t.replace(/'/g,"\\'")}';toil()"><span class="v" style="text-align:left">${i+1}</span><span class="l" style="color:var(--text)">${esc(x.t)}</span><span class="tr"><i style="width:${x.save/tmx*100}%;background:${TK[x.k].c}"></i></span><span class="v">${x.save} h</span></div>`).join("");
-  const per=[30,90].map(d=>`<button class="${d===toilPer?"on":""}" onclick="toilPer=${d};toil()">${d} days</button>`).join("");
-  $("#toil").innerHTML=`<h3>Recurring work<span>acme · tags from triage · ${total} tasks in ${toilPer} days · ${Math.round(rep/total*100)}% are in themes seen ≥ 5 times</span></h3>
-   <div class="tabs">${per}</div>
-   <div class="toilgrid">
-    <div>
-     <div class="cloud">${cloud}</div>
-     <div class="lg"><span>size = number of tasks</span>${Object.values(TK).map(k=>`<span><i style="background:${k.c}"></i>${k.l}</span>`).join("")}</div>
-    </div>
-    <div class="tdet">
-     <div class="tt" style="color:${TK[s.k].c}">${esc(s.t)}</div>
-     <div class="kv" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-      <div><b>${s.n}</b><small>tasks · ${toilPer} d</small></div>
-      <div><b style="color:${s.tr>0?"var(--bad)":s.tr<0?"var(--ok)":"inherit"}">${s.tr>0?"↑ +":s.tr<0?"↓ ":""}${s.tr}%</b><small>vs previous ${toilPer} d</small></div>
-      <div><b>${(s.hm/60).toFixed(1)} h</b><small>people's time</small></div>
-      <div><b>$${s.ag.toFixed(1)}</b><small>Claude cost</small></div>
-     </div>
-     <div class="src">Most from: ${s.req} · e.g. ${s.ex}</div>
-     <div class="prop"><span class="c" style="color:${TK[s.k].c}">${TK[s.k].l}</span> ${esc(s.fix)}<div class="src" style="margin-top:6px">Saves ~${s.save} h of people's time a month (estimate). <button class="mini" onclick="say('Drafted a Jira ticket in the DevOps backlog: “${esc(s.t)} — ${TK[s.k].l}”, with the ${s.n} linked tasks and the numbers. It is a proposal: nothing changes until you approve it.')">Propose as a ticket</button></div></div>
-     <div class="sub2">Biggest wins first · people's hours a month</div>${rank}
-    </div>
-   </div>
-   <div class="src" style="margin-top:8px">The coordinator tags every ticket at triage from a per-workspace vocabulary (synonyms merged by embeddings). Weekly it proposes what to automate or change; a proposal becomes a ticket only after you approve it (SPEC §5.11).</div>`;
-}
-// ---- storage by data (SPEC 5.7.1, 5.6.1) ----
-// Bytes per row: seen is measured (SQLite, 300k keys = 18 MB incl. the primary key, §5.9.1); the rest are estimates for the shape of each row.
-const STORE={
- acme:{title:"acme",rows:{
-  seen:      {f:"state",bpr:62,  m:true, grow:1100,note:"key + expiry; primary key is the index"},
-  once_step: {f:"state",bpr:420, grow:12, note:"lease, fencing counter, result summary"},
-  once_post: {f:"state",bpr:80,  grow:8,  note:"task + message hash"},
-  deny:      {f:"state",bpr:70,  grow:0,  note:"blocklist entries"},
-  tasks:     {f:"state",bpr:5200,rows:61,grow:4,note:"task, plan versions (JSON), step results"},
-  approvals: {f:"state",bpr:320, grow:5,  note:"who, when, step, plan hash"},
-  audit:     {f:"state",bpr:610, grow:900,note:"tool calls, commands, diffs (truncated, redacted), hash chain"},
-  quota:     {f:"state",bpr:90,  rows:6, grow:0, note:"token buckets"},
-  checkpoints:{f:"state",bpr:180,rows:9, grow:3, note:"path + hash only; the file is below"},
-  facts:     {f:"mem",bpr:340,  rows:0, grow:0.4,note:"text, scope, source, status"},
-  facts_hist:{f:"mem",bpr:360,  rows:14,grow:0.6,note:"every change of a fact"},
-  fts:       {f:"mem",bpr:260,  rows:0, grow:0.4,note:"FTS5 index over facts"},
-  vectors:   {f:"mem",bpr:1560, rows:0, grow:0.4,note:"sqlite-vec, 384 × float32 + id"},
-  "agent checkpoints":{f:"file",bytes:14.2e6,grow:0.6e6,note:"files on the data volume, removed 30 d after Done"},
-  "daily snapshots":  {f:"file",bytes:0,grow:0,note:"VACUUM INTO + zstd (~4×, estimate), 7 kept"},
- }},
- globex:{title:"globex",rows:{
-  seen:{f:"state",bpr:62,m:true,rows:4120,grow:160,note:"key + expiry"},
-  once_step:{f:"state",bpr:420,rows:38,grow:2,note:"lease, fencing, result"},
-  once_post:{f:"state",bpr:80,rows:21,grow:1,note:"task + message hash"},
-  deny:{f:"state",bpr:70,rows:12,grow:0,note:"blocklist entries"},
-  tasks:{f:"state",bpr:5200,rows:9,grow:0.6,note:"task, plans, steps"},
-  approvals:{f:"state",bpr:320,rows:22,grow:1,note:"who, when, step"},
-  audit:{f:"state",bpr:610,rows:2310,grow:120,note:"tool calls, commands, hash chain"},
-  quota:{f:"state",bpr:90,rows:3,grow:0,note:"token buckets"},
-  checkpoints:{f:"state",bpr:180,rows:2,grow:0.5,note:"path + hash"},
-  facts:{f:"mem",bpr:340,rows:11,grow:0.2,note:"text, scope, source, status"},
-  facts_hist:{f:"mem",bpr:360,rows:17,grow:0.3,note:"every change"},
-  fts:{f:"mem",bpr:260,rows:11,grow:0.2,note:"FTS5 index"},
-  vectors:{f:"mem",bpr:1560,rows:11,grow:0.2,note:"sqlite-vec, 384 dim"},
-  "agent checkpoints":{f:"file",bytes:2.1e6,grow:0.1e6,note:"files on the data volume"},
-  "daily snapshots":{f:"file",bytes:0,grow:0,note:"VACUUM INTO + zstd, 7 kept"},
- }},
+const DV={
+ "Ticket":()=>{const t=task(dtask);return `<div class="m" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px"><span class="mono">${t.k}</span>${tier(t.tier)}${env(t.env)}<span class="sub" style="color:var(--muted);font-size:13px">playbook ${t.pb} · $${t.cost.toFixed(2)} so far</span></div>
+   <p class="lbl">Plan</p><ol class="steps">${t.plan.map(s=>`<li class="${s[0]==="done"?"done":s[0]==="now"?"now":s[0]==="hold"?"this":""}">${esc(s[1])}</li>`).join("")}</ol>
+   ${t.log.length?`<p class="lbl" style="margin-top:22px">Recent output</p><div class="diff" style="white-space:pre">${t.log.map(([c,l])=>`<div class="${c}" style="color:${c==="ok"?"var(--good)":c==="dim"?"var(--muted)":"var(--ink)"}">${esc(l)}</div>`).join("")}</div>`:""}
+   <p class="lbl" style="margin-top:22px">On this ticket today</p><ul class="rows">${EV.filter(e=>e.tk===t.k||(e.tks||[]).includes(t.k)).map(e=>`<li><div class="r-t"><span>${esc(e.x)}</span><span class="mono" style="color:var(--muted)">${e.t}</span></div></li>`).join("")||'<li class="r-d">Nothing yet.</li>'}</ul>`;},
+ "Knowledge":()=>`<p style="margin:0 0 18px;color:var(--ink2)">What I know about your systems. Every fact has a source, and agents only read facts you confirmed.</p><ul class="rows">${MEM.map(([s,f,src,u])=>`<li><div class="r-t"><span>${esc(f)}</span></div><div class="r-d"><span class="mono">${esc(s)}</span> · from ${esc(src)} · used ${u} times</div></li>`).join("")}${Q.filter(q=>q.kind==="fact"&&!decided[q.id]).map(q=>`<li><div class="r-t"><span>${esc(q.fact)}</span><span class="st warn">${IC.warn.replace("<svg",'<svg width="11" height="11"')}To confirm</span></div><div class="r-d"><span class="mono">${esc(q.scope)}</span> · ${esc(q.src)}</div></li>`).join("")}</ul>`,
+ "Recurring work":()=>{const m=Math.max(...TOIL.map(x=>x[1]));return `<p style="margin:0 0 18px;color:var(--ink2)">The same kinds of tickets keep coming back. This month, by number of tickets, with what I would change.</p><div class="bars">${TOIL.map(([n,c,how,s])=>`<span>${esc(n)}</span><span class="b" role="img" aria-label="${c} tickets"><i style="width:${c/m*100}%"></i></span><span class="v">${c}</span>`).join("")}</div><table class="table" style="margin-top:24px"><thead><tr><th>Theme</th><th>Proposal</th><th style="text-align:right">Saves</th></tr></thead><tbody>${TOIL.map(([n,c,how,s])=>`<tr><td>${esc(n)}</td><td>${esc(how)}</td><td class="n">${s} h/mo</td></tr>`).join("")}</tbody></table>`;},
+ "Catalogue":()=>`<p style="margin:0 0 18px;color:var(--ink2)">The resources I run on: agents, tools, credentials, policy. They are YAML files; this is their live status.</p><ul class="rows">${CAT.map(([k,n,s,d])=>`<li><div class="r-t"><span><span class="mono" style="color:var(--muted)">${k}</span> &nbsp;${esc(n)}</span>${st(s)}</div><div class="r-d">${esc(d)}</div></li>`).join("")}</ul>`,
+ "System":()=>`<p style="margin:0 0 18px;color:var(--ink2)">The state store makes sure nothing happens twice: no double comments, no second apply after a restart. The audit chain is verified every hour.</p><table class="table"><thead><tr><th>Table</th><th>Job</th><th style="text-align:right">Rows</th><th style="text-align:right">Stopped today</th></tr></thead><tbody>${STORE.map(([a,b,c,d])=>`<tr><td class="mono">${a}</td><td>${b}</td><td class="n">${c}</td><td class="n">${d}</td></tr>`).join("")}</tbody></table><p class="lbl" style="margin-top:26px">Health</p><ul class="rows">${HEALTH.map(h=>`<li><div class="r-t"><span>${esc(h.n)}</span>${st(h.l)}</div><div class="r-d">${esc(h.d)}</div></li>`).join("")}</ul>`,
+ "All tickets":()=>{const G=[["you","Waiting for you"],["work","Working"],["intake","In the queue"],["blocked","Blocked"],["done","Done today"]];return G.map(([c,l])=>{const ts=T.filter(t=>t.col===c);return ts.length?`<p class="lbl" style="margin-top:18px">${l} · ${ts.length}</p><ul class="rows">${ts.map(t=>`<li><div class="r-t"><span><button class="link" data-task="${t.k}">${t.k}</button> ${esc(t.title)}</span>${tier(t.tier)}</div></li>`).join("")}</ul>`:""}).join("");},
 };
-let storeWs="acme";
-const fmtB=b=>b>=1e9?(b/1e9).toFixed(2)+" GB":b>=1e6?(b/1e6).toFixed(1)+" MB":b>=1e3?(b/1e3).toFixed(0)+" KB":Math.round(b)+" B";
-function storeRows(ws){
-  const R=STORE[ws].rows;
-  if(ws==="acme"){ // live demo counts from the state store panel and the memory panel
-    const ks=n=>(KS.find(x=>x.s===n)||{}).k;
-    ["seen","once_step","once_post","deny","approvals","audit"].forEach(n=>{R[n].rows=ks(n);});
-    R.facts.rows=R.fts.rows=R.vectors.rows=MEM.length;
-  }
-  const out=Object.entries(R).map(([t,r])=>{const bytes=r.f==="file"?r.bytes:r.rows*r.bpr;const gday=r.f==="file"?r.grow:r.grow*r.bpr;return {t,...r,bytes,gday};});
-  const snap=out.filter(r=>r.f!=="file").reduce((a,r)=>a+r.bytes,0)*1.15*7*0.25;  // 7 snapshots, zstd ~4x (estimate)
-  out.find(r=>r.t==="daily snapshots").bytes=snap; out.find(r=>r.t==="daily snapshots").gday=0;
-  return out;
+const st=s=>{const m={Ready:["good",IC.ok],OK:["good",IC.ok],Degraded:["warn",IC.warn],Invalid:["bad",TIC.x]}[s];return `<span class="st ${m[0]}">${m[1].replace("<svg",'<svg width="11" height="11"')}${s}</span>`;};
+
+/* ---------------- command palette ---------------- */
+let pitems=[], psel=0;
+function palette(){lastFocus=document.activeElement;$("#pal").classList.add("on");$("#scrim").classList.add("on");$("#palq").value="";plist();$("#palq").focus();}
+function plist(){
+  const q=$("#palq").value.trim().toLowerCase();
+  const all=[
+   ...T.map(t=>({g:t.k,l:t.title,run:()=>{closeAll();drawer("Ticket",t.k);}})),
+   ...["Knowledge","Recurring work","Catalogue","System","All tickets"].map(v=>({g:"view",l:"Open "+v.toLowerCase(),run:()=>{closeAll();drawer(v);}})),
+   {g:"do",l:"Go to the next decision",run:()=>{closeAll();$("#card").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});}},
+   {g:"do",l:stopped?"Resume all work":"Pause all work",run:()=>{closeAll();pause(!stopped);}},
+   {g:"do",l:"Switch theme",run:()=>{closeAll();themeNext();}},
+   {g:"do",l:"Switch workspace to "+(ws==="acme"?"Globex":"ACME"),run:()=>{closeAll();setWs(ws==="acme"?"globex":"acme");}},
+  ];
+  pitems=q?all.filter(i=>(i.g+" "+i.l).toLowerCase().includes(q)):all;
+  psel=0;draw();
 }
-function store(){
-  const all=storeWs==="all"?Object.keys(STORE):[storeWs];
-  const merged={};
-  all.forEach(ws=>storeRows(ws).forEach(r=>{const m=merged[r.t]||(merged[r.t]={...r,bytes:0,gday:0,rows:0});m.bytes+=r.bytes;m.gday+=r.gday;m.rows+=(r.rows||0);}));
-  const rows=Object.values(merged);
-  const mx=Math.max(...rows.map(r=>r.bytes),1);
-  const fileOf={state:"state.db",mem:"memory.db",file:"files on the volume"};
-  const sum=f=>rows.filter(r=>r.f===f).reduce((a,r)=>a+r.bytes,0);
-  const overhead=f=>sum(f)*0.15;  // indexes beyond PKs, free pages, WAL at checkpoint
-  const tot=sum("state")+overhead("state")+sum("mem")+overhead("mem")+sum("file");
-  const gday=rows.reduce((a,r)=>a+r.gday,0);
-  const body=["state","mem","file"].map(f=>{
-    const g=rows.filter(r=>r.f===f).sort((a,b)=>b.bytes-a.bytes);
-    const sub=f==="file"?sum(f):sum(f)+overhead(f);
-    const head=`<tr class="grp"><td colspan="6">${fileOf[f]}${f!=="file"?" · SQLite, WAL":""} — ${fmtB(sub)}</td></tr>`;
-    const lines=g.map(r=>`<tr title="${r.t}: ${fmtB(r.bytes)}${r.f!=="file"?` = ${r.rows.toLocaleString("en")} rows × ${r.bpr} B${r.m?" (measured)":" (estimate)"}`:""} · +${fmtB(r.gday)}/day">
-      <td>${r.t}</td><td class="num">${r.f==="file"?"—":r.rows.toLocaleString("en")}</td><td class="num">${r.f==="file"?"—":r.bpr+" B"+(r.m?" ✓":"")}</td>
-      <td><span class="sbar"><i class="f-${f}" style="width:${Math.max(r.bytes/mx*100,r.bytes>0?1.5:0)}%"></i></span></td><td class="num">${fmtB(r.bytes)}</td><td class="wrap">${r.note}</td></tr>`).join("");
-    const oh=f!=="file"?`<tr title="indexes beyond primary keys, free pages, WAL at checkpoint (~15%, estimate)"><td style="color:var(--muted)">indexes, free pages, WAL</td><td></td><td></td><td><span class="sbar"><i class="f-${f}" style="opacity:.45;width:${overhead(f)/mx*100}%"></i></span></td><td class="num">${fmtB(overhead(f))}</td><td class="wrap">~15% on top (estimate)</td></tr>`:"";
-    return head+lines+oh;}).join("");
-  const tabs=["acme","globex","all"].map(w=>`<button class="${w===storeWs?"on":""}" onclick="storeWs='${w}';store()">${w==="all"?"All workspaces":w}</button>`).join("");
-  $("#store").innerHTML=`<h3>Storage by data<span>data/${storeWs==="all"?"*":storeWs}/ · demo data · bytes per row: seen measured (§5.9.1), the rest estimated</span></h3>
-   <div class="tabs">${tabs}</div>
-   <div class="kv">
-     <div><b>${fmtB(tot)}</b><small>on disk in total</small></div>
-     <div><b>${fmtB(sum("state")+overhead("state"))}</b><small>state.db</small></div>
-     <div><b>${fmtB(sum("mem")+overhead("mem"))}</b><small>memory.db (facts + vectors)</small></div>
-     <div><b>+${fmtB(gday)}</b><small>a day · ~${fmtB(gday*365)} a year before TTL cleanup</small></div>
-   </div>
-   <div class="lg"><span><i class="f-state" style="background:var(--accent)"></i>state.db</span><span><i style="background:var(--violet)"></i>memory.db</span><span><i style="background:var(--muted)"></i>files on the data volume</span><span>✓ measured</span></div>
-   <table><thead><tr><th>data</th><th style="text-align:right">rows</th><th style="text-align:right">per row</th><th>share of the largest</th><th style="text-align:right">size</th><th>what is in it</th></tr></thead><tbody>${body}</tbody></table>
-   <div class="src" style="margin-top:6px">Largest: snapshots, agent checkpoints (files, removed 30 days after Done) and the audit log (kept, append-only). seen expires after 30 days, so it levels off at ~${fmtB(STORE.acme.rows.seen.grow*30*62)} for acme. Nothing here leaves the laptop; a workspace's files are deleted with the workspace.</div>`;
-}
-// ---- resources ----
-const RES=[
- {n:"core",d:"coordinator, scheduler, policy, broker · state in SQLite",cpu:1.2,ram:427,disk:0.3},
- {n:"ui",d:"web UI :8080",cpu:0.2,ram:95,disk:0.1},
- {n:"embedder",d:"memory search · multilingual-e5-small, ONNX, no egress (estimate)",cpu:0.1,ram:240,disk:0.2},
- {n:"connectors",d:"Jira poller, Slack socket",cpu:0.3,ram:120,disk:0.1},
- {n:"mcp-atlassian",d:"Jira + Confluence",cpu:0.1,ram:90,disk:0.2},
- {n:"mcp-slack",d:"Slack",cpu:0.1,ram:70,disk:0.1},
- {n:"mcp-github",d:"GitHub",cpu:0.1,ram:60,disk:0.1},
- {n:"mcp-aws",d:"AWS",cpu:0.2,ram:140,disk:0.3},
- {n:"docker-proxy",d:"limited Docker API",cpu:0,ram:12,disk:0},
- {n:"worker-PLAT-101",d:"agent + toolbox",cpu:2.4,ram:720,disk:0.2,task:"PLAT-101"},
- {n:"worker-OPS-415",d:"agent + toolbox",cpu:1.6,ram:610,disk:0.1,task:"OPS-415"},
-];
-const IMAGES=6.4, CORES=10, LAPTOP_GB=32;
-function res(){
-  // workers follow the agent state: paused or stopped agents keep no container
-  const work=T.filter(t=>t.col==="work").map(t=>t.k);
-  work.forEach(k=>{if(!RES.find(r=>r.task===k))RES.push({n:"worker-"+k,d:"agent + toolbox",cpu:1.8,ram:650,disk:0.1,task:k});});
-  const rows=RES.map(r=>{const off=r.task&&(stopped||!work.includes(r.task));
-    const cpu=off?0:r.cpu, ram=off?0:r.ram;
-    return {...r,cpu,ram,off};});
-  const paused=T.filter(t=>t.col==="you"||t.quota).length;
-  const tc=rows.reduce((a,r)=>a+r.cpu,0), tr=rows.reduce((a,r)=>a+r.ram,0), td=rows.reduce((a,r)=>a+r.disk,0);
-  const mx=Math.max(...rows.map(r=>r.ram));
-  const body=rows.map(r=>`<tr class="${r.off?"off":""}" title="${r.n}: ${r.cpu.toFixed(1)}% CPU, ${r.ram} MB RAM, ${r.disk} GB disk"><td>${r.n}</td><td style="color:var(--muted)">${r.off?"stopped":r.d}</td>
-    <td class="num">${r.cpu.toFixed(1)}%</td><td class="num">${r.ram} MB</td><td><span class="mbar"><i style="width:${r.ram/mx*100}%"></i></span></td><td class="num">${r.disk} GB</td></tr>`).join("");
-  $("#res").innerHTML=`<h3>devops-operator on this laptop<span>docker stats · every 3 s</span></h3>
-   <div class="kv">
-     <div><b>${tc.toFixed(1)}%</b><small>CPU of ${CORES} cores</small></div>
-     <div><b>${(tr/1024).toFixed(2)} GB</b><small>RAM of ${LAPTOP_GB} GB (${(tr/1024/LAPTOP_GB*100).toFixed(0)}%)</small></div>
-     <div><b>${(IMAGES+td).toFixed(1)} GB</b><small>disk · images ${IMAGES} + data ${td.toFixed(1)}</small></div>
-     <div><b>${paused}</b><small>paused agents · 0 MB each</small></div>
-   </div>
-   <table><thead><tr><th>container</th><th>role</th><th style="text-align:right">CPU</th><th style="text-align:right">RAM</th><th></th><th style="text-align:right">disk</th></tr></thead>
-   <tbody>${body}</tbody>
-   <tfoot><tr><td>total</td><td></td><td class="num">${tc.toFixed(1)}%</td><td class="num">${tr} MB</td><td></td><td class="num">${td.toFixed(1)} GB</td></tr></tfoot></table>
-   <div class="src" style="margin-top:6px">Claude itself runs in the cloud: no model, GPU or model RAM on the laptop. Each working agent adds ~0.6–0.8 GB; paused agents are checkpointed and their containers are removed.</div>`;
-}
-function badge(){const n=T.filter(t=>t.col==="work").length;const s=$("#state");
-  s.textContent=stopped?"■ stopped · credentials revoked":`● working · coordinator + ${n} agent${n===1?"":"s"}`;s.style.color=stopped?"var(--bad)":"";}
-// Catalogue: the declarative resources of ./agents (SPEC 5.10), as core would report them after validation.
-const CAT_SHA="3f9c2e1";
-const CAT=[
- {k:"Agent",n:"coordinator",st:"Ready",d:"coordinator · opus-plan · atlassian-mcp · spawns task-default, terraform-specialist · A2A exposed (status, standup)",by:"platform-jira, devops-slack"},
- {k:"Agent",n:"task-default",st:"Ready",d:"task · sonnet-exec · github-mcp, aws-cli (R), kagent-prod-k8s (ask) · $2 / 40 turns",by:"P0, P1, P3, P5"},
- {k:"Agent",n:"terraform-specialist",st:"Ready",d:"task · sonnet-exec · terraform-cli (fmt, validate, plan, show), github-mcp, aws-cli (R) · $3 / 60 turns",by:"P6"},
- {k:"ModelConfig",n:"opus-plan",st:"Ready",d:"claude-opus-5-5 · subscription · adaptive thinking",by:"coordinator"},
- {k:"ModelConfig",n:"sonnet-exec",st:"Ready",d:"claude-sonnet-5-5 · subscription · adaptive thinking",by:"task-default, terraform-specialist"},
- {k:"ModelConfig",n:"haiku-triage",st:"Ready",d:"claude-haiku-5-5 · API · $1/day budget",by:"devops-slack"},
- {k:"ToolServer",n:"aws-cli",st:"Ready",d:"cli · describe/list/get <span class='c R'>R</span> · logs <span class='c R'>R</span> · other <span class='c W1'>W1</span> · 3 denied",by:"task-default, terraform-specialist"},
- {k:"ToolServer",n:"terraform-cli",st:"Ready",d:"cli · fmt/validate/plan/show <span class='c R'>R</span> · apply <span class='c W1'>W1</span> · destroy, state rm <span class='c X'>X</span>",by:"terraform-specialist"},
- {k:"ToolServer",n:"github-mcp",st:"Ready",d:"mcp-stdio · 41 tools · branch/PR/comment <span class='c W0'>W0</span> · merge <span class='c W1'>W1</span>",by:"task-default, terraform-specialist"},
- {k:"ToolServer",n:"atlassian-mcp",st:"Ready",d:"mcp-http · runs in core (bot token stays there) · comment/transition <span class='c W0'>W0</span>",by:"coordinator"},
- {k:"ToolServer",n:"kagent-prod-k8s",st:"Degraded",d:"a2a · agent card unreachable for 4 min (VPN down?) · ask <span class='c R'>R</span>",by:"task-default"},
- {k:"Workspace",n:"acme",st:"Ready",d:"ACME (main job) · keychain devops-operator/acme/* · intake platform-jira, devops-slack · memory state data/acme",by:"9 tasks today"},
- {k:"Workspace",n:"globex",st:"Ready",d:"Globex (contract, Tue + Thu) · keychain devops-operator/globex/* · its own Claude API key · policy globex-strict · WIP 1",by:"paused today (not a Globex day)"},
- {k:"Credential",n:"acme / aws-nonprod",st:"Ready",d:"aws-sts · keychain <code>aws-source</code> · 1 h · session name = task key",by:"task-default, terraform-specialist"},
- {k:"Credential",n:"acme / aws-prod",st:"Ready",d:"aws-sts · keychain <code>aws-source</code> · 30 min · minting needs <span class='c W1'>W1</span>",by:"P6 apply step"},
- {k:"Credential",n:"acme / gh-app",st:"Ready",d:"github-app · keychain <code>gh-app-key</code> · platform-*, infra-* · 1 h",by:"task-default, terraform-specialist"},
- {k:"Credential",n:"acme / ssh-bastion",st:"Ready",d:"ssh-key · keychain <code>ssh-bastion</code> · per-task ssh-agent, only bastion + *.prod via jump · pinned known_hosts",by:"P10"},
- {k:"Credential",n:"acme / atlassian-bot",st:"Ready",d:"atlassian-token · keychain <code>jira-bot-token</code> · held by core only",by:"connectors"},
- {k:"Credential",n:"globex / gcp-staging",st:"Invalid",d:"gcp-impersonation · keychain item <code>gcloud-refresh-token</code> not found — run <code>devops-operator secret set globex gcloud-refresh-token</code>",by:"—"},
- {k:"Credential",n:"globex / bitbucket",st:"Ready",d:"bitbucket-token · keychain <code>bitbucket-repo-token</code> · globex/infra, globex/deploy",by:"task-default"},
- {k:"Credential",n:"globex / ssh-deploy",st:"Ready",d:"ssh-key · keychain <code>ssh-deploy</code> · only deploy-*.globex.cloud · never in an ACME task",by:"P7"},
- {k:"Playbook",n:"p6-terraform-change",st:"Ready",d:"terraform-specialist · branch <span class='c W0'>W0</span> → plan <span class='c R'>R</span> → PR <span class='c W0'>W0</span> → apply <span class='c W1'>W1</span> · verify + rollback",by:"PLAT-101, PLAT-102"},
- {k:"Policy",n:"default",st:"Ready",d:"prod: W0 + W1 approve, four eyes · X list 4 rules · $5/task, $30/day · WIP 3",by:"all agents"},
- {k:"Intake",n:"platform-jira",st:"Ready",d:"jira · PLAT, assignee = bot · every 60 s · epics as groups",by:"coordinator"},
- {k:"Intake",n:"devops-slack",st:"Ready",d:"slack socket mode · #platform #devops-requests #incidents · haiku-triage",by:"coordinator"},
-];
-const KINDS=["Workspace","Agent","ModelConfig","ToolServer","Credential","Playbook","Policy","Intake"];
-let catKind="Agent";
-function cat(){
-  const cls={Ready:"s-work",Degraded:"s-you",Invalid:"s-bad"};
-  const bad=CAT.filter(r=>r.st!=="Ready");
-  const tabs=KINDS.map(k=>{const n=CAT.filter(r=>r.k===k);const w=n.some(r=>r.st!=="Ready")?" ⚠":"";
-    return `<button class="${k===catKind?"on":""}" onclick="catKind='${k}';cat()">${k} ${n.length}${w}</button>`;}).join("");
-  const rows=CAT.filter(r=>r.k===catKind).map(r=>`<tr title="${r.k}/${r.n} @ ${CAT_SHA}"><td><code>${r.n}</code></td><td class="${cls[r.st]}">● ${r.st}</td><td class="wrap">${r.d}</td><td class="wrap">${r.by}</td></tr>`).join("");
-  $("#cat").innerHTML=`<h3>Catalogue · ./agents<span>git ${CAT_SHA} · ${CAT.length} resources · ${bad.length} need attention · read-only, “Edit” opens a PR</span></h3>
-   <div class="tabs">${tabs}</div>
-   <table><thead><tr><th>name</th><th>status</th><th>spec</th><th>used by</th></tr></thead><tbody>${rows}</tbody></table>
-   <div class="src" style="margin-top:6px">Declarative, like kagent: workspaces, agents, models, tools, credentials, playbooks and policies are YAML in git (SPEC §5.10). Secrets only in the OS keychain, one prefix per workspace (§9.1). Docker mode reads the folder; Kubernetes mode applies the same files as CRDs. A task keeps the versions it started with.</div>`;
-}
-// ---- 1. Needs you now: everything that waits for a human, most important first ----
-const openTask=k=>{sel=k;render();document.getElementById("detail").scrollIntoView({behavior:"smooth"});};
-const openCat=k=>{catKind=k;cat();document.getElementById("sysbox").open=true;document.getElementById("cat").scrollIntoView({behavior:"smooth"});};
-function inbox(){
-  const items=[];
-  const hold=t=>(t.plan.find(p=>p[0]==="hold")||[])[1];
-  T.filter(t=>t.wait==="approval").forEach(t=>items.push({p:t.env==="prod"?0:1,h:`<div class="ic ap ${t.env==="prod"?"prod":""}">✓</div><div class="tx"><span class="k">${t.k}</span><b>Approve: ${esc(hold(t)||t.title)}</b><div class="sub">${esc(t.title)} · <span class="c ${t.tier}">${t.tier}</span> <span class="c ${t.env==="prod"?"prod":""}">${t.env}</span> · plan and log in the task</div></div>
-      <div class="act"><button class="btn" onclick="openTask('${t.k}')">Open</button><button class="btn neg" onclick="approve('${t.k}',false)">Reject</button><button class="btn pri" onclick="approve('${t.k}',true)">Approve</button></div>`}));
-  T.filter(t=>t.wait==="answer").forEach(t=>items.push({p:2,h:`<div class="ic q">?</div><div class="tx"><span class="k">${t.k}</span><b>${esc(hold(t)||"A question is open")}</b><div class="sub">${esc(t.title)} · waiting for the requester; you can answer instead</div></div>
-      <div class="act"><button class="btn" onclick="openTask('${t.k}')">Open</button></div>`}));
-  T.filter(t=>t.col==="blocked").forEach(t=>items.push({p:3,h:`<div class="ic bl">!</div><div class="tx"><span class="k">${t.k}</span><b>Blocked: ${esc(hold(t)||t.title)}</b><div class="sub">${esc(t.title)} · handed over to a human</div></div>
-      <div class="act"><button class="btn" onclick="openTask('${t.k}')">Open</button></div>`}));
-  MEM.filter(m=>m.st==="proposed").forEach(m=>items.push({p:4,h:`<div class="ic m">M</div><div class="tx"><b>Memory: ${esc(m.fact)}</b><div class="sub">${esc(m.scope)} · proposed by ${esc(m.src)}</div></div>
-      <div class="act"><button class="btn neg" data-m="${m.id}" data-a="0">Drop</button><button class="btn" data-m="${m.id}" data-a="1">Confirm</button></div>`}));
-  CAT.filter(r=>r.st!=="Ready").forEach(r=>items.push({p:5,h:`<div class="ic cf">⚙</div><div class="tx"><b>${r.k}/${esc(r.n)} is ${r.st}</b><div class="sub">${r.d.replace(/<[^>]+>/g,"")}</div></div>
-      <div class="act"><button class="btn" onclick="openCat('${r.k}')">Show</button></div>`}));
-  items.sort((a,b)=>a.p-b.p);
-  $("#inbox").innerHTML=items.length?items.map(i=>`<div class="ib p${i.p}">${i.h}</div>`).join(""):`<div class="ib empty">Nothing needs you right now. Agents keep working; new items appear here first.</div>`;
-  const ap=T.filter(t=>t.wait==="approval").length;
-  $("#you-sum").textContent=items.length?`${items.length} items · ${ap} approval${ap===1?"":"s"}${T.some(t=>t.wait==="approval"&&t.env==="prod")?", prod first":""}`:"all clear";
-  return items.length;
-}
-function secnav(n){
-  const issues=CAT.filter(r=>r.st!=="Ready").length;
-  const work=T.filter(t=>t.col==="work").length;
-  const tot=storeRows("acme").reduce((a,r)=>a+r.bytes,0)*1.1;
-  const ram=RES.reduce((a,r)=>a+(r.task&&(stopped||!T.some(t=>t.k===r.task&&t.col==="work"))?0:r.ram),0);
-  $("#sys-sum").textContent=`${stopped?"stopped":"healthy"} · state on disk ${fmtB(tot)} · ${(ram/1024).toFixed(1)} GB RAM · ${issues} catalogue issue${issues===1?"":"s"}`;
-  const L=[["s-you","Needs you",n,n?"hot":""],["s-work","Work",work+" running",""],["s-ins","Insights",TOIL.length+" themes",""],["s-know","Knowledge",MEM.filter(m=>m.st==="proposed").length+" to review",""],["s-sys","System",issues?issues+" issue"+(issues===1?"":"s"):"ok",issues?"bad":""]];
-  $("#secnav").innerHTML=L.map(([id,l,c,cl])=>`<a href="#${id}" data-sec="${id}" class="${id===curSec?"on":""}">${l} <b class="${cl}">${c}</b></a>`).join("");
-}
-document.addEventListener("click",e=>{const a=e.target.closest("[data-sec='s-sys']");if(a)document.getElementById("sysbox").open=true;});
-let navObs,curSec="s-you";function navSpy(){if(navObs)return;navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){curSec=e.target.id;document.querySelectorAll("#secnav a").forEach(a=>a.classList.toggle("on",a.dataset.sec===e.target.id));}}),{root:document.querySelector("main"),rootMargin:"-30% 0px -60% 0px"});document.querySelectorAll("main section").forEach(x=>navObs.observe(x));}
-function render(){badge();const n=inbox();tiles();board();detail();tree();toil();mem();mstats();statePanel();store();res();cat();secnav(n);navSpy();}
+function draw(){$("#pall").innerHTML=pitems.length?pitems.map((i,n)=>`<li role="option" aria-selected="${n===psel}" data-n="${n}"><span class="g">${esc(i.g)}</span>${esc(i.l)}</li>`).join(""):`<div class="empty">Nothing matches.</div>`;
+  const s=$("#pall li[aria-selected=true]");if(s)s.scrollIntoView({block:"nearest"});}
+
+/* ---------------- theme, workspace, pause ---------------- */
+const THEMES=["auto","light","dark"];
+let theme=new URLSearchParams(location.search).get("theme")||localStorage.getItem("do-brief-theme2")||"light";
+function applyTheme(){if(theme==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.dataset.theme=theme;$("#theme").title="Theme: "+theme;}
+function themeNext(){theme=THEMES[(THEMES.indexOf(theme)+1)%3];localStorage.setItem("do-brief-theme2",theme);applyTheme();toast("Theme: "+theme,false);}
+function setWs(x){ws=x;$$(".ws button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ws===x));brief();}
+function pause(on){stopped=on;$("#paused").classList.toggle("on",on);$("#stop").textContent=on?"Resume":"Pause all";$("#liveflag").style.display=on?"none":"";rail();if(on)toast("Paused all work",false);}
+
+/* ---------------- events ---------------- */
+function render(anim){brief();card(anim);chips();stream();rail();}
 document.addEventListener("click",e=>{
-  const mb=e.target.closest("[data-m]"); if(mb){memDecide(+mb.dataset.m,mb.dataset.a==="1");return;}
-  const nd=e.target.closest(".node[data-k]"); if(nd){sel=nd.dataset.k;render();return;}
-  const c=e.target.closest(".card"); if(c){sel=c.dataset.k;render();return;}
-  const ep=e.target.closest(".et"); if(ep){hidden[ep.dataset.e]=!hidden[ep.dataset.e];board();}
+  const a=e.target.closest("[data-act]");if(a){act(a.dataset.act);return;}
+  const s=e.target.closest("[data-sugg]");if(s){$("#ans").value=s.dataset.sugg;$("#ans").focus();return;}
+  const tk=e.target.closest("[data-task]");if(tk){e.preventDefault();closeAll();drawer("Ticket",tk.dataset.task);return;}
+  const o=e.target.closest("[data-open]");if(o){e.preventDefault();drawer(o.dataset.open);return;}
+  const tb=e.target.closest("[data-tab]");if(tb){drawer(tb.dataset.tab);return;}
+  const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;chips();stream();return;}
+  const li=e.target.closest("#pall li");if(li){pitems[+li.dataset.n].run();return;}
+  const b=e.target.closest(".ev .body");if(b&&!e.target.closest(".more")){const ev=b.parentElement;ev.classList.toggle("open");b.setAttribute("aria-expanded",ev.classList.contains("open"));}
 });
-function approve(k,yes){
-  const t=get(k); if(!t||t.wait!=="approval"){say(`${k} has nothing waiting for approval.`);return;}
-  const h=t.plan.find(s=>s[0]==="hold");
-  if(yes){h[0]="now";t.wait=null;t.col="work";t.run=true;t.log.push(["ok","approved by you via "+(document.activeElement&&document.activeElement.id==="ap"?"UI":"chat")]);
-    say(`Approved: “${h[1]}”. ${k} is moving to Working. I'll post the result in Jira and Slack.`);}
-  else{t.wait=null;t.col="blocked";h[0]="hold";t.log.push(["dim","rejected by you"]);say(`Rejected. ${k} goes to Blocked; I asked in the ticket what to change in the plan.`);}
-  render();
-}
-// chat
-const msgs=$("#msgs");
-function add(who,text){const d=document.createElement("div");d.className="msg "+(who==="me"?"me":"ai");d.innerHTML=`<div class="who">${who==="me"?"You":"devops-operator"}</div>${esc(text)}`;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
-function say(text){const ty=document.createElement("div");ty.className="typing";ty.textContent="devops-operator is typing…";msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
-  setTimeout(()=>{ty.remove();add("ai",text);},500+Math.min(1400,text.length*8));}
-function answer(q){
-  const s=q.toLowerCase(); const key=(q.match(/[a-z]+-\d+/i)||[])[0]; const k=key&&key.toUpperCase();
-  if(/^(stop|стоп)/.test(s)){toggleStop(true);return;}
-  if(/^(remember|запомни)/.test(s)){const f=q.replace(/^\S+[:\s]*/,"");MEM.unshift({id:memSeq++,scope:"team",fact:f,src:"you, in chat",st:"ok",used:0});memWrites++;mem();mstats();
-    return say(`Saved to shared memory (team): “${f}” It comes from you, so it is confirmed right away.`);}
-  if(/(toil|recurring|repeat|tag|тег|повтор|проблем|автоматиз)/.test(s)){const top=[...TOIL].sort((a,b)=>b.save-a.save).slice(0,3);
-    return say(`Most repeated work in 90 days (acme): `+[...TOIL].sort((a,b)=>b.n-a.n).slice(0,4).map(x=>`${x.t} ${x.n}`).join(", ")+`.\nBiggest wins:\n`+top.map((x,i)=>`${i+1}. ${x.t} — ${TK[x.k].l}: ${x.fix} (~${x.save} h/month)`).join("\n")+`\nClick a tag in “Recurring work” for details, or say “propose <tag>”.`);}
-  if(/(storage|space|disk|место|размер|занима)/.test(s)){const r=storeRows("acme").sort((a,b)=>b.bytes-a.bytes);const t=r.reduce((a,x)=>a+x.bytes,0);
-    return say(`Disk for acme: about ${fmtB(t*1.1)} in total. Largest: `+r.slice(0,4).map(x=>`${x.t} ${fmtB(x.bytes)}`).join(", ")+`. seen is ~62 B a row (measured) and expires after 30 days; audit is kept and grows ~${fmtB(900*610)} a day. Details in “Storage by data”.`);}
-  if(/(dedup|дубл|state|sqlite|состояни)/.test(s)){const dup=KS.reduce((a,x)=>a+x.h,0);
-    return say(`My state is in SQLite inside core: one file per workspace, no database container. Today it stopped ${dup} duplicates: 38 repeated Jira changes, 17 Slack redeliveries, 2 second runs of a plan step (PLAT-101 step 3 after a worker restart), 1 blocked prod-root account, 1 duplicate memory fact. Claims, approvals and audit are fsynced. A shared dedup store is optional, for a team installation.`);}
-  if(/(resource|ресурс|ram|cpu|ноут|laptop)/.test(s)){const tr=RES.filter(r=>!r.task||T.some(t=>t.k===r.task&&t.col==="work")).reduce((a,r)=>a+(stopped&&r.task?0:r.ram),0);
-    return say(`Right now I use about ${(tr/1024).toFixed(1)} GB RAM and a few % of CPU on this laptop, plus ${IMAGES} GB of images on disk. Each working agent adds ~0.7 GB; agents waiting for you are paused and take nothing. State is in SQLite inside core: about 17 MB with 300k keys and 0 CPU idle, measured. Memory search uses a local embedding model (~240 MB, estimate): fact text never leaves this laptop. Facts plus vectors are a few hundred KB.`);}
-  if(/(memory|памят)/.test(s)){const pr=MEM.filter(m=>m.st==="proposed");
-    return say(`Shared memory: ${MEM.length} facts. ${pr.length} proposed by agents wait for your review:\n`+pr.map(m=>`• ${m.scope}: ${m.fact} (from ${m.src})`).join("\n")+"\nConfirm with ✓ in the Shared memory panel, or say “remember: …” to add a fact.");}
-  if(/(agents|агент|tree|дерев)/.test(s)){const c=st=>T.filter(t=>agentState(t)[0].includes(st)).length;
-    return say(`Coordinator: me. Task agents: ${c("working")} working, ${c("waiting for your")+c("waiting for an")} waiting for you, ${c("quota")} waiting for Claude quota (OPS-418), ${c("finished")} finished, ${c("handed")} handed over. New tickets wait in triage with me until an agent slot is free.`);}
-  if(/(catalog|каталог|yaml|kagent|playbook|плейбук|tool|инструмент)/.test(s)){const bad=CAT.filter(r=>r.st!=="Ready");
-    return say(`Catalogue from ./agents (git ${CAT_SHA}): ${KINDS.map(k=>CAT.filter(r=>r.k===k).length+" "+k).join(", ")}.\nNeeds attention:\n`+bad.map(r=>`• ${r.k}/${r.n} — ${r.st}: ${r.d.replace(/<[^>]+>/g,"")}`).join("\n")+"\nTo change an agent, edit its YAML and open a PR; I validate it and new tasks pick it up. Running tasks keep their version.");}
-  if(/(approve|одобр)/.test(s)&&k) return approve(k,true);
-  if(/(reject|отклон)/.test(s)&&k) return approve(k,false);
-  if(/give back/.test(s)&&k) return say(`${k} is mine again. I read your changes in the ticket and I'm continuing from the current state.`);
-  if(k&&get(k)){const t=get(k);const now=t.plan.find(p=>p[0]==="now"||p[0]==="hold");
-    return say(`${k} — ${t.title}\nStatus: ${COLS.find(c=>c.id===t.col).name}${t.wait?" ("+t.wait+")":""}\n${now?"Current step: "+now[1]+" ["+now[2]+"]":"No step running."}\nCost so far: $${t.cost.toFixed(2)}.`);}
-  if(/(waiting|approv|ждёт|жд)/.test(s)){const w=T.filter(t=>t.col==="you");
-    return say("Waiting for you:\n"+w.map(t=>`• ${t.k} — ${t.title} (${t.wait}${t.env==="prod"?", prod":""})`).join("\n")+"\n\nSay “approve PLAT-102” or click the task.");}
-  if(/(standup|стендап|today|сегодня)/.test(s)) return say("Stand-up\nDone: OPS-412 access for Alex (prod read-only, expires in 30 d).\nDoing: PLAT-101 EKS stage 1.31 (Atlantis apply running), OPS-415 red CI fix (PR in progress).\nWaiting for you: PLAT-102 prod apply, OPS-420 secret rotation, OPS-417 needs Anna's answer.\nBlocked: OPS-409 GPU quota — needs the billing owner.");
-  if(/(cost|стоим|\$|budget)/.test(s)){const c=T.reduce((a,t)=>a+t.cost,0);
-    return say(`Today: $${c.toFixed(2)} of Claude usage (subscription mode: 38% of the current window). Most expensive: PLAT-101 $1.12 — long Atlantis apply logs. Daily budget is $15.`);}
-  if(/(slack|обсужд)/.test(s)) return say("Linked Slack today: #platform (PLAT-101, PLAT-102), #payments (OPS-415).\nOne “maybe related” message in #support from Anna about the status page — I think it's OPS-417. Confirm and I'll attach it.");
-  if(/^(add|create|заведи|создай)/.test(s)) return say(`Created OPS-422 in Jira: “${q.replace(/^\S+\s*/,"")}”. Triage: I'll pick a playbook and post questions or a plan within a few minutes.`);
-  if(/(hi|hello|привет)/.test(s)) return say("Hi! 3 agents are working, 3 tasks are waiting for you. Ask about any ticket, say “approve <KEY>”, or “standup”.");
-  return say("In the real operator Claude answers this from live task state. In the demo try: “what is waiting for me?”, “agents”, “memory”, “remember: …”, “status PLAT-101”, “approve OPS-420”, “standup”, “cost today”, “add: open port 443 on sg-web”.");
-}
-function toggleStop(force){stopped=force===true?true:!stopped;const b=$("#kill");
-  b.classList.toggle("on",stopped);b.textContent=stopped?"▶ Resume":"■ Stop all";
-  badge(); tree(); res(); board(); say(stopped?"Stopped all agents and revoked their credentials. Nothing runs until you press Resume.":"Resumed. Agents pick up from their last checkpoint.");}
-$("#kill").onclick=()=>toggleStop();
-(function(){const r=document.documentElement, S=["aurora","aurora-light","graphite","light","dark","console","paper"];let t=new URLSearchParams(location.search).get("theme");
-  if(!S.includes(t)){try{t=localStorage.getItem("do-style3");}catch(e){}}
-  if(!S.includes(t))t="light";r.dataset.theme=t;const sel=$("#theme");sel.value=t;
-  sel.onchange=()=>{r.dataset.theme=sel.value;try{localStorage.setItem("do-style3",sel.value);}catch(e){}};})();
-$("#f").onsubmit=e=>{e.preventDefault();const q=$("#q").value.trim();if(!q)return;add("me",q);$("#q").value="";answer(q);};
-["What is waiting for me?","Agents","Catalogue","Recurring work","Memory","State store","Storage","Resources","Approve OPS-420","Standup","Remember: staging DB is in eu-west-1"].forEach(s=>{
-  const b=document.createElement("button");b.textContent=s;b.onclick=()=>{add("me",s);answer(s);};$("#sugg").appendChild(b);});
-render();
-add("ai","Good afternoon. Since 9:00 I closed 1 ticket, 3 agents are working, and 3 things are waiting for you — PLAT-102 and OPS-420 need approval, OPS-417 needs an answer from Anna.");
-// live tick: quota + log line on the running task
-setInterval(()=>{if(stopped)return;
-  RES.forEach(r=>{if(r.task||r.n==="core"){r.cpu=Math.max(0.1,+(r.cpu+(Math.random()-.5)*0.8).toFixed(1));r.ram=Math.max(200,Math.round(r.ram+(Math.random()-.5)*30));}});
-  if(Math.random()<.5)READS[READS.length-1]++;
-  KS[0].c+=Math.round(Math.random()*6);KS[0].k+=Math.round(Math.random()*3);KS[3].c+=Math.round(Math.random()*2);
-  res();mstats();statePanel();store();},3000);
-let q=38;setInterval(()=>{if(stopped)return;q=Math.min(97,q+1);$("#qbar").style.width=q+"%";$("#qtxt").textContent=q+"% used · resets 16:00";
-  const t=get("PLAT-101");if(t&&t.col==="work"){const m=t.log[t.log.length-1];const n=(m[1].match(/\[(\d+)m/)||[])[1];
-    if(n){m[1]=m[1].replace(/\[\d+m/,"["+(+n+1)+"m");if(sel==="PLAT-101")detail();}}},6000);
+$("#scrim").onclick=closeAll;$("#dclose").onclick=closeAll;
+$("#openPal").onclick=palette;$("#theme").onclick=themeNext;$("#undo").onclick=undo;
+$("#stop").onclick=()=>pause(!stopped);$("#resume").onclick=()=>pause(false);
+$$(".ws button").forEach(b=>b.onclick=()=>setWs(b.dataset.ws));
+$("#palq").addEventListener("input",plist);
+$("#modk").textContent=/Mac|iPhone|iPad/.test(navigator.platform)?"⌘":"Ctrl";
+document.addEventListener("keydown",e=>{
+  const typing=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#pal").classList.contains("on")?closeAll():palette();return;}
+  if(e.key==="Escape"){closeAll();return;}
+  if($("#pal").classList.contains("on")){
+    if(e.key==="ArrowDown"){e.preventDefault();psel=Math.min(psel+1,pitems.length-1);draw();}
+    else if(e.key==="ArrowUp"){e.preventDefault();psel=Math.max(psel-1,0);draw();}
+    else if(e.key==="Enter"&&pitems[psel]){e.preventDefault();pitems[psel].run();}
+    return;
+  }
+  if(document.activeElement.classList.contains("body")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();document.activeElement.click();return;}
+  if(typing||e.metaKey||e.ctrlKey||e.altKey||$("#drawer").classList.contains("on"))return;
+  const k=e.key.toLowerCase();
+  if(k==="a")act("approve");else if(k==="r")act("reject");else if(k==="j")act("later");else if(k==="k")act("back");
+  else if(k==="/"){e.preventDefault();$("#chips button").focus();}
+});
+addEventListener("scroll",()=>$("#top").classList.toggle("scrolled",scrollY>8),{passive:true});
+
+/* ---------------- live ticks ---------------- */
+setInterval(()=>{if(stopped)return;T.filter(t=>t.col==="work").forEach(t=>t.el++);qpct=Math.min(97,qpct+1);rail();},60000);
+
+applyTheme();render(false);
 </script>
 </body>
 </html>
