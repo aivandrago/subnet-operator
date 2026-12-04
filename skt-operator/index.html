@@ -462,6 +462,53 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .kd dd a { color: var(--blue); font-weight: 500; white-space: nowrap; text-decoration: none; }
 .kd dd a:hover { text-decoration: underline; }
 @media (max-width: 720px) { .kd dl > div { grid-template-columns: 1fr; } }
+/* Architecture diagram (#how) */
+.arch { margin: 0 0 56px; }
+.arch-scroll { overflow-x: auto; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); padding: 18px; }
+.arch svg { display: block; width: 100%; min-width: 860px; height: auto; }
+.arch .az { fill: var(--surface-2); stroke: var(--border); }
+.arch .az-blue { fill: rgba(59, 130, 246, 0.05); stroke: rgba(59, 130, 246, 0.22); }
+.arch .ab { fill: var(--surface); stroke: var(--border-strong); }
+.arch .ab-ghost { fill: var(--surface-2); }
+.arch .ab-teal { fill: rgba(20, 184, 166, 0.07); stroke: rgba(20, 184, 166, 0.5); }
+.arch .ab-violet { fill: rgba(139, 92, 246, 0.07); stroke: rgba(139, 92, 246, 0.5); }
+.arch .ab-amber { fill: rgba(217, 119, 6, 0.07); stroke: rgba(217, 119, 6, 0.45); }
+.arch .ak { font: 600 11.5px var(--mono); letter-spacing: .08em; fill: var(--faint); }
+.arch .at { font: 700 15.5px var(--sans); fill: var(--text); }
+.arch .at-s { font-size: 14px; }
+.arch .ad { font: 13px var(--sans); fill: var(--muted); }
+.arch .am { font: 500 11.5px var(--mono); fill: var(--faint); }
+.arch .am-strong { fill: var(--text); font-size: 12px; }
+.arch .am-teal { fill: var(--teal); font-weight: 600; }
+.arch .am-violet { fill: var(--violet); font-weight: 600; }
+.arch .ar { font: 600 11px var(--mono); fill: var(--teal); }
+.arch .ar-violet { fill: var(--violet); }
+.arch .ar-blue { fill: var(--blue); }
+.arch .af { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 7 5; animation: arch-flow 1.4s linear infinite; }
+.arch .af-teal { stroke: var(--teal-b); }
+.arch .af-violet { stroke: var(--violet-b); }
+.arch .af-blue { stroke: var(--blue-b); }
+.arch .af-amber { stroke: #d97706; }
+.arch .an circle { stroke: var(--surface); stroke-width: 3; }
+.arch .an text { font: 700 12px var(--sans); fill: #fff; text-anchor: middle; }
+.arch .an-teal circle { fill: var(--teal); }
+.arch .an-violet circle { fill: var(--violet); }
+.arch .an-blue circle { fill: var(--blue); }
+.arch .an-amber circle { fill: var(--amber); }
+@keyframes arch-flow { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { .arch .af { animation: none; } }
+.arch-steps { list-style: none; counter-reset: arch; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.arch-steps li { counter-increment: arch; position: relative; padding: 14px 16px 14px 50px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 14.5px; color: var(--muted); }
+.arch-steps li::before { content: counter(arch); position: absolute; left: 14px; top: 13px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--sans); color: #fff; background: var(--blue); }
+.arch-steps li:nth-child(1)::before { background: var(--teal); }
+.arch-steps li:nth-child(4)::before { background: var(--violet); }
+.arch-steps li:nth-child(5)::before { background: var(--amber); }
+.arch-steps b { color: var(--text); }
+.subhead { margin: 0 0 22px; }
+.subhead h3 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.01em; }
+.subhead p { margin: 0; color: var(--muted); font-size: 16px; }
+@media (max-width: 980px) { .arch-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .arch-steps { grid-template-columns: 1fr; } .arch-scroll { padding: 10px; } }
 </style>
 </head>
 <body>
@@ -623,7 +670,133 @@ api-softnet-0        api      <span class="t-bad">RolledBack</span>   +1.5%    <
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker b">How it works</div>
-      <h2>Five steps per change, each a phase you can read.</h2>
+      <h2>An agent on every node, a controller per cluster, and objects you can read in between.</h2>
+      <p>The agent sees the kernel and writes to it. The controller decides. Everything between them is a Kubernetes object, so <code>kubectl</code> shows what happened and why.</p>
+    </div>
+    <figure class="arch reveal">
+      <div class="arch-scroll">
+      <svg viewBox="0 0 1120 530" role="img" aria-labelledby="arch-t arch-d">
+        <title id="arch-t">How SKT Operator works</title>
+        <desc id="arch-d">On every node the skt-agent reads kernel counters, reports symptoms in the node's NodeTuningState and applies the values in its spec with a snapshot. The skt-controller reads the symptoms and your TuningPolicy, opens a TuningExperiment, sets the value on one canary node, compares it with control nodes using your Prometheus metrics, then rolls out or rolls back.</desc>
+        <defs>
+          <marker id="ah-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--teal-b)"/></marker>
+          <marker id="ah-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--violet-b)"/></marker>
+          <marker id="ah-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue-b)"/></marker>
+          <marker id="ah-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:#d97706"/></marker>
+        </defs>
+
+        <!-- zones -->
+        <text class="ak" x="20" y="26">EVERY NODE · skt-agent (DaemonSet)</text>
+        <text class="ak" x="440" y="26">KUBERNETES API</text>
+        <text class="ak" x="770" y="26">ONCE PER CLUSTER · skt-controller</text>
+        <rect class="az" x="20" y="40" width="390" height="480" rx="18"/>
+        <rect class="az" x="440" y="40" width="300" height="480" rx="18"/>
+        <rect class="az az-blue" x="770" y="40" width="330" height="330" rx="18"/>
+
+        <!-- agent -->
+        <rect class="ab ab-teal" x="70" y="96" width="320" height="114" rx="12"/>
+        <text class="at" x="90" y="124">Detectors</text>
+        <text class="ad" x="90" y="148">eBPF drop reasons · nstat · /proc/net</text>
+        <text class="ad" x="90" y="168">conntrack · softnet · every pod's netns</text>
+        <text class="am" x="90" y="194">every 10 s, with hysteresis</text>
+
+        <rect class="ab ab-violet" x="70" y="236" width="320" height="114" rx="12"/>
+        <text class="at" x="90" y="264">Applier</text>
+        <text class="am am-strong" x="90" y="288">snapshot → write → read back</text>
+        <text class="ad" x="90" y="308">restores when a value leaves the spec</text>
+        <text class="ad" x="90" y="326">someone else changed it? stops, reports</text>
+        <text class="am" x="90" y="345">originals on disk: /var/lib/skt</text>
+
+        <text class="ak" x="60" y="384">LINUX KERNEL</text>
+        <rect class="ab" x="60" y="392" width="160" height="112" rx="12"/>
+        <text class="at at-s" x="76" y="418">Host</text>
+        <text class="am" x="76" y="442">netdev_max_backlog</text>
+        <text class="am" x="76" y="460">nf_conntrack_max</text>
+        <text class="am" x="76" y="478">tcp_mem · rmem_max</text>
+        <rect class="ab ab-ghost" x="238" y="386" width="160" height="112" rx="12"/>
+        <rect class="ab" x="232" y="392" width="160" height="112" rx="12"/>
+        <text class="at at-s" x="248" y="418">Each pod's netns</text>
+        <text class="am" x="248" y="442">somaxconn</text>
+        <text class="am" x="248" y="460">tcp_tw_reuse</text>
+        <text class="am" x="248" y="478">ip_local_port_range</text>
+
+        <path class="af af-teal" d="M60 470H40V153H66" marker-end="url(#ah-teal)"/>
+        <text class="ar" transform="translate(31 318) rotate(-90)">counters</text>
+        <path class="af af-violet" d="M230 350V370H172V388" marker-end="url(#ah-violet)"/>
+        <path class="af af-violet" d="M230 370H330V386" marker-end="url(#ah-violet)"/>
+        <text class="ar ar-violet" x="240" y="364">write · setns per pod</text>
+
+        <!-- Kubernetes API -->
+        <rect class="ab" x="460" y="64" width="260" height="270" rx="12"/>
+        <text class="at" x="478" y="90">NodeTuningState</text>
+        <text class="am" x="478" y="108">one per node, named after it</text>
+        <rect class="ab ab-teal" x="474" y="118" width="232" height="70" rx="9"/>
+        <text class="am am-teal" x="488" y="140">status ← agent</text>
+        <text class="ad" x="488" y="160">symptoms, recommendations</text>
+        <text class="ad" x="488" y="178">snapshot, held values, conflicts</text>
+        <text class="am" x="590" y="228" text-anchor="middle">$ kubectl get nts</text>
+        <rect class="ab ab-violet" x="474" y="258" width="232" height="70" rx="9"/>
+        <text class="am am-violet" x="488" y="280">spec → agent</text>
+        <text class="ad" x="488" y="300">key, value, scope node | pod</text>
+        <text class="ad" x="488" y="318">experiment · kill switch</text>
+
+        <rect class="ab" x="460" y="350" width="260" height="72" rx="12"/>
+        <text class="at at-s" x="478" y="376">TuningPolicy</text>
+        <text class="ad" x="478" y="396">per node pool · you write it</text>
+        <text class="am" x="478" y="413">detectors, bounds, approval</text>
+        <rect class="ab" x="460" y="436" width="260" height="72" rx="12"/>
+        <text class="at at-s" x="478" y="462">TuningExperiment</text>
+        <text class="ad" x="478" y="482">one change, its phases, its verdict</text>
+        <text class="am" x="478" y="499">written by the controller</text>
+
+        <!-- controller -->
+        <rect class="ab" x="790" y="96" width="290" height="114" rx="12"/>
+        <text class="at" x="808" y="124">Propose</text>
+        <text class="ad" x="808" y="148">a symptom on a pool + your policy</text>
+        <text class="ad" x="808" y="168">= one experiment, one parameter</text>
+        <text class="am" x="808" y="194">approval: manual by default</text>
+        <rect class="ab" x="790" y="236" width="290" height="120" rx="12"/>
+        <text class="at" x="808" y="264">Canary → verdict</text>
+        <text class="ad" x="808" y="288">one node changes, the pool is control</text>
+        <text class="ad" x="808" y="308">symptom · CPU cost · your SLO</text>
+        <text class="am am-strong" x="808" y="336">95% CI → roll out or roll back</text>
+
+        <rect class="ab ab-amber" x="930" y="410" width="170" height="94" rx="12"/>
+        <text class="at at-s" x="946" y="436">Prometheus</text>
+        <text class="ad" x="946" y="458">your p99, errors</text>
+        <text class="ad" x="946" y="478">node CPU</text>
+
+        <!-- flows -->
+        <path class="af af-teal" d="M390 153H470" marker-end="url(#ah-teal)"/>
+        <path class="af af-violet" d="M472 293H394" marker-end="url(#ah-violet)"/>
+        <path class="af af-blue" d="M706 153H786" marker-end="url(#ah-blue)"/>
+        <path class="af af-blue" d="M790 293H710" marker-end="url(#ah-blue)"/>
+        <path class="af af-blue" d="M722 386H850V374" marker-end="url(#ah-blue)"/>
+        <path class="af af-blue" d="M880 372V472H724" marker-end="url(#ah-blue)"/>
+        <text class="ar ar-blue" x="738" y="380">reads</text>
+        <text class="ar ar-blue" x="790" y="466">writes</text>
+        <path class="af af-amber" d="M1015 410V374" marker-end="url(#ah-amber)"/>
+
+        <!-- step numbers -->
+        <g class="an an-teal"><circle cx="430" cy="153" r="11"/><text x="430" y="157">1</text></g>
+        <g class="an an-blue"><circle cx="746" cy="153" r="11"/><text x="746" y="157">2</text></g>
+        <g class="an an-blue"><circle cx="750" cy="293" r="11"/><text x="750" y="297">3</text></g>
+        <g class="an an-violet"><circle cx="430" cy="293" r="11"/><text x="430" y="297">4</text></g>
+        <g class="an an-amber"><circle cx="1015" cy="392" r="11"/><text x="1015" y="396">5</text></g>
+        <g class="an an-blue"><circle cx="1058" cy="331" r="11"/><text x="1058" y="335">6</text></g>
+      </svg>
+      </div>
+      <ol class="arch-steps">
+        <li><b>Detect.</b> The agent reads kernel counters on every node, in the host and in each pod's network namespace, and writes the symptom and what it would change into the node's <code>NodeTuningState</code>.</li>
+        <li><b>Propose.</b> The controller matches symptoms with your <code>TuningPolicy</code> and opens a <code>TuningExperiment</code>: one parameter group, old and new values. Approval is manual by default.</li>
+        <li><b>Canary.</b> It puts the new value into the <code>spec</code> of one node's <code>NodeTuningState</code>. Matching nodes of the same pool stay unchanged, as control.</li>
+        <li><b>Apply.</b> The agent on that node saves the original to disk, writes the value where it takes effect (host or each matching pod) and reads it back.</li>
+        <li><b>Measure.</b> The controller compares canary with control: the symptom, the node's CPU cost and your SLO from Prometheus.</li>
+        <li><b>Decide.</b> Improved, with a 95% confidence interval: the rest of the pool, node by node. Worse, or a guard rail trips: the value leaves the spec and the agent restores the original.</li>
+      </ol>
+    </figure>
+    <div class="subhead reveal">
+      <h3>Five steps per change, each a phase you can read.</h3>
       <p>Every change is a <code>TuningExperiment</code>. It moves through these phases and stops wherever a guard says no.</p>
     </div>
     <div class="steps5">
