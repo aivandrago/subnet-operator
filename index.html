@@ -306,7 +306,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
           <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · alpha</span></a>
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
-          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes · in design</span></a>
+          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
           <a href="/devops-operator/"><b>DevOps Operator</b><span>AI operator for infrastructure tickets · concept</span></a>
           <a class="all" href="#products"><b>All products</b></a>
         </div>
@@ -421,14 +421,15 @@ monitoring  KubeAPIDown       team-platform  <span class="t-bad">false</span>   
       <article class="card product concept reveal">
         <div class="top">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></div>
-          <span class="status concept">IN DESIGN</span>
+          <span class="status concept">EARLY CODE</span>
         </div>
         <h3>SKT Operator</h3>
         <p class="value">System Kernel Tuning: find the kernel limit a node hits, fix it, prove it.</p>
         <p>The network stack first, then memory, files, hugepages, NICs and interrupts: measured on every node and pod.
-          A kernel parameter change is tried on one canary node against control nodes and kept only when latency gets better.</p>
-        <div class="for"><span>Linux kernel</span><span>sysctl</span><span>sysfs</span><span>ethtool</span><span>eBPF</span></div>
-        <div class="links"><a href="/skt-operator/">Overview</a><a href="/skt-operator/dashboard/">Live demo</a></div>
+          A kernel parameter change is tried on one canary node against control nodes and kept only when latency gets better.
+          A GPU module applies the same method to power limits and clocks.</p>
+        <div class="for"><span>Linux kernel</span><span>sysctl</span><span>eBPF</span><span>NVIDIA GPU</span><span>Apache 2.0</span></div>
+        <div class="links"><a href="/skt-operator/">Overview</a><a href="/skt-operator/dashboard/">Live demo</a><a href="https://github.com/aivandrago/skt-operator">GitHub</a></div>
       </article>
       <article class="card product concept reveal">
         <div class="top">
