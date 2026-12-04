@@ -9,7 +9,8 @@
 (function (global) {
   'use strict';
 
-  var THEME_KEY = 'skt-operator-dashboard-style';
+  var THEME_KEY = 'skt-operator-dashboard-style2';
+  var DEFAULT_STYLE = 'light';
   // Styles: id, label, dark?, page background (for the host page around the app).
   var STYLES = [
     ['graphite', 'Graphite', true, '#0d0f12'],
@@ -175,7 +176,7 @@
     var theme = q.get('theme');
     if (!styleOf(theme)) theme = q.get('style');
     if (!styleOf(theme)) { try { theme = localStorage.getItem(THEME_KEY); } catch (e) { theme = null; } }
-    if (!styleOf(theme)) theme = STYLES[0][0];
+    if (!styleOf(theme)) theme = DEFAULT_STYLE;
     function applyTheme(t) {
       var st = styleOf(t);
       theme = t;

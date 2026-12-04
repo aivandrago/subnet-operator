@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="aurora">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -976,9 +976,9 @@ function toggleStop(force){stopped=force===true?true:!stopped;const b=$("#kill")
   badge(); tree(); res(); board(); say(stopped?"Stopped all agents and revoked their credentials. Nothing runs until you press Resume.":"Resumed. Agents pick up from their last checkpoint.");}
 $("#kill").onclick=()=>toggleStop();
 (function(){const r=document.documentElement, S=["aurora","aurora-light","graphite","light","dark","console","paper"];let t=new URLSearchParams(location.search).get("theme");
-  if(!S.includes(t)){try{t=localStorage.getItem("do-style2");}catch(e){}}
-  if(!S.includes(t))t=matchMedia("(prefers-color-scheme: light)").matches?"aurora-light":"aurora";r.dataset.theme=t;const sel=$("#theme");sel.value=t;
-  sel.onchange=()=>{r.dataset.theme=sel.value;try{localStorage.setItem("do-style2",sel.value);}catch(e){}};})();
+  if(!S.includes(t)){try{t=localStorage.getItem("do-style3");}catch(e){}}
+  if(!S.includes(t))t="light";r.dataset.theme=t;const sel=$("#theme");sel.value=t;
+  sel.onchange=()=>{r.dataset.theme=sel.value;try{localStorage.setItem("do-style3",sel.value);}catch(e){}};})();
 $("#f").onsubmit=e=>{e.preventDefault();const q=$("#q").value.trim();if(!q)return;add("me",q);$("#q").value="";answer(q);};
 ["What is waiting for me?","Agents","Catalogue","Recurring work","Memory","State store","Storage","Resources","Approve OPS-420","Standup","Remember: staging DB is in eu-west-1"].forEach(s=>{
   const b=document.createElement("button");b.textContent=s;b.onclick=()=>{add("me",s);answer(s);};$("#sugg").appendChild(b);});

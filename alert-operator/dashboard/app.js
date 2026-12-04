@@ -8,7 +8,7 @@
 (function (global) {
   'use strict';
 
-  var THEME_KEY = 'alert-dashboard-theme';
+  var THEME_KEY = 'alert-dashboard-theme2';
   var SEVERITY_LABEL = { critical: 'Critical', warning: 'Warning', info: 'Info' };
 
   function esc(s) {

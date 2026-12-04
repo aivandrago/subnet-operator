@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <!-- No web fonts and no other requests: the app uses the system fonts when it runs on its own. -->
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 <style>
   html, body { margin: 0; background: #f3f6fb; }
   body.dark { background: #0b1120; }
@@ -30,8 +30,8 @@
 <body>
   <div id="app"></div>
   <a class="back" href="/alert-operator/">← Alert Operator</a>
-<script src="data.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 <script>
   window.AlertDashboard.mount(document.getElementById('app'), {
     onTheme: function (t) { document.body.classList.toggle('dark', t === 'dark');

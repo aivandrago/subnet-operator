@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <!-- No web fonts and no other requests: the app uses the system fonts when it runs on its own. -->
-<link rel="stylesheet" href="app.css?v=5">
+<link rel="stylesheet" href="app.css?v=6">
 <style>
   html, body { margin: 0; background: #0d0f12; }
   body.dark { background: #0b1120; }
@@ -30,9 +30,9 @@
 <body>
   <div id="app"></div>
   <a class="back" href="/skt-operator/">← SKT Operator</a>
-<script src="kdocs.js?v=5"></script>
-<script src="data.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="kdocs.js?v=6"></script>
+<script src="data.js?v=6"></script>
+<script src="app.js?v=6"></script>
 <script>
   window.SktDashboard.mount(document.getElementById('app'), {
     onTheme: function (t, s) { document.body.classList.toggle('dark', t === 'dark');

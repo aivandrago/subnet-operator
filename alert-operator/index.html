@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/alert-operator/dashboard/app.css?v=1">
+<link rel="stylesheet" href="/alert-operator/dashboard/app.css?v=2">
 <style>
 :root {
   /* Light theme. Text colours meet WCAG AA on --bg and --surface; the bright brand
@@ -550,11 +550,14 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
           <a href="/alert-operator/" aria-current="page"><b>Alert Operator</b><span>Prometheus alert rule inventory · alpha</span></a>
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
+          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes · in design</span></a>
+          <a href="/devops-operator/"><b>DevOps Operator</b><span>AI operator for infrastructure tickets · concept</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
       <a class="wide" href="#findings">What it finds</a>
       <a class="wide" href="#how">How it works</a>
+      <a class="wide" href="#safety">Safety</a>
       <a class="wide" href="#install">Install</a>
     </div>
     <a class="nav-gh" href="https://github.com/aivandrago/alert-operator" aria-label="Alert Operator on GitHub" title="Alert Operator on GitHub">
@@ -1154,8 +1157,8 @@ Status:
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
   })();
 </script>
-<script src="/alert-operator/dashboard/data.js?v=1" defer></script>
-<script src="/alert-operator/dashboard/app.js?v=1" defer></script>
+<script src="/alert-operator/dashboard/data.js?v=2" defer></script>
+<script src="/alert-operator/dashboard/app.js?v=2" defer></script>
 <script>
 // Opens the demo dashboard in a modal; #dashboard links straight to it.
 window.addEventListener('DOMContentLoaded', function () {
