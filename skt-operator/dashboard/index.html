@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kernel tuning — demo</title>
+<meta name="description" content="Live demo of the SKT Operator (System Kernel Tuning), a product in design: kernel symptoms on every node (network stack, memory, files, hugepages, NUMA, NICs, interrupts, block devices), a canary experiment against control nodes, and verdicts with confidence intervals, on made-up data.">
+<meta name="theme-color" content="#0d0f12">
+<link rel="canonical" href="https://hypersurgery.dev/skt-operator/dashboard/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hypersurgery.dev/skt-operator/dashboard/">
+<meta property="og:title" content="Kernel tuning — demo">
+<meta property="og:description" content="Kernel limits hit per node, the sysctl change that fixes them, and the proof: canary against control in the same window. Demo data.">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<!-- No web fonts and no other requests: the app uses the system fonts when it runs on its own. -->
+<link rel="stylesheet" href="app.css?v=5">
+<style>
+  html, body { margin: 0; background: #0d0f12; }
+  body.dark { background: #0b1120; }
+  body { padding: 16px; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
+  #app { max-width: 1320px; margin: 0 auto; }
+  .back { display: block; max-width: 1320px; margin: 14px auto 0; font: 600 13px "Inter", system-ui, sans-serif; color: #1d4ed8; text-decoration: none; }
+  body.dark .back { color: #93c5fd; }
+  .back:hover { text-decoration: underline; }
+  @media (max-width: 640px) { body { padding: 0 0 16px; } #app.skt { border-radius: 0; border-left: 0; border-right: 0; } .back { padding: 0 16px; } }
+</style>
+</head>
+<body>
+  <div id="app"></div>
+  <a class="back" href="/skt-operator/">← SKT Operator</a>
+<script src="kdocs.js?v=5"></script>
+<script src="data.js?v=5"></script>
+<script src="app.js?v=5"></script>
+<script>
+  window.SktDashboard.mount(document.getElementById('app'), {
+    onTheme: function (t, s) { document.body.classList.toggle('dark', t === 'dark');
+      if (s && s.background) document.body.style.background = s.background;
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = (s && s.background) || (t === 'dark' ? '#111a2e' : '#ffffff'); }
+  });
+</script>
+</body>
+</html>
