@@ -21,7 +21,7 @@
   --pri:#17181a; --prit:#fff; --prih:#34363b; --focus:#4b5fd6; --sel:#eef0fb; --selb:#c9cff3;
   --run:#2f74d9; --runt:#1f58ad; --runbg:#e9f1fc; --you:#d65f0c; --yout:#9c4300; --youbg:#fcefe4; --ok:#1e9955; --okt:#15703d; --okbg:#e5f4eb;
   --bad:#d23b3b; --badt:#a52626; --badbg:#fbe9e9; --wt:#8b8f97; --wtbg:#f0f0ed;
-  --o-do:#6a55d0; --o-sk:#cf3653; --o-sn:#0b7fa3; --o-al:#a8740f;
+  --o-do:#6a55d0; --o-sk:#cf3653; --o-sn:#0b7fa3; --o-al:#a8740f; --o-sl:#7b3f73;
   --g-T:#6a55d0; --g-B:#c2571a; --g-S:#cf3653; --g-N:#0b7fa3; --g-A:#a8740f;
   --sh:0 1px 1px rgba(20,20,20,.03),0 2px 8px rgba(20,20,20,.04);
   --sh2:0 10px 40px rgba(20,20,25,.16),0 2px 8px rgba(20,20,25,.08);
@@ -35,7 +35,7 @@
   --pri:#ececee; --prit:#111214; --prih:#ffffff; --focus:#8b9bff; --sel:#1f2233; --selb:#3a4170;
   --run:#5b9bf0; --runt:#8ab8ff; --runbg:#16243a; --you:#f08a3e; --yout:#ffb27a; --youbg:#33220f; --ok:#3cc47a; --okt:#7ee0a6; --okbg:#122a1d;
   --bad:#f06464; --badt:#ff9a9a; --badbg:#361718; --wt:#8a8e97; --wtbg:#202126;
-  --o-do:#9c8cff; --o-sk:#ff6f8a; --o-sn:#3fb6dc; --o-al:#e0a83a;
+  --o-do:#9c8cff; --o-sk:#ff6f8a; --o-sn:#3fb6dc; --o-al:#e0a83a; --o-sl:#d39ccb;
   --g-T:#9c8cff; --g-B:#f08a3e; --g-S:#ff6f8a; --g-N:#3fb6dc; --g-A:#e0a83a;
   --sh:0 1px 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.2); --sh2:0 14px 50px rgba(0,0,0,.6),0 2px 8px rgba(0,0,0,.4);
   --glow:rgba(139,155,255,.06); --hl:rgba(139,155,255,.07); color-scheme:dark;
@@ -45,7 +45,7 @@
   --pri:#ececee; --prit:#111214; --prih:#ffffff; --focus:#8b9bff; --sel:#1f2233; --selb:#3a4170;
   --run:#5b9bf0; --runt:#8ab8ff; --runbg:#16243a; --you:#f08a3e; --yout:#ffb27a; --youbg:#33220f; --ok:#3cc47a; --okt:#7ee0a6; --okbg:#122a1d;
   --bad:#f06464; --badt:#ff9a9a; --badbg:#361718; --wt:#8a8e97; --wtbg:#202126;
-  --o-do:#9c8cff; --o-sk:#ff6f8a; --o-sn:#3fb6dc; --o-al:#e0a83a;
+  --o-do:#9c8cff; --o-sk:#ff6f8a; --o-sn:#3fb6dc; --o-al:#e0a83a; --o-sl:#d39ccb;
   --g-T:#9c8cff; --g-B:#f08a3e; --g-S:#ff6f8a; --g-N:#3fb6dc; --g-A:#e0a83a;
   --sh:0 1px 1px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.2); --sh2:0 14px 50px rgba(0,0,0,.6),0 2px 8px rgba(0,0,0,.4);
   --glow:rgba(139,155,255,.06); --hl:rgba(139,155,255,.07); color-scheme:dark;
@@ -303,6 +303,16 @@ textarea:focus,input:focus{outline:2px solid var(--focus);outline-offset:-1px}
 .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}
 .small{font-size:12.5px;color:var(--mute)}
 
+
+.thr{list-style:none;margin:0;padding:0 0 0 12px;border-left:2px solid var(--line)}
+.thr li{padding:5px 0;font-size:13px;color:var(--ink2)}
+.thr li b{font-weight:600;color:var(--ink)}
+.slq{border-left-color:var(--o-sl);margin-bottom:14px}
+.grp{color:var(--o-sl);font-weight:600;background:color-mix(in srgb,var(--o-sl) 12%,transparent);padding:0 3px;border-radius:4px}
+.pill.grp{color:var(--o-sl)}
+.slc{grid-column:1/-1}
+.slch{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.it .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* ---------- day ---------- */
 .day{padding:20px 24px 60px}
 .dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -512,7 +522,7 @@ textarea:focus,input:focus{outline:2px solid var(--focus);outline-offset:-1px}
   .rk .ac{display:none}
   .fcr{grid-template-columns:84px minmax(0,1fr)}
   .fch{flex-wrap:wrap}.fch>div{flex:1 1 150px}
-  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
   .tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11px;font-weight:500;color:var(--mute);border-radius:10px;position:relative}
   .tabbar button[aria-current=page]{color:var(--ink);background:var(--sunk)}
   .tabbar svg{width:20px;height:20px}
@@ -540,6 +550,7 @@ textarea:focus,input:focus{outline:2px solid var(--focus);outline-offset:-1px}
       <button data-mode="day" aria-label="Day"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h7M5 8h9M2 12h5"/></svg><span class="ml">Day</span></button>
       <button data-mode="improve" aria-label="Improve"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13.5 6.5A5.5 5.5 0 003.2 4.6M2.5 9.5a5.5 5.5 0 0010.3 1.9"/><path d="M3 1.8v3h3M13 14.2v-3h-3"/></svg><span class="ml">Improve</span></button>
       <button data-mode="fleet" aria-label="Fleet"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg><span class="ml">Fleet</span></button>
+      <button data-mode="settings" aria-label="Settings"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.8M8 12.4v1.8M1.8 8h1.8M12.4 8h1.8M3.6 3.6l1.3 1.3M11.1 11.1l1.3 1.3M3.6 12.4l1.3-1.3M11.1 4.9l1.3-1.3"/></svg><span class="ml">Settings</span></button>
     </nav>
     <span class="grow"></span>
     <span class="pl" id="wsl">Profiles:</span>
@@ -602,10 +613,20 @@ textarea:focus,input:focus{outline:2px solid var(--focus);outline-offset:-1px}
         <p class="note" id="impnote"></p>
       </div>
     </section>
+    <!-- SETTINGS -->
+    <section class="view" id="v-settings" aria-label="Settings">
+      <div class="fleet">
+        <div class="dh"><h1>Settings</h1><span class="small" id="setsub"></span></div>
+        <div class="sec"><h2>Operators</h2><span class="ln"></span><span class="s">what devops-operator connects to in this profile</span></div>
+        <ul class="cfg-list ops-list" id="opsets"></ul>
+        <div class="sec" style="margin-top:26px"><h2>Resources</h2><span class="ln"></span><span class="s">agents, tools, credentials, playbooks, policies</span></div>
+        <div id="cfgbody"></div>
+      </div>
+    </section>
     <!-- FLEET -->
     <section class="view" id="v-fleet" aria-label="Fleet">
       <div class="fleet">
-        <div class="dh"><h1>Fleet</h1><span class="small" id="fleetsub"></span></div>
+        <div class="dh"><h1>Fleet</h1><span class="small" id="fleetsub"></span><span class="grow"></span><button class="btn sm" data-mode="settings">Turn operators on or off</button></div>
         <div class="fg" id="fg"></div>
         <div class="sec" style="margin-top:26px"><h2>Watches</h2><span class="ln"></span><span class="s">waiting is done by code, not by the model</span></div>
         <div class="wt-wrap" style="overflow-x:auto"><table class="wt-t" id="wtt"></table></div>
@@ -630,6 +651,7 @@ textarea:focus,input:focus{outline:2px solid var(--focus);outline-offset:-1px}
   <button data-mode="day"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h7M5 8h9M2 12h5"/></svg>Day</button>
   <button data-mode="improve"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 6.5A5.5 5.5 0 003.2 4.6M2.5 9.5a5.5 5.5 0 0010.3 1.9"/><path d="M3 1.8v3h3M13 14.2v-3h-3"/></svg>Improve</button>
   <button data-mode="fleet"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>Fleet</button>
+  <button data-mode="settings"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.8M8 12.4v1.8M1.8 8h1.8M12.4 8h1.8M3.6 3.6l1.3 1.3M11.1 11.1l1.3 1.3M3.6 12.4l1.3-1.3M11.1 4.9l1.3-1.3"/></svg>Settings</button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -692,6 +714,7 @@ const OPS={
 };
 const OPK=["devops","skt","subnet","alert"];
 const INST={acme:["devops","skt","subnet","alert"],globex:["devops","subnet"]};
+const AVAIL={acme:[...INST.acme],globex:[...INST.globex]};
 const WHERE={skt:{acme:"cluster prod-eu"},subnet:{acme:"AWS org acme · eu-central-1",globex:"GCP org globex · europe-west4"},alert:{acme:"Prometheus prod-eu"},devops:{acme:"Jira PLAT, OPS · Slack #platform, #payments",globex:"Jira GLX · Bitbucket · Tue + Thu"}};
 const ob=(o,lg)=>`<span class="ob${lg?" lg":""}" style="--c:${OPS[o].c}" title="${OPS[o].n}" aria-hidden="true">${OPS[o].m}</span>`;
 
@@ -1082,8 +1105,8 @@ function watches(){const n=NOW(),L=[];
   for(const id in SKX){const x=SKX[id];if(x.ws===ws&&(x.phase==="Canary"||x.phase==="RollingOut"))L.push({id:"w:"+id,op:"skt",tk:id,what:`SKT's verdict on ${id}`,kind:"stream",since:x.since});}
   if(ws==="acme")L.push({id:"w:certs",op:"devops",what:"nightly: certificates expiring within 14 days",kind:"cron",at:"02:00",since:ago(60*7)});
   L.push({id:"w:scan",op:"devops",what:"recurring-work scan of the ticket flow",kind:"cron",at:"06:00",since:ago(60*5)});
-  INST[ws].filter(o=>o!=="devops").forEach(o=>L.push({id:"w:src-"+o,src:1,op:o,what:`${OPS[o].s} objects · ${FLEETX[ws][o].feed}`,kind:"stream",since:t0-3*24*H}));
-  return L;}
+  INST[ws].filter(o=>o!=="devops").forEach(o=>L.push({id:"w:src-"+o,src:1,op:o,what:o==="slack"?`Slack messages · ${SLACKWS[ws].channels.length} channels, ${SLACKWS[ws].groups.join(" ")}`:`${OPS[o].s} objects · ${FLEETX[ws][o].feed}`,kind:"stream",since:t0-3*24*H}));
+  return L.filter(x=>x.op==="devops"||INST[ws].includes(x.op));}
 function wNext(x){const n=NOW();
   if(x.kind==="webhook")return "webhook · no polling";
   if(x.kind==="stream")return "read-only informer · live";
@@ -1094,7 +1117,7 @@ const wWait=x=>x.src||x.at?"—":human(NOW()-x.since);
 
 /* ---------------- inbox items ---------------- */
 let ITEMS=[];
-function urg(i){const n=NOW();
+function urg(i){const n=NOW();if(i.op==="slack")return slkUrg(i);
   if(i.kind==="approve"||i.kind==="answer"){if(i.q.skt){const x=SKX[i.id];return[.62,`waiting ${human(n-x.since)} · baseline done, canary ready`];}
     const s=S[i.key];const r=Math.min(1,(n-s.since)/s.sla);return[.55+r*.4,`waiting ${human(n-s.since)} of the ${s.sla/H} h SLA`];}
   if(i.kind==="rollout"){const x=SKX[i.id];return[.6,`canary ${x.ci} · waiting ${human(n-x.since)}`];}
@@ -1109,14 +1132,18 @@ function buildItems(){const L=[];
     L.push({id:q.id,op:q.op,kind:q.kind,q,title:q.title,key:q.tk});});
   wsTasks().forEach(t=>{const s=S[t.k];if(s.st==="blocked"&&!handed[t.k])L.push({id:"blk:"+t.k,op:"devops",kind:"blocked",key:t.k,title:t.title});});
   TOILX[ws].forEach((it,i)=>{const f=INBOXF[tKey(it)];if(f&&!toilMade[tKey(it)]&&!toilDis[tKey(it)])L.push({id:"f:"+i,op:G2OP[it.g]||"devops",kind:"finding",fi:i,it,f,title:it.t,key:it.obj?it.obj.split(" · ")[0]:""});});
+  L.push(...slkItems());
   if(ws==="globex"&&!fixed.globex)L.push({id:"cred",op:"devops",kind:"fix",title:"The gcp-staging credential is invalid",key:"globex / gcp-staging"});
+  L.splice(0,L.length,...L.filter(i=>i.op==="devops"||INST[ws].includes(i.op)));
   L.forEach(i=>{const u=urg(i);i.u=u[0];i.why=u[1];});
   L.sort((a,b)=>(later.has(a.id)-later.has(b.id))||(b.u-a.u));
   ITEMS=L;return L;}
 const itemById=id=>ITEMS.find(i=>i.id===id);
 const VERB={blocked:"Unblock a task",fix:"Fix a credential"};
-function verbOf(i){return i.q?i.q.verb:i.kind==="finding"?i.f.kind:i.kind==="blocked"&&i.key==="OPS-409"?"Hand over to a person":VERB[i.kind];}
+function verbOf(i){if(i.op==="slack")return i.kind==="slack"?"Asked in Slack":`Maybe related to ${i.s.tk}`;return i.q?i.q.verb:i.kind==="finding"?i.f.kind:i.kind==="blocked"&&i.key==="OPS-409"?"Hand over to a person":VERB[i.kind];}
 function acts(i){switch(i.kind){
+  case "slack":return[["yes","Create ticket"],["reply","Reply in thread"],["no","Not ours"],["later","Later"]];
+  case "slackrel":return[["yes","Confirm"],["no","Not related"],["later","Later"]];
   case "approve":return[["yes","Approve"],["no","Reject"],["later","Later"]];
   case "rollout":return[["yes","Roll out"],["no","Abort"],["later","Later"]];
   case "answer":return[["yes","Send answer"],["no","Decline"],["later","Later"]];
@@ -1142,7 +1169,8 @@ function setMode(m,keepSel){mode=m;if(mobile())closeSheet();
   if(!keepSel){
     if(m==="improve"&&(!sel||sel.t!=="find"))sel={t:"find",id:toilSel[ws]};
     if(m==="fleet"&&(!sel||sel.t!=="op"))sel={t:"op",id:"devops"};
-    if(m==="inbox"&&(!sel||sel.t==="op"||sel.t==="find")){const f=ITEMS[0];sel=f?{t:"item",id:f.id}:null;}
+    if(m==="settings"&&(!sel||(sel.t!=="opset"&&sel.t!=="cfg")))sel={t:"opset",id:"skt"};
+    if(m==="inbox"&&(!sel||sel.t==="op"||sel.t==="find"||sel.t==="opset"||sel.t==="cfg")){const f=ITEMS[0];sel=f?{t:"item",id:f.id}:null;}
   }
   $("#main").scrollTop=0;renderAll(true);
 }
@@ -1170,7 +1198,7 @@ function itemHtml(i){
     <span class="u" aria-hidden="true"><i></i></span>
     <div class="m"><div class="h">${ob(i.op)}<span class="vb">${esc(verbOf(i))}</span>${i.key?`<span class="key">${esc(i.key)}</span>`:""}${meta}${later.has(i.id)?'<span class="pill wt">later</span>':""}</div>
       <div class="t">${esc(i.title)}</div>
-      <div class="w"><span class="why" data-lv="why:${i.id}">${esc(i.why)}</span>${i.op!=="devops"?`<span>from ${OPS[i.op].n}</span>`:""}</div></div>
+      <div class="w"><span class="why" data-lv="why:${i.id}">${esc(i.why)}</span>${i.op!=="devops"&&i.op!=="slack"?`<span>from ${OPS[i.op].n}</span>`:""}</div></div>
     <div class="a">${acts(i).filter(a=>a[0]!=="later").slice(0,2).map(([a,l],n)=>`<button class="btn sm${n===0?" pri":a==="no"?" neg":""}" data-do="${a}" data-id="${i.id}">${l}</button>`).join("")}</div></li>`;}
 function phaseText(k){const s=S[k],t=task(k),n=NOW();
   switch(s.st){
@@ -1214,7 +1242,8 @@ function renderMoving(){
 
 /* ---------------- rendering: rail + strip ---------------- */
 function opNow(o){const n=NOW();
-  if(!INST[ws].includes(o))return "not installed in this profile";
+  if(!INST[ws].includes(o))return AVAIL[ws].includes(o)?"turned off in Settings":"not connected in this profile";
+  if(o==="slack")return slkNow();
   if(o==="devops"){const r=wsTasks().filter(t=>isRun(S[t.k].st));if(stopped)return "paused";if(!r.length)return ws==="globex"?"quiet until Thursday":"idle · next ticket in the queue";
     return r.map(t=>{const p=phase(t.k);return `${t.k} ${p&&!p.work?"waits on "+p.what.split(" on ")[0]:"step "+S[t.k].step+"/"+S[t.k].steps}`;}).join(" · ");}
   if(o==="skt"){const c=Object.keys(SKX).filter(id=>SKX[id].ws===ws&&/Canary|RollingOut/.test(SKX[id].phase));const a=Object.keys(SKX).filter(id=>SKX[id].ws===ws&&/^Awaiting/.test(SKX[id].phase));
@@ -1222,7 +1251,7 @@ function opNow(o){const n=NOW();
   if(o==="subnet"){const e=FLEETX[ws].subnet.scanEvery*M,m=(n-ago(3))%e;return `scanned ${human(m)} ago · next in ${human(e-m)}`;}
   if(o==="alert"){const e=60*M,m=(n-ago(23))%e;return `graded 412 rules ${human(m)} ago`;}
   return "";}
-function opHealth(o){if(!INST[ws].includes(o))return["off","Not installed"];
+function opHealth(o){if(!INST[ws].includes(o))return["off",AVAIL[ws].includes(o)?"Turned off":"Not connected"];
   if(o==="devops"){if(ws==="globex"&&!fixed.globex)return["bad","1 credential invalid"];return ws==="acme"?["warn","1 tool server degraded"]:["good","OK"];}
   return["good","OK"];}
 function opNeeds(o){return ITEMS.filter(i=>i.op===o).length;}
@@ -1251,6 +1280,7 @@ const SPK={devops:[],skt:[],subnet:[],alert:[]};
 function sampleLive(){const a=stopped?0:T.filter(t=>t.ws==="acme"&&S[t.k]&&S[t.k].st==="exec").length,v=stopped?0:T.filter(t=>t.ws==="acme"&&S[t.k]&&S[t.k].st==="verify").length;
   const j=x=>x*(0.82+Math.random()*.36);
   tokNow=ws==="globex"?0:a+v?j(9000+a*7200+v*2600):j(600);apiNow=ws==="globex"?0:a+v?j(8+a*14+v*9):j(1);
+  if(typeof SLACKWS!=="undefined"){if(Math.random()<.12){slkLast=NOW();SLACKWS[ws].today++;}SPK.slack.push(j(4)+(Math.random()<.2?5:0));}
   SPK.devops.push(ws==="globex"?j(40):tokNow);SPK.skt.push(j(3)+(Math.random()<.2?6:0));SPK.subnet.push(Math.random()<.15?8:j(1.5));SPK.alert.push(Math.random()<.1?9:j(2));
   for(const o in SPK)while(SPK[o].length>40)SPK[o].shift();}
 function sparkD(h){const mx=Math.max(...h)*1.1||1,mn=0;const pts=h.map((v,i)=>[(i/(h.length-1))*100,30-((v-mn)/(mx-mn||1))*27]);const d="M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L");return[d,d+"L100 32L0 32Z"];}
@@ -1267,13 +1297,15 @@ function renderPane(fade){
 function paneContent(){
   if(!sel)return{h:`<span class="small">Details</span>`,b:`<div class="empty">Pick anything on the left: a decision, a task, a finding or an operator.<br>Keyboard: <kbd>J</kbd> <kbd>K</kbd> to move, <kbd>?</kbd> for all keys.</div>`};
   if(sel.t==="item"){const i=itemById(sel.id);
-    if(i){if(i.kind==="finding")return paneFind(i.fi,i);if(i.kind==="fix")return paneFix(i);if(i.q&&i.q.skt)return paneSkt(i.id,i);return paneTask(i.key,i);}
-    const id=String(sel.id);if(id.startsWith("f:"))return paneFind(+id.slice(2));if(id.startsWith("blk:"))return paneTask(id.slice(4));if(id==="cred")return paneFix(null);
+    if(i){if(i.op==="slack")return paneSlack(i.id,i);if(i.kind==="finding")return paneFind(i.fi,i);if(i.kind==="fix")return paneFix(i);if(i.q&&i.q.skt)return paneSkt(i.id,i);return paneTask(i.key,i);}
+    const id=String(sel.id);if(slk(id))return paneSlack(id);if(id.startsWith("f:"))return paneFind(+id.slice(2));if(id.startsWith("blk:"))return paneTask(id.slice(4));if(id==="cred")return paneFix(null);
     const q=Q.find(x=>x.id===id);if(q)return q.skt?paneSkt(q.id):paneTask(q.tk);sel=null;return paneContent();}
   if(sel.t==="task")return task(sel.id)&&S[sel.id]?paneTask(sel.id):(sel=null,paneContent());
   if(sel.t==="skt")return paneSkt(sel.id);
   if(sel.t==="find")return paneFind(+sel.id);
   if(sel.t==="op")return paneOp(sel.id);
+  if(sel.t==="cfg")return paneCfg(sel.id);
+  if(sel.t==="opset")return typeof paneOpSet==="function"?paneOpSet(sel.id):{h:"",b:""};
   return{h:"",b:""};}
 function footFor(i,note){return acts(i).map(([a,l],n)=>`<button class="btn${n===0?" pri":a==="no"?" neg":""}" data-do="${a}" data-id="${i.id}">${l}${KBD[a]?` <kbd>${KBD[a]}</kbd>`:""}</button>`).join("")+(note?`<span class="nt">${esc(note)}</span>`:"");}
 function tlHtml(f){const D={step:"run",watch:"",you:"you",done:"ok",bad:"bad",ins:"ins",rep:"",tix:"",sys:""};
@@ -1317,7 +1349,7 @@ function paneTask(k,i){const t=task(k),s=S[k],p=prog(k),q=i&&i.q;
       <dl class="kv"><dt>Scope</dt><dd class="mono">${esc(q.scope)}</dd><dt>Read by</dt><dd>agents working on this scope</dd><dt>Found on</dt><dd><button class="link" data-sel-go="task:${q.tk}">${q.tk}</button> ${esc(task(q.tk).title)}</dd></dl>`;
     return{h:`${ob("devops")}<span class="key">memory</span><span class="grow"></span><span class="pill you">To confirm</span>`,b,f:footFor(i,"Facts are used only after you confirm them")};}
   b+=`<p class="small" style="margin:0 0 4px">${q?esc(q.verb):`Playbook ${esc(t.pb)}${t.agent?" · "+esc(t.agent):""}`}</p><h2 class="pt">${esc(q?q.title:t.title)}</h2>${q?`<p class="why">${esc(q.why)}</p>`:""}`;
-  b+=nextFor(k,i)+linksHtml(t);
+  b+=nextFor(k,i)+linksHtml(t)+threadHtml(t);
   b+=`<div class="stat s-${s.st}"><span class="pill ${STL[s.st][0]}">${STL[s.st][1]}</span><span><span class="pb"><i data-lv="pb:${k}" style="width:${(p.p*100).toFixed(1)}%"></i></span><span class="pbl"><span data-lv="pl:${k}">${esc(p.l)}</span><span data-lv="pr:${k}">${p.r}</span></span></span><span class="tm" data-lv="tm:${k}">${p.tm}</span></div>`;
   b+=watchBox(k);
   const hold=q&&q.hold!=null?q.hold:-1;
@@ -1372,10 +1404,10 @@ function paneFix(i){const ok=fixed.globex;
   return{h,b,f:ok?`<span class="made">Fixed</span>`:i?footFor(i,"Nothing is sent anywhere; this only re-checks the keychain"):""};}
 function paneOp(o){const h0=opHealth(o),inst=INST[ws].includes(o);
   const h=`${ob(o)}<span style="font-weight:600">${OPS[o].n}</span><span class="grow"></span><span class="pill ${h0[0]==="good"?"ok":h0[0]==="warn"?"you":h0[0]==="bad"?"bad":"wt"}">${h0[1]}</span>`;
-  if(!inst)return{h,b:`<p class="why">${OPS[o].n} is not installed in the ${ws==="acme"?"ACME":"Globex"} profile. When it is, devops-operator reads its objects through a read-only watch and puts what needs a person in your inbox.</p>`};
+  if(!inst)return{h,b:`<p class="why">${OPS[o].n} is ${AVAIL[ws].includes(o)?"turned off":"not connected"} in the ${ws==="acme"?"ACME":"Globex"} profile. <button class="link" data-sel="opset:${o}" data-mode-to="settings">Settings</button>. When it is, devops-operator reads its objects through a read-only watch and puts what needs a person in your inbox.</p>`};
   const its=ITEMS.filter(i=>i.op===o),W=watches().filter(x=>x.op===o);
-  let b=`<p class="small" style="margin:0 0 4px">${esc(WHERE[o][ws]||"")}</p><h2 class="pt">${o==="devops"?"Works your tickets":o==="skt"?"Tunes kernels with proof":o==="subnet"?"Watches IP capacity":"Grades alert rules"}</h2>
-    <dl class="kv" style="margin-bottom:14px"><dt>Now</dt><dd data-lv="now:${o}">${esc(opNow(o))}</dd><dt>Health</dt><dd>${esc(h0[1])}</dd>${o!=="devops"?`<dt>How I read it</dt><dd>${esc(FLEETX[ws][o].feed)} · 0 tokens</dd><dt>Changes</dt><dd>${o==="skt"?"only approved, rolloutApproved or abort, after your click":"none: findings become tickets for the owning team"}</dd>`:`<dt>Spend</dt><dd>$${spent().toFixed(2)} of $${BUDGET} today</dd>`}</dl>`;
+  let b=`<p class="small" style="margin:0 0 4px">${esc(WHERE[o][ws]||"")}</p><h2 class="pt">${o==="slack"?"Listens for asks":o==="devops"?"Works your tickets":o==="skt"?"Tunes kernels with proof":o==="subnet"?"Watches IP capacity":"Grades alert rules"}</h2>
+    <dl class="kv" style="margin-bottom:14px"><dt>Now</dt><dd data-lv="now:${o}">${esc(opNow(o))}</dd><dt>Health</dt><dd>${esc(h0[1])}</dd>${o!=="devops"?`<dt>How I read it</dt><dd>${esc(FLEETX[ws][o].feed)} · 0 tokens</dd><dt>Changes</dt><dd>${o==="slack"?"replies only in threads, as the devops-operator bot, after your click":o==="skt"?"only approved, rolloutApproved or abort, after your click":"none: findings become tickets for the owning team"}</dd>`:`<dt>Spend</dt><dd>$${spent().toFixed(2)} of $${BUDGET} today</dd>`}</dl>`;
   b+=`<div class="psec"><p class="lbl">Needs you · ${its.length}</p>${its.length?`<ul class="kvlist">${its.map(i=>`<li><button class="link" data-goitem="${i.id}">${esc(i.title)}</button><span class="small">${esc(i.why)}</span></li>`).join("")}</ul>`:`<p class="small">Nothing.</p>`}</div>`;
   b+=`<div class="psec"><p class="lbl">Waiting on · ${W.length}</p>${W.length?`<ul class="kvlist">${W.map(x=>`<li><span class="v">${esc(x.what)}${x.tk?` <span class="key">${x.tk}</span>`:""}</span><span class="small" data-lv="wn:${x.id}">${wNext(x)}</span></li>`).join("")}</ul>`:`<p class="small">Nothing.</p>`}</div>`;
   b+=`<div class="psec"><p class="lbl">Today</p>${tlHtml(e=>e.op===o)}</div>`;
@@ -1403,6 +1435,9 @@ function renderDay(){
   html+=`<div class="lg"><div class="lgh"><div><span class="ob" style="--c:var(--you)" aria-hidden="true">YOU</span>Your decisions</div><div></div></div>${lane("you",mine.length?`${mine.length} today`:"none in this window",mine.map(e=>`<span class="mk ${e.k==="done"?"ok":e.k==="bad"?"bad":"ins"}" style="left:${X(e.at)}%" title="${hmAt(e.at)} · ${esc(e.x)}"${e.tk?` data-sel="${SKX[e.tk]?"skt":"task"}:${e.tk}"`:""}></span>`).join(""),null)}</div>`;
   if(INST[ws].includes("skt")){const xs=Object.keys(SKX).filter(id=>SKX[id].ws===ws&&SKX[id].segs.some(g=>(g[2]===null?n:g[2])>=start));
     html+=group("skt",xs.map(id=>{const x=SKX[id];return lane(id,x.pool+" · "+SKTPH[x.phase][1],x.segs.map(g=>segH(g,id,"skt")).join("")+(x.mk||[]).filter(m=>m[1]>=start).map(m=>`<span class="mk ${m[0]}" style="left:${X(m[1])}%" title="${esc(m[2])}" data-sel="skt:${id}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 4L2 7l3 3M2 7h7a4 4 0 010 8"/></svg></span>`).join(""),`skt:${id}`);}).join("")||lane("","Nothing in this window","",null));}
+  {const its=SLK.filter(s=>s.ws===ws&&s.at>=start);const dots=SLKDOTS[ws].map(ago).filter(v=>v>=start&&!its.some(s=>Math.abs(s.at-v)<M)).map(v=>`<span class="mk" style="left:${X(v)}%;width:7px;height:7px;margin-left:-3.5px;top:13px;background:var(--o-sl);opacity:.45" title="message for us ${hmAt(v)}, joined a task"></span>`).join("");
+   const big=its.map(s=>`<span class="mk" style="left:${X(s.at)}%;background:var(--o-sl);box-shadow:0 0 0 2px var(--panel)" title="${hmAt(s.at)} · ${esc(s.who)} → ${esc(s.grp)} in ${esc(s.ch)}" data-sel="item:${s.id}"></span>`).join("");
+   html+=group("slack",lane("asks",`${SLACKWS[ws].groups.join(" ")} mentions · ${SLACKWS[ws].ours} for us today`,dots+big,null));}
   if(INST[ws].includes("subnet")){const ev=FLEETX[ws].subnet.scanEvery*M;let tk="";for(let v=ago(3)-Math.ceil((ago(3)-start)/ev)*ev;v<=n;v+=ev)if(v>=start)tk+=`<span class="tick" style="left:${X(v)}%" title="scan ${hmAt(v)}"></span>`;
     const fs=EV.filter(e=>e.ws===ws&&e.op==="subnet"&&e.at>=start).map(e=>`<span class="mk ins" style="left:${X(e.at)}%;background:var(--o-sn)" title="${hmAt(e.at)} · ${esc(e.x)}" data-sel="op:subnet"></span>`).join("");
     html+=group("subnet",lane("scans",`every ${FLEETX[ws].subnet.scanEvery} min · findings`,tk+fs,"op:subnet"));}
@@ -1414,14 +1449,14 @@ function renderDay(){
   if(!renderDay.did&&mobile()){swi.parentElement.scrollLeft=swi.scrollWidth;renderDay.did=1;}else swi.parentElement.scrollLeft=sx;
   $$("#zoom button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.z===zoomM));
 }
-const LOGF=[["all","All"],["you","Asked you"],["watch","Watches"],["devops","DevOps"],["skt","SKT"],["subnet","Subnet"],["alert","Alert"]];
+const LOGF=[["all","All"],["you","Asked you"],["watch","Watches"],["slack","Slack"],["devops","DevOps"],["skt","SKT"],["subnet","Subnet"],["alert","Alert"]];
 function renderLog(){
   const okF=e=>logF==="all"||(logF==="you"?e.k==="you"||e.mine||e.byYou:logF==="watch"?e.k==="watch":e.op===logF);
   const L=EV.filter(e=>e.ws===ws);
   $("#logf").innerHTML=LOGF.filter(([f])=>!OPS[f]||INST[ws].includes(f)).map(([f,l])=>`<button class="chip" data-lf="${f}" aria-pressed="${logF===f}">${l} <b>${L.filter(e=>f==="all"||(f==="you"?e.k==="you"||e.mine||e.byYou:f==="watch"?e.k==="watch":e.op===f)).length}</b></button>`).join("");
   $("#evl").innerHTML=L.filter(okF).slice(0,80).map(e=>{const fr=e.fresh===1&&!RM;if(e.fresh)e.fresh=2;
     const fx=e.fid?TOILX[ws].findIndex(v=>v.t===e.fid):-1;
-    const ds=e.tk&&(SKX[e.tk]||S[e.tk])?(SKX[e.tk]?`skt:${e.tk}`:`task:${e.tk}`):fx>=0?`find:${fx}`:`op:${e.op}`;
+    const ds=e.sid?`item:${e.sid}`:e.tk&&(SKX[e.tk]||S[e.tk])?(SKX[e.tk]?`skt:${e.tk}`:`task:${e.tk}`):fx>=0?`find:${fx}`:`op:${e.op}`;
     return `<li class="${fr?"new":""}" data-sel="${ds}" tabindex="0"><time>${hmAt(e.at)}</time>${ob(e.op)}<div><div class="x">${e.tk?`<span class="key">${e.tk}</span>`:""}${esc(e.x)}</div><div class="mm">${esc(e.m||"")}</div></div></li>`;}).join("")||`<li style="cursor:default"><span></span><span></span><span class="small">Nothing yet.</span></li>`;
 }
 
@@ -1429,7 +1464,7 @@ function renderLog(){
 function visibleF(){return TOILX[ws].map((it,j)=>({it,j})).filter(x=>toilGrp==="all"||x.it.g===toilGrp);}
 function renderImprove(){
   const L=TOILX[ws],vis=visibleF();
-  $("#impsub").textContent=`${ws==="acme"?"ACME":"Globex"} · ${L.length} findings from Jira tickets${INST[ws].filter(o=>o!=="devops").map(o=>", "+OPS[o].n).join("")} · ${L.filter(v=>v.g==="T").reduce((a,v)=>a+cnt(v),0)} tickets in recurring themes over ${toilPer} days`;
+  $("#impsub").textContent=`${ws==="acme"?"ACME":"Globex"} · ${L.length} findings from Jira tickets${INST[ws].filter(o=>o!=="devops"&&o!=="slack").map(o=>", "+OPS[o].n).join("")} · ${L.filter(v=>v.g==="T").reduce((a,v)=>a+cnt(v),0)} tickets in recurring themes over ${toilPer} days`;
   $$("#toper button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.tper===toilPer));
   if(!scanning)$("#scanl").innerHTML=`${IWATCH}<span>Runs as a watch: scans the ticket flow and the operators' findings daily · last scan <b class="num">${lastScan}</b> · next <b class="num">06:00</b> tomorrow · 0 tokens unless it finds something</span><span class="grow"></span><span class="msg" role="status">${esc(scanMsg)}</span><button class="btn sm" id="tscan">Scan now</button><span class="spb" aria-hidden="true"></span>`;
   $("#tfil").innerHTML=[["all","All"],["T","Themes"],["B","Bottlenecks"],["S","SKT"],["N","Subnets"],["A","Alerts"]].filter(([g])=>g==="all"||L.some(v=>v.g===g)).map(([g,l])=>`<button class="chip" data-tgrp="${g}" aria-pressed="${toilGrp===g}">${g!=="all"?gi(g):""}${l} <b>${g==="all"?L.length:L.filter(v=>v.g===g).length}</b></button>`).join("");
@@ -1458,8 +1493,8 @@ function scanNow(){
 /* ---------------- fleet view ---------------- */
 function renderFleet(){
   const W=watches();
-  $("#fleetsub").textContent=`${ws==="acme"?"ACME":"Globex"} · ${INST[ws].length} of 4 operators · ${W.filter(x=>!x.src).length} watches waiting, 0 tokens`;
-  $("#fg").innerHTML=OPK.map(o=>{const inst=INST[ws].includes(o),h=opHealth(o),its=ITEMS.filter(i=>i.op===o),ow=W.filter(x=>x.op===o&&!x.src);
+  $("#fleetsub").textContent=`${ws==="acme"?"ACME":"Globex"} · ${INST[ws].filter(o=>o!=="slack").length} of 4 operators on${INST[ws].includes("slack")?" + Slack intake":""} · ${W.filter(x=>!x.src).length} watches waiting, 0 tokens`;
+  $("#fg").innerHTML=OPK.map(o=>{if(o==="slack")return slkCard();const inst=INST[ws].includes(o),h=opHealth(o),its=ITEMS.filter(i=>i.op===o),ow=W.filter(x=>x.op===o&&!x.src);
     if(!inst)return `<article class="fc off" style="--c:${OPS[o].c}"><div class="fch">${ob(o,1)}<div><h3>${OPS[o].n}</h3><small>not installed in this profile</small></div></div><p class="small" style="margin:0">When it is installed, its findings and approvals land in the same inbox.</p></article>`;
     const today=o==="devops"?`<b class="num" data-lv="spend">$${spent().toFixed(2)}</b> of $${BUDGET} · <span class="num" data-lv="tok">${(tokNow/1000).toFixed(1)}k</span> tokens/min<span class="small">quota ${qpct}% · resets 16:00</span>`:`0 tokens · ${FLEETX[ws][o].upd} object updates read<span class="small">${esc(FLEETX[ws][o].feed)}</span>`;
     return `<article class="fc" style="--c:${OPS[o].c}" data-tilt>
@@ -1475,13 +1510,13 @@ function renderFleet(){
   renderInside();
 }
 function sparks(){$$("[data-spark]").forEach(el=>{const d=sparkD(SPK[el.dataset.spark]);el.querySelector(".s").setAttribute("d",d[0]);el.querySelector(".a").setAttribute("d",d[1]);});}
-const ITABS=["Health","Catalogue","Knowledge","State store"];
+const ITABS=["Health","Knowledge","State store"];
 function stp(s){const m={Ready:"ok",OK:"ok",Degraded:"you",Invalid:"bad"}[s]||"wt";return `<span class="pill ${m}">${s}</span>`;}
 function renderInside(){
   $("#itabs").innerHTML=ITABS.map(x=>`<button class="chip" role="tab" aria-selected="${x===itab}" aria-pressed="${x===itab}" data-itab="${x}">${x}</button>`).join("");
   const Hs=HEALTH.filter(h=>!h.ws||h.ws===ws);
   $("#ibody").innerHTML=itab==="Health"?`<ul class="kvlist">${Hs.map(h=>`<li><span class="k">${esc(h.n)}</span><span class="v">${esc(h.d)}</span>${stp(h.l)}</li>`).join("")}</ul>`
-   :itab==="Catalogue"?`<ul class="kvlist">${CAT.filter(c=>!/^globex/.test(c[1])||ws==="globex").map(([k,n,s,d])=>`<li><span class="k">${k} · ${esc(n)}</span><span class="v">${esc(d)}</span>${stp(s)}</li>`).join("")}</ul>`
+   :itab==="Settings"?cfgListHTML()
    :itab==="Knowledge"?`<ul class="kvlist">${MEM.map(([s,f,src,u])=>`<li><span class="k">${esc(s)}</span><span class="v">${esc(f)} <span class="small">· from ${esc(src)} · used ${u} times</span></span></li>`).join("")}</ul>`
    :`<div class="wt-wrap" style="overflow-x:auto"><table class="wt-t"><thead><tr><th>Table</th><th>Job</th><th>Rows</th><th>Stopped today</th></tr></thead><tbody>${STORE.map(([a,b,c,d])=>`<tr><td class="n">${a}</td><td>${b}</td><td class="n">${c}</td><td class="n">${d}</td></tr>`).join("")}</tbody></table></div>`;
 }
@@ -1493,7 +1528,7 @@ function focusKey(){const a=document.activeElement;if(!a||a===document.body||!a.
   if(a.dataset.item)return `[data-item="${a.dataset.item}"]`;if(a.dataset.do)return `[data-do="${a.dataset.do}"][data-id="${a.dataset.id}"]`;
   if(a.dataset.sel)return `#main [data-sel="${a.dataset.sel}"]`;if(a.dataset.of)return `[data-of="${a.dataset.of}"]`;return null;}
 function renderAll(fade){const fk=focusKey();buildItems();renderInbox();renderRail();counts();
-  if(mode==="day"){renderDay();renderLog();}if(mode==="improve")renderImprove();if(mode==="fleet")renderFleet();
+  if(mode==="day"){renderDay();renderLog();}if(mode==="improve")renderImprove();if(mode==="fleet")renderFleet();if(mode==="settings"&&typeof renderSettings==="function")renderSettings();
   renderPane(fade);markSel();
   if(fk&&(document.activeElement===document.body||!document.activeElement)){const e=$(fk);if(e)e.focus({preventScroll:true});}}
 function LV(t,k){const n=NOW();
@@ -1508,6 +1543,7 @@ function LV(t,k){const n=NOW();
     case "skt":return SKX[k]?skProg(k).tm:null;
     case "skr":return SKX[k]?skProg(k).r:null;
     case "now":return opNow(k);
+    case "slk":{const W=SLACKWS[ws];return `Slack: ${W.channels.length} channels · ${W.groups.length} ${W.groups.length===1?"group":"groups"} (${W.groups.join(" ")}) · last message ${human(NOW()-slkLast)} ago · ${W.today} messages today, ${W.ours} for us`;}
     case "wn":case "ww":{const x=WN.find(z=>z.id===k);return x?(t==="wn"?wNext(x):wWait(x)):null;}
     case "spend":return "$"+spent().toFixed(2);
     case "tok":return (tokNow/1000).toFixed(1)+"k";
@@ -1536,13 +1572,15 @@ function doAct(id,a){
   const vis=ITEMS.filter(x=>opFilter==="all"||x.op===opFilter),ix=Math.max(0,vis.findIndex(x=>x.id===id));
   if(a==="later"){later.add(id);undoFn=null;afterDecision(ix);toast("Moved to the end of the inbox",false);return;}
   if(a==="copy"){if(i.kind==="fix")copyText(CREDCMD,"Command copied");else copyText(REQ409,"Request copied");return;}
+  if(i.op==="slack"){if(a==="yes"&&i.kind==="slack"){sel={t:"item",id};slkCreateOpen(id);return;}
+    if(a==="reply"){const ta=isSel("item",id)?$("#sreply"):null;if(ta&&ta.value.trim()){slkReply(id);return;}if(!isSel("item",id))select({t:"item",id},true);setTimeout(()=>{const t2=$("#sreply");if(t2)t2.focus();},RM||!mobile()?0:300);return;}}
   if(i.kind==="finding"){if(a==="yes"){sel={t:"item",id};draftOpen(i.fi);}else if(a==="no"){dismiss(i.fi);afterDecision(ix);}return;}
   if(i.kind==="answer"&&a==="yes"){const ta=isSel("item",id)?$("#ans"):null;const v=ta?ta.value.trim():"";if(!v){if(!isSel("item",id))select({t:"item",id},true);setTimeout(()=>{const t2=$("#ans");if(t2){t2.focus();t2.placeholder="Type an answer first, or pick a suggestion below";}},RM||!mobile()?0:300);return;}}
   if(stopped&&a==="yes"&&(i.kind==="approve"||i.kind==="rollout")){toast("Paused: resume first, then approve",false);return;}
   const go=()=>{apply(i,a);afterDecision(ix);};
   const el=$(`[data-item="${id}"]`);if(el&&!RM){el.classList.add("out");setTimeout(go,190);}else go();
 }
-function apply(i,a){const n=NOW(),yes=a==="yes";
+function apply(i,a){const n=NOW(),yes=a==="yes";if(i.op==="slack"){slkApply(i,a);return;}
   if(i.kind==="approve"&&i.q.skt||i.kind==="rollout"){const x=SKX[i.id],snap=structuredClone(x);decided[i.id]=a;
     const o=x.segs[x.segs.length-1];if(o&&o[2]===null)o[2]=n;
     if(i.kind==="approve"){if(yes){x.phase="Canary";x.since=n;x.dur=2*H;x.segs.push(["run",n,null,"canary on 1 of 12 nodes"]);}else x.phase="Rejected";}
@@ -1606,7 +1644,7 @@ const dlgOpen=()=>$("#tdlgw").classList.contains("on");
 function draftOpen(i){
   const it=TOILX[ws][i],k=toilMade[tKey(it)];
   if(k){toast(`Already created: ${k}`,false);return;}
-  toilDraft={i,ws,it};toilBack=document.activeElement;
+  toilDraft={i,ws,it};toilBack=document.activeElement;$("#tdlgh").textContent="New Jira ticket from a finding";
   const tiles=tilesOf(it).map(([v,l])=>`${v.replace(/^[▲▼] /,"")} ${l}`).join(", ");
   const op=it.src;const src=op?`\nSource: ${OPS[op].n} · ${WHERE[op][ws]||""}${it.obj?` · ${it.obj}`:""}\n${OPS[op].url}\n`:"";
   $("#ttitle").value=`${it.kl.split(" · ")[0]}: ${it.t}`;
@@ -1629,7 +1667,7 @@ Created by devops-operator from the recurring-work scan. This ticket changes not
 }
 function draftClose(backTo){$("#tdlgw").classList.remove("on");const b=backTo===undefined?toilBack:backTo;toilBack=null;toilDraft=null;if(b&&b.isConnected&&b.focus)b.focus();}
 function draftCreate(){
-  const d=toilDraft;if(!d)return;const it=d.it,key0=d.ws+"|"+it.t;
+  const d=toilDraft;if(!d)return;if(d.slack){slkCreate(d);return;}const it=d.it,key0=d.ws+"|"+it.t;
   if(toilMade[key0]){draftClose();return;}
   const wasItem=sel&&sel.t==="item"?sel.id:null;const vis=ITEMS.filter(x=>opFilter==="all"||x.op===opFilter),ix=Math.max(0,vis.findIndex(x=>x.id===wasItem));
   const title=$("#ttitle").value.trim()||`${it.kl}: ${it.t}`;
@@ -1692,6 +1730,8 @@ document.addEventListener("click",e=>{
   const m=t.closest("[data-mode]");if(m){e.preventDefault();setMode(m.dataset.mode);return;}
   if(t.closest("[data-back]")){closeSheet();return;}
   const d=t.closest("[data-do]");if(d){e.stopPropagation();doAct(d.dataset.id,d.dataset.do);return;}
+  const sr=t.closest("[data-sendreply]");if(sr){slkReply(sr.dataset.sendreply);return;}
+  const su=t.closest("[data-slkundis]");if(su){delete slkDis[su.dataset.slkundis];EV=EV.filter(e=>e.mine!=="sl:"+su.dataset.slkundis);renderAll(false);return;}
   const sg=t.closest("[data-sugg]");if(sg){const a=$("#ans");a.value=sg.dataset.sugg;a.focus();return;}
   const fi=t.closest("[data-fire]");if(fi){fireWatch(fi.dataset.fire);return;}
   const wc=t.closest("[data-wcancel]");if(wc){cancelWatch(wc.dataset.wcancel);return;}
@@ -1727,7 +1767,7 @@ $("#helpx").onclick=()=>help(false);$("#helpw").addEventListener("click",e=>{if(
 function trap(root,e){const f=[...root.querySelectorAll("button,input:not([readonly]),textarea,a[href]")].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
 $("#tdlg").addEventListener("keydown",e=>{if(e.key==="Tab")trap($("#tdlg"),e);});
-function navList(){return mode==="inbox"?$$("#needs [data-item], #moving [data-sel]"):mode==="improve"?$$("#rank [data-sel]"):mode==="day"?$$("#evl [data-sel]"):$$("#fg [data-sel]");}
+function navList(){return mode==="inbox"?$$("#needs [data-item], #moving [data-sel]"):mode==="improve"?$$("#rank [data-sel]"):mode==="day"?$$("#evl [data-sel]"):mode==="settings"?$$("#v-settings [data-sel]"):$$("#fg [data-sel]");}
 function move(d){const L=navList();if(!L.length)return;let ix=L.findIndex(e=>e.getAttribute("aria-current")==="true");if(ix<0)ix=L.indexOf(document.activeElement);
   const nx=L[Math.max(0,Math.min(L.length-1,ix<0?0:ix+d))];if(!nx)return;
   if(nx.dataset.item)select({t:"item",id:nx.dataset.item},false);else{const[a,b]=nx.dataset.sel.split(/:(.*)/);if(a==="find")toilSel[ws]=+b;select({t:a,id:a==="find"?+b:b},false);if(mode==="improve")renderImprove();}
@@ -1751,7 +1791,7 @@ document.addEventListener("keydown",e=>{
   if(k==="?"){help(true);return;}
   if(k==="/"){e.preventDefault();palette();return;}
   if(k==="u"){undo();return;}
-  if(/^[1-4]$/.test(k)){setMode(["inbox","day","improve","fleet"][+k-1]);return;}
+  if(/^[1-5]$/.test(k)){setMode(["inbox","day","improve","fleet","settings"][+k-1]);return;}
   const A={a:"yes",r:"no",l:"later"}[k.toLowerCase()];
   if(A){if(sel&&sel.t==="item"&&itemById(sel.id)){if(A==="no"&&!acts(itemById(sel.id)).some(x=>x[0]==="no"))return;doAct(sel.id,A);}
     else if(sel&&sel.t==="find"){const it=TOILX[ws][sel.id];if(!it||toilMade[tKey(it)]||toilDis[tKey(it)])return;if(A==="yes")draftOpen(+sel.id);else if(A==="no")dismiss(+sel.id);}}
@@ -1767,18 +1807,574 @@ function frame(){raf=0;$("#spot").style.transform=`translate3d(${mx}px,${my}px,0
 if(!RM){addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;mx=e.clientX;my=e.clientY;mt=e.target;if(!raf)raf=requestAnimationFrame(frame);},{passive:true});
   document.addEventListener("pointerleave",()=>{mx=my=-3000;mt=null;if(!raf)raf=requestAnimationFrame(frame);});}
 
+/* ---------------- Slack intake (first-class source) ---------------- */
+OPS.slack={n:"Slack",s:"Slack",m:"SL",c:"var(--o-sl)",url:null};
+OPK.push("slack");INST.acme.push("slack");INST.globex.push("slack");AVAIL.acme.push("slack");AVAIL.globex.push("slack");
+WHERE.slack={acme:"acme.slack.com · channels: auto",globex:"globex.slack.com · channels: auto"};
+FLEETX.acme.slack={feed:"Slack Events API, Socket Mode",upd:214};
+FLEETX.globex.slack={feed:"Slack Events API, Socket Mode",upd:31};
+const SLACKWS={
+ acme:{host:"acme.slack.com",channels:["#platform","#payments","#sre","#search-team","#support","#alerts","#platform-help"],groups:["@devops","@sre","@devopsteam"],today:214,ours:9},
+ globex:{host:"globex.slack.com",channels:["#globex-eng","#globex-ops"],groups:["@platform"],today:31,ours:1},
+};
+let slkLast=t0-40e3;
+const slkUrl=(w,ch,p)=>`https://${SLACKWS[w].host}/archives/${ch.replace("#","").toUpperCase().slice(0,9)}/p${p}`;
+const SLK=[
+ {id:"s1",ws:"acme",kind:"slack",ch:"#payments",who:"Priya",role:"payments developer",grp:"@sre",at:ago(12),p:"1733329811",
+  text:"@sre can someone look at 502s on checkout? Started about 10 minutes ago, error rate around 3% on checkout-web.",
+  sum:"502s on checkout-web, about 3% of requests",
+  thread:[["Tom","seeing it on the mobile app too",ago(10)],["Priya","only checkout-web, the payments API looks fine",ago(8)]],
+  plan:["Read checkout-web 5xx and the ingress logs","Find the cause and post it in the #payments thread","Verify: 5xx back to the baseline"],u:.8,pb:"P5",env:"prod"},
+ {id:"s2",ws:"acme",kind:"slack",ch:"#search-team",who:"Marco",role:"search team lead",grp:"@devops",at:ago(47),p:"1733327720",
+  text:"@devops we need a new staging DB for search: Postgres 16, same size as the prod-search replica. By Friday if possible?",
+  sum:"a staging Postgres 16 for search by Friday",
+  thread:[["Lena","+1, we need it for the reindex test",ago(41)]],
+  plan:["Plan a staging Postgres 16 for search (IaC PR)","Apply after policy check (W0, staging)","Verify: the search team can connect"],u:.52,pb:"P3",env:"staging"},
+ {id:"s3",ws:"acme",kind:"slackrel",ch:"#platform",who:"Igor",role:"platform lead",grp:"@devopsteam",at:ago(25),p:"1733329040",tk:"PLAT-102",score:.78,
+  text:"@devopsteam if stage stays green over the weekend, let's do the prod EKS upgrade next Saturday, not this one.",
+  sum:"prod EKS upgrade: next Saturday, not this one",
+  thread:[["Maria","agree, I can be the second approver",ago(22)],["Igor","ok, then Maria approves",ago(20)]],u:.45},
+ {id:"g1",ws:"globex",kind:"slackrel",ch:"#globex-ops",who:"Sven",role:"data engineer",grp:"@platform",at:ago(90),p:"1733324500",tk:"GLX-225",score:.83,
+  text:"@platform the bucket for the export job, can it live in europe-west4 next to the data?",
+  sum:"export bucket in europe-west4",
+  thread:[["Ana","yes please, egress costs otherwise",ago(84)]],u:.4},
+];
+const slk=id=>SLK.find(s=>s.id===id);
+const THREADS={
+ "PLAT-101":{ws:"acme",ch:"#platform",n:4,p:"1733318000"},"PLAT-102":{ws:"acme",ch:"#platform",n:3,p:"1733316200"},
+ "OPS-415":{ws:"acme",ch:"#payments",n:6,p:"1733327600"},"OPS-417":{ws:"acme",ch:"#support",n:2,p:"1733311200"},
+ "OPS-420":{ws:"acme",ch:"#platform-help",n:1,p:"1733322000"},"GLX-229":{ws:"globex",ch:"#globex-eng",n:1,p:"1733300000"},
+};
+const slkMade={},slkDis={},slkConf={},slkReplies={};
+[["s1",12,"you"],["s2",47,"you"],["s3",25,"rep"],["g1",90,"rep"]].forEach(([id,a,k])=>{const s=slk(id);
+  EV.push({a,at:ago(a),k,op:"slack",ws:s.ws,sid:id,x:s.kind==="slack"?`${s.who} asked ${s.grp} in ${s.ch}: ${s.sum}; no ticket yet`:`Classifier matched a ${s.ch} message to ${s.tk} (${s.score.toFixed(2)}): maybe related`,m:s.kind==="slack"?"Slack intake · inbox card":"not acted on until you confirm"});});
+EV.push({a:33.2,at:ago(33.2),k:"tix",op:"slack",ws:"acme",tk:"OPS-415",x:"Joined a #payments message to OPS-415: it is in the task's linked thread",m:"Slack · linked thread"});
+const SLKDOTS={acme:[3,9,12,18,25,31,47,64,88,103,140,171,205,236,262,301,340,388,420,455],globex:[90,210,380]};
+const SLI='<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2.5L4.8 13.5M11.2 2.5L10 13.5M2.5 5.8h11M2 10.2h11"/></svg>';
+function slkItems(){return SLK.filter(s=>s.ws===ws&&!slkMade[s.id]&&!slkDis[s.id]&&!slkConf[s.id]).map(s=>({id:s.id,op:"slack",kind:s.kind,s,title:`“${s.text}”`,key:s.ch}));}
+function slkUrg(i){const s=i.s,n=NOW();
+  if(i.kind==="slackrel")return[s.u,`${s.who} in ${s.ch} · classifier ${s.score.toFixed(2)} → ${s.tk} · not acted on until you confirm`];
+  return[s.u,`${s.who} (${s.role}) mentioned ${s.grp} ${human(n-s.at)} ago · no ticket yet${slkReplies[s.id]?" · you replied":""}`];}
+function slkThreadHtml(s){const R=(slkReplies[s.id]||[]).map(r=>["devops-operator",r,NOW(),1]);
+  return `<ul class="thr">${s.thread.concat(R).map(([w,t,a,bot])=>`<li><b>${esc(w)}</b>${bot?' <span class="pill wt">bot</span>':""} <span class="small">${hmAt(a)}</span><br>${esc(t)}</li>`).join("")}</ul>`;}
+function slkMsgHtml(s){return `<blockquote class="quote slq"><b>${esc(s.who)}</b> <span class="small">${esc(s.role)} · ${esc(s.ch)} · ${hmAt(s.at)}</span><br>${esc(s.text).replace(s.grp,`<span class="grp">${s.grp}</span>`)}</blockquote>`;}
+function paneSlack(id,i){const s=slk(id),rel=s.kind==="slackrel",made=slkMade[id],dis=slkDis[id],conf=slkConf[id];
+  const st=made?["ok","Ticket "+made]:dis?["wt",rel?"Not related":"Not ours"]:conf?["ok","Linked to "+s.tk]:rel?["you","Maybe related"]:["you","No ticket yet"];
+  const h=`${ob("slack")}<span class="key">${esc(s.ch)}</span><span class="pill wt">${esc(s.grp)}</span><span class="grow"></span><span class="pill ${st[0]}">${esc(st[1])}</span>`;
+  let b=`<p class="small" style="margin:0 0 4px">${rel?`Maybe related to ${s.tk} · Slack`:"Asked in Slack"} · ${esc(s.who)} mentioned ${esc(s.grp)}</p><h2 class="pt">${esc(cap(s.sum))}</h2>`+slkMsgHtml(s);
+  const you=made?`Nothing: ${made} is in the queue and I picked it up like any other ticket.`:dis?"Nothing: you marked it as not for us; I stay quiet about this thread.":conf?`Nothing: the message is now part of ${s.tk}.`
+    :rel?`Confirm that this message belongs to ${s.tk}, or mark it as not related. The classifier scored it ${s.score.toFixed(2)}; below the auto-link rules (same thread, ticket key or PR link), so I do nothing until you decide.`
+    :`${esc(s.who)} asked ${esc(s.grp)} and there is no ticket. Create one (it becomes a normal task), reply in the thread, or mark it as not ours.`;
+  const me=made?`work ${made} and post updates in this ${s.ch} thread.`:rel?`if you confirm, pass the message to the ${s.tk} agent as an event; it may change its plan, and a higher tier needs a new approval.`:`nothing until you decide; I never reply on my own to a message without a ticket.`;
+  b+=`<section class="nf ${i?"you":""}"><p class="lbl">Next for you</p><p>${you}</p>${i&&!rel?`<label class="lbl" for="sreply" style="display:block;margin-top:12px">Reply in thread</label><textarea id="sreply" rows="2" placeholder="e.g. Looking at it now, I'll post the cause here"></textarea><div class="sugg"><button data-sendreply="${id}">Send reply</button><span class="small" style="align-self:center">posted as the devops-operator bot</span></div>`:""}<p class="me"><b>Next for me:</b> ${esc(me)}</p></section>`;
+  b+=`<div class="links"><a class="btn sm" href="${slkUrl(s.ws,s.ch,s.p)}" target="_blank" rel="noopener">${SLI}Open in Slack ${EXT}${SR}</a>${rel?`<button class="btn sm" data-sel-go="task:${s.tk}">Show ${s.tk}</button>`:""}${made?`<button class="btn sm" data-sel-go="task:${made}">Show ${made}</button>`:""}</div>`;
+  b+=`<div class="psec"><p class="lbl">Thread · ${s.thread.length+(slkReplies[id]||[]).length} replies</p>${slkThreadHtml(s)}</div>`;
+  b+=`<div class="psec"><dl class="kv"><dt>Channel</dt><dd>${esc(s.ch)} · the bot is invited</dd><dt>Mentioned</dt><dd>${esc(s.who)} → ${esc(s.grp)}</dd><dt>Ticket</dt><dd>${made?made:rel?`maybe ${s.tk} (${s.score.toFixed(2)})`:"none yet"}</dd><dt>How it got here</dt><dd>${rel?"Haiku classifier, below the auto-link threshold":"a user-group mention with no ticket key or PR link"}</dd></dl></div>`;
+  let f="";if(i)f=footFor(i,rel?"Confirming only links the message; nothing runs by itself":"Create ticket opens the Jira draft; nothing changes in your systems");
+  else if(dis)f=`<button class="btn" data-slkundis="${id}">Undo</button>`;
+  return{h,b,f};}
+function threadHtml(t){const th=THREADS[t.k];const extra=SLK.filter(s=>slkConf[s.id]&&s.tk===t.k);const own=SLK.find(s=>slkMade[s.id]===t.k);
+  const L=[];if(th)L.push(`<a class="btn sm" href="${slkUrl(th.ws,th.ch,th.p)}" target="_blank" rel="noopener">${SLI}${esc(th.ch)} thread · ${th.n} replies ${EXT}${SR}</a>`);
+  if(own)L.push(`<a class="btn sm" href="${slkUrl(own.ws,own.ch,own.p)}" target="_blank" rel="noopener">${SLI}${esc(own.ch)} thread · ${own.thread.length} replies ${EXT}${SR}</a>`);
+  extra.forEach(s=>L.push(`<span class="nopr">+ ${esc(s.who)}'s message in ${esc(s.ch)}, linked by you: “${esc(s.sum)}”</span>`));
+  return L.length?`<div class="links">${L.join("")}</div>`:"";}
+function slkCreateOpen(id){const s=slk(id);if(slkMade[id]){toast(`Already created: ${slkMade[id]}`,false);return;}
+  toilDraft={slack:id,ws:s.ws};toilBack=document.activeElement;
+  $("#tdlgh").textContent="New Jira ticket from a Slack ask";
+  $("#ttitle").value=cap(s.sum);
+  $("#tdesc").value=`Request
+${s.who} (${s.role}) asked ${s.grp} in ${s.ch}:
+“${s.text}”
+
+Thread: ${slkUrl(s.ws,s.ch,s.p)}
+${s.thread.map(([w,t])=>`- ${w}: ${t}`).join("\n")}
+
+Created by devops-operator from Slack intake. Updates are posted in the thread.`;
+  $("#tlinks").innerHTML=`<a href="${slkUrl(s.ws,s.ch,s.p)}" target="_blank" rel="noopener">${esc(s.ch)} thread</a>`;
+  $("#tlabels").innerHTML=["slack-ask",s.ch.slice(1)].map(l=>`<span>${l}</span>`).join("");
+  $("#tdlgw").classList.add("on");setTimeout(()=>$("#ttitle").focus(),30);}
+function slkCreate(d){const s=slk(d.slack);if(slkMade[s.id]){draftClose();return;}
+  const wasItem=sel&&sel.t==="item"?sel.id:null;const vis=ITEMS.filter(x=>opFilter==="all"||x.op===opFilter),ix=Math.max(0,vis.findIndex(x=>x.id===wasItem));
+  const title=$("#ttitle").value.trim()||cap(s.sum);const key="DEVOPS-"+(toilNo[s.ws]++);slkMade[s.id]=key;
+  T.push({k:key,ws:s.ws,title,pb:s.pb||"P0",tier:"W0",env:s.env||"?",cost:0,plan:s.plan.map(x=>["",x]),log:[["dim",`created from Slack: ${s.ch}, ${s.who} → ${s.grp}`]]});
+  PLANS[key]=s.plan.slice();S[key]={st:"queue",since:NOW(),segs:[["queue",NOW(),null]]};QORD.unshift(key);NOPR[key]="it starts with reading logs and the Slack thread";
+  addEv({k:"tix",tk:key,ws:s.ws,op:"slack",x:`Created ${key} from ${s.who}'s ask in ${s.ch}: ${title}`,m:"Slack → Jira · by you · posted the link in the thread",byYou:1});
+  undoFn=()=>{delete slkMade[s.id];const ti=T.findIndex(t=>t.k===key);if(ti>=0)T.splice(ti,1);delete S[key];delete PLANS[key];QORD=QORD.filter(x=>x!==key);EV=EV.filter(e=>e.tk!==key);toilNo[s.ws]--;if(wasItem)sel={t:"item",id:wasItem};renderAll(true);toast(`Removed ${key}`,false);};
+  draftClose(null);$("#tdlgh").textContent="New Jira ticket from a finding";
+  if(wasItem&&mode==="inbox")afterDecision(ix);else renderAll(false);toast(`Created ${key} in Jira`,true);}
+function slkReply(id){const ta=$("#sreply");const v=ta?ta.value.trim():"";if(!v){if(ta){ta.focus();ta.placeholder="Type a reply first";}return;}
+  (slkReplies[id]=slkReplies[id]||[]).push(v);const s=slk(id);
+  addEv({k:"rep",op:"slack",ws:s.ws,sid:id,x:`You replied in the ${s.ch} thread as the devops-operator bot`,m:`“${v.slice(0,70)}”`,mine:"rp:"+id,byYou:1});
+  undoFn=()=>{slkReplies[id].pop();EV=EV.filter(e=>e.mine!=="rp:"+id);renderAll(false);};
+  ta.value="";renderAll(false);toast("Reply posted in the thread",true);}
+function slkApply(i,a){const s=i.s,yes=a==="yes";
+  if(i.kind==="slackrel"&&yes){slkConf[s.id]=1;addEv({k:"tix",op:"slack",ws:s.ws,tk:s.tk,sid:s.id,x:`You linked ${s.who}'s ${s.ch} message to ${s.tk}; passed to its agent as an event`,m:"Slack · confirmed by you",mine:"sl:"+s.id,byYou:1});
+    undoFn=()=>{delete slkConf[s.id];EV=EV.filter(e=>e.mine!=="sl:"+s.id);sel={t:"item",id:s.id};renderAll(true);};toast(`Linked to ${s.tk}`,true);return;}
+  slkDis[s.id]=1;addEv({k:"ins",op:"slack",ws:s.ws,sid:s.id,x:i.kind==="slackrel"?`You marked ${s.who}'s ${s.ch} message as not related to ${s.tk}`:`You marked ${s.who}'s ask in ${s.ch} as not ours`,m:"Slack · by you · the classifier learns from it",mine:"sl:"+s.id,byYou:1});
+  undoFn=()=>{delete slkDis[s.id];EV=EV.filter(e=>e.mine!=="sl:"+s.id);sel={t:"item",id:s.id};renderAll(true);};toast(i.kind==="slackrel"?"Not related":"Not ours: dismissed",true);}
+function slkNow(){const W=SLACKWS[ws];return `${W.channels.length} channels · ${W.groups.length} ${W.groups.length===1?"group":"groups"} · last message ${human(NOW()-slkLast)} ago`;}
+function slkCard(){const W=SLACKWS[ws],its=ITEMS.filter(i=>i.op==="slack");
+  return `<article class="fc slc" style="--c:${OPS.slack.c}" data-tilt>
+   <div class="fch">${ob("slack",1)}<div><h3>Slack intake</h3><small>${esc(W.host)} · its own bot · channels: auto</small></div><span class="grow"></span><span class="pill ok"><span class="dot live"></span>Connected</span></div>
+   <p style="margin:0 0 10px" data-lv="slk">Slack: ${W.channels.length} channels · ${W.groups.length} ${W.groups.length===1?"group":"groups"} (${W.groups.join(" ")}) · last message ${human(NOW()-slkLast)} ago · ${W.today} messages today, ${W.ours} for us</p>
+   <dl class="fcr"><dt>Channels</dt><dd class="slch">${W.channels.map(c=>`<span class="pill wt">${c}</span>`).join(" ")}</dd>
+    <dt>Groups</dt><dd class="slch">${W.groups.map(g=>`<span class="pill wt grp">${g}</span>`).join(" ")} <span class="small">mentions anywhere the bot can see</span></dd>
+    <dt>Joins a task</dt><dd>same thread, ticket key or PR link; the classifier only suggests (“maybe related”)</dd>
+    <dt>Needs you</dt><dd>${its.length?`<button class="link" data-of-go="slack">${w(its.length,"ask")}</button>`:"nothing"}</dd></dl>
+   <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true" data-spark="slack"><path class="a"/><path class="s"/></svg>
+   <p class="note" style="margin-top:8px">Reads only channels the bot is invited to. Posts only in threads, as the devops-operator bot, after your click.</p>
+   <div class="fcf"><button class="btn sm" data-sel="op:slack">Details</button>${its.length?`<button class="btn sm" data-of-go="slack">Show in inbox</button>`:""}<a class="btn sm" href="https://${W.host}/" target="_blank" rel="noopener">Open Slack ${EXT}${SR}</a></div></article>`;}
+SPK.slack=[];
+
 /* ---------------- start ---------------- */
 EV.sort((a,b)=>b.at-a.at);
 for(let i=0;i<40;i++)sampleLive();
 applyTheme();
-{const h=location.hash.slice(1);if(["day","improve","fleet"].includes(h))mode=h;}
+{const h=location.hash.slice(1);if(["day","improve","fleet","settings"].includes(h))mode=h;}
 buildItems();
-sel=mode==="improve"?{t:"find",id:0}:mode==="fleet"?{t:"op",id:"devops"}:ITEMS[0]?{t:"item",id:ITEMS[0].id}:null;
+sel=mode==="improve"?{t:"find",id:0}:mode==="fleet"?{t:"op",id:"devops"}:mode==="settings"?{t:"opset",id:"skt"}:ITEMS[0]?{t:"item",id:ITEMS[0].id}:null;
 setMode(mode,true);
 setInterval(()=>{const ch=life();if(ch&&!dlgOpen())renderAll(false);else{if(mode==="day")renderDay();liveTick();}},1000);
 setInterval(()=>{sampleLive();if(!document.hidden){if(mode==="fleet")sparks();}liveTick();},1500);
 setInterval(()=>{if(!stopped&&ws==="acme")qpct=Math.min(97,qpct+1);},45000);
 setInterval(()=>{if(!dlgOpen()&&!(document.activeElement&&document.activeElement.id==="ans")){buildItems();renderInbox();renderRail();counts();markSel();}},30000);
+</script>
+<style>
+/* ---------- config editor (SPEC 5.10.6) ---------- */
+.cfg-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.cfg-top .grow{flex:1}
+.cfg-note{font-size:12.5px;color:var(--mute);margin:0 0 12px;max-width:72ch}
+.cfg-kind{margin:16px 0 6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.cfg-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.cfg-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 12px;border-top:1px solid var(--line)}
+.cfg-list li:first-child{border-top:0}
+.cfg-list .nm{font-weight:600;font-family:var(--mono);font-size:13px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:left}
+.cfg-list .nm:hover{text-decoration:underline}
+.cfg-list .meta{grid-column:1;font-size:12.5px;color:var(--mute)}
+.cfg-list .st{grid-row:1/3;grid-column:2;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.cfg-tabs{display:flex;gap:6px;margin:0 0 12px}
+.cfg-f{display:grid;gap:10px}
+.cfg-f fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 10px 10px;margin:0;display:grid;gap:8px}
+.cfg-f legend{font-size:12px;font-weight:600;color:var(--ink2);padding:0 4px}
+.cfg-row{display:grid;gap:3px}
+.cfg-row label{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.cfg-row .hint{font-size:12px;color:var(--mute)}
+.cfg-f input[type=text],.cfg-f input[type=number],.cfg-f select,.cfg-y{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:13px var(--mono);padding:6px 8px}
+.cfg-f input:focus,.cfg-f select:focus,.cfg-y:focus,.cfg-why:focus{outline:2px solid var(--pri);outline-offset:1px}
+.cfg-f .bad input,.cfg-f .bad select{border-color:var(--bad)}
+.cfg-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.cfg-tbl th{text-align:left;font-weight:600;color:var(--mute);padding:2px 4px}
+.cfg-tbl td{padding:2px 4px;vertical-align:top}
+.cfg-y{min-height:340px;line-height:1.5;resize:vertical;tab-size:2;white-space:pre}
+.cfg-val{border-radius:10px;padding:8px 10px;margin:12px 0;font-size:13px}
+.cfg-val.ok{background:var(--okbg);color:var(--okt)}
+.cfg-val.bad{background:var(--badbg);color:var(--badt)}
+.cfg-val ul{margin:4px 0 0;padding-left:18px}
+.cfg-diff{font:12px/1.55 var(--mono);border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:260px;background:var(--bg)}
+.cfg-diff div{padding:0 8px;white-space:pre}
+.cfg-diff .a{background:var(--okbg);color:var(--okt)}
+.cfg-diff .d{background:var(--badbg);color:var(--badt);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--badt) 40%,transparent)}
+.cfg-diff .gap{color:var(--mute)}
+.cfg-imp{margin:0;padding-left:18px;font-size:13px}
+.cfg-imp li{margin:2px 0}
+.cfg-imp .w1{color:var(--yout);font-weight:600}
+.cfg-why{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:13px var(--sans);padding:6px 8px}
+.cfg-hist{list-style:none;margin:0;padding:0}
+.cfg-hist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);align-items:start}
+.cfg-hist li:first-child{border-top:0}
+.cfg-hist .v{font:600 13px var(--mono)}
+.cfg-prop{border:1px solid var(--you,var(--yout));border-radius:12px;padding:10px 12px;margin:0 0 12px;background:var(--youbg)}
+.cfg-prop p{margin:0 0 8px;color:var(--yout);font-size:13px}
+.cfg-sec{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px;font-size:13px}
+.cfg-sec code{font:12px var(--mono);background:var(--bg);padding:2px 6px;border-radius:6px;user-select:all}
+.cfg-chips{display:flex;flex-wrap:wrap;gap:4px}
+</style>
+<script>
+/* Config editor demo: what SPEC 5.10.6 describes. Data lives in localStorage as a stand-in for config.db. */
+(function(){
+const LS="do-cfg-v1";
+const KINDS=["Policy","Agent","ToolServer","Credential","Playbook","Intake","ModelConfig"];
+const W1KINDS=new Set(["Policy","Credential"]);
+const ENUM={tier:["R","W0","W1","X"],W0:["auto","approve"],W1:["approve","auto"],autonomy:["dry-run","assisted","auto"],
+  type:{ToolServer:["cli","mcp-stdio","mcp-http","a2a"],Credential:["aws-sts","github-app","ssh-key","kubeconfig","gcp-impersonation","atlassian-token"],Intake:["jira","slack"]},
+  model:["claude-opus-4","claude-sonnet-4","claude-haiku-4"],mintTier:["W0","W1"],heldBy:["task","core"],mode:["socket"],route:["subscription","api-key","bedrock","vertex"]};
+const DESC={model:"Claude model this resource uses",tools:"tool servers the agent may call; anything else is refused",credentials:"credentials minted for the agent's tasks; never the root secret",
+  "limits.maxTurns":"stop the agent after this many turns","limits.budgetUsd":"stop the task when it has spent this much",autonomy:"dry-run: writes are only described · assisted: every W0 asks · auto: tiers decide",
+  ttl:"lifetime of a minted session",mintTier:"W1: minting needs the step to be approved",heldBy:"core: only connectors use it; task agents never see it",
+  "source.keychain":"name of the OS keychain item; the value is set with devops-operator secret set",roleArn:"role assumed with the task key as session name",
+  jql:"tickets picked up; each key once",pollEvery:"how often Jira is polled",channels:'"auto" = every channel the bot was invited to',mentions:"team groups whose mentions are asks for the team",
+  "budgets.usdPerTask":"per task, in USD","budgets.usdPerDay":"per workspace and UTC day",wip:"tasks executing at the same time",agent:"agent that runs the steps",
+  fourEyes:"the requester may not approve their own task",deny:"never allowed, whatever the agent asks (X)",maxTokens:"output limit per call",effort:"thinking effort"};
+const MASK=["source.keychain"];
+const now=()=>Date.now(), H=3600e3, D=24*H;
+function seed(){
+  const R=[];const add=(kind,ws,name,doc,hist)=>{const vs=[];let v=0;
+    (hist||[]).forEach(([by,ago,note,d])=>vs.push({v:++v,doc:d,by,at:now()-ago,note,st:"old"}));
+    vs.push({v:++v,doc,by:hist&&hist.length?"anna":"import",at:now()-(hist&&hist.length?3*H:9*D),note:hist&&hist.length?"tightened":"imported from ./agents",st:"live"});
+    R.push({id:`${kind}/${ws}/${name}`,kind,ws,name,versions:vs});};
+  const pol={autonomy:"auto",environments:{dev:{W0:"auto",W1:"approve"},staging:{W0:"auto",W1:"approve"},prod:{W0:"approve",W1:"approve",fourEyes:true}},approvers:{W1:["platform-lead"]},budgets:{usdPerTask:5,usdPerDay:30},wip:3,never:["delete account | project | cluster | database","disable audit logging or MFA","change the bot's own permissions","force-push to a default branch"]};
+  add("Policy","acme","default",pol,[["igor",14*D,"first version",{...pol,budgets:{usdPerTask:10,usdPerDay:50}}],["anna",6*D,"lower budgets",{...pol,autonomy:"assisted"}]]);
+  add("Policy","globex","default",{autonomy:"assisted",environments:{staging:{W0:"approve",W1:"approve"},prod:{W0:"approve",W1:"approve",fourEyes:true}},approvers:{W1:["platform-lead","globex-oncall"]},budgets:{usdPerTask:3,usdPerDay:10},wip:1,never:["anything outside the Globex GCP organisation","force-push to a default branch"]});
+  add("Agent","shared","coordinator",{model:"claude-opus-4",role:"triage and plans; spawns task agents",tools:["atlassian-mcp","github-mcp"],credentials:[],limits:{maxTurns:20,budgetUsd:1}});
+  add("Agent","shared","task-default",{model:"claude-sonnet-4",role:"general DevOps tickets",tools:["github-mcp","aws-cli","kagent-prod-k8s"],credentials:["aws-nonprod","gh-app"],limits:{maxTurns:40,budgetUsd:2}});
+  add("Agent","shared","terraform-specialist",{model:"claude-sonnet-4",role:"Terraform changes; apply only through a W1 step",tools:["terraform-cli","github-mcp","aws-cli"],credentials:["aws-nonprod","gh-app"],limits:{maxTurns:40,budgetUsd:2}},
+    [["igor",10*D,"first version",{model:"claude-sonnet-4",role:"Terraform changes",tools:["terraform-cli","github-mcp"],credentials:["gh-app"],limits:{maxTurns:30,budgetUsd:2}}]]);
+  add("ToolServer","shared","aws-cli",{type:"cli",tools:[{name:"describe",match:"aws * describe-* | aws * list-*",tier:"R"},{name:"logs",match:"aws logs (filter|get)-*",tier:"R"},{name:"write",match:"aws *",tier:"W1"}],deny:["aws organizations *","aws iam delete-*","aws cloudtrail stop-logging"]});
+  add("ToolServer","shared","terraform-cli",{type:"cli",tools:[{name:"fmt",match:"terraform fmt *",tier:"R"},{name:"plan",match:"terraform plan *",tier:"R"},{name:"apply",match:"terraform apply *",tier:"W1"}],deny:["terraform destroy *","terraform state rm *"]});
+  add("ToolServer","shared","github-mcp",{type:"mcp-stdio",tools:[{name:"get_*",match:"get_*",tier:"R"},{name:"create_branch",match:"create_branch",tier:"W0"},{name:"create_pull_request",match:"create_pull_request",tier:"W0"},{name:"merge_pull_request",match:"merge_pull_request",tier:"W1"}],deny:["delete_repository"]});
+  add("ToolServer","shared","atlassian-mcp",{type:"mcp-http",tools:[{name:"search",match:"search*",tier:"R"},{name:"comment",match:"addComment*",tier:"W0"}],deny:[]});
+  add("ToolServer","shared","kagent-prod-k8s",{type:"a2a",tools:[{name:"ask",match:"ask",tier:"R"}],deny:[]});
+  add("Credential","acme","aws-nonprod",{type:"aws-sts",roleArn:"arn:aws:iam::111111111111:role/devops-operator-nonprod",ttl:"30m",mintTier:"W0",source:{keychain:"aws-source"}});
+  add("Credential","acme","aws-prod",{type:"aws-sts",roleArn:"arn:aws:iam::222222222222:role/devops-operator-prod",ttl:"30m",mintTier:"W1",source:{keychain:"aws-source"}});
+  add("Credential","acme","gh-app",{type:"github-app",appId:"812345",repos:["acme/infra","acme/platform-*"],ttl:"60m",mintTier:"W0",source:{keychain:"gh-app-key"}});
+  add("Credential","acme","atlassian-bot",{type:"atlassian-token",heldBy:"core",source:{keychain:"jira-bot-token"}});
+  add("Credential","globex","gcp-staging",{type:"gcp-impersonation",serviceAccount:"devops-operator@globex-staging.iam.gserviceaccount.com",ttl:"30m",mintTier:"W0",source:{keychain:"gcloud-refresh-token"}});
+  add("Playbook","shared","p6-terraform-change",{title:"Terraform/Helm change",agent:"terraform-specialist",steps:[{id:"branch",do:"create a branch and change the code",tier:"W0"},{id:"plan",do:"terraform plan; attach the summary to the PR",tier:"R"},{id:"pr",do:"open the PR, link the ticket",tier:"W0"},{id:"apply",do:"terraform apply the reviewed plan",tier:"W1"}],verify:["terraform plan shows no changes"]});
+  add("Playbook","shared","p4-dns-record",{title:"DNS record / certificate",agent:"task-default",steps:[{id:"pr",do:"IaC PR with the record",tier:"W0"},{id:"apply",do:"apply after review",tier:"W1"}],verify:["dig returns the new value"]});
+  add("Intake","acme","platform-jira",{type:"jira",site:"https://example.atlassian.net",jql:'project = PLAT AND assignee = "devops-operator" AND statusCategory != Done',pollEvery:"60s",coordinator:"coordinator"});
+  add("Intake","acme","devops-slack",{type:"slack",mode:"socket",channels:"auto",excludeChannels:["#random"],mentions:["@devops","@sre","@devopsteam"],coordinator:"coordinator"});
+  add("ModelConfig","shared","claude",{route:"subscription",models:["claude-opus-4","claude-sonnet-4","claude-haiku-4"],maxTokens:16000,effort:"medium"});
+  return {v:1,res:R};}
+let DB;try{DB=JSON.parse(localStorage.getItem(LS));}catch(e){}
+if(!DB||DB.v!==1)DB=seed();
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(DB));}catch(e){}};
+const MISSING=new Set(["globex/gcloud-refresh-token"]);
+const ME="you", OTHER="Maria Chen";
+const clone=o=>JSON.parse(JSON.stringify(o));
+const R=id=>DB.res.find(r=>r.id===id);
+const live=r=>r.versions.filter(v=>v.st==="live").pop();
+const prop=r=>r.versions.find(v=>v.st==="proposed");
+const vis=r=>r.ws==="shared"||r.ws===ws;
+const names=k=>DB.res.filter(r=>r.kind===k&&vis(r)).map(r=>r.name);
+const ago=t=>{const m=Math.round((now()-t)/60e3);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago";};
+
+/* ---------- YAML: the subset the resources use ---------- */
+const needQ=s=>s===""||/^[\s]|[\s]$|^[-?:,\[\]{}#&*!|>'"%@`]|: | #|^(true|false|null|~|-?\d+(\.\d+)?)$/i.test(s);
+const sc=v=>typeof v==="string"?(needQ(v)?JSON.stringify(v):v):v===null?"null":String(v);
+function toY(o,ind=""){
+  if(Array.isArray(o))return o.map(x=>{
+    if(x&&typeof x==="object"&&!Array.isArray(x)){const ks=Object.keys(x);return ks.map((k,i)=>`${ind}${i?"  ":"- "}${k}:${yv(x[k],ind+"    ")}`).join("\n");}
+    return `${ind}- ${sc(x)}`;}).join("\n");
+  return Object.keys(o).map(k=>`${ind}${k}:${yv(o[k],ind+"  ")}`).join("\n");}
+function yv(v,ind){
+  if(Array.isArray(v)){if(!v.length)return " []";if(v.every(x=>x===null||typeof x!=="object")&&v.join(", ").length<70)return ` [${v.map(sc).join(", ")}]`;return "\n"+toY(v,ind.slice(2));}
+  if(v&&typeof v==="object"){if(!Object.keys(v).length)return " {}";return "\n"+toY(v,ind);}
+  return " "+sc(v);}
+function docY(r,d){return `apiVersion: devops-operator/v1alpha1\nkind: ${r.kind}\nmetadata: { name: ${r.name}${r.ws!=="shared"?`, workspace: ${r.ws}`:""} }\nspec:\n${toY(d,"  ")}\n`;}
+class YErr extends Error{constructor(m,l){super(`line ${l}: ${m}`);}}
+function splitTop(s){const out=[];let d=0,q=null,cur="";for(const c of s){if(q){cur+=c;if(c===q)q=null;continue;}if(c==='"'||c==="'"){q=c;cur+=c;continue;}if("[{".includes(c))d++;if("]}".includes(c))d--;if(c===","&&!d){out.push(cur);cur="";continue;}cur+=c;}if(cur.trim())out.push(cur);return out;}
+function scalar(s,l){s=s.trim();
+  if(s.startsWith('"')){try{return JSON.parse(s);}catch(e){throw new YErr("bad quoted string",l);}}
+  if(s.startsWith("'")){if(!s.endsWith("'"))throw new YErr("unclosed quote",l);return s.slice(1,-1).replace(/''/g,"'");}
+  if(s.startsWith("[")){if(!s.endsWith("]"))throw new YErr("unclosed [",l);return splitTop(s.slice(1,-1)).map(x=>scalar(x,l));}
+  if(s.startsWith("{")){if(!s.endsWith("}"))throw new YErr("unclosed {",l);const o={};for(const p of splitTop(s.slice(1,-1))){const i=p.indexOf(":");if(i<0)throw new YErr("expected key: value",l);o[p.slice(0,i).trim()]=scalar(p.slice(i+1),l);}return o;}
+  if(s===""||s==="~"||s==="null")return null;if(s==="true")return true;if(s==="false")return false;
+  if(/^-?\d+(\.\d+)?$/.test(s))return Number(s);return s;}
+function stripC(t){let q=null;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c===q)q=null;continue;}if(c==='"'||c==="'"){q=c;continue;}if(c==="#"&&(i===0||/\s/.test(t[i-1])))return t.slice(0,i);}return t;}
+function parseY(text){
+  if(/\t/.test(text.split("\n").find(l=>/^\s*\t/.test(l))||""))throw new YErr("tabs are not allowed for indent",text.split("\n").findIndex(l=>/^\s*\t/.test(l))+1);
+  const L=text.split("\n").map((t,i)=>({t:stripC(t).replace(/\s+$/,""),n:i+1})).filter(x=>x.t.trim()).map(x=>({...x,ind:x.t.match(/^ */)[0].length,s:x.t.trim()}));
+  let i=0;
+  function block(ind){if(i>=L.length)return null;return L[i].s.startsWith("- ")||L[i].s==="-"?list(L[i].ind):map(L[i].ind);}
+  function kv(s,n){const m=s.match(/^("[^"]*"|'[^']*'|[^:]+?):(\s+(.*))?$/);if(!m)throw new YErr(`expected "key: value", got "${s}"`,n);return [m[1].replace(/^["']|["']$/g,""),m[3]];}
+  function map(ind){const o={};while(i<L.length&&L[i].ind===ind&&!L[i].s.startsWith("- ")){const ln=L[i];const [k,v]=kv(ln.s,ln.n);i++;
+      if(k in o)throw new YErr(`duplicate key "${k}"`,ln.n);
+      if(v===undefined||v===""){o[k]=i<L.length&&L[i].ind>ind?block(L[i].ind):(i<L.length&&L[i].ind===ind&&L[i].s.startsWith("- ")?list(ind):null);}else o[k]=scalar(v,ln.n);}
+    if(i<L.length&&L[i].ind>ind)throw new YErr("unexpected indent",L[i].n);return o;}
+  function list(ind){const a=[];while(i<L.length&&L[i].ind===ind&&(L[i].s.startsWith("- ")||L[i].s==="-")){const ln=L[i];const rest=ln.s.slice(1).trim();
+      if(!rest){i++;a.push(i<L.length&&L[i].ind>ind?block(L[i].ind):null);continue;}
+      if(/^("[^"]*"|'[^']*'|[A-Za-z0-9_.-]+):(\s|$)/.test(rest)&&!rest.startsWith("{")){
+        const sub=ind+ln.s.indexOf(rest);L[i]={...ln,ind:sub,s:rest,t:" ".repeat(sub)+rest};a.push(map(sub));}
+      else{a.push(scalar(rest,ln.n));i++;}}
+    return a;}
+  const top=block(L.length?L[0].ind:0);if(i<L.length)throw new YErr("unexpected indent",L[i].n);return top||{};}
+function specOf(yText,r){const o=parseY(yText);
+  if(o.kind&&o.kind!==r.kind)throw new Error(`kind is ${r.kind}; it cannot be changed here`);
+  if(o.metadata&&o.metadata.name&&o.metadata.name!==r.name&&!CF.isNew)throw new Error(`name is ${r.name}; rename by creating a new resource`);
+  if(!o.spec||typeof o.spec!=="object")throw new Error("spec: missing");return o.spec;}
+
+/* ---------- validation: same rules as devops-operator validate ---------- */
+const DUR=/^\d+(s|m|h)$/;
+function validate(r,d){const E=[];const e=(p,m)=>E.push([p,m]);const req=(k)=>{if(d[k]===undefined||d[k]===""||d[k]===null)e(k,"required");};
+  const tools=names("ToolServer"),creds=DB.res.filter(x=>x.kind==="Credential"&&(x.ws===ws)).map(x=>x.name),agents=names("Agent"),models=(live(R("ModelConfig/shared/claude"))||{doc:{models:ENUM.model}}).doc.models||ENUM.model;
+  if(CF.isNew&&!/^[a-z0-9][a-z0-9-]{0,62}$/.test(r.name))e("name","a-z 0-9 - only");
+  if(CF.isNew&&DB.res.some(x=>x.kind===r.kind&&x.name===r.name&&x.ws===r.ws&&x.id!==r.id))e("name",`a ${r.kind} named ${r.name} exists`);
+  switch(r.kind){
+  case "Agent":req("model");if(d.model&&!models.includes(d.model))e("model",`unknown model ${d.model}`);
+    (d.tools||[]).forEach((t,i)=>{if(!tools.includes(t))e(`tools[${i}]`,`no ToolServer named ${t}`);});
+    (d.credentials||[]).forEach((c,i)=>{const cr=DB.res.find(x=>x.kind==="Credential"&&x.name===c&&x.ws===ws);if(cr&&live(cr).doc.heldBy==="core")e(`credentials[${i}]`,`${c} is held by core (connectors only); a task agent never gets it`);else if(!creds.includes(c)){const other=DB.res.find(x=>x.kind==="Credential"&&x.name===c);e(`credentials[${i}]`,other?`${c} belongs to workspace ${other.ws}: never shared across workspaces`:`no Credential named ${c} in ${ws}`);}});
+    if(d.limits){if(!(d.limits.budgetUsd>0))e("limits.budgetUsd","must be more than 0");if(!(Number.isInteger(d.limits.maxTurns)&&d.limits.maxTurns>=1&&d.limits.maxTurns<=200))e("limits.maxTurns","1 to 200");}break;
+  case "ToolServer":req("type");if(d.type&&!ENUM.type.ToolServer.includes(d.type))e("type",`one of ${ENUM.type.ToolServer.join(", ")}`);
+    const seen=new Set();(d.tools||[]).forEach((t,i)=>{if(!t||!t.name)e(`tools[${i}].name`,"required");else if(seen.has(t.name))e(`tools[${i}].name`,`duplicate ${t.name}`);else seen.add(t.name);
+      if(!t||!ENUM.tier.includes(t.tier))e(`tools[${i}].tier`,"R, W0, W1 or X");if(!t||!t.match)e(`tools[${i}].match`,"required");});break;
+  case "Credential":req("type");if(d.type&&!ENUM.type.Credential.includes(d.type))e("type","unknown credential type");
+    if(!d.source||!d.source.keychain)e("source.keychain","name of the keychain item is required");
+    if(d.ttl!==undefined&&!DUR.test(String(d.ttl)))e("ttl","like 30m or 1h");
+    if(d.ttl&&DUR.test(d.ttl)){const m=parseInt(d.ttl)*({s:1/60,m:1,h:60})[d.ttl.slice(-1)];if(d.type==="aws-sts"&&(m<15||m>60))e("ttl","aws-sts sessions are 15 to 60 min");}
+    if(d.type==="aws-sts"&&!/^arn:aws:iam::\d{12}:role\/[\w+=,.@\/-]+$/.test(d.roleArn||""))e("roleArn","arn:aws:iam::<12 digits>:role/<name>");
+    if(d.mintTier&&!ENUM.mintTier.includes(d.mintTier))e("mintTier","W0 or W1");
+    if(/prod/.test(r.name)&&d.mintTier==="W0")e("mintTier","a production credential is minted only through an approved W1 step");break;
+  case "Policy":if(!d.environments||!Object.keys(d.environments).length)e("environments","at least one environment");
+    Object.entries(d.environments||{}).forEach(([n,v])=>{if(!v||!ENUM.W0.includes(v.W0))e(`environments.${n}.W0`,"auto or approve");if(!v||!["auto","approve"].includes(v.W1))e(`environments.${n}.W1`,"approve");
+      if(v&&v.W1==="auto")e(`environments.${n}.W1`,"W1 is always approved by a person (SPEC 9); it cannot be auto");});
+    if(!d.approvers||!(d.approvers.W1||[]).length)e("approvers.W1","someone must be able to approve W1");
+    if(d.autonomy&&!ENUM.autonomy.includes(d.autonomy))e("autonomy","dry-run, assisted or auto");
+    if(d.budgets){if(!(d.budgets.usdPerTask>0))e("budgets.usdPerTask","more than 0");if(!(d.budgets.usdPerDay>=d.budgets.usdPerTask))e("budgets.usdPerDay","at least the task budget");}
+    if(!(d.never||[]).some(x=>/force-push/.test(x)))e("never","the built-in X rules stay: force-push to a default branch");break;
+  case "Playbook":req("title");req("agent");if(d.agent&&!agents.includes(d.agent))e("agent",`no Agent named ${d.agent}`);
+    const ids=new Set();(d.steps||[]).forEach((s,i)=>{if(!s||!s.id)e(`steps[${i}].id`,"required");else if(ids.has(s.id))e(`steps[${i}].id`,`duplicate ${s.id}`);else ids.add(s.id);
+      if(!s||!ENUM.tier.includes(s.tier))e(`steps[${i}].tier`,"R, W0 or W1");else if(s.tier==="X")e(`steps[${i}].tier`,"a step can never be X");if(!s||!s.do)e(`steps[${i}].do`,"say what the step does");});
+    if(!(d.steps||[]).length)e("steps","at least one step");break;
+  case "Intake":req("type");req("coordinator");if(d.coordinator&&!agents.includes(d.coordinator))e("coordinator",`no Agent named ${d.coordinator}`);
+    if(d.type==="jira"){if(!/^https:\/\/[^/]+$/.test(d.site||""))e("site","https://host");req("jql");if(d.pollEvery&&!DUR.test(d.pollEvery))e("pollEvery","like 60s");}
+    if(d.type==="slack"){(d.mentions||[]).forEach((m,i)=>{if(!/^@[a-z0-9._-]+$/.test(m))e(`mentions[${i}]`,"like @sre");});if(d.channels!=="auto"&&!Array.isArray(d.channels))e("channels",'"auto" or a list');}break;
+  case "ModelConfig":(d.models||[]).forEach((m,i)=>{if(!/^claude-[a-z0-9.-]+$/.test(m))e(`models[${i}]`,"a Claude model id");});if(d.route&&!ENUM.route.includes(d.route))e("route",ENUM.route.join(", "));break;}
+  return E;}
+
+/* ---------- what changes for agents, and the tier of the change ---------- */
+const arr=x=>Array.isArray(x)?x:[];
+function impact(r,a,b){const I=[];let w1=W1KINDS.has(r.kind),why=w1?`${r.kind} changes are W1`:"";
+  const add=(t,w)=>I.push([t,w]);
+  if(!a){add(`new ${r.kind} ${r.name}`,w1);return {I,w1:w1||r.kind==="Agent"&&(arr(b.tools).length||arr(b.credentials).length),why:w1?why:"a new agent with tools or credentials is W1"};}
+  if(r.kind==="Agent"){const ta=arr(a.tools),tb=arr(b.tools),ca=arr(a.credentials),cb=arr(b.credentials);
+    tb.filter(x=>!ta.includes(x)).forEach(x=>{add(`${r.name} gets tool server ${x}`,1);w1=true;why="widens an agent's tools";});
+    ta.filter(x=>!tb.includes(x)).forEach(x=>add(`${r.name} loses ${x}`,0));
+    cb.filter(x=>!ca.includes(x)).forEach(x=>{add(`${r.name} gets credential ${x}`,1);w1=true;why="widens an agent's credentials";});
+    ca.filter(x=>!cb.includes(x)).forEach(x=>add(`${r.name} loses credential ${x}`,0));
+    if(a.model!==b.model)add(`model ${a.model} → ${b.model}`,0);
+    if(JSON.stringify(a.limits)!==JSON.stringify(b.limits))add(`limits ${JSON.stringify(a.limits||{})} → ${JSON.stringify(b.limits||{})}`,0);}
+  if(r.kind==="ToolServer"){const by=Object.fromEntries(arr(a.tools).map(t=>[t.name,t]));const ord=ENUM.tier;
+    arr(b.tools).forEach(t=>{const o=by[t.name];if(!o)add(`new tool ${t.name} (${t.tier})`,t.tier!=="R");else if(o.tier!==t.tier){const lower=ord.indexOf(t.tier)<ord.indexOf(o.tier);add(`${t.name}: ${o.tier} → ${t.tier}${lower?" (fewer approvals)":""}`,lower);if(lower){w1=true;why="lowers a tool's tier";}}});
+    arr(a.tools).filter(t=>!arr(b.tools).some(x=>x.name===t.name)).forEach(t=>add(`tool ${t.name} removed`,0));
+    arr(a.deny).filter(x=>!arr(b.deny).includes(x)).forEach(x=>{add(`no longer denied: ${x}`,1);w1=true;why="removes a deny rule";});
+    const users=DB.res.filter(x=>x.kind==="Agent"&&arr((live(x)||{}).doc&&live(x).doc.tools).includes(r.name)).map(x=>x.name);if(I.length&&users.length)add(`used by ${users.join(", ")}`,0);}
+  if(r.kind==="Policy"){Object.keys({...a.environments,...b.environments}).forEach(n=>{const x=(a.environments||{})[n],y=(b.environments||{})[n];if(JSON.stringify(x)!==JSON.stringify(y))add(`${n}: ${x?Object.entries(x).map(e=>e.join(" ")).join(", "):"—"} → ${y?Object.entries(y).map(e=>e.join(" ")).join(", "):"removed"}`,1);});
+    if(a.autonomy!==b.autonomy)add(`autonomy ${a.autonomy} → ${b.autonomy}`,1);
+    if(JSON.stringify(a.budgets)!==JSON.stringify(b.budgets))add(`budgets $${(a.budgets||{}).usdPerTask}/task, $${(a.budgets||{}).usdPerDay}/day → $${(b.budgets||{}).usdPerTask}/task, $${(b.budgets||{}).usdPerDay}/day`,1);
+    if(JSON.stringify(a.approvers)!==JSON.stringify(b.approvers))add(`W1 approvers ${arr((a.approvers||{}).W1).join(", ")} → ${arr((b.approvers||{}).W1).join(", ")}`,1);
+    if(a.wip!==b.wip)add(`WIP ${a.wip} → ${b.wip}`,1);}
+  if(r.kind==="Credential"){Object.keys({...a,...b}).forEach(k=>{if(JSON.stringify(a[k])!==JSON.stringify(b[k]))add(`${k}: ${JSON.stringify(a[k])} → ${JSON.stringify(b[k])}`,1);});}
+  if(r.kind==="Playbook"){const by=Object.fromEntries(arr(a.steps).map(s=>[s.id,s]));arr(b.steps).forEach(s=>{const o=by[s.id];if(!o)add(`new step ${s.id} (${s.tier})`,0);else if(o.tier!==s.tier)add(`step ${s.id}: ${o.tier} → ${s.tier}`,0);else if(o.do!==s.do)add(`step ${s.id} text changed`,0);});
+    arr(a.steps).filter(s=>!arr(b.steps).some(x=>x.id===s.id)).forEach(s=>add(`step ${s.id} removed`,0));if(a.agent!==b.agent)add(`runs on ${b.agent} instead of ${a.agent}`,0);}
+  if(!I.length&&JSON.stringify(a)!==JSON.stringify(b))add("settings changed",w1);
+  return {I,w1,why};}
+
+/* ---------- line diff ---------- */
+function diff(x,y){const a=x.split("\n"),b=y.split("\n"),n=a.length,m=b.length,T=Array.from({length:n+1},()=>new Int16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=a[i]===b[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+  const out=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&a[i]===b[j]){out.push([" ",a[i]]);i++;j++;}else if(j<m&&(i>=n||T[i][j+1]>=T[i+1][j])){out.push(["+",b[j]]);j++;}else{out.push(["-",a[i]]);i++;}}
+  const keep=out.map((o,k)=>o[0]!==" "||out.slice(Math.max(0,k-2),k+3).some(p=>p[0]!==" "));
+  let h="",gap=false;out.forEach((o,k)=>{if(!keep[k]){if(!gap)h+=`<div class="gap">⋯</div>`;gap=true;return;}gap=false;h+=`<div class="${o[0]==="+"?"a":o[0]==="-"?"d":""}">${o[0]} ${esc(o[1])}</div>`;});
+  return out.some(o=>o[0]!==" ")?h:"";}
+
+/* ---------- editor state ---------- */
+const CF={id:null,tab:"Form",draft:null,yText:null,yErr:null,why:"",isNew:false,newR:null};
+function open(id,isNew){const r=isNew||R(id);CF.id=r.id;CF.isNew=!!isNew;CF.newR=isNew||null;const l=isNew?null:live(r);CF.draft=clone(isNew?isNew._doc:l.doc);CF.yText=docY(r,CF.draft);CF.yErr=null;CF.why="";if(CF.tab==="History"&&isNew)CF.tab="Form";}
+const curR=()=>CF.newR||R(CF.id);
+function setDraftFromY(t){CF.yText=t;try{CF.draft=specOf(t,curR());CF.yErr=null;}catch(e){CF.yErr=e.message;}}
+function setPath(p,v){const ks=p.split(".");let o=CF.draft;for(let i=0;i<ks.length-1;i++){const k=/^\d+$/.test(ks[i])?+ks[i]:ks[i];if(o[k]===undefined)o[k]={};o=o[k];}const k=ks[ks.length-1];if(v===undefined)Array.isArray(o)?o.splice(+k,1):delete o[k];else o[/^\d+$/.test(k)?+k:k]=v;CF.yText=docY(curR(),CF.draft);CF.yErr=null;}
+const getP=(p)=>p.split(".").reduce((o,k)=>o==null?o:o[/^\d+$/.test(k)?+k:k],CF.draft);
+
+/* ---------- form generated from the document ---------- */
+function enumFor(k,r){if(k==="type")return ENUM.type[r.kind];if(k==="agent"||k==="coordinator")return names("Agent");if(k==="model")return (live(R("ModelConfig/shared/claude"))||{doc:{}}).doc.models||ENUM.model;return ENUM[k];}
+function field(path,k,v,r,errs){const id="cf-"+path.replace(/[^\w]/g,"_");const bad=errs.some(e=>e[0]===path||e[0].startsWith(path+"["));const hint=DESC[path.replace(/^environments\.[^.]+\./,"")]||DESC[k]||"";
+  const label=`<label for="${id}">${esc(k)}</label>`;const H=hint?`<span class="hint">${esc(hint)}</span>`:"";
+  const masked=MASK.includes(path);
+  let inp;const en=enumFor(k,r);
+  if(typeof v==="boolean")inp=`<label class="small"><input type="checkbox" id="${id}" data-cfp="${path}" data-cft="bool" ${v?"checked":""}> ${v?"yes":"no"}</label>`;
+  else if(typeof v==="number")inp=`<input type="number" id="${id}" data-cfp="${path}" data-cft="num" value="${v}" step="any">`;
+  else if(Array.isArray(v)&&v.every(x=>x===null||typeof x!=="object")){
+    const opts=k==="tools"?names("ToolServer"):k==="credentials"?DB.res.filter(x=>x.kind==="Credential"&&x.ws===ws&&(live(x).doc.heldBy!=="core")).map(x=>x.name):null;
+    if(opts)inp=`<div class="cfg-chips" role="group" aria-label="${esc(k)}">${[...new Set([...opts,...v])].map(o=>`<label class="chip"><input type="checkbox" data-cfp="${path}" data-cft="set" value="${esc(o)}" ${v.includes(o)?"checked":""}> ${esc(o)}${opts.includes(o)?"":" ⚠"}</label>`).join("")}</div>`;
+    else inp=`<input type="text" id="${id}" data-cfp="${path}" data-cft="list" value="${esc(v.join(", "))}"><span class="hint">comma separated</span>`;}
+  else if(Array.isArray(v)){const cols=[...new Set(v.flatMap(x=>Object.keys(x||{})))];
+    inp=`<table class="cfg-tbl"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}<th></th></tr></thead><tbody>${v.map((row,i)=>`<tr>${cols.map(c=>{const p=`${path}.${i}.${c}`,e2=errs.some(e=>e[0]===`${k}[${i}].${c}`||e[0]===`${path}[${i}].${c}`),en2=enumFor(c,r);const val=(row||{})[c];
+      return `<td class="${e2?"bad":""}">${en2?`<select data-cfp="${p}" aria-label="${esc(c)} ${i+1}">${en2.map(o=>`<option ${o===val?"selected":""}>${esc(o)}</option>`).join("")}</select>`:`<input type="text" data-cfp="${p}" aria-label="${esc(c)} ${i+1}" value="${esc(val??"")}">`}</td>`;}).join("")}<td><button class="btn sm neg" data-cfa="rm" data-p="${path}.${i}" aria-label="Remove row ${i+1}">✕</button></td></tr>`).join("")}</tbody></table><button class="btn sm" data-cfa="addrow" data-p="${path}">Add ${esc(k.replace(/s$/,""))}</button>`;}
+  else if(v&&typeof v==="object"){return `<fieldset><legend>${esc(k)}</legend>${Object.entries(v).map(([k2,v2])=>field(`${path}.${k2}`,k2,v2,r,errs)).join("")}</fieldset>`;}
+  else if(en)inp=`<select id="${id}" data-cfp="${path}">${[...new Set([...en,v])].map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+  else inp=`<input type="text" id="${id}" data-cfp="${path}" value="${esc(v??"")}" ${masked?'autocomplete="off"':""}>`;
+  return `<div class="cfg-row ${bad?"bad":""}">${label}${inp}${H}</div>`;}
+function form(r,errs){return `<div class="cfg-f">${Object.entries(CF.draft).map(([k,v])=>field(k,k,v,r,errs)).join("")}</div>`;}
+
+/* ---------- pane ---------- */
+function secretBox(r,d){if(r.kind!=="Credential")return "";const item=`${r.ws}/${(d.source||{}).keychain||"?"}`;const miss=MISSING.has(item);
+  return `<div class="cfg-sec"><b>Secret:</b> ${miss?`<span class="pill bad">missing</span> the keychain has no item <span class="mono">devops-operator/${esc(item)}</span>. Set it on the host:`:`<span class="pill ok">set</span> in the OS keychain as <span class="mono">devops-operator/${esc(item)}</span>. Never shown here. To replace it:`}<br><code>devops-operator secret set ${esc(r.ws)} ${esc((d.source||{}).keychain||"")}</code></div>`;}
+window.paneCfg=function(id){
+  if(!CF.id||CF.id!==id&&!(CF.newR&&CF.newR.id===id)){const r0=R(id);if(!r0)return{h:"",b:`<p class="small">This resource is gone.</p>`};CF.tab="Form";open(id);}
+  const r=curR(),l=CF.isNew?null:live(r),p=CF.isNew?null:prop(r);
+  const errs=CF.yErr?[["yaml",CF.yErr]]:validate(r,CF.draft);
+  const base=l?docY(r,l.doc):"";const cur=CF.yErr?CF.yText:docY(r,CF.draft);
+  const changed=CF.isNew||base!==cur;const im=CF.yErr?{I:[],w1:false}:impact(r,l&&l.doc,CF.draft);
+  const h=`<span class="pill wt">${r.kind}</span><span style="font-weight:600;font-family:var(--mono)">${esc(r.name)}</span><span class="grow"></span>${CF.isNew?`<span class="pill you">new</span>`:`<span class="pill ok">v${l.v} live</span>`}${p?`<span class="pill you">v${p.v} waits</span>`:""}`;
+  let b=`<p class="small" style="margin:0 0 6px">${r.ws==="shared"?"Shared by all workspaces":"Workspace "+esc(r.ws)} · stored in config.db${l?` · v${l.v} saved ${ago(l.at)} by ${esc(l.by)}`:""}</p>`;
+  if(p)b+=`<div class="cfg-prop"><p><b>v${p.v} is proposed by ${esc(p.by)}</b> ${ago(p.at)}: “${esc(p.note||"no note")}”. It is a W1 change, so it runs only after a second person approves it. ${p.by===ME?"You cannot approve your own change.":""}</p>
+    ${diff(base,docY(r,p.doc))?`<div class="cfg-diff">${diff(base,docY(r,p.doc))}</div>`:""}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${p.by===ME?`<button class="btn sm pri" data-cfa="approveas">Approve as ${OTHER} (platform-lead) · demo</button>`:`<button class="btn sm pri" data-cfa="approveas">Approve</button>`}<button class="btn sm neg" data-cfa="reject">${p.by===ME?"Withdraw":"Reject"}</button></div></div>`;
+  b+=secretBox(r,CF.draft);
+  b+=`<div class="cfg-tabs" role="tablist">${["Form","YAML",...(CF.isNew?[]:["History"])].map(t=>`<button class="chip" role="tab" aria-selected="${t===CF.tab}" aria-pressed="${t===CF.tab}" data-cfa="tab" data-t="${t}">${t}${t==="History"?` · ${r.versions.length}`:""}</button>`).join("")}</div>`;
+  if(CF.tab==="History"){b+=`<ul class="cfg-hist">${[...r.versions].reverse().map(v=>`<li><span class="v">v${v.v}</span><span>${esc(v.note||"")}<br><span class="small">${esc(v.by)} · ${ago(v.at)}${v.approvedBy?` · approved by ${esc(v.approvedBy)}`:""}</span></span><span style="display:flex;gap:6px;align-items:center">${v.st==="live"?`<span class="pill ok">live</span>`:v.st==="proposed"?`<span class="pill you">proposed</span>`:v.st==="rejected"?`<span class="pill bad">rejected</span>`:`<button class="btn sm" data-cfa="load" data-v="${v.v}">Revert to this</button>`}</span></li>`).join("")}</ul>`;
+    return {h,b,f:`<span class="nt">Every save is a new version; nothing is overwritten. Tasks keep the version they started with.</span>`};}
+  b+=CF.tab==="Form"?(CF.yErr?`<p class="cfg-val bad">The YAML does not parse (${esc(CF.yErr)}). Fix it in the YAML tab.</p>`:form(r,errs))
+    :`<label class="small" for="cf-yaml">The same document as YAML. Edits here and in the form are one draft.</label><textarea id="cf-yaml" class="cfg-y" spellcheck="false" data-cfy>${esc(CF.yText)}</textarea>`;
+  b+=errs.length?`<div class="cfg-val bad" role="alert"><b>${errs.length} problem${errs.length>1?"s":""}: it cannot be saved</b><ul>${errs.map(([p,m])=>`<li><span class="mono">${esc(p)}</span>: ${esc(m)}</li>`).join("")}</ul></div>`
+    :`<div class="cfg-val ok">✓ Valid: the same checks as <span class="mono">devops-operator validate</span>, including references.</div>`;
+  if(changed&&!CF.yErr){const dh=CF.isNew?"":diff(base,cur);
+    b+=`<div class="psec"><p class="lbl">What changes for agents</p>${im.I.length?`<ul class="cfg-imp">${im.I.map(([t,w])=>`<li class="${w?"w1":""}">${esc(t)}${w?" · W1":""}</li>`).join("")}</ul>`:`<p class="small">Nothing an agent can do changes.</p>`}</div>`;
+    if(dh)b+=`<div class="psec"><p class="lbl">Diff against v${l.v}</p><div class="cfg-diff">${dh}</div></div>`;
+    b+=`<div class="psec"><label class="lbl" for="cf-why">Why (goes to the audit)</label><input id="cf-why" class="cfg-why" data-cfw value="${esc(CF.why)}" placeholder="e.g. PLAT-118: the agent needs read access to Route53"></div>`;}
+  const can=changed&&!errs.length&&!p;
+  const f=`<button class="btn pri" data-cfa="save" ${can?"":"disabled"}>${im.w1?"Propose (needs a second person)":CF.isNew?"Create":"Save as v"+(r.versions.length+1)}</button>${changed?`<button class="btn" data-cfa="discard">Discard</button>`:""}<span class="nt">${p?"Approve or withdraw the waiting version first.":im.w1?`W1: ${esc(im.why)}. It waits for approval.`:changed?"Takes effect for new tasks right away.":"No changes."}</span>`;
+  return {h,b,f};};
+
+function rerender(){renderPane(false);if(typeof renderInside==="function")renderInside();}
+function commit(){const r=curR(),l=CF.isNew?null:live(r);const im=impact(r,l&&l.doc,CF.draft);
+  if(CF.isNew){DB.res.push({id:r.id,kind:r.kind,ws:r.ws,name:r.name,versions:[]});}
+  const rr=R(r.id);const v={v:rr.versions.length+1,doc:clone(CF.draft),by:ME,at:now(),note:CF.why||(CF.isNew?"created":"edited"),st:im.w1?"proposed":"live"};
+  if(!im.w1)rr.versions.forEach(x=>{if(x.st==="live")x.st="old";});rr.versions.push(v);save();
+  const isNew=CF.isNew;open(rr.id);if(isNew)sel={t:"cfg",id:rr.id};
+  if(typeof addEv==="function")addEv({k:im.w1?"you":"sys",x:im.w1?`You proposed ${rr.kind} ${rr.name} v${v.v}: waits for a second person`:`You saved ${rr.kind} ${rr.name} v${v.v}`,m:"config.db · audit",byYou:1});
+  toast(im.w1?`Proposed ${rr.name} v${v.v}: it runs after a second person approves`:`Saved ${rr.name} v${v.v}: new tasks use it`,false);rerender();}
+document.addEventListener("click",ev=>{const a=ev.target.closest("[data-cfa]");if(!a)return;ev.preventDefault();ev.stopPropagation();
+  const act=a.dataset.cfa;const r=curR();
+  if(act==="tab"){CF.tab=a.dataset.t;renderPane(false);return;}
+  if(act==="save"){commit();return;}
+  if(act==="discard"){if(CF.isNew){CF.id=null;CF.newR=null;sel=null;renderPane(true);return;}open(r.id);renderPane(false);return;}
+  if(act==="rm"){setPath(a.dataset.p,undefined);renderPane(false);return;}
+  if(act==="addrow"){const L=getP(a.dataset.p);const t=L&&L[0]?Object.fromEntries(Object.keys(L[0]).map(k=>[k,ENUM[k]?ENUM[k][1]||ENUM[k][0]:""])):{name:""};L.push(t);setPath(a.dataset.p,L);renderPane(false);return;}
+  if(act==="load"){const v=r.versions.find(x=>x.v===+a.dataset.v);CF.draft=clone(v.doc);CF.yText=docY(r,CF.draft);CF.yErr=null;CF.why=`revert to v${v.v}`;CF.tab="Form";renderPane(false);return;}
+  if(act==="approveas"){const p=prop(r);r.versions.forEach(x=>{if(x.st==="live")x.st="old";});p.st="live";p.approvedBy=p.by===ME?OTHER:ME;save();open(r.id);
+    if(typeof addEv==="function")addEv({k:"done",x:`${p.approvedBy} approved ${r.kind} ${r.name} v${p.v}`,m:"four eyes · config.db · audit",byYou:p.approvedBy===ME?1:0});
+    toast(`${r.name} v${p.v} is live: approved by ${p.approvedBy}`,false);rerender();return;}
+  if(act==="reject"){const p=prop(r);p.st="rejected";save();toast(`v${p.v} ${p.by===ME?"withdrawn":"rejected"}; v${live(r).v} stays live`,false);rerender();return;}
+  if(act==="new"){const k=a.dataset.k;const T=TPL[k];const name=prompt(`Name of the new ${k} (a-z 0-9 -)`,T.name);if(!name)return;
+    const wsx=["Credential","Policy","Intake"].includes(k)?ws:"shared";const nr={id:`${k}/${wsx}/${name.trim()}`,kind:k,ws:wsx,name:name.trim(),versions:[],_doc:clone(T.doc)};
+    CF.tab="Form";open(null,nr);sel={t:"cfg",id:nr.id};renderPane(true);if(typeof mobile==="function"&&mobile()&&typeof openSheet==="function")openSheet();return;}
+  if(act==="export"){const txt=DB.res.filter(vis).map(x=>docY(x,live(x).doc)).join("---\n");const u=URL.createObjectURL(new Blob([txt],{type:"text/yaml"}));const l=document.createElement("a");l.href=u;l.download=`agents-${ws}.yaml`;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast(`Exported ${DB.res.filter(vis).length} resources as YAML`,false);return;}
+  if(act==="import"){$("#cfg-file").click();return;}
+  if(act==="reset"){if(!confirm("Reset the demo settings to the seed data?"))return;DB=seed();save();CF.id=null;if(sel&&sel.t==="cfg")sel=null;rerender();toast("Demo settings reset",false);return;}
+},true);
+document.addEventListener("input",ev=>{const t=ev.target;
+  if(t.matches("[data-cfy]")){setDraftFromY(t.value);softRender();return;}
+  if(t.matches("[data-cfw]")){CF.why=t.value;return;}
+  if(t.matches("[data-cfp]")&&t.type!=="checkbox"&&t.tagName!=="SELECT"){const p=t.dataset.cfp,ty=t.dataset.cft;setPath(p,ty==="num"?(t.value===""?null:Number(t.value)):ty==="list"?t.value.split(",").map(s=>s.trim()).filter(Boolean):t.value);softRender();}});
+document.addEventListener("change",ev=>{const t=ev.target;if(!t.matches("[data-cfp]"))return;const p=t.dataset.cfp;
+  if(t.dataset.cft==="bool")setPath(p,t.checked);else if(t.dataset.cft==="set"){const L=new Set(getP(p)||[]);t.checked?L.add(t.value):L.delete(t.value);setPath(p,[...L]);}else if(t.tagName==="SELECT")setPath(p,t.value);else return;renderPane(false);});
+/* re-render while typing without losing the caret */
+let st;function softRender(){clearTimeout(st);st=setTimeout(()=>{const a=document.activeElement,key=a&&(a.dataset.cfp?`[data-cfp="${a.dataset.cfp}"]`:a.hasAttribute&&a.hasAttribute("data-cfy")?"[data-cfy]":null),s=a&&a.selectionStart,e=a&&a.selectionEnd,sc=a&&a.scrollTop;
+  renderPane(false);if(key){const n=document.querySelector(key);if(n){n.focus({preventScroll:true});try{n.setSelectionRange(s,e);}catch(_){ }n.scrollTop=sc;}}},350);}
+const TPL={
+  ToolServer:{name:"route53-cli",doc:{type:"cli",tools:[{name:"read",match:"aws route53 list-* | aws route53 get-*",tier:"R"},{name:"change",match:"aws route53 change-resource-record-sets *",tier:"W1"}],deny:["aws route53 delete-hosted-zone *"]}},
+  Credential:{name:"aws-dns",doc:{type:"aws-sts",roleArn:"arn:aws:iam::111111111111:role/devops-operator-dns",ttl:"30m",mintTier:"W1",source:{keychain:"aws-source"}}},
+  Agent:{name:"dns-specialist",doc:{model:"claude-sonnet-4",role:"DNS records and certificates",tools:["github-mcp"],credentials:["gh-app"],limits:{maxTurns:30,budgetUsd:1}}},
+  Playbook:{name:"p12-new-playbook",doc:{title:"New playbook",agent:"task-default",steps:[{id:"plan",do:"read and propose",tier:"R"},{id:"pr",do:"open a PR",tier:"W0"}],verify:["the PR is green"]}},
+  Intake:{name:"ops-jira",doc:{type:"jira",site:"https://example.atlassian.net",jql:'project = OPS AND labels = devops-operator',pollEvery:"60s",coordinator:"coordinator"}}};
+/* import YAML: each document becomes a new version, validated, W1 where it applies */
+function importText(txt){let ok=0,prop=0,bad=[];txt.split(/^---\s*$/m).filter(s=>s.trim()).forEach((doc,i)=>{try{const o=parseY(doc);const k=o.kind,n=o.metadata&&o.metadata.name,w=(o.metadata&&o.metadata.workspace)||"shared";
+    if(!KINDS.includes(k)||!n)throw new Error("kind and metadata.name are required");const id=`${k}/${w}/${n}`;let r=R(id);const isNew=!r;const nr=r||{id,kind:k,ws:w,name:n,versions:[],_doc:o.spec};
+    open(r?id:null,r?undefined:nr);CF.draft=o.spec;const errs=validate(nr,o.spec);if(errs.length)throw new Error(errs.map(e=>e.join(": ")).join("; "));
+    if(!isNew&&JSON.stringify(live(r).doc)===JSON.stringify(o.spec))return;CF.why="imported with apply -f";const im=impact(nr,r&&live(r).doc,o.spec);commit();im.w1?prop++:ok++;}catch(e){bad.push(`#${i+1}: ${e.message}`);}});
+  CF.id=null;toast(`Import: ${ok} saved, ${prop} proposed (W1)${bad.length?`, ${bad.length} refused: ${bad[0]}`:""}`,false);rerender();}
+document.addEventListener("DOMContentLoaded",()=>{});
+const fi=document.createElement("input");fi.type="file";fi.id="cfg-file";fi.accept=".yaml,.yml,text/yaml";fi.hidden=true;document.body.appendChild(fi);
+fi.addEventListener("change",()=>{const f=fi.files[0];if(f)f.text().then(importText);fi.value="";});
+
+/* ---------- the Settings list (Fleet → Inside → Settings) ---------- */
+window.cfgListHTML=function(){const rs=DB.res.filter(vis);const waiting=rs.filter(prop).length;
+  const usedBy=r=>{const L=DB.res.filter(x=>vis(x)&&live(x));if(r.kind==="ToolServer")return L.filter(x=>x.kind==="Agent"&&arr(live(x).doc.tools).includes(r.name)).map(x=>x.name);
+    if(r.kind==="Credential")return L.filter(x=>x.kind==="Agent"&&arr(live(x).doc.credentials).includes(r.name)).map(x=>x.name);if(r.kind==="Agent")return L.filter(x=>(x.kind==="Playbook"&&live(x).doc.agent===r.name)||(x.kind==="Intake"&&live(x).doc.coordinator===r.name)).map(x=>x.name);return [];};
+  const status=r=>{const st=(CAT.find(c=>c[0]===r.kind&&(c[1]===r.name||c[1].endsWith("/ "+r.name)))||[])[2];
+    if(r.kind==="Credential"&&MISSING.has(`${r.ws}/${(live(r).doc.source||{}).keychain}`))return "Invalid";return st||"Ready";};
+  return `<div class="cfg-top"><span class="small">${rs.length} resources in <span class="mono">config.db</span>${waiting?` · <b>${waiting} waiting for approval</b>`:""}</span><span class="grow"></span>
+    <label class="small" for="cfg-new">New</label><select id="cfg-new" class="chip" aria-label="New resource from a template"><option value="">template…</option>${Object.keys(TPL).map(k=>`<option value="${k}">${k}</option>`).join("")}</select>
+    <button class="btn sm" data-cfa="import">Import YAML</button><button class="btn sm" data-cfa="export">Export YAML</button><button class="btn sm" data-cfa="reset" title="Demo only">Reset demo</button></div>
+    <p class="cfg-note">Settings live in SQLite (<span class="mono">config.db</span>). Every save is a new version with who, when and why; W1 changes (Policy, Credential, an Agent that gets more tools or credentials, a lower tool tier) wait for a second person. YAML is only for <span class="mono">apply -f</span> and <span class="mono">export</span>. Secrets stay in the OS keychain.</p>`+
+    KINDS.map(k=>{const L=rs.filter(r=>r.kind===k);if(!L.length)return "";return `<p class="cfg-kind">${k} · ${L.length}</p><ul class="cfg-list">${L.map(r=>{const l=live(r),p=prop(r),u=usedBy(r),s=status(r);
+      return `<li><button class="nm" data-sel="cfg:${esc(r.id)}" aria-current="${typeof isSel==="function"&&isSel("cfg",r.id)}">${esc(r.name)}</button><span class="st">${p?`<span class="pill you">v${p.v} waits</span>`:""}${stp(s)}</span>
+        <span class="meta">${r.ws==="shared"?"shared":esc(r.ws)} · v${l.v} · ${esc(l.by)} ${ago(l.at)}${u.length?` · used by ${esc(u.join(", "))}`:""}</span></li>`;}).join("")}</ul>`;}).join("");};
+document.addEventListener("change",ev=>{if(ev.target.id==="cfg-new"&&ev.target.value){const k=ev.target.value;ev.target.value="";const b=document.createElement("button");b.dataset.cfa="new";b.dataset.k=k;document.body.appendChild(b);b.click();b.remove();}});
+})();
+</script>
+
+
+<style>
+.ops-list .osw{position:relative;width:38px;height:22px;border-radius:11px;border:1px solid var(--line);background:var(--sunk);cursor:pointer;padding:0;flex:none}
+.ops-list .osw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--mute);transition:transform .15s,background .15s}
+.ops-list .osw[aria-checked=true]{background:color-mix(in srgb,var(--ok,#1a7f37) 22%,var(--panel));border-color:color-mix(in srgb,var(--ok,#1a7f37) 55%,var(--line))}
+.ops-list .osw[aria-checked=true]::after{transform:translateX(16px);background:var(--ok,#1a7f37)}
+.ops-list .osw[disabled]{opacity:.55;cursor:not-allowed}
+.ops-list .osw:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ops-list li{align-items:center}
+.ops-list .st{display:flex;gap:10px;align-items:center}
+.ops-list .nm .ob{margin-right:6px}
+.opset-imp{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk)}
+.opset-imp ul{margin:6px 0 0;padding-left:18px}
+@media (prefers-reduced-motion:reduce){.ops-list .osw::after{transition:none}}
+</style>
+<script>
+/* Settings view: operator switches + the resource editor. Demo state lives in this browser (localStorage). */
+const OPKEY="do-ops-v1";
+(function(){try{const v=JSON.parse(localStorage.getItem(OPKEY)||"null");if(v)for(const w of ["acme","globex"])if(Array.isArray(v[w]))INST[w]=["devops",...OPK.filter(o=>o!=="devops"&&v[w].includes(o))];}catch(e){}})();
+function saveOps(){try{localStorage.setItem(OPKEY,JSON.stringify({acme:INST.acme,globex:INST.globex}));}catch(e){}}
+const WSN=()=>ws==="acme"?"ACME":"Globex";
+const OPDO={devops:"works your Jira tickets and Slack asks",skt:"tunes kernels with proof; devops-operator shows experiments awaiting approval",subnet:"watches IP capacity; devops-operator shows capacity risks",alert:"grades alert rules; devops-operator shows noisy alerts",slack:"reads team channels for asks"};
+function opImpact(o){const its=ITEMS.filter(i=>i.op===o).length;
+  const ws_=(()=>{const keep=INST[ws];if(!keep.includes(o))return 0;return watches().filter(x=>x.op===o).length;})();
+  return {its,ws:ws_};}
+function renderSettings(){
+  const on=INST[ws].filter(o=>o!=="devops").length,all=OPK.filter(o=>o!=="devops").length;
+  $("#setsub").textContent=`${WSN()} · ${on} of ${all} connections on · saved in config.db, every change audited`;
+  $("#opsets").innerHTML=OPK.map(o=>{const inst=INST[ws].includes(o),av=AVAIL[ws].includes(o),core=o==="devops";
+    const meta=core?"the operator itself: always on":!av?"not connected in this profile":inst?esc(WHERE[o]&&WHERE[o][ws]||""):"turned off: nothing is read, nothing in your inbox";
+    const lab=`${OPS[o].n}${o==="slack"?" intake":""}`;
+    return `<li><button class="nm" data-sel="opset:${o}" aria-current="${isSel("opset",o)}">${ob(o)}${esc(lab)}</button>
+      <span class="st">${core?`<span class="pill ok">Always on</span>`:!av?`<span class="pill wt">Not connected</span>`:""}
+      <button class="osw" role="switch" aria-checked="${inst}" aria-label="${esc(lab)}" data-opsw="${o}" ${core||!av?"disabled":""}></button></span>
+      <span class="meta">${meta}</span></li>`;}).join("");
+  $("#cfgbody").innerHTML=cfgListHTML();
+}
+function setOp(o,on,quiet){
+  if(o==="devops")return;
+  const cur=INST[ws].includes(o);if(cur===on)return;
+  const before=opImpact(o);
+  INST[ws]=on?["devops",...OPK.filter(x=>x!=="devops"&&(x===o||INST[ws].includes(x)))]:INST[ws].filter(x=>x!==o);
+  saveOps();
+  if(!on&&opFilter===o)opFilter="all";
+  renderAll(false);
+  if(quiet)return;
+  const n=OPS[o].n;
+  toast(on?`${n} is on for ${WSN()}: its items and watches are back.`
+          :`${n} is off for ${WSN()}: ${before.its} inbox item${before.its===1?"":"s"} hidden, ${before.ws} watch${before.ws===1?"":"es"} paused. ${n} itself keeps running.`,true);
+  undoFn=()=>setOp(o,!on,true);
+}
+function paneOpSet(o){
+  if(!OPS[o]){sel={t:"opset",id:"skt"};o="skt";}
+  const inst=INST[ws].includes(o),av=AVAIL[ws].includes(o),core=o==="devops";
+  const lab=`${OPS[o].n}${o==="slack"?" intake":""}`;
+  const h=`${ob(o)}<span style="font-weight:600">${esc(lab)}</span><span class="grow"></span>${core?`<span class="pill ok">Always on</span>`:inst?`<span class="pill ok">On</span>`:av?`<span class="pill wt">Off</span>`:`<span class="pill wt">Not connected</span>`}`;
+  let b=`<p class="small" style="margin:0 0 6px">Profile ${WSN()} · ${esc(OPDO[o]||"")}</p>`;
+  if(core){b+=`<p class="why">This is devops-operator itself, so it cannot be turned off here. To stop all work, use <b>Pause all</b> in the header; running steps stop and credentials are revoked.</p>`;return{h,b};}
+  if(!av){b+=`<p class="why">${esc(OPS[o].n)} is not connected in the ${WSN()} profile. Connecting it needs its endpoint and a read-only credential: add a <span class="mono">Connection</span> resource below (W1, a second person approves), then turn it on here.</p>`;return{h,b};}
+  const im=opImpact(o);
+  b+=`<dl class="kv"><dt>State</dt><dd>${inst?"On: devops-operator reads it":"Off: nothing is read"}</dd>${FLEETX[ws][o]?`<dt>How it is read</dt><dd>${esc(FLEETX[ws][o].feed)} · 0 tokens</dd>`:""}${WHERE[o]&&WHERE[o][ws]?`<dt>Where</dt><dd>${esc(WHERE[o][ws])}</dd>`:""}</dl>`;
+  b+=`<div class="opset-imp"><b>${inst?"Turning it off":"Turning it on"}</b><ul>${inst
+    ?`<li>${im.its} inbox item${im.its===1?"":"s"} from it ${im.its===1?"is":"are"} hidden, and ${im.ws} watch${im.ws===1?"":"es"} on it pause${im.ws===1?"s":""}.</li>
+      <li>Agents lose its tools; a plan step that needs them waits as Blocked, it does not fail.</li>
+      <li>${o==="slack"?"The bot stops reading channels. Nothing is posted.":esc(OPS[o].n)+" itself keeps running; only devops-operator stops reading it."}</li>
+      <li>Nothing is deleted. Turn it on again and everything is back.</li>`
+    :`<li>devops-operator reads it again (read-only) and puts what needs a person in your inbox.</li><li>Watches on it resume.</li>`}</ul></div>`;
+  b+=`<p class="small">A change is saved as a new version in <span class="mono">config.db</span> with who and when. Turning off needs no approval; turning on a connection that was never approved does (W1).</p>`;
+  const f=`<button class="btn ${inst?"":"pri"}" data-opsw="${o}">${inst?"Turn off":"Turn on"}</button>${OPS[o].url?`<a class="btn" href="${OPS[o].url}" target="_blank" rel="noopener">Open ${OPS[o].s} dashboard ${EXT}${SR}</a>`:""}`;
+  return{h,b:b+`<div class="pfoot-inline" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${f}</div>`};
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-opsw]");
+  if(t){e.preventDefault();e.stopPropagation();if(t.disabled)return;const o=t.dataset.opsw;setOp(o,!INST[ws].includes(o));
+    const nb=document.querySelector(`#opsets [data-opsw="${o}"]`);if(nb&&t.closest("#opsets"))nb.focus();return;}
+  const m=e.target.closest("[data-mode-to]");
+  if(m){e.preventDefault();e.stopPropagation();const[a,b]=(m.dataset.sel||"").split(/:(.*)/);if(a)sel={t:a,id:b};setMode(m.dataset.modeTo,true);}
+},true);
+{const _ri=renderInside;renderInside=function(){_ri();if(mode==="settings")renderSettings();};}
+renderAll(false);
 </script>
 </body>
 </html>
