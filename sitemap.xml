@@ -49,6 +49,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://hypersurgery.dev/skt-operator/gpu/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hypersurgery.dev/skt-operator/gpu/dashboard/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://hypersurgery.dev/devops-operator/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>

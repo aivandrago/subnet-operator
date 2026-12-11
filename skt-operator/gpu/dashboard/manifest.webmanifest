@@ -1,0 +1,13 @@
+{
+  "name": "GPU tuning (demo)",
+  "short_name": "GPU tuning",
+  "description": "Demo of SKT for GPU nodes, the GPU module of the SKT Operator: GPU detectors, power and clock experiments with verdicts, idle allocations and GPU health, on simulated data.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
