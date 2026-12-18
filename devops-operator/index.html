@@ -524,7 +524,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
           <a href="/devops-operator/" aria-current="page"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
-          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
+          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -987,31 +987,31 @@ docker compose logs core | grep -A1 sign-in     <span class="c"># the one-time s
 <section id="hyperhands">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="kicker b">Hyperhands · early access</div>
-      <h2>Want a person behind it? Hyperhands.</h2>
-      <p>Not every team has a DevOps engineer to approve the plans. <a href="https://hyperhands.dev">Hyperhands</a> is our
-        marketplace of real DevOps engineers who work through DOP agents installed in your own infrastructure: the agents do
-        the routine, the engineer you choose approves every change and answers for the result. Early access, with a pilot in 2027.</p>
+      <div class="kicker b">Hyperhands · pilot</div>
+      <h2>Want the problem solved for you? Hyperhands.</h2>
+      <p>DOP Operator is free and stays free. <a href="https://hyperhands.dev">Hyperhands</a> is the paid part: a service
+        that sells solved problems, not engineers' hours. Pick a solution such as CI kept green or alerts triaged; our agents
+        do the work through your DOP and our own team supervises them and answers for the outcome. Pilot, pricing on request.</p>
     </div>
     <div class="where">
       <div class="card reveal">
         <h3>For your company</h3>
         <ul>
-          <li>A senior engineer's judgement without a full-time hire, picked by stack, time zone and measured track record.</li>
-          <li>Alerts, tickets, infrastructure changes and broken CI, worked in one chat you can read and step into.</li>
-          <li>Knowledge about your services stays in your agent if you change engineers.</li>
+          <li>Outcomes, not hours: CI kept green, dependency updates, alerts triaged, Kubernetes care and upgrades, cloud cost cut.</li>
+          <li>Built on the roles and playbooks DOP already ships; our team reviews every agent's work and talks with you.</li>
+          <li>Start with the one problem that hurts most; stop any time.</li>
         </ul>
       </div>
       <div class="card reveal">
         <h3>Built for trust</h3>
         <ul>
-          <li>Keys stay with you: lent to one task for minutes, never held by the engineer.</li>
-          <li>Every command, approval and result is in an audit log you own.</li>
-          <li>Reputation from measured work, not certificates. One click removes an engineer's access.</li>
+          <li>You link DOP with a one-time code and choose what we see; keys and secrets never cross.</li>
+          <li>Outbound only, signed both ways; we propose, your DOP's tiers decide, production waits for you.</li>
+          <li>Our seat expires every 24 hours unless the service is active. One click disconnects us.</li>
         </ul>
       </div>
     </div>
-    <div class="cta reveal" style="margin-top:28px"><a class="btn btn-primary" href="https://hyperhands.dev">Get early access at hyperhands.dev <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="cta reveal" style="margin-top:28px"><a class="btn btn-primary" href="https://hyperhands.dev">See the solutions at hyperhands.dev <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
@@ -1028,8 +1028,8 @@ docker compose logs core | grep -A1 sign-in     <span class="c"># the one-time s
       <details><summary>What if a ticket text tries to talk the agent into something?</summary><p>Ticket and chat text is treated as data. Tiers are enforced outside the model, a playbook the model names but code did not offer never runs, and tools that are not declared are never offered.</p></details>
       <details><summary>Does it post to Jira or Slack on its own?</summary><p>Not by default. Every message is a draft until a person presses Send; you can let chosen kinds go alone later. A new profile also starts in dry-run: it plans and writes nothing.</p></details>
       <details><summary>Is “dop” a different product?</summary><p>No. dop is just the short name of DOP Operator, used in the dashboard and in conversation.</p></details>
-      <details><summary>Can someone run it for us?</summary><p>Yes, that is <a class="inline-link" href="https://hyperhands.dev">Hyperhands</a>, in early access: a DevOps engineer you choose works through DOP agents in your infrastructure and approves every change; your keys stay with you.</p></details>
-      <details><summary>What does it cost?</summary><p>DOP Operator is free. You pay only for model usage, through your own Claude plan or API account; the dashboard shows the spend. The paid part is <a href="https://hyperhands.dev">Hyperhands</a>, our marketplace, if you want a real engineer working behind the agents.</p></details>
+      <details><summary>Can someone run it for us?</summary><p>Yes, that is <a class="inline-link" href="https://hyperhands.dev">Hyperhands</a>, in pilot: you pick a solution, our agents do the work through your DOP and our team supervises them; your keys stay with you and production changes wait for your approval.</p></details>
+      <details><summary>What does it cost?</summary><p>DOP Operator is free. You pay only for model usage, through your own Claude plan or API account; the dashboard shows the spend. The paid part is <a href="https://hyperhands.dev">Hyperhands</a>, the service: solved problems delivered through your DOP by our agents and our team.</p></details>
     </div>
     <div class="cta reveal" style="margin-top:28px"><a class="btn btn-primary" href="#install">Install v1.0.0 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <p class="notin reveal">Write to <a class="inline-link" href="mailto:hello@hypersurgery.dev?subject=devops-operator">hello@hypersurgery.dev</a> with your ticket system,
@@ -1039,7 +1039,7 @@ docker compose logs core | grep -A1 sign-in     <span class="c"># the one-time s
 
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · DOP Operator · v1.0.0 · free · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a> · Articles: <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a> · <a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a> · <a href="/articles/dop-from-ticket-to-change/">From ticket to change</a> · <a href="/articles/hyperhands-devops-engineer-with-ai-hands/">Hyperhands</a></span>
+    <span><a href="/">Hypersurgery</a> · DOP Operator · v1.0.0 · free · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a> · Articles: <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a> · <a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a> · <a href="/articles/dop-from-ticket-to-change/">From ticket to change</a> · <a href="/articles/hyperhands-service-as-a-software/">Hyperhands</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>
