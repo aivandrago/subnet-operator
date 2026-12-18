@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From ticket to change: one incident through DOP — Hypersurgery</title>
+<meta name="description" content="An illustrated walk through DOP Operator: an alert becomes a conversation coloured by urgency, the agent reads, a change waits on an approval card, core runs it, and the follow-up work becomes an issue from the chat.">
+<link rel="canonical" href="https://hypersurgery.dev/articles/dop-from-ticket-to-change/">
+<meta name="author" content="Ivan Drago">
+<meta property="og:site_name" content="hypersurgery">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hypersurgery.dev/articles/dop-from-ticket-to-change/">
+<meta property="og:title" content="From ticket to change: one incident through DOP">
+<meta property="og:description" content="An illustrated walk through DOP Operator: an alert becomes a conversation coloured by urgency, the agent reads, a change waits on an approval card, core runs it, and the follow-up work becomes an issue from the chat.">
+<meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="DOP Operator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="From ticket to change: one incident through DOP">
+<meta name="twitter:description" content="An illustrated walk through DOP Operator: an alert becomes a conversation coloured by urgency, the agent reads, a change waits on an approval card, core runs it, and the follow-up work becomes an issue from the chat.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/articles/articles.css?v=1">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Hypersurgery home"><span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery</a>
+    <div class="nav-links">
+      <details class="nav-menu">
+        <summary>Products</summary>
+        <div class="menu">
+          <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
+          <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
+          <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
+          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
+          <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
+          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
+          <a class="all" href="/#products"><b>All products</b></a>
+        </div>
+      </details>
+      <a href="/articles/">Articles</a>
+      <a class="wide" href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<header class="art-head">
+  <div class="col">
+    <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag dop">DOP Operator</span></div>
+    <h1>From ticket to change: one incident through DOP</h1>
+    <p class="dek">One made-up night, start to finish: the alert, the Inbox, the chat, the card with the exact command, and the issue that keeps it from happening again.</p>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span>7 min read</span></div>
+  </div>
+</header>
+<article class="body">
+  <div class="col">
+<div class="note"><b>An illustration</b>The service, the people, the times and the alert below are made up to show how the parts fit together. The behaviour of each part is what <a href="/devops-operator/">DOP Operator</a> does today (alpha, not released).</div>
+
+<p>Descriptions of an agent's safety model tend to be lists: tiers, approvals, audit. Lists are useful, but they hide the question an on-call engineer actually has: <em>what will this look like at 02:40, when something is broken and I am half awake?</em> So here is one incident, followed from the first alert to the follow-up work, through the screens of DOP.</p>
+
+<p>The setup: a small company runs a shop on Kubernetes. The <code>checkout</code> deployment lives in the namespace <code>shop</code>, which is production. DOP reads the cluster and the company's Alertmanager. Its Kubernetes tool server lists <code>shop</code> as a namespace where three kinds of change are possible at all: a restart, a scale within bounds, and a roll back. Two people can approve production changes: Ana, who is on call tonight, and Ben.</p>
+
+<figure>
+<svg viewBox="0 0 640 400" role="img" aria-labelledby="w-t w-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="w-t">One incident through DOP</title>
+  <desc id="w-d">Six steps: the alert becomes a finding; the conversation turns red in the Inbox; the chat reads the cluster; the agent proposes a roll back; a second person approves the card; core rolls back, checks the rollout and the conversation is filed as an issue.</desc>
+  <line x1="58" y1="40" x2="58" y2="370" stroke="#cbd5e1" stroke-width="3"/>
+  <g font-size="16">
+    <circle cx="58" cy="44" r="13" fill="#ef4444"/><text x="58" y="49" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">1</text>
+    <text x="88" y="40" font-weight="700" fill="#0f172a">Alert becomes a finding</text>
+    <text x="88" y="61" font-size="14" fill="#475569">a poller, plain code, no tokens</text>
+    <circle cx="58" cy="108" r="13" fill="#ef4444"/><text x="58" y="113" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2</text>
+    <text x="88" y="104" font-weight="700" fill="#0f172a">Inbox: conversation marked critical</text>
+    <text x="88" y="125" font-size="14" fill="#475569">red stripe, tags Incident and Kubernetes</text>
+    <circle cx="58" cy="172" r="13" fill="#3b82f6"/><text x="58" y="177" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">3</text>
+    <text x="88" y="168" font-weight="700" fill="#0f172a">Chat reads: pods, logs, rollout history</text>
+    <text x="88" y="189" font-size="14" fill="#475569">tier R only, cites what it looked at</text>
+    <circle cx="58" cy="236" r="13" fill="#f59e0b"/><text x="58" y="241" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">4</text>
+    <text x="88" y="232" font-weight="700" fill="#0f172a">Proposal: roll back checkout, rev 14 → 13</text>
+    <text x="88" y="253" font-size="14" fill="#475569">a card that "waits for you", W1</text>
+    <circle cx="58" cy="300" r="13" fill="#f59e0b"/><text x="58" y="305" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">5</text>
+    <text x="88" y="296" font-weight="700" fill="#0f172a">A second person approves</text>
+    <text x="88" y="317" font-size="14" fill="#475569">four eyes: the requester cannot</text>
+    <circle cx="58" cy="364" r="13" fill="#22c55e"/><text x="58" y="369" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">6</text>
+    <text x="88" y="360" font-weight="700" fill="#0f172a">Core rolls back, checks, files the issue</text>
+    <text x="88" y="381" font-size="14" fill="#475569">dry run first, then the patch, then rollout status</text>
+  </g>
+</svg>
+<figcaption><b>The six moments of the night.</b> Colours follow the urgency levels the Inbox uses: critical, waiting for a person, under way, done.</figcaption>
+</figure>
+
+<h2>02:40 — the alert arrives, and nothing thinks yet</h2>
+
+<p>Alertmanager fires <code>CheckoutErrorRateHigh</code>, severity critical, for <code>checkout</code> in <code>shop</code>. DOP's Alertmanager poller picks it up. The poller is plain code: reading an alert and turning it into a <em>finding</em> costs no model tokens. Most of DOP's watching works that way, so that waiting for something to happen is free and the model is called only when there is something to judge.</p>
+
+<p>If the company had switched on the rule that files findings as tickets automatically, the alert could also become a ticket in their tracker. That rule lives in the policy, so turning it on was itself a change a second person approved. Tonight it does not matter: Ana is already looking.</p>
+
+<h2>02:43 — the Inbox, sorted by urgency</h2>
+
+<p>Ana opens the dashboard on her phone. The Inbox lists her conversations, each coloured by how urgent it is: <strong>critical</strong> for a critical alert or a failed task, <strong>high</strong> when a card or task waits for a person, <strong>medium</strong> for work under way, then low and done. Plain questions stay uncoloured. The checkout alert sits at the top with a red stripe and the tags <em>Incident</em> and <em>Kubernetes</em>, which DOP took from the alert's severity and labels without asking a model.</p>
+
+<p>She taps it. The right-hand column opens the conversation about that alert. The chat model is told the context as data: the alert's labels, annotations and severity, the finding it became. Ana types: "What changed?"</p>
+
+<h2>02:44 — the chat reads, and only reads</h2>
+
+<p>The chat agent has the cluster's reading tools. It lists the pods of <code>checkout</code>, reads the logs of a failing one, and reads the deployment's rollout history. It answers in plain text: revision 14 rolled out at 02:05; the new pods log a connection error to the payment provider at startup; the error rate started rising at 02:07; revision 13 ran without errors for two days. Every look is written to the audit log (<code>chat.looked</code>), so Ana or anyone else can later see exactly what the answer was based on.</p>
+
+<p>The chat cannot change anything. Any call above tier R from the chat is refused, whatever its tools would allow. What it can do is propose.</p>
+
+<h2>02:46 — a proposal, not an action</h2>
+
+<p>The agent suggests rolling <code>checkout</code> back to revision 13 and uses <code>propose_change</code>. That does not touch the cluster. It creates a small task with one step, which waits for a person even if its tier were low. A roll back is W1 everywhere, so here it waits for an approver.</p>
+
+<p>The card in the conversation shows exactly what will change, before and after:</p>
+
+<pre><code>deployment shop/checkout: roll back to revision 13
+container checkout: shop/checkout:2.8.0 → shop/checkout:2.7.3</code></pre>
+
+<p>That text is part of the plan, and therefore of its hash. The approval will be an approval of this text, not of "do whatever fixes it". The roll back is fixed to revision 13; if that revision disappeared before the change, the step would fail rather than roll back to something else. The conversation's level changes to <strong>high</strong> with a "waits for you" badge.</p>
+
+<h2>02:47 — four eyes at night</h2>
+
+<p>Ana asked for the change, so on production she cannot approve it: a W1 change in production always needs a second person. She pings Ben. He opens the same card in his Inbox, reads the before and after and the evidence in the conversation, and presses Approve.</p>
+
+<p>This is the moment people ask about most. Is a second approver at 02:47 not just friction? Sometimes. But a roll back is exactly the kind of change that feels obvious at night and turns out to be wrong in the morning (a database migration in revision 14, say). The second pair of eyes is cheap compared to that. A team of one can use solo owner mode instead, where the owner approves their own change with a separate button and the audit says so.</p>
+
+<h2>02:48 — core makes the change, not the model</h2>
+
+<p>The roll back is made by DOP's core with its own service account, not by an agent, not with <code>kubectl</code> in a worker. Core sends exactly one patch, so there is nothing for a model to widen. At the moment of the change it:</p>
+
+<ol>
+  <li>checks the change again against the tool server's list of namespaces as it is <em>now</em> (a namespace removed since the approval is refused) and honours the kill switch;</li>
+  <li>sends the patch with a server-side dry run first, then for real;</li>
+  <li>waits until the rollout is complete, as <code>kubectl rollout status</code> would read it, or blocks the task with what it saw if it times out.</li>
+</ol>
+
+<p>Nothing is retried by itself. At 02:50 the rollout is done, the error rate is falling, and the conversation's level goes to <strong>done</strong>. The audit holds the proposal, the approval request with the diff, the dry run, the change with the exact body sent, and the result of the check.</p>
+
+<h2>02:55 — turning the night into a ticket</h2>
+
+<p>The roll back fixed the symptom, not the cause. Ana presses <strong>+ Issue</strong> in the chat header (or types <code>/issue</code>). The chat model drafts a title and a body from the conversation: <em>What</em> happened, <em>Why</em> it matters, <em>Acceptance</em> criteria, and links back to the conversation and the finding. She edits one line, picks the repository of the checkout service, adds a label, and ticks <strong>Let dop take it</strong>, which adds the label DOP's intake watches.</p>
+
+<p>The issue goes out through DOP's outbox like any other message it writes outside: one writer, sent once, even if she pressed Create twice. A policy can make filing issues a W1 action too, in which case the draft becomes an approval card for someone else first.</p>
+
+<h2>09:10 — the follow-up becomes a task</h2>
+
+<p>In the morning, DOP's intake sees the labelled issue and takes it as a task. Triage matches it to a playbook from a list core offered (the model can only pick from that list), and the knowledge of the <code>checkout</code> service comes with it: its confirmed facts, its runbooks from the repository's <code>docs/</code> folder, and the best hits from the services it depends on. Because the issue came from Ana's conversation, the task's chat starts with the last messages of that conversation, so nobody has to explain the night again.</p>
+
+<p>The work runs in its own worker container, with credentials minted per step. Every command, its output and its exit code appear live on the worker's screen under Fleet → Workers, and stay there afterwards. The fix arrives as a pull request with the evidence, because that is what the playbook asks for. Merging and deploying it is again a step with a tier.</p>
+
+<h2>What the night left behind</h2>
+
+<ul>
+  <li><strong>A record</strong> of every look, proposal, approval and patch, with who did what, in an append-only, hash-chained log.</li>
+  <li><strong>A ticket</strong> with the cause written down while it was fresh, linked to the conversation it came from.</li>
+  <li><strong>A task</strong> working on the real fix, in the open, with the knowledge it needs and nothing more.</li>
+  <li><strong>Possibly a new fact.</strong> If the agent learned something worth keeping ("checkout needs the payment provider's sandbox key in staging"), it may propose it. A person confirms it before any future task reads it.</li>
+</ul>
+
+<p>What it did not leave behind: a production change nobody approved, a credential on someone's laptop, or a summary in a chat thread as the only trace.</p>
+
+<h2>What we would like to be better</h2>
+
+<p>The weak point of this flow is the same as with any approval system: the approver. Ben approved in a minute because the card was clear and the evidence was in the conversation. On a worse night, with a vaguer card, a quick approval is a rubber stamp. We keep working on making the card say less and mean more, and on showing the evidence beside it, but no design removes the need for the person to read.</p>
+
+<div class="related">
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/devops-operator/">DOP Operator</a>: the product page, with screens of the Inbox and the chat</li>
+    <li><a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust: how DOP decides what an AI agent may run</a></li>
+    <li><a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a></li>
+    <li><a href="/articles/hyperhands-devops-engineer-with-ai-hands/">Hyperhands: when the approver is an engineer you hire</a></li>
+  </ul>
+</div>
+  </div>
+</article>
+<footer>
+  <div class="wrap">
+    <span><a href="/">Hypersurgery</a> · 2026 · <a href="/articles/">Articles</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a></span>
+    <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
+  </div>
+</footer>
+</body>
+</html>

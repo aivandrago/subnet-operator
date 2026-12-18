@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge an agent can use: the knowledge tree, starter facts and AI suggestions with evidence — Hypersurgery</title>
+<meta name="description" content="How DOP Operator keeps what a team knows on a company, department, team and service tree, imports docs from repositories, gives each step a small cited context, and lets AI suggest facts only with evidence and never confirm them.">
+<link rel="canonical" href="https://hypersurgery.dev/articles/dop-knowledge-an-agent-can-use/">
+<meta name="author" content="Ivan Drago">
+<meta property="og:site_name" content="hypersurgery">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hypersurgery.dev/articles/dop-knowledge-an-agent-can-use/">
+<meta property="og:title" content="Knowledge an agent can use: the knowledge tree, starter facts and AI suggestions with evidence">
+<meta property="og:description" content="How DOP Operator keeps what a team knows on a company, department, team and service tree, imports docs from repositories, gives each step a small cited context, and lets AI suggest facts only with evidence and never confirm them.">
+<meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="DOP Operator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Knowledge an agent can use: the knowledge tree, starter facts and AI suggestions with evidence">
+<meta name="twitter:description" content="How DOP Operator keeps what a team knows on a company, department, team and service tree, imports docs from repositories, gives each step a small cited context, and lets AI suggest facts only with evidence and never confirm them.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/articles/articles.css?v=1">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Hypersurgery home"><span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery</a>
+    <div class="nav-links">
+      <details class="nav-menu">
+        <summary>Products</summary>
+        <div class="menu">
+          <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
+          <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
+          <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
+          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
+          <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
+          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
+          <a class="all" href="/#products"><b>All products</b></a>
+        </div>
+      </details>
+      <a href="/articles/">Articles</a>
+      <a class="wide" href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<header class="art-head">
+  <div class="col">
+    <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag dop">DOP Operator</span></div>
+    <h1>Knowledge an agent can use: the knowledge tree, starter facts and AI suggestions with evidence</h1>
+    <p class="dek">An agent that knows nothing about your team guesses. One that is handed everything drowns. DOP gives each step a small, cited slice of a tree that people own.</p>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span>7 min read</span></div>
+  </div>
+</header>
+<article class="body">
+  <div class="col">
+<div class="note info"><b>Status</b>The knowledge tree, docs import, starter facts and Suggest with AI are built in <a href="/devops-operator/">DOP Operator</a> (alpha, not released). Vector search is not built yet; search today is full-text.</div>
+
+<p>Ask a new colleague to fix a failing deploy on their first day and they will ask questions before they touch anything. Where does Terraform run? Who approves production changes? Is there a change window? Which channel do I post in? A good colleague asks because the answers are not in the code.</p>
+
+<p>An AI agent has the same problem, with two extra twists. It does not ask unless you make it, and if you answer by pasting your whole wiki into its prompt, it gets slower, more expensive and, past a point, worse: the one sentence that matters drowns among a thousand that do not.</p>
+
+<p>DOP Operator approaches team knowledge as a small engineering problem: keep it in one place people own, put each piece where it belongs, and give each step only the slice it needs, with citations.</p>
+
+<h2>A tree, because organisations are trees</h2>
+
+<p>Knowledge in DOP sits on a tree: <strong>company → department → team → service</strong>, and under each service its repositories, environments and cloud accounts. Every fact and every chunk of imported documentation sits on exactly one node.</p>
+
+<p>The tree is configuration, not a free-form wiki. It is made of two resource kinds, <code>OrgUnit</code> (a company, department or team, with a parent and owners) and <code>Service</code> (its team, repositories, environments, cluster and namespaces, cloud accounts, <code>dependsOn</code>, and rules that say how a ticket is recognised as being about it).</p>
+
+<pre><code>kind: Service
+metadata: { name: billing }
+spec:
+  team: payments
+  repos:
+    - { host: gitea, credential: gitea-docs, repo: acme/billing }
+  environments: [staging, prod]
+  dependsOn: [ledger]
+  match:
+    projects: [PAY]
+    repos: ["acme/billing*"]
+    alerts: { service: "billing|billing-api" }
+  toolServers: [terraform-cli, aws-cli]</code></pre>
+
+<p>An empty tree can start from a template: a small company (one platform team, two services), a product company (a platform team and two product teams), or an agency with one team per client, so that one client's knowledge never reaches another client's tasks.</p>
+
+<h2>Which service is this ticket about?</h2>
+
+<p>Before any model is called, plain code decides which service a task is about. The ticket's repository scores 4, matching alert labels 3, the Jira or Linear project 2, a repository named in the text 2, each matching label 1. The highest score wins; a tie names none. The choice and its reason are recorded and shown on the task page, where a person can change it. This costs no tokens and is easy to check, which matters because everything after it depends on it.</p>
+
+<figure>
+<svg viewBox="0 0 640 380" role="img" aria-labelledby="k-t k-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="k-t">What a step about the billing service reads</title>
+  <desc id="k-d">A tree with the company at the top, a platform department, a payments team, and the services billing and ledger. A task about billing reads billing's facts and docs, the always-given facts above it, and the best hits of ledger, which billing depends on. Other teams are not read.</desc>
+  <g stroke="#94a3b8" stroke-width="2" fill="none">
+    <path d="M320 64 L 180 128"/><path d="M320 64 L 470 128"/>
+    <path d="M180 160 L 180 210"/>
+    <path d="M180 242 L 110 296"/><path d="M180 242 L 270 296"/>
+    <path d="M470 160 L 470 296"/>
+  </g>
+  <path d="M150 314 C 170 350, 240 350, 250 330" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="140" y="368" font-size="13" fill="#6d28d9">dependsOn: top hits only</text>
+  <g font-size="16">
+    <rect x="250" y="28" width="140" height="38" rx="10" fill="#ecfdf5" stroke="#14b8a6" stroke-width="2"/>
+    <text x="320" y="53" text-anchor="middle" font-weight="700" fill="#0f172a">acme</text>
+    <rect x="100" y="126" width="160" height="38" rx="10" fill="#ecfdf5" stroke="#14b8a6" stroke-width="2"/>
+    <text x="180" y="151" text-anchor="middle" font-weight="600" fill="#0f172a">platform</text>
+    <rect x="400" y="126" width="140" height="38" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="470" y="151" text-anchor="middle" fill="#94a3b8">mobile</text>
+    <rect x="100" y="208" width="160" height="38" rx="10" fill="#ecfdf5" stroke="#14b8a6" stroke-width="2"/>
+    <text x="180" y="233" text-anchor="middle" font-weight="600" fill="#0f172a">payments</text>
+    <rect x="40" y="294" width="140" height="42" rx="10" fill="#0f766e"/>
+    <text x="110" y="321" text-anchor="middle" font-weight="700" fill="#fff">billing</text>
+    <rect x="210" y="294" width="120" height="42" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="270" y="321" text-anchor="middle" font-weight="600" fill="#0f172a">ledger</text>
+    <rect x="400" y="294" width="140" height="42" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="470" y="321" text-anchor="middle" fill="#94a3b8">ios-app</text>
+  </g>
+  <text x="400" y="52" font-size="13" fill="#0f766e">always-given facts</text>
+  <text x="560" y="230" font-size="13" fill="#94a3b8" text-anchor="end">not read</text>
+  <text x="20" y="282" font-size="13" fill="#0f766e">the task's service</text>
+</svg>
+<figcaption><b>A task about billing</b> reads billing's own facts and docs, the always-given facts on the way up, and the best few hits of ledger, which billing depends on. The mobile team's knowledge is not read. Names are examples.</figcaption>
+</figure>
+
+<h2>What one step gets</h2>
+
+<p>Before triage, before the plan and before every agent step, core assembles the knowledge for that call and puts it into the cached part of the system prompt. Each item is cited by an id (<code>F12</code> for a fact, <code>D7</code> for a docs chunk), and the model is asked to cite them back. In order:</p>
+
+<ol>
+  <li>the task's own scratchpad facts;</li>
+  <li>the always-given facts of the service, then of the team, department and company above it;</li>
+  <li>the best full-text hits for the ticket and the step: 20 from the service's subtree, 3 from the units above, 3 from each service it depends on, one hop only.</li>
+</ol>
+
+<p>That list is filled greedily into a budget, 2 000 tokens by default. What does not fit is counted as dropped. If an always-given fact does not fit, the call is marked <em>over budget</em>, which is a signal to a person that the facts above the service have grown too long.</p>
+
+<p>Tools follow the same idea. An agent step gets its agent's tools <em>intersected</em> with the service's <code>toolServers</code>. A service can only narrow what an agent may use, never add to it. In the example above, a billing step gets the Terraform and AWS CLIs and not the GitHub tools its agent also has, because billing does not list them.</p>
+
+<p>Every call records what it was given: tokens for the instructions, the ticket, the knowledge, the tools and the history, what was cited, and which tools it kept and lost. In one browser test of ours (a made-up billing ticket, a Terraform playbook, the default budget, nine facts and chunks), triage was given 770 tokens in total, of which 213 were knowledge. The page <em>What a task gets</em> shows the same breakdown before a call is made, so you can see what an agent will know without spending anything.</p>
+
+<h2>Where the knowledge comes from</h2>
+
+<h3>People</h3>
+
+<p>A person's fact counts at once: added on the Knowledge page, with a one-line <strong>Quick add</strong> on any tab, or by writing <code>remember: …</code> in the chat. A fact is a short sentence in plain language ("Terraform runs only through Atlantis", "production changes only Saturday 02:00–05:00") with its node, its source, an optional expiry, an "always give it" switch, a read count and its full history.</p>
+
+<h3>Documentation in your repositories</h3>
+
+<p>Each service repository's <code>docs/</code> folder (configurable) is imported: Markdown only, cut on headings into chunks of roughly 300 to 800 tokens, each with its repository, path, commit and heading path. A poller checks the head commit every hour and reads only files that changed. Binary files and anything that looks like a credential are skipped, and secrets are redacted on import. Your runbooks stay where your engineers already keep them; DOP just reads them.</p>
+
+<h3>Agents, with review</h3>
+
+<p>An agent can learn something worth keeping during a task. It may <em>propose</em> a fact with <code>propose_fact</code>, but nobody reads a proposal until a person confirms it. The review queue shows likely duplicates side by side. A correction names the fact it replaces, which is retired when the correction is confirmed.</p>
+
+<p>Two things never go into memory: secrets (a fact the redactor would change is refused, from people and agents alike) and task transcripts. The history of a task stays in its audit log; it is not mixed into what future tasks read.</p>
+
+<h2>Starter facts: blanks, not guesses</h2>
+
+<p>An empty knowledge base helps nobody, but an invented one is worse. When a template creates a team or a service, it also brings a few <strong>starter facts</strong>, and every one of them is a sentence with blanks:</p>
+
+<pre><code>Production changes need approval from [to fill: who approves them] before they start.
+The on-call rotation lives in [to fill: where].</code></pre>
+
+<p>They wait under <em>To review</em> and cannot be confirmed while a blank is left. Each blank is an input right inside the sentence. <strong>Save and confirm</strong> does both in one action, recorded under the person's name. <strong>Fill all</strong> lists every fact with blanks so you can tab through them ("7 of 10 filled") and confirm the filled ones in one go. Where DOP already knows names that might fit (the policy's approvers, the Slack channels and groups of the intake, tracker projects, tool servers) it offers them as chips. Nothing is guessed at this stage.</p>
+
+<h2>Suggest with AI, and why it never confirms</h2>
+
+<p>Filling blanks by hand is still work, and the answers are often already written down somewhere DOP can read. <strong>Suggest with AI</strong> (per fact, or for all empty blanks at once) asks the model for a value, under strict rules:</p>
+
+<ul>
+  <li><strong>Only from what this profile can read:</strong> its own resources (approvers, intakes and their channels, tool servers and SSH hosts, credential names, agents, the tree), imported docs of the services the fact is about, a few repository files read with the profile's own read-only credentials (CI workflows, Makefile, CODEOWNERS, README, RUNBOOK, deploy manifests; secret-looking files never), recent tasks, and the asking person's own chat titles.</li>
+  <li><strong>Every value carries evidence and a confidence.</strong> Evidence is concrete: "acme/billing .gitea/workflows/deploy.yml line 12", or "Policy default approvers".</li>
+  <li><strong>Core checks the answer, not the model.</strong> A value that cites nothing it was given is dropped. A value whose words do not appear in its evidence is downgraded to low. A value that looks like a secret is dropped.</li>
+  <li><strong>High and medium</strong> values go into empty inputs, marked as suggested, never over what the person typed. <strong>Low</strong> values are shown greyed with a <em>Use</em> button and are not filled in. With no evidence the blank stays empty and says "not found".</li>
+  <li><strong>Nothing is saved.</strong> Save and confirm remains the person's action, under their name.</li>
+</ul>
+
+<p>It is also cheap by construction: at most $0.05 per fact and $0.50 per run, counted against the daily budget, switched off by the kill switch, rate-limited per person, and audited with the evidence labels it cited (never the text it read).</p>
+
+<p>The reason it never confirms is simple. A fact is something every future task will be told. If the model's guess about who approves production changes were confirmed automatically, the next agent would repeat it with the authority of a confirmed fact. A person reading a suggestion with its evidence next to it takes a few seconds. That is the right price.</p>
+
+<h2>Seeing it: the map</h2>
+
+<p>The Knowledge page opens on a map of the tree: the company at the top of a sphere, departments, teams and services in bands below, repositories and environments as small satellites. Services are drawn larger the more they know; a hollow node knows nothing yet; an orange dot counts facts waiting for review. You can colour it by how much tasks used each node in the last 7 or 30 days, or by the age of its docs. It is the fastest way we found to answer "where is our knowledge thin?".</p>
+
+<h2>What is not built yet</h2>
+
+<ul>
+  <li>Vector search. Today it is SQLite full-text search (BM25); the interface is ready for embeddings, none ship yet.</li>
+  <li>A periodic review of facts nobody reads.</li>
+  <li>Export and import of knowledge, and copying the tree into a new profile.</li>
+</ul>
+
+<div class="related">
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/devops-operator/">DOP Operator</a>: the product page, with the knowledge map</li>
+    <li><a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust: how DOP decides what an AI agent may run</a></li>
+    <li><a href="/articles/dop-from-ticket-to-change/">From ticket to change: one incident through DOP</a></li>
+  </ul>
+</div>
+  </div>
+</article>
+<footer>
+  <div class="wrap">
+    <span><a href="/">Hypersurgery</a> · 2026 · <a href="/articles/">Articles</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a></span>
+    <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
+  </div>
+</footer>
+</body>
+</html>

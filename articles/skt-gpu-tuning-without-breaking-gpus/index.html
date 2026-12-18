@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuning GPUs without breaking them: power limits, clock locks and a health gate — Hypersurgery</title>
+<meta name="description" content="The SKT GPU module lowers power limits and locks clocks with a canary, a control group and a health gate. Results so far are from emulated GPUs: an emulated L4 at 65 W instead of 72 W used 7.9% less energy per unit for 1.8% less throughput.">
+<link rel="canonical" href="https://hypersurgery.dev/articles/skt-gpu-tuning-without-breaking-gpus/">
+<meta name="author" content="Ivan Drago">
+<meta property="og:site_name" content="hypersurgery">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hypersurgery.dev/articles/skt-gpu-tuning-without-breaking-gpus/">
+<meta property="og:title" content="Tuning GPUs without breaking them: power limits, clock locks and a health gate">
+<meta property="og:description" content="The SKT GPU module lowers power limits and locks clocks with a canary, a control group and a health gate. Results so far are from emulated GPUs: an emulated L4 at 65 W instead of 72 W used 7.9% less energy per unit for 1.8% less throughput.">
+<meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="SKT Operator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tuning GPUs without breaking them: power limits, clock locks and a health gate">
+<meta name="twitter:description" content="The SKT GPU module lowers power limits and locks clocks with a canary, a control group and a health gate. Results so far are from emulated GPUs: an emulated L4 at 65 W instead of 72 W used 7.9% less energy per unit for 1.8% less throughput.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/articles/articles.css?v=1">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Hypersurgery home"><span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery</a>
+    <div class="nav-links">
+      <details class="nav-menu">
+        <summary>Products</summary>
+        <div class="menu">
+          <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
+          <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
+          <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
+          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
+          <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
+          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
+          <a class="all" href="/#products"><b>All products</b></a>
+        </div>
+      </details>
+      <a href="/articles/">Articles</a>
+      <a class="wide" href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<header class="art-head">
+  <div class="col">
+    <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag ">SKT Operator</span></div>
+    <h1>Tuning GPUs without breaking them: power limits, clock locks and a health gate</h1>
+    <p class="dek">Lower the power limit, lose a little throughput, save more energy: on memory-bound inference that trade is often good. The hard part is proving it per cluster and backing out when a GPU complains.</p>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span>8 min read</span></div>
+  </div>
+</header>
+<article class="body">
+  <div class="col">
+<div class="note"><b>Emulation results</b>Every number in this article comes from <strong>emulated GPUs</strong>: fake NVML devices driven by a workload model, in our test suite. No real GPU has run the tuning part yet. The first real-GPU run, on one rented L4 or A10, is the next step, and we will publish what it shows, including where the model was wrong.</div>
+
+<p>GPU nodes are the most expensive nodes most clusters have, and they are usually run with every setting at its default and nobody measuring what that costs. Two things in particular are left alone:</p>
+
+<ul>
+  <li><strong>The power limit.</strong> Memory-bound inference (a lot of LLM serving) spends much of its time waiting for memory, not computing. Such a load often keeps most of its throughput at a lower power limit, and uses noticeably less energy per token. Nobody runs the experiment, because nobody can prove the result on their own cluster.</li>
+  <li><strong>Clock behaviour.</strong> Latency-sensitive inference suffers when the graphics clock swings under load. Locking the clock to a steady value can narrow the tail. Locking it too high on a GPU that cannot hold that clock makes it fail.</li>
+</ul>
+
+<p>The GPU module of <a href="/skt-operator/">SKT Operator</a> treats both the same way SKT treats kernel settings: detect a reason, make a bounded change on a canary, compare it with a control group in the same window, give a verdict with a confidence interval, and roll back when the GPU complains. What is different on GPUs is how they complain, and that is where the health gate comes in.</p>
+
+<h2>What it may change, and what it never will</h2>
+
+<p>The new parameter backend, <code>nvml</code>, has exactly two keys that can be written:</p>
+
+<div class="tbl"><table>
+<thead><tr><th>Key</th><th>What it does</th><th>Hard bounds (a policy cannot widen them)</th></tr></thead>
+<tbody>
+<tr><td><code>power_limit_w</code></td><td>the board power limit, in whole watts</td><td>from the larger of the GPU's minimum and 60% of its default, up to the default; <strong>never above the default</strong></td></tr>
+<tr><td><code>locked_gpu_clocks</code></td><td>locks the graphics clock to a range</td><td>from 50% of the maximum SM clock to the maximum</td></tr>
+</tbody>
+</table></div>
+
+<p>Persistence mode is read and recommended when it is off, never set. Everything else is tier C and not just refused: the NVML calls for it are not compiled into the applier, so there is no code path to reach them. That includes ECC mode, MIG mode and live MIG reconfiguration, compute mode, GPU reset, driver, firmware and VBIOS, clock offsets and any overclocking, a power limit above the default, NVLink configuration and confidential-computing mode. SKT also never moves pods or changes requests and limits; GPU sharing (MIG, MPS, time-slicing) is a recommendation for a person.</p>
+
+<h2>The health gate</h2>
+
+<p>A GPU that is already unwell should not be part of an experiment, for two reasons: a change might push it over, and its numbers would poison the comparison. So no value is written to a GPU that had a hardware-class XID error in the last 24 hours, has pending row remapping, or has retired pages over the vendor threshold. Such a GPU is never picked as canary or control. If a GPU falls behind the gate while SKT holds a value on it, the value is restored.</p>
+
+<p>During an experiment the same signals become guard rails, and they act at once rather than after a few bad windows: <strong>a new XID on the canary, a thermal slowdown that was not there before, or a GPU falling off the bus</strong> rolls the change back immediately. As on CPU nodes, "new" matters: a symptom counts only if it was not present on the changed node before the change.</p>
+
+<h2>Goals: what "better" means for this pool</h2>
+
+<p>For kernel settings, better usually means lower tail latency. For GPUs it depends on what the pool is for, so a policy that allows any <code>nvml</code> key must state a goal:</p>
+
+<div class="tbl"><table>
+<thead><tr><th>Goal</th><th>Improved when</th><th>Rolled back when</th></tr></thead>
+<tbody>
+<tr><td><code>efficiency</code></td><td>energy per unit of work is lower (whole 95% CI below 0) <strong>and</strong> throughput lost less than the bound (default 3%)</td><td>throughput loss beyond the bound; p99 latency up beyond its limit</td></tr>
+<tr><td><code>latency</code></td><td>p99 latency lower, with throughput within the bound</td><td>throughput loss; error ratio up</td></tr>
+<tr><td><code>throughput</code></td><td>throughput higher (for example, a limit that was set too low goes back towards the default)</td><td>p99 latency; error ratio</td></tr>
+</tbody>
+</table></div>
+
+<p>Energy per unit is the energy counter's change divided by the units of work done in the same window: joules per token, per request or per sample, whichever the workload exports. Throughput and latency come from the serving framework's own Prometheus metrics, mapped in the policy.</p>
+
+<h2>Result 1, emulated: a lower power limit on L4</h2>
+
+<p>The emulated GPUs carry a simple workload model: power rises with utilisation and roughly with the clock to the power of 2.5; when power hits the limit, the clock falls until it fits; throughput depends on the clock in proportion to how compute-bound the load is. For a load that is 60% memory-bound, that model predicts that lowering an L4 from 72 W to 65 W costs about 2% throughput and saves about 8% energy per unit. A compute-bound load loses much more.</p>
+
+<p>The end-to-end test runs the real controller and agents against four emulated L4 nodes with a memory-bound load, a policy with <code>goal: efficiency</code> and only <code>nvml:power_limit_w</code> allowed:</p>
+
+<ol>
+  <li>The efficiency detector sees a steady, memory-bound load running near the power limit and proposes one step down: 72 W to 65 W.</li>
+  <li>One node becomes the canary at 65 W; the others stay at 72 W as control.</li>
+  <li>After 31 paired windows the verdict is <strong>improved</strong>: energy per unit <strong>−7.9%</strong> (95% CI −8.3% to −7.5%), throughput <strong>−1.8%</strong> (95% CI −2.4% to −1.6%), within the 3% bound.</li>
+  <li>The change rolls out to all nodes. Deleting the experiment restores 72 W everywhere.</li>
+</ol>
+
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-labelledby="g-t g-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="g-t">Emulated L4, 72 W to 65 W</title>
+  <desc id="g-d">Two bars with confidence intervals. Energy per unit: minus 7.9 percent, interval minus 8.3 to minus 7.5. Throughput: minus 1.8 percent, interval minus 2.4 to minus 1.6, inside the 3 percent bound.</desc>
+  <rect width="640" height="300" fill="#fff"/>
+  <text x="24" y="34" font-size="15" font-weight="700" fill="#0f172a">Canary at 65 W vs control at 72 W</text>
+  <text x="24" y="56" font-size="13" fill="#b45309" font-weight="700">EMULATED GPUs · test suite, not a real card</text>
+  <line x1="560" y1="80" x2="560" y2="250" stroke="#94a3b8" stroke-width="2"/>
+  <text x="560" y="272" font-size="13" text-anchor="middle" fill="#475569">0%</text>
+  <!-- scale: 1% = 40px, 0 at x=560 -->
+  <line x1="440" y1="80" x2="440" y2="250" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <text x="440" y="272" font-size="13" text-anchor="middle" fill="#b91c1c">−3% bound</text>
+  <line x1="240" y1="250" x2="240" y2="256" stroke="#94a3b8"/><text x="240" y="272" font-size="13" text-anchor="middle" fill="#475569">−8%</text>
+  <text x="24" y="118" font-size="15" fill="#0f172a">Energy per unit</text>
+  <rect x="244" y="98" width="316" height="34" rx="6" fill="#14b8a6" opacity=".85"/>
+  <line x1="228" y1="115" x2="260" y2="115" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="228" y1="105" x2="228" y2="125" stroke="#0f172a" stroke-width="2.5"/><line x1="260" y1="105" x2="260" y2="125" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="270" y="152" font-size="14" fill="#0f766e" font-weight="700">−7.9%  (CI −8.3 … −7.5)</text>
+  <text x="24" y="198" font-size="15" fill="#0f172a">Throughput</text>
+  <rect x="488" y="178" width="72" height="34" rx="6" fill="#94a3b8" opacity=".8"/>
+  <line x1="464" y1="195" x2="496" y2="195" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="464" y1="185" x2="464" y2="205" stroke="#0f172a" stroke-width="2.5"/><line x1="496" y1="185" x2="496" y2="205" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="300" y="234" font-size="14" fill="#334155" font-weight="700">−1.8%  (CI −2.4 … −1.6)</text>
+</svg>
+<figcaption><b>Emulation, not a measurement on hardware.</b> The verdict machinery is real; the GPUs and their physics are a model. A real L4 may well behave differently.</figcaption>
+</figure>
+
+<p>The same comparison on a single emulated L4, using the one-GPU mode that alternates the two values in ABBA rounds, gave −7.7% energy per unit at −2.0% throughput. A compute-bound load taken from 72 W to 58 W was, as expected, <strong>not</strong> improved: the throughput loss was too large.</p>
+
+<p>To be clear about what this shows: the controller, the agent, the verdict, the rollout and the restore work together as designed, against a model that behaves the way we believe memory-bound inference behaves. It does not show that a real L4 serving a real model saves 7.9%. That is what the real-GPU run is for.</p>
+
+<h2>Result 2, emulated: a clock lock that was too high</h2>
+
+<p>The second test is the one we cared about more, because it is about failure. Three emulated L4s are given an unstable region: above 1 400 MHz the model throws XID 79 (the GPU has fallen off the bus) with some probability while a lock is held. The load is bursty and the policy's goal is <code>latency</code>.</p>
+
+<ol>
+  <li>The clock-jitter detector sees the SM clock vary by more than 10% under steady load and proposes locking it at a sustained value, which in this setup lands above 1 400 MHz.</li>
+  <li>The canary takes the lock and throws XID 79.</li>
+  <li>The agent's health gate restores the lock on that node, and the controller rolls the experiment back with the reason "new GPU symptom on … : gpu-health", within one 30-second window. Originals were restored in under 60 seconds.</li>
+</ol>
+
+<p>On a real GPU, XID 79 usually means the workload on it is gone, and the node may need attention. SKT does not try to fix that; the point is that one canary node was affected rather than a pool, that the change was undone without a person, and that the experiment's status says exactly why.</p>
+
+<h2>Small things that matter on real drivers</h2>
+
+<ul>
+  <li><strong>"Unset" is a state.</strong> The original state of a clock lock is "not locked", so restoring means calling reset, not writing a number. The snapshot stores it that way.</li>
+  <li><strong>NVML cannot read a lock back.</strong> SKT re-applies a lock after an agent restart, and cannot detect if someone else changed a lock. That is a documented limit.</li>
+  <li><strong>Resets versus foreign writes.</strong> These values go back to defaults on driver reload, GPU reset and reboot. A value back at the default is treated as a reset and re-applied once; the second time it is a conflict. Any other unexpected value means someone else set it, and SKT stops managing that key on that GPU.</li>
+  <li><strong>Owners come first.</strong> A node under MIG reconfiguration is excluded; vGPU guests are observe-only, since NVML refuses most writes there.</li>
+  <li><strong>No drift.</strong> 1 000 apply and restore cycles on eight emulated A100s, power and clocks, ended exactly where they started.</li>
+</ul>
+
+<h2>The utilisation report: MIG, MPS or time-slicing</h2>
+
+<p>The most common GPU waste is not a power setting. It is a pod that holds a whole GPU and keeps it 10 to 30% busy. The utilisation report looks at an hour of samples per GPU: mean and p95 activity (SM active from DCGM where available, else NVML utilisation) and peak memory. A GPU that is underused (mean below 40%, p95 below 70%) gets a recommendation:</p>
+
+<ul>
+  <li><strong>MIG</strong> with the smallest profile that holds the peak memory with 10% headroom and the activity, on GPUs that support it (H100, H200, A100, A30 tables);</li>
+  <li>otherwise <strong>MPS</strong> for a steady load or <strong>time-slicing</strong> for a bursty one, with a suggested replica count;</li>
+  <li>or "a smaller GPU type" when there is no room for a second workload.</li>
+</ul>
+
+<p>It is shown by <code>skt-agent gpu report</code>, in the node's status and as metrics. It is a report only: SKT never changes MIG geometry or the device plugin's sharing configuration. Putting a price on the wasted GPU-hours is not built yet.</p>
+
+<h2>Next: a real GPU</h2>
+
+<p>The runbook for the first real-GPU run fits in one sitting on one rented L4 or A10. It checks what emulation cannot:</p>
+
+<ul>
+  <li>that the three NVML set calls work on a real driver, and with which privileges from inside a container;</li>
+  <li>how long a write and a rollback really take;</li>
+  <li>whether a real memory-bound load shows the gain the model predicts (we expect roughly −5 to −8% energy per unit with less than 3% throughput loss at 90% of the default limit), and how a compute-bound load differs;</li>
+  <li>how the energy counter behaves across a driver reload, and what XID lines look like from a real kernel log inside a container.</li>
+</ul>
+
+<p>Then we adjust the workload model, the detector thresholds and this article. If you run memory-bound inference on L4, A10, A100 or H100 nodes and would like to see the experiment on your own pool, in observe mode first, write to us.</p>
+
+<div class="related">
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/skt-operator/gpu/">SKT for GPU nodes</a>: the module page, with the dashboard demo</li>
+    <li><a href="/skt-operator/">SKT Operator</a>: the product page</li>
+    <li><a href="/articles/skt-kernel-tuning-with-proof/">Kernel tuning with proof: canary, control and a rollback on new symptoms</a></li>
+  </ul>
+</div>
+  </div>
+</article>
+<footer>
+  <div class="wrap">
+    <span><a href="/">Hypersurgery</a> · 2026 · <a href="/articles/">Articles</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a></span>
+    <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
+  </div>
+</footer>
+</body>
+</html>

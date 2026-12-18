@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernel tuning with proof: canary, control and a rollback on new symptoms — Hypersurgery</title>
+<meta name="description" content="How SKT Operator tunes sysctls per node as experiments: a canary against a control group, a paired bootstrap confidence interval, a 2% p99 noise threshold, and a rollback when a symptom appears that is new on the changed node. Also on plain machines without Kubernetes.">
+<link rel="canonical" href="https://hypersurgery.dev/articles/skt-kernel-tuning-with-proof/">
+<meta name="author" content="Ivan Drago">
+<meta property="og:site_name" content="hypersurgery">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hypersurgery.dev/articles/skt-kernel-tuning-with-proof/">
+<meta property="og:title" content="Kernel tuning with proof: canary, control and a rollback on new symptoms">
+<meta property="og:description" content="How SKT Operator tunes sysctls per node as experiments: a canary against a control group, a paired bootstrap confidence interval, a 2% p99 noise threshold, and a rollback when a symptom appears that is new on the changed node. Also on plain machines without Kubernetes.">
+<meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="SKT Operator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kernel tuning with proof: canary, control and a rollback on new symptoms">
+<meta name="twitter:description" content="How SKT Operator tunes sysctls per node as experiments: a canary against a control group, a paired bootstrap confidence interval, a 2% p99 noise threshold, and a rollback when a symptom appears that is new on the changed node. Also on plain machines without Kubernetes.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/articles/articles.css?v=1">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Hypersurgery home"><span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery</a>
+    <div class="nav-links">
+      <details class="nav-menu">
+        <summary>Products</summary>
+        <div class="menu">
+          <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
+          <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
+          <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
+          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
+          <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
+          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
+          <a class="all" href="/#products"><b>All products</b></a>
+        </div>
+      </details>
+      <a href="/articles/">Articles</a>
+      <a class="wide" href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<header class="art-head">
+  <div class="col">
+    <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag ">SKT Operator</span></div>
+    <h1>Kernel tuning with proof: canary, control and a rollback on new symptoms</h1>
+    <p class="dek">Kernel tuning gains are often a few percent, which is exactly the size of noise. SKT treats every change as an experiment with a control group and a verdict, and takes it back when the node shows something new.</p>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span>8 min read</span></div>
+  </div>
+</header>
+<article class="body">
+  <div class="col">
+<div class="note info"><b>Status</b><a href="/skt-operator/">SKT Operator</a> is early code. The node agent, the applier with snapshot and restore, and the controller with canary, verdict and rollback are built and tested in a lab and in envtest. It has not run a production pilot yet. No performance figures in this article come from a customer.</div>
+
+<p>Every few years someone publishes a list of "Linux kernel settings for high-performance servers". Raise <code>somaxconn</code>, raise <code>netdev_max_backlog</code>, switch to BBR, double the conntrack table. Some of it is good advice for some machines. Applied blindly to a whole fleet, it is folklore: nobody knows which line helped, which did nothing, and which made one pool slightly worse in a way nobody measured.</p>
+
+<p>The honest problem with kernel tuning is the size of the gains. When a setting fixes a real bottleneck, say an accept queue that overflows under bursts, the effect can be large. Most of the time it is a few percent of tail latency or CPU per request. A few percent is exactly the size of everyday noise: traffic shifts, a noisy neighbour, a deploy, the time of day. If you compare "before" on Tuesday with "after" on Wednesday, you are mostly measuring Wednesday.</p>
+
+<p>SKT (System Kernel Tuning) Operator is built around one idea: <strong>a kernel change is an experiment, not a config push.</strong> It has a hypothesis, a canary, a control group and a verdict. If it does not prove itself, it is taken back.</p>
+
+<h2>Find the bottleneck first</h2>
+
+<p>SKT does not start from a list of settings. It starts from symptoms. A DaemonSet agent on every node runs detectors over kernel counters: <code>/proc/net/netstat</code> and <code>snmp</code>, <code>softnet_stat</code>, conntrack statistics, pressure stall information. Each detector maps a measured signal to a parameter and a safe range. A few of them:</p>
+
+<div class="tbl"><table>
+<thead><tr><th>Detector</th><th>Signal</th><th>Proposed change</th></tr></thead>
+<tbody>
+<tr><td>listen-queue</td><td><code>ListenOverflows</code>, <code>ListenDrops</code> &gt; 0</td><td><code>somaxconn</code>, <code>tcp_max_syn_backlog</code>, in steps</td></tr>
+<tr><td>conntrack</td><td>drops, failed inserts, table over 80% full</td><td><code>nf_conntrack_max</code> up to a cap based on RAM</td></tr>
+<tr><td>softnet</td><td>softnet drops, time squeeze</td><td><code>netdev_max_backlog</code>, <code>netdev_budget</code></td></tr>
+<tr><td>ephemeral-ports</td><td>TIME_WAIT per destination, <code>connect()</code> failing with <code>EADDRNOTAVAIL</code></td><td>a wider <code>ip_local_port_range</code>; also tells the client owner to use keep-alive</td></tr>
+<tr><td>retransmits</td><td>retransmit ratio on long, window-limited paths</td><td>BBR with <code>fq</code>, only where the path qualifies</td></tr>
+</tbody>
+</table></div>
+
+<p>Network stack detectors are network-namespace aware, so a pod with an overflowing accept queue is found as that pod, not averaged away across the node. Where the kernel has BTF, two small eBPF probes add what counters cannot: failed <code>connect()</code> calls per namespace, and the smoothed RTT and window-limited share of retransmitting connections. Without BTF, the agent runs on counters only and says so in its report.</p>
+
+<p>Later detectors cover memory, files and processes, transparent huge pages and NUMA, and disks. Some of their recommendations are deliberately <em>report-only</em>: THP mode and NUMA balancing affect applications in ways a node agent cannot judge, so SKT shows the evidence and never writes them.</p>
+
+<h2>What SKT will never touch</h2>
+
+<p>Parameters come in three tiers. Tier A can be applied at runtime with a snapshot and a rollback. Tier B is recommend-only (CPU governor, kernel command line, module parameters, a different instance type). Tier C is never touched, even if a policy allows it, and a policy that lists a tier C key is rejected at admission: CPU vulnerability mitigations, ASLR, <code>kptr_restrict</code>, BPF hardening, disabling SYN cookies, and the settings kubelet itself manages. A tuning tool that can weaken security to win a benchmark is not one we would install either.</p>
+
+<h2>Canary and control, in the same window</h2>
+
+<p>A <code>TuningPolicy</code> names a node pool, the keys that may change, their bounds, and the Prometheus queries that define the workload's SLO: latency, error ratio, request rate. When detectors fire, the controller proposes a <code>TuningExperiment</code>: one change to one pool. With manual approval (the default), a person runs <code>kubectl skt approve</code> before anything is written.</p>
+
+<p>Then the change goes to a canary: by default one node, never more than the larger of one node or 10% of the pool, symptomatic nodes first. The rest of the pool is the control group. Same instance type, same pool, same time window. Every 30-second window, the controller compares canary to control.</p>
+
+<figure>
+<svg viewBox="0 0 640 330" role="img" aria-labelledby="s-t s-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="s-t">Canary against control</title>
+  <desc id="s-d">Two lines of p99 latency over time. Control stays flat with noise. The canary drops after the change, which gives an improved verdict. A second scenario shows a new symptom on the canary and an immediate rollback.</desc>
+  <rect x="0" y="0" width="640" height="330" fill="#fff"/>
+  <text x="24" y="34" font-size="15" font-weight="700" fill="#0f172a">p99 latency, per 30 s window</text>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="60" y1="70" x2="616" y2="70"/><line x1="60" y1="130" x2="616" y2="130"/><line x1="60" y1="190" x2="616" y2="190"/>
+  </g>
+  <line x1="60" y1="230" x2="616" y2="230" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="230" y1="56" x2="230" y2="236" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="236" y="66" font-size="13" fill="#1d4ed8">change on canary</text>
+  <polyline fill="none" stroke="#94a3b8" stroke-width="3" points="60,112 90,106 120,116 150,108 180,114 210,104 240,112 270,108 300,118 330,106 360,112 390,110 420,104 450,114 480,108 510,112 540,106 570,114 600,110"/>
+  <polyline fill="none" stroke="#0f766e" stroke-width="3" points="60,108 90,114 120,104 150,112 180,106 210,110 240,128 270,146 300,152 330,148 360,154 390,150 420,156 450,148 480,152 510,150 540,156 570,150 600,152"/>
+  <text x="604" y="100" font-size="14" fill="#64748b" text-anchor="end">control</text>
+  <text x="604" y="176" font-size="14" fill="#0f766e" text-anchor="end">canary</text>
+  <text x="400" y="206" font-size="13" fill="#0f766e">lower = better</text>
+  <rect x="24" y="252" width="592" height="62" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="40" y="278" font-size="14" fill="#0f172a"><tspan font-weight="700">Verdict</tspan> from paired windows: median of canary/control − 1,</text>
+  <text x="40" y="300" font-size="14" fill="#0f172a">bootstrap 95% CI. Improved only if the CI is below 0 and the symptom fell.</text>
+</svg>
+<figcaption><b>Schematic, not measured data.</b> The canary is judged against nodes that saw the same traffic in the same minutes, not against yesterday.</figcaption>
+</figure>
+
+<h2>A verdict with a confidence interval</h2>
+
+<p>After a minimum duration (one hour and 10 000 requests served by the canary, by default), the controller computes a verdict from the paired windows: per window, canary divided by control minus one for latency, the difference for the error ratio. It takes the median and a bootstrap 95% confidence interval (4 000 resamples, a fixed seed, so the same data gives the same verdict).</p>
+
+<ul>
+  <li><strong>inconclusive:</strong> fewer than 10 windows or too few requests. It keeps observing, up to three times the minimum, then says so.</li>
+  <li><strong>regressed:</strong> the error-ratio interval lies above the allowed increase, or the whole latency interval lies above +2%.</li>
+  <li><strong>improved:</strong> the latency interval lies entirely below zero <em>and</em> the symptom rate fell.</li>
+  <li><strong>neutral:</strong> everything else. Neutral changes are not kept: the pool stays uniform and close to defaults.</li>
+</ul>
+
+<p>The +2% deserves a sentence. Per-minute p99 computed from histogram buckets moves by a couple of percent on its own. Without a tolerance, an interval like [+0.0%, +2.2%] would count as a regression, and SKT would roll back perfectly harmless changes on noise. So a latency regression counts only when the <em>entire</em> 95% interval sits above +2%.</p>
+
+<p>We did not want to trust our own statistics code on faith either. The repository holds 13 generated cases (clear improvement, regression, pure noise, a traffic swing, outliers, latency better but errors worse, a rising symptom, too few windows, and others). For each, an independent script computes the verdict with scipy (Wilcoxon signed-rank on the log ratio, a Hodges–Lehmann estimate), and a test requires the Go verdict to match it.</p>
+
+<h2>Rollback on symptoms that are new on the changed node</h2>
+
+<p>Waiting an hour for a verdict is fine when things are neutral. It is not fine when the change hurts. So during the canary, guard rails run every window:</p>
+
+<ul>
+  <li>p99 latency above control by more than the policy allows, for three windows in a row;</li>
+  <li>error ratio above control by more than the policy allows, for three windows in a row;</li>
+  <li><strong>at once:</strong> a canary node goes NotReady, the agent reports a conflict, or <strong>a detector becomes active on the canary that was not active there before the change and is not active on control</strong>.</li>
+</ul>
+
+<p>The last rule is the subtle one. Production nodes are rarely symptom-free; a node may already have some retransmits or a busy conntrack table before the experiment starts. If any symptom on the canary triggered a rollback, nothing would ever get through. So at the start of an experiment the controller records which symptoms each canary node already had (<code>status.preexisting</code>). A symptom triggers a rollback only if it is new on the changed node <em>and</em> absent on the control group. New on the canary but also on control means the whole pool is having a bad hour, which is not the change's fault.</p>
+
+<p>Rollback takes the values out of every affected node's desired state at once. The agents, which hold a snapshot of every original value, write the originals back and report them. In the envtest suite, a forced regression of +50% p99 is detected in exactly three 30-second windows, and the originals are confirmed back after the agent's next pass (7.3 seconds in the test). The time from trigger to restored is recorded in the experiment's status, so on a real cluster you see the real number.</p>
+
+<h2>Disks, by role</h2>
+
+<p>Disk queues (<code>scheduler</code>, <code>read_ahead_kb</code>, <code>nr_requests</code>) differ per device, and device names differ per node. So a policy never names a disk; it names a <strong>role</strong>, and each agent resolves the role to the disks of its own node:</p>
+
+<ul>
+  <li><code>data</code>: the disks under the kubelet and container runtime roots (images, writable layers, <code>emptyDir</code>, logs);</li>
+  <li><code>local-volumes</code>: the disks of local persistent volumes;</li>
+  <li><code>root</code>, <code>nvme</code>, <code>non-rotational</code>, <code>all</code>.</li>
+</ul>
+
+<p>The agent follows each mount through partitions, LVM, dm-crypt and md RAID to the whole disks below. Loop devices, the device-mapper and md devices themselves, and CD-ROMs are never tuned. A rollback of the scheduler also restores <code>nr_requests</code>, which the kernel silently resets on every scheduler change.</p>
+
+<h2>Machines without Kubernetes</h2>
+
+<p>Plenty of servers that would benefit from this are not Kubernetes nodes: database hosts, CI runners, a few VMs behind a load balancer. The same binary runs there as a systemd service, with a configuration file instead of a policy and a terminal interface, <code>skt-agent top</code>.</p>
+
+<p>On a plain machine there is no control group, so a change is a <strong>trial</strong> instead: guards (latency, errors) are read before and every interval during a one-hour trial; three bad readings or three failed reads roll it back; a change made by the agent itself is kept only if the symptom is gone or at least 20% weaker. A reboot during a trial also rolls back, so a value that hangs the machine does not come back. <code>skt-agent disable</code> is the kill switch: it restores every original and holds until enabled again.</p>
+
+<pre><code>$ skt-agent top          # views: machine, parameters, events, charts
+  a  apply a suggestion     r  restore one     R  restore all     D  kill switch</code></pre>
+
+<p>The parameters view has a <code>GAIN</code> column: how much weaker the bottleneck became during the last trial, against up to five minutes before. It is deliberately not "the server is N% faster". It says what happened to the bottleneck, and the guards underneath say what happened to latency and errors. We run the agent this way on a few of our own servers. For a fair before and after on one machine, the documentation suggests switching a change on and off several times at the same hours rather than trusting one comparison.</p>
+
+<h2>What it does not do yet</h2>
+
+<ul>
+  <li>NIC rings, interrupt affinity and RPS are designed but not built; until then they are recommendations only.</li>
+  <li>No production pilot has run. The lab scenarios plant each symptom on demand and include a run with the fix to show the parameter is the cause, but a lab is not your traffic.</li>
+  <li>Pod-level sysctls through the webhook apply only to rolled-out values, not to canaries, because a pod's node is unknown at admission.</li>
+</ul>
+
+<p>If you have a pool where a kernel symptom shows up and you would like to measure instead of guess, we would like to hear from you.</p>
+
+<div class="related">
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/skt-operator/">SKT Operator</a>: the product page, with the dashboard demo and the code</li>
+    <li><a href="/articles/skt-gpu-tuning-without-breaking-gpus/">Tuning GPUs without breaking them: power limits, clock locks and a health gate</a></li>
+    <li><a href="/skt-operator/gpu/">SKT for GPU nodes</a></li>
+  </ul>
+</div>
+  </div>
+</article>
+<footer>
+  <div class="wrap">
+    <span><a href="/">Hypersurgery</a> · 2026 · <a href="/articles/">Articles</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a></span>
+    <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
+  </div>
+</footer>
+</body>
+</html>

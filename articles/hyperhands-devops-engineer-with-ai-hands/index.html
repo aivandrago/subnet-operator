@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A DevOps engineer with AI hands: why we are building Hyperhands — Hypersurgery</title>
+<meta name="description" content="Hire a real engineer who works through DOP agents in your own infrastructure: the agents do the routine, the engineer approves every change, keys never leave you and every command is recorded.">
+<link rel="canonical" href="https://hypersurgery.dev/articles/hyperhands-devops-engineer-with-ai-hands/">
+<meta name="author" content="Ivan Drago">
+<meta property="og:site_name" content="hypersurgery">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hypersurgery.dev/articles/hyperhands-devops-engineer-with-ai-hands/">
+<meta property="og:title" content="A DevOps engineer with AI hands: why we are building Hyperhands">
+<meta property="og:description" content="Hire a real engineer who works through DOP agents in your own infrastructure: the agents do the routine, the engineer approves every change, keys never leave you and every command is recorded.">
+<meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="Hyperhands">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A DevOps engineer with AI hands: why we are building Hyperhands">
+<meta name="twitter:description" content="Hire a real engineer who works through DOP agents in your own infrastructure: the agents do the routine, the engineer approves every change, keys never leave you and every command is recorded.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/articles/articles.css?v=1">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Hypersurgery home"><span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery</a>
+    <div class="nav-links">
+      <details class="nav-menu">
+        <summary>Products</summary>
+        <div class="menu">
+          <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
+          <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
+          <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
+          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
+          <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
+          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
+          <a class="all" href="/#products"><b>All products</b></a>
+        </div>
+      </details>
+      <a href="/articles/">Articles</a>
+      <a class="wide" href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<header class="art-head">
+  <div class="col">
+    <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag hh">Hyperhands</span></div>
+    <h1>A DevOps engineer with AI hands: why we are building Hyperhands</h1>
+    <p class="dek">The agents do the routine. A person you chose approves every change and answers for it. Your keys never leave your infrastructure. This is the plan, what is built under it, and what is not built yet.</p>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span>8 min read</span></div>
+  </div>
+</header>
+<article class="body">
+  <div class="col">
+<div class="note info"><b>Status</b>Hyperhands is in early access, with a pilot planned for 2027. The agent it builds on, <a href="/devops-operator/">DOP Operator</a>, is in alpha and runs every day on our own infrastructure. Where this article describes something that is only planned, it says so.</div>
+
+<p>Most small and mid-sized companies need a senior DevOps engineer for maybe ten hours a week. Those hours are not spread evenly. They come as a 3 a.m. alert, a red pipeline before a release, a certificate expiring on a Friday evening, a Terraform change nobody wants to touch alone. Hiring someone full time for that is expensive, and one person still cannot be on call every night. Hiring an agency usually means handing over admin keys to people you have never met and hoping they keep notes.</p>
+
+<p>So companies muddle through. The backend developer who once wrote a Helm chart becomes the de facto platform team. Alerts get muted. Knowledge lives in one person's shell history and leaves when they do.</p>
+
+<p>Hyperhands is our attempt at a different arrangement: <strong>you hire a real engineer, and that engineer works through AI agents that are installed in your own infrastructure.</strong> The agents do the routine. The engineer approves every change and answers for the result. Your keys stay with you.</p>
+
+<h2>The split: hands and head</h2>
+
+<p>A large part of operations work is reading. Which pod is crashing, since when, what changed in the last deploy, what the logs say, whether the same alert fired last week. Then comes drafting: a fix in a branch, a Terraform plan, a reply to the ticket. Only a small part of the work actually changes something in production, and that part is where judgement matters.</p>
+
+<p>Agents are good at the first part. They do not get tired at 3 a.m., they read logs quickly, and they can draft a pull request with the plan attached. They are not yet something you should let loose on production on their own, and we do not think a sensible company would.</p>
+
+<p>Hyperhands splits the work along that line:</p>
+<ul>
+  <li><strong>The agents</strong> (DOP Operator, running in your cluster or on a server you own) take alerts, tickets and broken CI. They triage, read, draft and run checks. Reading runs at once, at any hour.</li>
+  <li><strong>The engineer</strong> sees what the agents found, with the evidence next to it, and decides. A change waits for their approval: the exact command or the exact plan, not a summary of intentions. In production you can require your own approval as well.</li>
+</ul>
+
+<p>How the agent decides which actions need a person is not a matter of prompting. It is a permission model in code, outside the model: every command gets a tier (read, reversible write, production write, never) before it runs. We describe it in detail in <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a>. Hyperhands does not loosen any of it. It only changes who the approving person is.</p>
+
+<figure>
+<svg viewBox="0 0 640 420" role="img" aria-labelledby="hh-fig-t hh-fig-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="hh-fig-t">Where things live in Hyperhands</title>
+  <desc id="hh-fig-d">The client's infrastructure holds the DOP agent, the keys, the audit log and the knowledge. The engineer's console connects to it through an outbound relay; only approvals and findings cross, never keys.</desc>
+  <rect x="16" y="16" width="300" height="388" rx="16" fill="#f3fbfa" stroke="#14b8a6" stroke-dasharray="6 6"/>
+  <text x="34" y="46" font-size="15" font-weight="700" fill="#0f766e" letter-spacing="1">YOUR INFRASTRUCTURE</text>
+  <g font-size="16" fill="#0f172a">
+    <rect x="36" y="64" width="260" height="62" rx="12" fill="#fff" stroke="rgba(15,23,42,.16)"/>
+    <text x="52" y="91" font-weight="700">DOP agents</text>
+    <text x="52" y="113" font-size="14" fill="#475569">read at once, ask before change</text>
+    <rect x="36" y="138" width="260" height="62" rx="12" fill="#fff" stroke="rgba(15,23,42,.16)"/>
+    <text x="52" y="165" font-weight="700">Keys, encrypted</text>
+    <text x="52" y="187" font-size="14" fill="#475569">lent to one step, never sent out</text>
+    <rect x="36" y="212" width="260" height="62" rx="12" fill="#fff" stroke="rgba(15,23,42,.16)"/>
+    <text x="52" y="239" font-weight="700">Audit log</text>
+    <text x="52" y="261" font-size="14" fill="#475569">every command, every approval</text>
+    <rect x="36" y="286" width="260" height="62" rx="12" fill="#fff" stroke="rgba(15,23,42,.16)"/>
+    <text x="52" y="313" font-weight="700">Knowledge</text>
+    <text x="52" y="335" font-size="14" fill="#475569">stays when the engineer changes</text>
+  </g>
+  <text x="34" y="384" font-size="14" fill="#0f766e">no inbound ports opened</text>
+  <rect x="404" y="16" width="220" height="388" rx="16" fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="6 6"/>
+  <text x="420" y="46" font-size="15" font-weight="700" fill="#6d28d9" letter-spacing="1">THE ENGINEER</text>
+  <g font-size="16" fill="#0f172a">
+    <rect x="420" y="64" width="188" height="88" rx="12" fill="#fff" stroke="rgba(15,23,42,.16)"/>
+    <text x="436" y="92" font-weight="700">Console</text>
+    <text x="436" y="114" font-size="14" fill="#475569">inbox, chats,</text>
+    <text x="436" y="134" font-size="14" fill="#475569">approval cards</text>
+    <rect x="420" y="168" width="188" height="88" rx="12" fill="#fff" stroke="rgba(15,23,42,.16)"/>
+    <text x="436" y="196" font-weight="700">Seat certificate</text>
+    <text x="436" y="218" font-size="14" fill="#475569">short-lived, one</text>
+    <text x="436" y="238" font-size="14" fill="#475569">client (planned)</text>
+    <rect x="420" y="272" width="188" height="62" rx="12" fill="#fff" stroke="rgba(15,23,42,.16)"/>
+    <text x="436" y="299" font-weight="700">Reputation</text>
+    <text x="436" y="321" font-size="14" fill="#475569">measured work</text>
+  </g>
+  <path d="M296 95 C 350 95, 360 108, 418 108" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <path d="M418 128 C 360 128, 350 118, 300 112" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+  <polygon points="300,112 312,106 311,118" fill="#0f766e"/>
+  <text x="330" y="80" font-size="13" fill="#4338ca">findings</text>
+  <text x="330" y="150" font-size="13" fill="#0f766e">approvals</text>
+  <line x1="300" y1="169" x2="416" y2="169" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+  <text x="324" y="192" font-size="13" fill="#b91c1c">keys: never</text>
+</svg>
+<figcaption><b>Where things live.</b> The agent, the keys, the log and the knowledge stay on the client's side. Findings go out to the engineer and approvals come back; keys never cross. The seat certificate is planned, not built.</figcaption>
+</figure>
+
+<h2>Keys never leave the client</h2>
+
+<p>The most common way to get outside help with infrastructure today is to create an account for someone and give it broad rights. That account then lives on long after the engagement, on a laptop you do not control.</p>
+
+<p>In Hyperhands the engineer never holds your credentials. The credentials sit in DOP's encrypted store on your side. When a step of a task needs them, DOP mints a short-lived grant scoped to that step and that task, injects it into the isolated worker that runs the command, and revokes it when the command ends. The engineer approves a step, not a password. If the engineer's laptop is stolen, there is nothing of yours on it to steal.</p>
+
+<p>This is not a Hyperhands invention; it is how DOP already works for a team running it on its own. The difference is that the approver is now someone outside your company, which is exactly the case where it matters most.</p>
+
+<h2>Every command recorded, in a log you own</h2>
+
+<p>Every tool call, every command with its exit code, every approval and every model call goes into DOP's append-only audit log, stored with the ticket it belongs to. The log is in your infrastructure, not ours. If you want to know what happened on Tuesday night, you do not ask the engineer for a summary; you read who asked, who approved, what ran and what came back.</p>
+
+<p>That also changes the conversation when something goes wrong. A postmortem starts from facts, not from recollection.</p>
+
+<h2>Reputation from measured work, not certificates</h2>
+
+<p>How do you pick an engineer you have never met? The usual answer is certificates and a CV. We think both say little about how someone behaves at 3 a.m. with production on fire.</p>
+
+<p>The agents, on the other hand, see the work. Because every alert, approval and rollback passes through DOP, it can measure things like how quickly the engineer gives a first response, how many approved changes were later rolled back, and how many tasks were closed over the last 90 days. Those numbers become the engineer's profile. They are measured, not claimed, and an engineer cannot edit them.</p>
+
+<p>We decided against two things on purpose:</p>
+<ul>
+  <li><strong>No certificates on profiles.</strong> Not because certificates are worthless, but because the platform has something better to show, and showing both invites comparing the wrong thing.</li>
+  <li><strong>No client count.</strong> We do not show how many companies an engineer serves. A high number would push buyers towards the busiest engineers, which is the opposite of what a buyer should want, and it leaks information about other clients. What a buyer needs is response time and quality, which the measured numbers already show.</li>
+</ul>
+
+<p>How exactly the numbers are computed, and how to keep them fair between engineers with very different kinds of clients, is one of the open questions of the pilot.</p>
+
+<h2>Encrypted conversations between client and engineer</h2>
+
+<p>The client and the engineer need to talk: about scope, about a change that needs a decision, about the incident last night. Those conversations will often mention internal hostnames, architecture and weak spots. We plan to keep them end-to-end encrypted between the client's people and the engineer, so that Hyperhands as a platform carries the messages but cannot read them. The chats that DOP itself keeps beside tasks and alerts stay where they are already: in DOP, on the client's side.</p>
+
+<h2>Planned: seat certificates</h2>
+
+<p>The part we are designing now is how the engineer's DOP connects to the client's DOP, and, just as important, how it stops.</p>
+
+<p>The plan is for Hyperhands to act as a certificate authority with a narrow job. When a client and an engineer agree on an engagement, Hyperhands issues a short-lived <em>seat certificate</em>. It links that engineer's console to that client's DOP and nothing else. It is renewed only while the engagement is active and the subscription is paid. When either stops, the certificate simply expires; nobody has to remember to remove an account.</p>
+
+<p>A few properties we want from it:</p>
+<ul>
+  <li><strong>No inbound ports.</strong> The client's DOP connects out to a relay. Nothing on the client's side listens on the internet for the engineer.</li>
+  <li><strong>The client can revoke at any time.</strong> One action in the client's DOP refuses the seat, regardless of what the certificate says. The client does not need our permission to cut access.</li>
+  <li><strong>A transparency log.</strong> Every certificate Hyperhands issues is written to a public, append-only log, so a client can check that no seat was issued for their DOP that they did not agree to. A CA that could quietly issue itself access would defeat the point.</li>
+  <li><strong>Seats do not widen rights.</strong> The certificate says who the approver is. What may run, and what needs four eyes, is still decided by the client's own DOP policy.</li>
+</ul>
+
+<div class="note"><b>Not built yet</b>The seat certificates, the relay, the transparency log, the end-to-end encrypted chats, the matching and the reputation profiles are designs for the pilot. The approvals, tiers, audit log and per-step credentials are built and run in DOP today.</div>
+
+<h2>What changes when you change engineers</h2>
+
+<p>When a freelancer or an agency leaves, they take their knowledge with them. With Hyperhands, the knowledge was never theirs to take. DOP keeps what it learns about your services in a <a href="/articles/dop-knowledge-an-agent-can-use/">knowledge tree</a> on your side: confirmed facts, imported runbooks, past tasks and their audit. A new engineer starts with all of it. The old engineer's seat expires, and nothing else needs cleaning up.</p>
+
+<h2>What it costs, and how the engineer is paid</h2>
+
+<p>We are aiming for one monthly price per company, agreed with the engineer for the scope the company needs, not hourly billing. Hourly billing rewards slow work; agents doing the legwork should make an engineer faster, and the price should not punish that. The engineer is paid through Hyperhands. Pilot prices are agreed one to one.</p>
+
+<h2>What we are honest about</h2>
+
+<ul>
+  <li><strong>Agents make mistakes.</strong> That is why every change waits for a person and why the permission model lives in code. A wrong diagnosis costs a few minutes of the engineer's attention; a wrong change does not happen without their approval.</li>
+  <li><strong>Not every company fits.</strong> If you have a platform team of ten, you need DOP for that team, not Hyperhands. If your infrastructure cannot run a container next to it, this is not for you yet.</li>
+  <li><strong>The numbers on our site are illustrations.</strong> The counters and example times on the Hyperhands pages show the idea. We will publish measured numbers when the pilot produces them.</li>
+</ul>
+
+<h2>Join the pilot</h2>
+
+<p>We are starting with a small group of companies and engineers in 2027. If you run Kubernetes, Terraform, Linux servers, PostgreSQL or MySQL and your on-call is one tired person, or if you are an engineer who would rather serve several companies well with agents doing the legwork, tell us who you are and what you run at <a href="https://hyperhands.dev">hyperhands.dev</a>.</p>
+
+<div class="related">
+  <h2>Related</h2>
+  <ul>
+    <li><a href="https://hyperhands.dev">Hyperhands</a> and <a href="https://hyperhands.dev/about/">how it works</a></li>
+    <li><a href="/devops-operator/">DOP Operator</a>, the agent Hyperhands builds on</li>
+    <li><a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust: how DOP decides what an AI agent may run</a></li>
+    <li><a href="/articles/dop-from-ticket-to-change/">From ticket to change: one incident through DOP</a></li>
+  </ul>
+</div>
+  </div>
+</article>
+<footer>
+  <div class="wrap">
+    <span><a href="/">Hypersurgery</a> · 2026 · <a href="/articles/">Articles</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a></span>
+    <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
+  </div>
+</footer>
+</body>
+</html>
