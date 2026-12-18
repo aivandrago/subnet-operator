@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DevOps Operator — an AI operator for infrastructure tickets — Hypersurgery</title>
-<meta name="description" content="DevOps Operator, a concept: Claude agents take tickets from Jira and Slack, work each one with a written plan in a sandbox with short-lived credentials, and stop for your approval before every production change. One inbox, most important first.">
+<title>devops-operator (dop) — an AI DevOps engineer that asks before it changes anything — Hypersurgery</title>
+<meta name="description" content="devops-operator, alpha: tickets from Jira, Linear, Gitea and Slack become playbook plans; one Claude agent per ticket works in an isolated worker; you approve the exact plan, and the operator&#39;s own code applies it. Self-hosted on Kubernetes or Docker.">
 <link rel="canonical" href="https://hypersurgery.dev/devops-operator/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hypersurgery.dev/devops-operator/">
-<meta property="og:title" content="DevOps Operator — an AI operator for infrastructure tickets — Hypersurgery">
-<meta property="og:description" content="DevOps Operator, a concept: Claude agents take tickets from Jira and Slack, work each one with a written plan in a sandbox with short-lived credentials, and stop for your approval before every production change. One inbox, most important first.">
+<meta property="og:title" content="devops-operator (dop) — an AI DevOps engineer that asks before it changes anything — Hypersurgery">
+<meta property="og:description" content="devops-operator, alpha: tickets from Jira, Linear, Gitea and Slack become playbook plans; one Claude agent per ticket works in an isolated worker; you approve the exact plan, and the operator&#39;s own code applies it. Self-hosted on Kubernetes or Docker.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1020'/%3E%3Cg fill='none' stroke='%232dd4bf' stroke-width='2.4'%3E%3Crect x='7' y='7' width='8' height='8' rx='2'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2'/%3E%3C/g%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%238b5cf6'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%2360a5fa'/%3E%3C/svg%3E">
@@ -461,6 +461,45 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .kd dd a { color: var(--blue); font-weight: 500; white-space: nowrap; text-decoration: none; }
 .kd dd a:hover { text-decoration: underline; }
 @media (max-width: 720px) { .kd dl > div { grid-template-columns: 1fr; } }
+
+/* ---- devops-operator page (alpha) ---- */
+.pill .dot.alpha { background: var(--violet-b); }
+.shot { margin: 0; border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-lg); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); background: var(--surface-2); }
+.hero-shot { position: relative; }
+.hero-shot .tag { position: absolute; top: 12px; right: 12px; font: 600 11px var(--mono); color: var(--violet); background: #fff; border: 1px solid rgba(109, 40, 217, .25); border-radius: 999px; padding: 3px 9px; }
+.feat { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: center; margin-top: 56px; }
+.feat:first-of-type { margin-top: 0; }
+.feat.flip > :first-child { order: 2; }
+.feat > * { min-width: 0; }
+.feat h3 { font-size: 24px; letter-spacing: -0.015em; margin: 8px 0 10px; }
+.feat p { color: var(--muted); margin: 0 0 12px; font-size: 15.5px; }
+.feat ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
+.feat ul b { color: var(--text); font-weight: 600; }
+.chip { display: inline-block; font: 600 11px var(--mono); padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
+.chip.built { color: var(--green); background: rgba(21, 128, 61, .08); border: 1px solid rgba(21, 128, 61, .22); }
+.chip.wip { color: var(--amber); background: rgba(180, 83, 9, .08); border: 1px solid rgba(180, 83, 9, .25); }
+.shots2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.shots2 > * { min-width: 0; }
+.faq { display: grid; gap: 10px; max-width: 860px; }
+.faq details { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 18px; font-weight: 600; display: flex; gap: 10px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "+"; font: 600 15px var(--mono); color: var(--violet); width: 12px; flex: none; }
+.faq details[open] summary::before { content: "\2212"; }
+.faq summary:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; border-radius: 12px; }
+.faq details p { margin: 0; padding: 0 18px 16px 40px; color: var(--muted); font-size: 15px; }
+.where { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.where > * { min-width: 0; }
+.where .card ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; display: grid; gap: 6px; }
+.status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.status-grid > * { min-width: 0; }
+.status-grid ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; display: grid; gap: 6px; }
+.hero.dop .wrap { grid-template-columns: 0.9fr 1.1fr; gap: 44px; }
+.hero.dop h1 { font-size: clamp(34px, 3.9vw, 48px); }
+.hero.dop .lead { font-size: 17.5px; }
+@media (max-width: 980px) { .hero.dop .wrap { grid-template-columns: 1fr; } .feat, .feat.flip, .shots2, .where, .status-grid { grid-template-columns: 1fr; } .feat.flip > :first-child { order: 0; } }
 </style>
 </head>
 <body>
@@ -483,451 +522,398 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
-          <a href="/devops-operator/" aria-current="page"><b>DevOps Operator</b><span>AI operator for infrastructure tickets · concept</span></a>
+          <a href="/devops-operator/" aria-current="page"><b>devops-operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
       <a class="wide" href="#how">How it works</a>
-      <a class="wide" href="#insights">Insights</a>
       <a class="wide" href="#safety">Safety</a>
-      <a class="wide" href="#coming">Status</a>
+      <a class="wide" href="#screens">Screens</a>
+      <a class="wide" href="#faq">FAQ</a>
     </div>
-    <a class="btn-demo" href="/devops-operator/dashboard/"><span class="live"></span>Live dashboard</a>
-    <span class="pill hide-sm"><span class="dot concept"></span>Concept · spec v0.1</span>
+    <a class="nav-gh" href="https://github.com/aivandrago/devops-operator" aria-label="devops-operator on GitHub" title="devops-operator on GitHub">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+    <span class="pill hide-sm"><span class="dot alpha"></span>Alpha · not released</span>
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero dop" id="top">
   <div class="glow"></div>
   <div class="grid-bg"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow b">DevOps Operator · an AI operator for infrastructure tickets · concept</div>
-      <h1>Your DevOps queue, worked by agents. <span class="grad-b">You approve what matters.</span></h1>
+      <div class="eyebrow b">devops-operator · “dop” for short · alpha</div>
+      <h1>Your DevOps queue, worked by agents. <span class="grad-b">You approve the exact plan.</span></h1>
       <p class="lead">
-        The DevOps Operator takes tickets from Jira and Slack: access requests, red pipelines, cluster upgrades, DNS, secret rotation.
-        For each ticket it starts <strong>one Claude agent with a written plan</strong>, works in a sandbox with short-lived credentials, and
-        <strong>stops before every change that needs a person</strong>. You see one inbox: what waits for you, most important first.
+        devops-operator takes tickets from Jira, Linear, Gitea issues and Slack, sorts each one to a playbook,
+        and lets <strong>one Claude agent per ticket</strong> do the work in an isolated worker: a pull request, a plan, a written cause.
+        When something must change, <strong>you approve the exact plan</strong>, and the operator's own code, not the model, applies it.
       </p>
       <div class="cta">
-        <a class="btn btn-primary" href="/devops-operator/dashboard/">Open the live dashboard <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=DevOps%20Operator">Talk to us</a>
-        <a class="btn btn-ghost" href="https://github.com/aivandrago/devops-operator">GitHub</a>
+        <a class="btn btn-primary" href="#how">How a ticket becomes a change <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#screens">See the screens</a>
+        <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=devops-operator">Talk to us</a>
       </div>
-      <p class="contact-line">Design partners wanted: <a href="mailto:hello@hypersurgery.dev?subject=DevOps%20Operator">hello@hypersurgery.dev</a></p>
       <div class="hero-meta">
-        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Read-only until you approve</span>
-        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>One agent per ticket</span>
-        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Secrets stay in the OS keychain</span>
-        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Docker first, Kubernetes next</span>
+        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Dry-run by default</span>
+        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>No model on apply</span>
+        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Self-hosted: Kubernetes or Docker</span>
+        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Apache 2.0</span>
       </div>
     </div>
-    <div class="terminal reveal" role="img" aria-label="Example output of devops-operator get tasks: one stage upgrade running, a prod upgrade and a secret rotation waiting for approval, a DNS change waiting for an answer, a red pipeline being fixed">
-      <div class="term-bar"><i></i><i></i><i></i><span>devops-operator — acme</span></div>
-<div class="term-body"><span class="t-prompt">$</span> <span class="t-cmd">devops-operator get tasks</span>
-<span class="t-head">TICKET    PLAYBOOK  TIER  ENV    STATE              COST</span>
-PLAT-101  P6        W0    stage  <span class="t-ok">working</span>            $1.12
-PLAT-102  P6        W1    prod   <span class="t-warn">needs approval</span>     $0.41
-OPS-420   P8        W1    prod   <span class="t-warn">needs approval</span>     $0.27
-OPS-417   P4        W1    prod   <span class="t-warn">needs answer</span>       $0.05
-OPS-415   P5        W0    ci     <span class="t-ok">working</span>            $0.63
-OPS-409   P0        X     gcp    <span class="t-bad">handed to a human</span>  $0.19
-<span class="t-dim">…</span>
-<span class="t-prompt">$</span> <span class="t-cmd">devops-operator approve PLAT-102</span>
-<span class="t-ok">approved</span>: terraform apply on prod (window Sat 02:00)
-<span class="t-dim">credentials: AWS STS, session PLAT-102, 15 min</span>
-</div>
-    </div>
+    <figure class="shot hero-shot reveal">
+      <img src="img/inbox.jpg" width="1360" height="860" alt="The devops-operator Inbox: a rail with the connected operators on the left, one approval waiting for the apply step of ticket PLAT-7 in the middle, the chat column on the right" fetchpriority="high">
+      <span class="tag">example data</span>
+      <figcaption>The Inbox: what needs you, the operators it reads, today's spend, and a chat beside it.</figcaption>
+    </figure>
   </div>
 </header>
 
 <section id="in-short">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="kicker">In short</div>
-      <h2>Not a chatbot with root. An operator that asks first.</h2>
-      <p>Most DevOps tickets are routine but never quite the same: the same twenty kinds of work, each with its own
-        repository, account and approver. The operator does the routine part and brings the decisions to you:</p>
+      <div class="kicker b">In short</div>
+      <h2>Not a chatbot with root. A teammate that asks first.</h2>
+      <p>Most DevOps tickets are routine but never quite the same: access, a red pipeline, a Terraform bump, a certificate.
+        devops-operator does the routine part and brings you only the decisions, each with the evidence next to it.</p>
     </div>
     <div class="inshort reveal">
       <ol class="steps-plain">
-        <li><span><b>Take in</b>: tickets from Jira and Slack threads land in one queue; a fast model sorts each one to a playbook, an environment and a risk tier.</span></li>
-        <li><span><b>Plan</b>: a coordinator writes the plan into the ticket: steps, commands, the tier of every step, and what will be checked after.</span></li>
-        <li><span><b>Work</b>: one agent per ticket in its own sandbox, with credentials minted for that ticket only and revoked when it ends.</span></li>
-        <li><span><b>Ask and report</b>: every write to production waits for your approval; the result, the log and the cost go back to the ticket and the thread.</span></li>
+        <li><span><b>Reads by code, thinks with a model.</b> Pollers in plain code read trackers, Slack, CI and alerts; only what needs judgement reaches the model.</span></li>
+        <li><span><b>Follows a playbook.</b> Each ticket gets a playbook with steps, a risk tier per step, a check after and a way back.</span></li>
+        <li><span><b>Works in isolation.</b> One worker container or pod per ticket, credentials minted per step, egress only to the hosts its tools name.</span></li>
+        <li><span><b>Writes like a person.</b> Replies to the ticket or the Slack thread are drafts in the ticket's language; nothing goes out before you press Send.</span></li>
       </ol>
       <div class="safe-plain">
-        <h3>Safe by design</h3>
+        <h3>Where it stands</h3>
         <ul>
-          <li>Every tool is mapped to a tier: <code>R</code> read, <code>W0</code> reversible, <code>W1</code> needs a person, <code>X</code> never.</li>
-          <li>Root secrets live only in the OS keychain; agents get short-lived credentials.</li>
-          <li>SSH keys never enter the sandbox: a per-task agent signs, limited to named hosts.</li>
-          <li>Several jobs or clients stay apart: own bots, credentials, memory and policy per workspace.</li>
-          <li>One button stops every agent and revokes every credential.</li>
+          <li><b>Alpha.</b> It runs every day on our own infrastructure and tickets, in a dry-run and a sandbox profile.</li>
+          <li><b>Not released.</b> No version is published yet; the source on GitHub is an earlier snapshot.</li>
+          <li><b>Claude first.</b> A Claude subscription token or an API key; other providers may come later.</li>
         </ul>
-        <p class="ver">Specification v0.1 and the implementation plan are <a href="https://github.com/aivandrago/devops-operator">on GitHub</a>; API sketch <code>devops-operator/v1alpha1</code>. Nothing released yet.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="flow" class="alt">
-  <style>
-    .flow-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); padding: 18px 18px 8px; }
-    .flow-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .flow-svg { display: block; width: 100%; min-width: 880px; height: auto; font-family: var(--sans); }
-    .flow-svg .h { font: 700 11px var(--mono); letter-spacing: .09em; fill: var(--faint); }
-    .flow-svg .t { font-weight: 700; font-size: 15px; fill: var(--text); letter-spacing: -.01em; }
-    .flow-svg .s { font-size: 12px; fill: var(--muted); }
-    .flow-svg .m { font: 500 11.5px var(--mono); fill: var(--muted); }
-    .flow-svg .lbl { font: 600 11px var(--mono); fill: var(--faint); }
-    .flow-svg .box { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; }
-    .flow-svg .pill { fill: var(--surface-2); stroke: var(--border); }
-    .flow-svg .wire { fill: none; stroke: #94a3b8; stroke-width: 1.6; }
-    .flow-svg .wire.dash { stroke-dasharray: 4 4; }
-    .flow-svg .dot { r: 3.6; }
-    .flow-svg .badge circle { stroke: var(--surface); stroke-width: 2.5; }
-    .flow-svg .badge text { font: 700 11.5px var(--sans); fill: #fff; text-anchor: middle; dominant-baseline: central; }
-    .flow-svg .ink text.t { fill: #f1f5f9; } .flow-svg .ink text.s { fill: #cbd5e1; } .flow-svg .ink text.h { fill: #94a3b8; }
-    @media (prefers-reduced-motion: reduce) { .flow-svg .dot { display: none; } }
-    .flow-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 22px; margin: 26px 0 0; padding: 0; list-style: none; counter-reset: fs; }
-    .flow-steps li { position: relative; padding-left: 34px; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
-    .flow-steps li b { color: var(--text); display: block; font-size: 15px; }
-    .flow-steps li::before { counter-increment: fs; content: counter(fs); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%;
-      background: var(--c, var(--blue)); color: #fff; font: 700 12px/24px var(--sans); text-align: center; }
-    .flow-hint { display: none; font-size: 12.5px; color: var(--faint); margin: 6px 4px 0; }
-    @media (max-width: 980px) { .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow-hint { display: block; } }
-    @media (max-width: 560px) { .flow-steps { grid-template-columns: 1fr; } }
-  </style>
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker b">The picture</div>
-      <h2>How a ticket moves through the operator.</h2>
-      <p>Claude decides and does the work. Code that is not a model decides what is allowed. You decide what touches production.
-        Every arrow below is written to an audit log you can verify.</p>
-    </div>
-    <div class="flow-card reveal">
-      <div class="flow-scroll" tabindex="0" role="region" aria-label="Diagram, scrolls sideways on small screens">
-<svg class="flow-svg" viewBox="0 0 1160 600" role="img" aria-labelledby="flow-title flow-desc">
-  <title id="flow-title">How the DevOps Operator works</title>
-  <desc id="flow-desc">Tickets from Jira, Slack and chat go to the coordinator, which triages them and writes a plan. Every tool call of a task agent passes the policy engine: read calls run, reversible ones run by policy, production changes wait for your approval, and forbidden ones are blocked. One agent per ticket works in its own sandbox with short-lived credentials minted from the OS keychain, against your clouds, Git and clusters. Results go back to Jira and Slack. State, approvals and a hash-chained audit log are kept in SQLite.</desc>
-  <defs>
-    <marker id="fa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
-    <linearGradient id="fg-coord" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".10"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".02"/></linearGradient>
-    <linearGradient id="fg-agent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".12"/><stop offset="1" stop-color="#14b8a6" stop-opacity=".02"/></linearGradient>
-    <linearGradient id="fg-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
-    <filter id="fsh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity=".10"/></filter>
-  </defs>
-
-  <!-- report-back loop over the top -->
-  <path id="p7" class="wire dash" d="M885,86 C885,30 105,30 105,86" marker-end="url(#fa)"/>
-  <text class="lbl" x="495" y="40" text-anchor="middle">result, PR link, worklog and a summary go back where people asked</text>
-
-  <!-- column headers -->
-  <text class="h" x="20" y="104">WORK COMES IN</text>
-  <text class="h" x="250" y="104">DECIDES</text>
-  <text class="h" x="530" y="104">ARBITER</text>
-  <text class="h" x="790" y="104">WORKS</text>
-  <text class="h" x="1030" y="104">YOUR INFRA</text>
-
-  <!-- intake -->
-  <g filter="url(#fsh)">
-    <rect class="box" x="20" y="116" width="170" height="58" rx="14"/>
-    <rect class="box" x="20" y="186" width="170" height="58" rx="14"/>
-    <rect class="box" x="20" y="256" width="170" height="58" rx="14"/>
-  </g>
-  <rect x="34" y="133" width="24" height="24" rx="6" fill="#2563eb"/><path d="M46,138 l6,7 -6,7 -6,-7z" fill="#fff"/>
-  <text class="t" x="68" y="142">Jira</text><text class="s" x="68" y="160">tickets and epics</text>
-  <rect x="34" y="203" width="24" height="24" rx="6" fill="#7c3aed"/><text x="46" y="216" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="800" font-size="15">#</text>
-  <text class="t" x="68" y="212">Slack</text><text class="s" x="68" y="230">threads, mentions</text>
-  <rect x="34" y="273" width="24" height="24" rx="12" fill="#0f766e"/><circle cx="46" cy="281" r="4" fill="#fff"/><path d="M38,293 a8,6 0 0 1 16,0z" fill="#fff"/>
-  <text class="t" x="68" y="282">You</text><text class="s" x="68" y="300">chat, UI, CLI</text>
-
-  <!-- coordinator -->
-  <rect x="250" y="116" width="220" height="198" rx="16" fill="url(#fg-coord)" stroke="#8b5cf6" stroke-opacity=".45" filter="url(#fsh)"/>
-  <text class="t" x="268" y="144">Coordinator</text>
-  <text class="m" x="268" y="163">Claude Haiku + Opus</text>
-  <rect class="pill" x="266" y="178" width="188" height="36" rx="10"/><text class="s" x="280" y="200"><tspan font-weight="700" fill="#6d28d9">Triage</tspan> · playbook, env, risk</text>
-  <rect class="pill" x="266" y="222" width="188" height="36" rx="10"/><text class="s" x="280" y="244"><tspan font-weight="700" fill="#6d28d9">Plan</tspan> · steps, a tier each</text>
-  <rect class="pill" x="266" y="266" width="188" height="36" rx="10"/><text class="s" x="280" y="288"><tspan font-weight="700" fill="#6d28d9">Route</tspan> · replies to the task</text>
-
-  <!-- policy engine -->
-  <g class="ink">
-    <rect x="530" y="116" width="200" height="198" rx="16" fill="url(#fg-ink)" filter="url(#fsh)"/>
-    <text class="t" x="548" y="144">Policy engine</text>
-    <text class="s" x="548" y="163">code, not a model</text>
-  </g>
-  <g style="font-family:var(--mono)" font-size="11.5">
-    <rect x="546" y="178" width="168" height="26" rx="8" fill="#15803d" fill-opacity=".22"/><text x="556" y="195" fill="#86efac" font-weight="700">R</text><text x="582" y="195" fill="#e2e8f0">read · runs</text>
-    <rect x="546" y="210" width="168" height="26" rx="8" fill="#3b82f6" fill-opacity=".22"/><text x="556" y="227" fill="#93c5fd" font-weight="700">W0</text><text x="582" y="227" fill="#e2e8f0">reversible · rules</text>
-    <rect x="546" y="242" width="168" height="26" rx="8" fill="#f59e0b" fill-opacity=".22"/><text x="556" y="259" fill="#fcd34d" font-weight="700">W1</text><text x="582" y="259" fill="#e2e8f0">prod · asks you</text>
-    <rect x="546" y="274" width="168" height="26" rx="8" fill="#ef4444" fill-opacity=".22"/><text x="556" y="291" fill="#fca5a5" font-weight="700">X</text><text x="582" y="291" fill="#e2e8f0">never · blocked</text>
-  </g>
-
-  <!-- task agents -->
-  <rect x="790" y="116" width="190" height="198" rx="16" fill="url(#fg-agent)" stroke="#14b8a6" stroke-opacity=".5" filter="url(#fsh)"/>
-  <text class="t" x="808" y="144">Task agents</text>
-  <text class="m" x="808" y="163">Sonnet · one per ticket</text>
-  <g font-size="12">
-    <rect x="806" y="178" width="158" height="36" rx="10" style="fill:var(--surface)" stroke="#14b8a6" stroke-opacity=".55" stroke-dasharray="3 3"/>
-    <circle cx="820" cy="196" r="4" fill="#15803d"/><text x="830" y="200" style="font-family:var(--mono)" fill="#0f172a" font-weight="600">PLAT-101</text><text x="954" y="200" text-anchor="end" fill="#15803d">working</text>
-    <rect x="806" y="222" width="158" height="36" rx="10" style="fill:var(--surface)" stroke="#14b8a6" stroke-opacity=".55" stroke-dasharray="3 3"/>
-    <circle cx="820" cy="240" r="4" fill="#15803d"/><text x="830" y="244" style="font-family:var(--mono)" fill="#0f172a" font-weight="600">OPS-415</text><text x="954" y="244" text-anchor="end" fill="#15803d">working</text>
-    <rect x="806" y="266" width="158" height="36" rx="10" style="fill:var(--surface)" stroke="#14b8a6" stroke-opacity=".55" stroke-dasharray="3 3"/>
-    <circle cx="820" cy="284" r="4" fill="#b45309"/><text x="830" y="288" style="font-family:var(--mono)" fill="#0f172a" font-weight="600">OPS-420</text><text x="954" y="288" text-anchor="end" fill="#b45309">waits</text>
-  </g>
-
-  <!-- infra -->
-  <g filter="url(#fsh)">
-    <rect class="box" x="1030" y="116" width="112" height="42" rx="12"/>
-    <rect class="box" x="1030" y="168" width="112" height="42" rx="12"/>
-    <rect class="box" x="1030" y="220" width="112" height="42" rx="12"/>
-    <rect class="box" x="1030" y="272" width="112" height="42" rx="12"/>
-  </g>
-  <g font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">
-    <text x="1086" y="142">AWS · GCP</text><text x="1086" y="194">GitHub</text><text x="1086" y="246">Kubernetes</text><text x="1086" y="298">Terraform</text>
-  </g>
-
-  <!-- bottom row -->
-  <rect x="250" y="410" width="220" height="132" rx="16" class="box" filter="url(#fsh)"/>
-  <text class="h" x="268" y="436">REMEMBERS</text>
-  <text class="t" x="268" y="460">State and audit</text>
-  <text class="s" x="268" y="480">SQLite inside the operator:</text>
-  <text class="s" x="268" y="497">tasks, approvals, memory,</text>
-  <text class="s" x="268" y="514">a hash-chained audit log</text>
-
-  <rect x="530" y="410" width="200" height="132" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-opacity=".6" filter="url(#fsh)"/>
-  <text class="h" x="548" y="436" style="fill:#b45309">YOU DECIDE</text>
-  <text class="t" x="548" y="460">Your inbox</text>
-  <text class="s" x="548" y="480">dashboard, Slack button</text>
-  <text class="s" x="548" y="497">or /approve in Jira</text>
-  <rect x="548" y="508" width="76" height="24" rx="8" fill="#1d4ed8"/><text x="586" y="524" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Approve</text>
-  <rect x="632" y="508" width="70" height="24" rx="8" fill="#fff" stroke="#fca5a5"/><text x="667" y="524" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="600">Reject</text>
-
-  <rect x="790" y="410" width="190" height="132" rx="16" class="box" filter="url(#fsh)"/>
-  <text class="h" x="808" y="436">KEYS</text>
-  <text class="t" x="808" y="460">Credential broker</text>
-  <text class="s" x="808" y="480">AWS STS, GitHub App,</text>
-  <text class="s" x="808" y="497">ssh-agent per task:</text>
-  <text class="s" x="808" y="514">minutes, then revoked</text>
-
-  <rect x="1030" y="410" width="112" height="132" rx="16" fill="#f1f5f9" style="stroke:var(--border-strong)" filter="url(#fsh)"/>
-  <rect x="1072" y="430" width="28" height="22" rx="4" fill="none" stroke="#475569" stroke-width="2"/><path d="M1078,430 v-6 a8,8 0 0 1 16,0 v6" fill="none" stroke="#475569" stroke-width="2"/>
-  <text class="t" x="1086" y="478" text-anchor="middle" font-size="14">OS keychain</text>
-  <text class="s" x="1086" y="497" text-anchor="middle">root secrets</text>
-  <text class="s" x="1086" y="514" text-anchor="middle">stay here</text>
-
-  <!-- wires -->
-  <path id="p1a" class="wire" d="M190,145 H248" marker-end="url(#fa)"/>
-  <path id="p1b" class="wire" d="M190,215 H248" marker-end="url(#fa)"/>
-  <path id="p1c" class="wire" d="M190,285 H248" marker-end="url(#fa)"/>
-  <path id="p2" class="wire" d="M470,215 H528" marker-end="url(#fa)"/>
-  <path id="p3" class="wire" d="M730,215 H788" marker-end="url(#fa)"/>
-  <path id="p6" class="wire" d="M980,215 H1028" marker-end="url(#fa)"/>
-  <path id="p4d" class="wire" d="M612,314 V408" marker-end="url(#fa)"/>
-  <path id="p4u" class="wire" d="M648,410 V316" marker-end="url(#fa)"/>
-  <text class="lbl" x="604" y="366" text-anchor="end">W1: asks</text>
-  <text class="lbl" x="656" y="366">approved</text>
-  <path id="p5k" class="wire" d="M1030,476 H982" marker-end="url(#fa)"/>
-  <path id="p5" class="wire" d="M885,410 V316" marker-end="url(#fa)"/>
-  <text class="lbl" x="893" y="366">short-lived credentials</text>
-  <path id="pa" class="wire dash" d="M360,314 V408" marker-end="url(#fa)"/>
-  <text class="lbl" x="368" y="366">every step logged</text>
-
-  <!-- step badges -->
-  <g class="badge"><circle cx="219" cy="122" r="12" fill="#1d4ed8"/><text x="219" y="122">1</text></g>
-  <g class="badge"><circle cx="499" cy="190" r="12" fill="#6d28d9"/><text x="499" y="190">2</text></g>
-  <g class="badge"><circle cx="759" cy="190" r="12" fill="#0f172a"/><text x="759" y="190">3</text></g>
-  <g class="badge"><circle cx="630" cy="340" r="12" fill="#b45309"/><text x="630" y="340">4</text></g>
-  <g class="badge"><circle cx="885" cy="340" r="12" fill="#0f766e"/><text x="885" y="340">5</text></g>
-  <g class="badge"><circle cx="1005" cy="190" r="12" fill="#0f766e"/><text x="1005" y="190">6</text></g>
-  <g class="badge"><circle cx="495" cy="58" r="12" fill="#15803d"/><text x="495" y="58">7</text></g>
-
-  <!-- moving dots -->
-  <circle class="dot" fill="#1d4ed8"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1a"/></animateMotion></circle>
-  <circle class="dot" fill="#7c3aed"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#p1b"/></animateMotion></circle>
-  <circle class="dot" fill="#0f766e"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#p1c"/></animateMotion></circle>
-  <circle class="dot" fill="#6d28d9"><animateMotion dur="2s" begin=".4s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
-  <circle class="dot" fill="#0f172a"><animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
-  <circle class="dot" fill="#0f766e"><animateMotion dur="2s" begin="1.4s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
-  <circle class="dot" fill="#b45309"><animateMotion dur="3s" begin=".2s" repeatCount="indefinite"><mpath href="#p4d"/></animateMotion></circle>
-  <circle class="dot" fill="#1d4ed8"><animateMotion dur="3s" begin="1.7s" repeatCount="indefinite"><mpath href="#p4u"/></animateMotion></circle>
-  <circle class="dot" fill="#0f766e"><animateMotion dur="2.6s" begin=".6s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
-  <circle class="dot" fill="#15803d"><animateMotion dur="5s" begin="1s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
-</svg>
-      </div>
-      <p class="flow-hint">Swipe sideways to see the whole picture.</p>
-    </div>
-    <ol class="flow-steps reveal">
-      <li style="--c:#1d4ed8"><b>Work comes in</b>Jira tickets and epics, Slack threads and your chat land in one queue. Each event is handled once.</li>
-      <li style="--c:#6d28d9"><b>Triage and plan</b>A small model sorts the ticket; a large one writes the plan into it, with a risk tier for every step.</li>
-      <li style="--c:#0f172a"><b>Every call is checked</b>The policy engine maps each command and tool call to a tier. Undeclared tools are never offered.</li>
-      <li style="--c:#b45309"><b>You approve production</b>W1 steps wait in your inbox with the plan, the diff and the log. Nothing else needs you.</li>
-      <li style="--c:#0f766e"><b>Keys for minutes</b>Root secrets stay in the OS keychain. Each task gets credentials named after it, revoked at the end.</li>
-      <li style="--c:#0f766e"><b>One agent per ticket</b>It works in its own sandbox against your clouds, Git and clusters, through pull requests where code exists.</li>
-      <li style="--c:#15803d"><b>Report back</b>The result, links, time and cost go to the ticket and the Slack thread, like a teammate's update.</li>
-      <li style="--c:#475569"><b>Everything is on record</b>Tasks, approvals and every call are kept in a hash-chained audit log you can verify and export.</li>
-    </ol>
-  </div>
-</section>
-
-<section id="see-it">
-  <div class="wrap">
-    <div class="demo-strip reveal">
-      <div>
-        <div class="kicker b">See it</div>
-        <h3>Every task live, and what to do next.</h3>
-        <p>A live demo on made-up data. Every task has a running timer and a bar in the colour of its status: executing, waiting
-          for you, verifying, blocked, queued, done. Open a task to see its Jira ticket, its pull request and a plain "Next for you":
-          what to approve, what to answer, or who has to act. Live counters show spend, Claude quota and load. Approve or reject with
-          a button or the A and R keys.</p>
-        <div class="cta"><a class="btn btn-primary" href="/devops-operator/dashboard/">Open the live dashboard <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      </div>
-      <div class="mini" aria-label="Four items from the demo inbox">
-        <div><b>PLAT-102</b><span>terraform apply on prod, Sat 02:00</span><i class="warn">Approve</i></div>
-        <div><b>OPS-420</b><span>rotate the billing-db secret</span><i class="warn">Approve</i></div>
-        <div><b>OPS-415</b><span>red CI: base image dropped yarn</span><i class="ok">Working</i></div>
-        <div><b>OPS-409</b><span>GPU quota: needs the billing owner</span><i class="bad">Blocked</i></div>
+        <p class="ver">Looking for a few platform teams with a busy queue: <a class="inline-link" href="mailto:hello@hypersurgery.dev?subject=devops-operator">hello@hypersurgery.dev</a>.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section id="how" class="alt">
+  <style>
+    .flow-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); padding: 18px 18px 8px; }
+    .flow-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .flow-svg { display: block; width: 100%; min-width: 900px; height: auto; font-family: var(--sans); }
+    .flow-svg .t { font-weight: 700; font-size: 15px; fill: var(--text); letter-spacing: -.01em; }
+    .flow-svg .s { font-size: 12px; fill: var(--muted); }
+    .flow-svg .k { font: 700 10.5px var(--mono); letter-spacing: .08em; }
+    .flow-svg .wire { fill: none; stroke: #94a3b8; stroke-width: 1.8; }
+    .flow-svg .badge text { font: 700 11.5px var(--sans); fill: #fff; text-anchor: middle; dominant-baseline: central; }
+    .flow-svg .badge circle { stroke: #fff; stroke-width: 2.5; }
+    .flow-svg .lg { font-size: 12.5px; fill: var(--muted); }
+    .flow-hint { display: none; font-size: 12.5px; color: var(--faint); margin: 6px 4px 0; }
+    @media (max-width: 980px) { .flow-hint { display: block; } }
+  </style>
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker b">How it works</div>
-      <h2>Five steps per ticket, each one you can read.</h2>
-      <p>Every ticket becomes a task with a plan. It moves through these steps and stops wherever the policy says a person decides.</p>
+      <h2>How a ticket becomes a change.</h2>
+      <p>The model reads, sorts and does the work in a worker. Code that is not a model decides what is allowed, holds the
+        credentials, writes outside and applies. You decide what changes. Every step lands in a hash-chained audit log.</p>
     </div>
-    <div class="steps5">
-      <div class="step reveal"><div class="n">01 · TRIAGE</div><h4>A playbook and a tier</h4><span class="cond">Haiku</span><p>The ticket gets a playbook (access, pipeline, upgrade, DNS…), an environment, a risk tier and theme tags. Unknown tickets start with questions.</p></div>
-      <div class="step reveal"><div class="n">02 · PLAN</div><h4>Written into the ticket</h4><span class="cond">Opus</span><p>Steps, commands and checks, each with its tier. The plan is pinned to the versions of the agents and tools it was made with.</p></div>
-      <div class="step reveal"><div class="n">03 · APPROVE</div><h4>Only what needs you</h4><span class="cond">W1</span><p>Writes to production, access and secrets wait in your inbox with the plan, the diff and the log. Reversible work goes ahead.</p></div>
-      <div class="step reveal"><div class="n">04 · EXECUTE</div><h4>One agent, one sandbox</h4><span class="cond">Sonnet</span><p>CLI and MCP tools behind a policy engine, credentials for this ticket only, every call in a hash-chained audit log.</p></div>
-      <div class="step reveal"><div class="n">05 · REPORT</div><h4>Back where people look</h4><span class="cond">Done</span><p>Result, time and cost in Jira and the Slack thread. A fact worth keeping is proposed for the shared memory.</p></div>
+    <div class="flow-card reveal">
+      <div class="flow-scroll" tabindex="0" role="region" aria-label="Diagram, scrolls sideways on small screens">
+<svg class="flow-svg" viewBox="0 0 1160 460" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">How a ticket becomes a change in devops-operator</title>
+  <desc id="flow-desc">Ten steps. A ticket from Jira, Linear, Gitea issues or Slack is read by code. The model triages it to one of the playbooks code offered and fills in a plan with a tier per step. An agent works in its own worker with credentials minted per step. Core opens the pull request. Core runs terraform plan itself and records the plan file's hash and commit. A person approves that exact plan. Core applies exactly that plan with no model involved, then verifies. The reply to the ticket is a draft a person sends.</desc>
+  <defs>
+    <marker id="fa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+    <filter id="fsh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity=".08"/></filter>
+  </defs>
+
+  <!-- row 1, left to right -->
+  <g filter="url(#fsh)">
+    <rect x="20"  y="40" width="196" height="112" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="256" y="40" width="196" height="112" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <rect x="492" y="40" width="196" height="112" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <rect x="728" y="40" width="196" height="112" rx="14" fill="#f0fdfa" stroke="#5eead4"/>
+    <rect x="964" y="40" width="176" height="112" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  </g>
+  <text class="k" x="36" y="64" fill="#475569">CODE</text><text class="t" x="36" y="88">Ticket comes in</text>
+  <text class="s" x="36" y="108">Jira, Linear, Gitea issues,</text><text class="s" x="36" y="125">Slack; read by pollers,</text><text class="s" x="36" y="142">no tokens spent</text>
+  <text class="k" x="272" y="64" fill="#6d28d9">MODEL</text><text class="t" x="272" y="88">Triage</text>
+  <text class="s" x="272" y="108">picks one of the playbooks</text><text class="s" x="272" y="125">code offered; fills inputs,</text><text class="s" x="272" y="142">environment, topic tags</text>
+  <text class="k" x="508" y="64" fill="#6d28d9">MODEL + PLAYBOOK</text><text class="t" x="508" y="88">Plan</text>
+  <text class="s" x="508" y="108">steps from the playbook,</text><text class="s" x="508" y="125">a tier on each: R, W0,</text><text class="s" x="508" y="142">W1 or never</text>
+  <text class="k" x="744" y="64" fill="#0f766e">WORKER</text><text class="t" x="744" y="88">Agent works</text>
+  <text class="s" x="744" y="108">own pod or container, no</text><text class="s" x="744" y="125">root; credentials per step;</text><text class="s" x="744" y="142">egress through a proxy</text>
+  <text class="k" x="980" y="64" fill="#475569">CODE</text><text class="t" x="980" y="88">Pull request</text>
+  <text class="s" x="980" y="108">core opens it with the</text><text class="s" x="980" y="125">diff and plan summary;</text><text class="s" x="980" y="142">a person merges</text>
+
+  <!-- row 2, right to left -->
+  <g filter="url(#fsh)">
+    <rect x="964" y="250" width="176" height="112" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="728" y="250" width="196" height="112" rx="14" fill="#fffbeb" stroke="#fcd34d"/>
+    <rect x="492" y="250" width="196" height="112" rx="14" fill="#1e293b" stroke="#0f172a"/>
+    <rect x="256" y="250" width="196" height="112" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="20"  y="250" width="196" height="112" rx="14" fill="#fffbeb" stroke="#fcd34d"/>
+  </g>
+  <text class="k" x="980" y="274" fill="#475569">CODE</text><text class="t" x="980" y="298">Core plans</text>
+  <text class="s" x="980" y="318">terraform plan on the PR</text><text class="s" x="980" y="335">branch; keeps the plan</text><text class="s" x="980" y="352">file's sha256 + commit</text>
+  <text class="k" x="744" y="274" fill="#b45309">YOU</text><text class="t" x="744" y="298">Approve the exact plan</text>
+  <text class="s" x="744" y="318">W1 waits in the Inbox with</text><text class="s" x="744" y="335">the plan and the diff;</text><text class="s" x="744" y="352">bound to that hash</text>
+  <text class="k" x="508" y="274" fill="#94a3b8">CODE, NO MODEL</text><text class="t" x="508" y="298" style="fill:#f1f5f9">Core applies</text>
+  <text class="s" x="508" y="318" style="fill:#cbd5e1">exactly the approved file;</text><text class="s" x="508" y="335" style="fill:#cbd5e1">refuses if hash or commit</text><text class="s" x="508" y="352" style="fill:#cbd5e1">changed; at most once</text>
+  <text class="k" x="272" y="274" fill="#475569">CODE</text><text class="t" x="272" y="298">Verify</text>
+  <text class="s" x="272" y="318">plan again: no changes left;</text><text class="s" x="272" y="335">CI green, DNS answers,</text><text class="s" x="272" y="352">a wait costs no tokens</text>
+  <text class="k" x="36" y="274" fill="#b45309">YOU</text><text class="t" x="36" y="298">Reply, reviewed</text>
+  <text class="s" x="36" y="318">a draft in the ticket's</text><text class="s" x="36" y="335">language; edit, regenerate,</text><text class="s" x="36" y="352">then Send</text>
+
+  <!-- wires -->
+  <path class="wire" d="M216,96 H254" marker-end="url(#fa)"/>
+  <path class="wire" d="M452,96 H490" marker-end="url(#fa)"/>
+  <path class="wire" d="M688,96 H726" marker-end="url(#fa)"/>
+  <path class="wire" d="M924,96 H962" marker-end="url(#fa)"/>
+  <path class="wire" d="M1052,152 V248" marker-end="url(#fa)"/>
+  <path class="wire" d="M964,306 H926" marker-end="url(#fa)"/>
+  <path class="wire" d="M728,306 H690" marker-end="url(#fa)"/>
+  <path class="wire" d="M492,306 H454" marker-end="url(#fa)"/>
+  <path class="wire" d="M256,306 H218" marker-end="url(#fa)"/>
+  <text class="s" x="1060" y="205">after review</text>
+
+  <!-- badges -->
+  <g class="badge">
+    <circle cx="208" cy="44" r="12" fill="#475569"/><text x="208" y="44">1</text>
+    <circle cx="444" cy="44" r="12" fill="#6d28d9"/><text x="444" y="44">2</text>
+    <circle cx="680" cy="44" r="12" fill="#6d28d9"/><text x="680" y="44">3</text>
+    <circle cx="916" cy="44" r="12" fill="#0f766e"/><text x="916" y="44">4</text>
+    <circle cx="1132" cy="44" r="12" fill="#475569"/><text x="1132" y="44">5</text>
+    <circle cx="1132" cy="254" r="12" fill="#475569"/><text x="1132" y="254">6</text>
+    <circle cx="916" cy="254" r="12" fill="#b45309"/><text x="916" y="254">7</text>
+    <circle cx="680" cy="254" r="12" fill="#0f172a"/><text x="680" y="254">8</text>
+    <circle cx="444" cy="254" r="12" fill="#475569"/><text x="444" y="254">9</text>
+    <circle cx="208" cy="254" r="12" fill="#b45309"/><text x="208" y="254">10</text>
+  </g>
+
+  <!-- legend -->
+  <g transform="translate(20,412)">
+    <rect width="14" height="14" rx="4" fill="#f5f3ff" stroke="#c4b5fd"/><text class="lg" x="22" y="12">a Claude model</text>
+    <rect x="150" width="14" height="14" rx="4" fill="#f0fdfa" stroke="#5eead4"/><text class="lg" x="172" y="12">an agent in its own worker</text>
+    <rect x="360" width="14" height="14" rx="4" fill="#f8fafc" stroke="#cbd5e1"/><text class="lg" x="382" y="12">the operator's own code (core)</text>
+    <rect x="590" width="14" height="14" rx="4" fill="#fffbeb" stroke="#fcd34d"/><text class="lg" x="612" y="12">a person</text>
+    <text class="lg" x="720" y="12">Example: the Terraform playbook.</text>
+  </g>
+</svg>
+      </div>
+      <p class="flow-hint">Swipe sideways to see the whole picture.</p>
     </div>
-    <div class="order">
-      <div class="reveal"><b>Claude, in three sizes.</b> A small model sorts, a large one plans, a mid-sized one does the work.
-        It runs on a Claude subscription or on API keys, with a quota watch so a long night of work never stops halfway.</div>
-      <div class="reveal"><b>It learns your infrastructure.</b> Facts such as "staging DB is in eu-west-1" are kept with their source,
-        reviewed by a person, and read by every agent in that scope. Embeddings are computed locally; no secret is ever stored.</div>
+
+    <div class="code-grid" style="margin-top:28px">
+      <div class="code reveal"><div class="code-head"><b>Playbook: Terraform change (excerpt)</b><span>the two steps the model never runs</span></div>
+<pre><span class="k">kind</span>: <span class="s">Playbook</span>
+<span class="k">spec</span>:
+  <span class="k">steps</span>:
+    <span class="c"># ... checkout, change, plan, pull request (R, W0) ...</span>
+    - <span class="k">id</span>: <span class="s">plan-pr</span>
+      <span class="k">tier</span>: <span class="s">R</span>
+      <span class="k">runBy</span>: <span class="hl">core</span>            <span class="c"># no model call, no agent tool</span>
+      <span class="k">run</span>:
+        <span class="k">commands</span>: [<span class="s">"terraform plan -input=false -out=tfplan"</span>]
+        <span class="k">planFile</span>: <span class="s">repo/tfplan</span>   <span class="c"># sha256 + commit recorded</span>
+    - <span class="k">id</span>: <span class="s">apply</span>
+      <span class="k">tier</span>: <span class="w">W1</span>                <span class="c"># a person approves this plan</span>
+      <span class="k">runBy</span>: <span class="hl">core</span>
+      <span class="k">run</span>:
+        <span class="k">commands</span>: [<span class="s">"terraform apply -input=false tfplan"</span>]
+        <span class="k">plan</span>: <span class="s">plan-pr</span>
+        <span class="k">verify</span>: [<span class="s">"terraform plan -detailed-exitcode"</span>]
+</pre></div>
+      <div class="fit reveal">
+        <div><b>Playbooks today</b><span>Unknown ticket (questions + a proposed plan), access request with an expiry, new repository with CI, red CI (cause + fix PR), Terraform change on GitHub or Gitea.</span></div>
+        <div><b>Tickets from</b><span>Jira, Linear, Gitea issues and Slack channels or team mentions. Alertmanager alerts become findings.</span></div>
+        <div><b>Agents work with</b><span>GitHub, Bitbucket, Gitea, git over HTTPS, AWS, Kubernetes, Terraform, and MCP servers you add.</span></div>
+        <div><b>Resources</b><span><code>Workspace</code>, <code>Agent</code>, <code>ToolServer</code>, <code>Credential</code>, <code>Playbook</code>, <code>Policy</code>, <code>Intake</code>, <code>Source</code>: YAML, validated, versioned.</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="insights">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker b">Insights</div>
-      <h2>See where the organisation hurts, not only what is open.</h2>
-      <p>Every task carries theme tags. Over 30 and 90 days the operator counts them, with people's time, agent cost and reopen rate,
-        and proposes one of three things per theme. Nothing changes by itself: a proposal becomes a ticket only after you approve it.</p>
-    </div>
-    <div class="principles">
-      <div class="principle reveal"><div class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><h4>Automate</h4><p>Access requests every week? A self-service playbook with an expiry date, approved by the owner of the account.</p></div></div>
-      <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M18 14l3 3-3 3"/></svg></div><div><h4>Change the process</h4><p>DNS tickets bounce between three teams? Routing, an owner and a template that asks the right questions up front.</p></div></div>
-      <div class="principle reveal"><div class="icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><h4>Fix the root cause</h4><p>The same flaky tests or the same full volume again? One ticket for the cause, with the tasks it would have saved.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="safety" class="alt">
+<section id="safety">
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker b">Safety</div>
-      <h2>It holds the keys to production, so it is built to be boring.</h2>
+      <h2>It can hold the keys to production, so it is built to be boring.</h2>
+      <p>The model can ask for anything. What runs is decided by the policy engine, which is code, and by people.</p>
     </div>
     <div class="principles">
-      <div class="principle reveal"><div class="icon r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><h4>Keychain only</h4><p>Root secrets stay in the OS keychain behind a bridge that can read one item and cannot list or write.</p></div></div>
-      <div class="principle reveal"><div class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><h4>Short-lived credentials</h4><p>AWS STS named after the ticket, GCP impersonation, GitHub App tokens, kubeconfig exec. Gone when the task ends.</p></div></div>
-      <div class="principle reveal"><div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 3v18"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div><div><h4>Workspaces apart</h4><p>Two jobs or two clients never share bots, credentials, SSH keys, memory, state or egress rules.</p></div></div>
-      <div class="principle reveal"><div class="icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><h4>Tiers on every tool</h4><p>The policy engine, not the model, decides what runs: read, reversible, needs a person, never.</p></div></div>
-      <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h4>Audit you can verify</h4><p>Every call, approval and denial in a hash-chained log; exactly-once claims so a step never runs twice.</p></div></div>
-      <div class="principle reveal"><div class="icon r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></div><div><h4>One stop button</h4><p>Stops every agent and revokes every credential at once, from the dashboard, the chat or the CLI.</p></div></div>
+      <div class="principle reveal"><div class="icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><h4>A tier on every step and command</h4><p><code>R</code> read runs, <code>W0</code> reversible runs by policy, <code>W1</code> production or access waits for a person, <code>X</code> is never offered. Injected ticket text cannot raise a tier.</p></div></div>
+      <div class="principle reveal"><div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><path d="M11 12h2"/></svg></div><div><h4>Four eyes</h4><p>Changes to policies, credentials, agents' tools, profiles and cluster settings are proposals a second person approves, never the author.</p></div></div>
+      <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div><div><h4>Only core applies</h4><p>An apply step runs fixed commands in the task's worker, started by core. The model is not called and the agent is never granted <code>terraform apply</code>.</p></div></div>
+      <div class="principle reveal"><div class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><h4>Credentials per step</h4><p>Root secrets stay in the OS keychain or an encrypted store. A step gets short-lived credentials through the worker's exec stream, never in a pod spec, revoked after.</p></div></div>
+      <div class="principle reveal"><div class="icon r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 15l4 4M21 15l-4 4"/></svg></div><div><h4>Redaction everywhere</h4><p>Every secret value it handed out is stripped from output before it reaches the model, the dashboard, a ticket or Slack.</p></div></div>
+      <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h4>An audit you can verify</h4><p>Every call, approval, refusal and message in a hash-chained log. One kill switch stops every agent and revokes every credential.</p></div></div>
+    </div>
+    <p class="section-note reveal">Workers run without root, with a read-only filesystem and no capabilities. In Kubernetes they live in a
+      namespace of their own, reach only core's egress proxy and DNS, and core needs a Role in that namespace only.</p>
+  </div>
+</section>
+
+<section id="screens" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker b">Screens</div>
+      <h2>What you work with every day.</h2>
+      <p>Screenshots of the current dashboard, taken from its browser tests with example data (ACME, PLAT-7, example.com).</p>
+    </div>
+
+    <div class="feat reveal">
+      <div>
+        <span class="chip built">built</span>
+        <h3>Inbox and a chat per task</h3>
+        <p>Needs you, Today and All tasks. Pick an approval or an incident and the chat beside it is about that thing:
+          the model gets the plan, the steps and the ticket as context, and says what it looked at.</p>
+        <ul>
+          <li><b>Topic tags</b> on every conversation, from a fixed vocabulary: Kubernetes, CI/CD, cloud, DNS and TLS…</li>
+          <li><b>Kill switch</b> on the same page, per profile.</li>
+          <li>Works on a phone: the chat stacks under the list at 390 px.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="img/chat.jpg" width="1440" height="900" loading="lazy" alt="Inbox with an approval selected and its chat on the right: a question why it waits, and the answer"><figcaption>A question about a waiting approval, answered with what was looked at.</figcaption></figure>
+    </div>
+
+    <div class="feat flip reveal">
+      <div>
+        <span class="chip built">built</span>
+        <h3>Replies that sound like a person, sent by you</h3>
+        <p>Every message to a ticket or a Slack thread is a draft first: questions to the requester, the cause of a block,
+          the summary. Written from the facts in the ticket's language, without step ids or jargon.</p>
+        <ul>
+          <li><b>Send</b>, <b>Regenerate</b> with an instruction (“shorter”), or <b>Discard</b>; earlier versions are kept.</li>
+          <li>The audit keeps the model's text next to the text that was sent.</li>
+          <li>Kinds you trust may go alone; by default none do.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="img/outbox.jpg" width="1280" height="1010" loading="lazy" alt="The To send block: three drafted replies for Jira tickets, one in Russian, each with Send, Regenerate and Discard"><figcaption>To send: three drafts, one of them in the requester's language.</figcaption></figure>
+    </div>
+
+    <div class="feat reveal">
+      <div>
+        <span class="chip built">built</span>
+        <h3>A task: the plan, the tiers, the cost</h3>
+        <p>Which playbooks were offered and why others were left out, every step with its tier and who approved it,
+          the tokens per purpose, and the activity row by row.</p>
+      </div>
+      <figure class="shot"><img src="img/task.jpg" width="835" height="680" loading="lazy" alt="Task PLAT-7: four plan steps with tiers W0, R, W0, W1, the apply step approved by platform-lead, and a token table"><figcaption>A Terraform task in dry-run: the W1 apply was approved, nothing was written.</figcaption></figure>
+    </div>
+
+    <div class="feat flip reveal">
+      <div>
+        <span class="chip built">built</span>
+        <h3>Pollers: code, not tokens</h3>
+        <p>Looking at Jira every minute should not cost a model call. Pollers read the trackers, comments, CI checks, DNS,
+          HTTP, Alertmanager and the operators through their APIs; what they settle never reaches the model.</p>
+        <ul>
+          <li>The page shows, per poller, what it read, what code settled, what went to the model, and an estimate of tokens saved.</li>
+          <li>In Kubernetes they run in pods of their own; core stays the only writer and takes over if a pod goes silent.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="img/pollers.jpg" width="1280" height="800" loading="lazy" alt="Settings, Pollers: charts of items settled by code against items handed to the model, tokens saved, runs and errors"><figcaption>Settled by code vs handed to the model, over 14 days.</figcaption></figure>
+    </div>
+
+    <div class="feat reveal">
+      <div>
+        <span class="chip built">built</span>
+        <h3>Your operators inside it</h3>
+        <p>devops-operator reads <a href="/skt-operator/">SKT</a>, <a href="/alert-operator/">Alert</a> and
+          <a href="/subnet-operator/">Subnet Operator</a> in its own cluster and rebuilds their dashboards from their objects.
+          A settings change is shown field by field and proposed for a second person.</p>
+        <ul>
+          <li><b>Fleet</b>: operators, servers and clusters on one map, joined with Alertmanager alerts.</li>
+          <li>Findings from the operators and alerts land in <b>Improve</b>, where a rule can file them as tickets.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="img/op-skt.jpg" width="1360" height="600" loading="lazy" alt="SKT Operator's dashboard inside devops-operator: gains from applied kernel tuning per resource, nodes watched, canary result"><figcaption>SKT Operator's dashboard, rebuilt from what devops-operator reads.</figcaption></figure>
+    </div>
+
+    <div class="shots2" style="margin-top:40px">
+      <figure class="shot reveal"><img src="img/fleet.jpg" width="1280" height="960" loading="lazy" alt="Fleet overview: five operators, three servers, one cluster, two alerts firing, and a sphere map of places"><figcaption>Fleet: operators, servers, clusters and alerts.</figcaption></figure>
+      <figure class="shot reveal"><img src="img/profiles.jpg" width="1360" height="660" loading="lazy" alt="Settings, Profiles: two profiles, ACME (main job) and Lab, each with its own credentials, models, agents and playbooks, both in dry-run"><figcaption>Profiles: each job with its own credentials, models and data.</figcaption></figure>
+    </div>
+
+    <p class="section-note reveal"><b>Profiles</b> keep several jobs apart: each profile has its own credentials and
+      connections, models, agents, playbooks, policy, intakes, sign-ins and data. A new one starts in dry-run with the strictest
+      policy, and copying a profile never copies a secret.</p>
+
+    <div class="where" style="margin-top:56px">
+      <div class="card reveal">
+        <div class="top"><span class="chip wip">in progress</span></div>
+        <h3>A knowledge tree</h3>
+        <p>Company, department, team, service, then the repository, environment or cloud account, filled first from the
+          <code>docs/</code> folders of your repositories. Each step of a task gets only the knowledge and the tools of its
+          service, so the context stays small and apart.</p>
+      </div>
+      <div class="card reveal">
+        <div class="top"><span class="chip wip">in progress</span></div>
+        <h3>Live worker screens</h3>
+        <p>Watch what an agent does in its worker while it works: the commands, their output (redacted) and where it is in
+          the plan, next to the task.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="object">
+<section id="run">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="kicker b">The object</div>
-      <h2>Agents, tools and policies are YAML in your Git.</h2>
-      <p>Declarative resources, reviewed like code: <code>Workspace</code>, <code>Agent</code>, <code>ToolServer</code>, <code>Credential</code>,
-        <code>Playbook</code>, <code>Policy</code>. Docker reads them from a folder; on Kubernetes they become custom resources.</p>
+      <div class="kicker b">Where it runs</div>
+      <h2>On your machines. Nothing leaves except to your services and the model.</h2>
     </div>
-    <div class="code-grid">
-      <div class="code reveal"><div class="code-head"><b>agents/terraform-specialist.yaml</b><span>one agent</span></div>
-<pre><span class="k">apiVersion</span>: <span class="s">devops-operator/v1alpha1</span>
-<span class="k">kind</span>: <span class="s">Agent</span>
-<span class="k">metadata</span>:
-  <span class="k">name</span>: <span class="s">terraform-specialist</span>
-  <span class="k">workspace</span>: <span class="s">acme</span>
-<span class="k">spec</span>:
-  <span class="k">model</span>: <span class="s">sonnet</span>
-  <span class="k">prompt</span>: <span class="s">prompts/terraform.md</span>
-  <span class="k">tools</span>: [<span class="s">terraform-cli</span>, <span class="s">aws-cli</span>, <span class="s">github-mcp</span>]
-  <span class="k">credentials</span>: [<span class="s">aws-infra-ro</span>, <span class="s">aws-infra-apply</span>]
-  <span class="k">memory</span>: { <span class="k">scopes</span>: [<span class="s">repo:infra</span>, <span class="s">env:*</span>] }
-</pre></div>
-      <div class="code reveal"><div class="code-head"><b>tools/terraform-cli.yaml</b><span>every command has a tier</span></div>
-<pre><span class="k">apiVersion</span>: <span class="s">devops-operator/v1alpha1</span>
-<span class="k">kind</span>: <span class="s">ToolServer</span>
-<span class="k">metadata</span>:
-  <span class="k">name</span>: <span class="s">terraform-cli</span>
-<span class="k">spec</span>:
-  <span class="k">type</span>: <span class="s">cli</span>
-  <span class="k">tiers</span>:
-    <span class="k">R</span>:  [<span class="s">"terraform plan *"</span>, <span class="s">"terraform show *"</span>]
-    <span class="k">W0</span>: [<span class="s">"terraform apply * (env=stage)"</span>]
-    <span class="k">W1</span>: [<span class="s">"terraform apply * (env=prod)"</span>]
-    <span class="k">X</span>:  [<span class="s">"terraform destroy *"</span>]
-</pre></div>
-    </div>
-  </div>
-</section>
-
-<section id="coming" class="alt">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker b">Status</div>
-      <h2>Concept: specification v0.1.</h2>
-      <p>The specification, the measurements behind the design and this demo exist; the operator itself does not yet.
-        The API is a <code>v1alpha1</code> sketch and will change. We are looking for a few platform teams with a busy ticket queue.</p>
-    </div>
-    <div class="next3">
-      <div class="card reveal"><div class="top"><span class="status soon">FIRST · v1</span></div>
-        <h3>Docker on one machine</h3>
-        <ul>
-          <li>Jira and Slack intake, triage, plans and approvals in the ticket.</li>
-          <li>Playbooks for access, red pipelines, Terraform changes, DNS and secret rotation.</li>
-          <li>Keychain bridge, credential broker, audit log, the dashboard and the chat.</li>
-        </ul></div>
-      <div class="card reveal"><div class="top"><span class="status soon">NEXT · v2</span></div>
-        <h3>Memory and insights</h3>
-        <ul>
-          <li>Shared memory with review, local embeddings and hybrid search.</li>
-          <li>Theme tags, recurring-work figures and weekly proposals.</li>
-          <li>Several workspaces side by side.</li>
-        </ul></div>
-      <div class="card reveal"><div class="top"><span class="status soon">LATER · v3</span></div>
+    <div class="where">
+      <div class="card reveal">
         <h3>Kubernetes</h3>
         <ul>
-          <li>Custom resources and a controller; one pod per task.</li>
-          <li>Postgres for state, pgvector for memory.</li>
-          <li>Agent-to-agent calls to operators already in the cluster.</li>
-        </ul></div>
+          <li>Core, the pollers and the webhook receiver in one namespace, next to the operators it reads.</li>
+          <li>Task workers as pods in a separate namespace, so core never gets exec on the operators' pods.</li>
+          <li>NetworkPolicies: workers reach only core's egress proxy and DNS.</li>
+          <li><code>kubectl apply -k kubernetes/</code></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>Docker on a laptop</h3>
+        <ul>
+          <li><code>docker compose up</code>; the port is on 127.0.0.1 only.</li>
+          <li>Workers as hardened containers; only a Docker proxy holds the socket and creates nothing else.</li>
+          <li>Try it without Claude: a scripted model and example resources, all in dry-run.</li>
+          <li>macOS: secrets from the Keychain through a small bridge.</li>
+        </ul>
+      </div>
     </div>
-    <div class="cta reveal" style="margin-top:28px"><a class="btn btn-primary" href="mailto:hello@hypersurgery.dev?subject=DevOps%20Operator">Become a design partner <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <p class="notin reveal">Write to <a class="inline-link" href="mailto:hello@hypersurgery.dev?subject=DevOps%20Operator">hello@hypersurgery.dev</a> with your ticket system,
-      your clouds and the kind of tickets you would hand over first.</p>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker b">FAQ</div>
+      <h2>Short answers.</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Can I install it today?</summary><p>Not as a release. It is alpha: it runs on our own infrastructure, and the install docs and manifests exist, but no version, image or chart is published yet. Write to us if you want to try it with us.</p></details>
+      <details><summary>Does the model ever change production by itself?</summary><p>No. Production and access-granting steps are W1: a person approves the exact plan, and core applies that plan with fixed commands. The model is not called on apply.</p></details>
+      <details><summary>Which model does it use?</summary><p>Claude, through a Claude subscription token or an API key. A small model sorts Slack chatter, larger ones triage, plan and work. A daily budget per model, and a page with the tokens spent.</p></details>
+      <details><summary>What if a ticket text tries to talk the agent into something?</summary><p>Ticket and chat text is treated as data. Tiers are enforced outside the model, a playbook the model names but code did not offer never runs, and tools that are not declared are never offered.</p></details>
+      <details><summary>Does it post to Jira or Slack on its own?</summary><p>Not by default. Every message is a draft until a person presses Send; you can let chosen kinds go alone later. A new profile also starts in dry-run: it plans and writes nothing.</p></details>
+      <details><summary>Is “dop” a different product?</summary><p>No. dop is just the short name of devops-operator, used in the dashboard and in conversation.</p></details>
+      <details><summary>What does it cost?</summary><p>The code is Apache 2.0. Model usage is billed by your Claude plan or API account; the dashboard shows the spend.</p></details>
+    </div>
+    <div class="cta reveal" style="margin-top:28px"><a class="btn btn-primary" href="mailto:hello@hypersurgery.dev?subject=devops-operator">Try it with us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <p class="notin reveal">Write to <a class="inline-link" href="mailto:hello@hypersurgery.dev?subject=devops-operator">hello@hypersurgery.dev</a> with your ticket system,
+      your clouds and the kind of tickets you would hand over first. An early concept of the dashboard, from before the code, is still at <a class="inline-link" href="/devops-operator/dashboard/">/devops-operator/dashboard/</a>.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · DevOps Operator · concept · 2026 · <a href="/devops-operator/dashboard/">Dashboard demo</a> · <a href="https://github.com/aivandrago/devops-operator">GitHub</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/subnet-operator/">Subnet Operator</a></span>
+    <span><a href="/">Hypersurgery</a> · devops-operator · alpha · 2026 · <a href="https://github.com/aivandrago/devops-operator">GitHub</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>
