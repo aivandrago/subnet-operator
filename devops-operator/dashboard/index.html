@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>DevOps Operator dashboard (demo) — Hypersurgery</title>
-<meta name="description" content="Live demo of the DevOps Operator dashboard on made-up data: one inbox of everything that needs you from all our operators, the day per operator, the fleet and its watches, and proposals from recurring work.">
+<title>DOP Operator dashboard (demo) — Hypersurgery</title>
+<meta name="description" content="Live demo of the DOP Operator dashboard on made-up data: one inbox of everything that needs you from all our operators, the day per operator, the fleet and its watches, and proposals from recurring work.">
 <link rel="canonical" href="https://hypersurgery.dev/devops-operator/dashboard/">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* devops-operator · desk
+/* DOP Operator · desk
    IDEA   one desk for the person: what needs me (all operators), what the fleet is doing, what keeps coming back
    LAYOUT top bar with modes; Inbox = fleet rail + decision queue + context pane; Day = swimlanes; Improve = proposals; Fleet = operators + watches
    TYPE   Geist + Geist Mono; neutral paper ground, ink primary buttons, colour only for meaning */
@@ -544,7 +544,7 @@ textarea:focus,input:focus{outline:2px solid var(--focus);outline-offset:-1px}
 <div class="spot" id="spot" aria-hidden="true"></div>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#" aria-label="devops-operator, inbox" data-mode="inbox"><i></i><span>devops-operator</span></a>
+    <a class="brand" href="#" aria-label="DOP Operator, inbox" data-mode="inbox"><i></i><span>DOP Operator</span></a>
     <nav class="modes" aria-label="Views">
       <button data-mode="inbox" aria-current="page" aria-label="Inbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9.5l1.8-6h8.4l1.8 6v3.5H2z"/><path d="M2 9.5h3.5l1 1.5h3l1-1.5H14"/></svg><span class="ml">Inbox</span><span class="cnt" id="cntTop">0</span></button>
       <button data-mode="day" aria-label="Day"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h7M5 8h9M2 12h5"/></svg><span class="ml">Day</span></button>
@@ -617,7 +617,7 @@ textarea:focus,input:focus{outline:2px solid var(--focus);outline-offset:-1px}
     <section class="view" id="v-settings" aria-label="Settings">
       <div class="fleet">
         <div class="dh"><h1>Settings</h1><span class="small" id="setsub"></span></div>
-        <div class="sec"><h2>Operators</h2><span class="ln"></span><span class="s">what devops-operator connects to in this profile</span></div>
+        <div class="sec"><h2>Operators</h2><span class="ln"></span><span class="s">what DOP Operator connects to in this profile</span></div>
         <ul class="cfg-list ops-list" id="opsets"></ul>
         <div class="sec" style="margin-top:26px"><h2>Resources</h2><span class="ln"></span><span class="s">agents, tools, credentials, playbooks, policies</span></div>
         <div id="cfgbody"></div>
@@ -631,7 +631,7 @@ textarea:focus,input:focus{outline:2px solid var(--focus);outline-offset:-1px}
         <div class="sec" style="margin-top:26px"><h2>Watches</h2><span class="ln"></span><span class="s">waiting is done by code, not by the model</span></div>
         <div class="wt-wrap" style="overflow-x:auto"><table class="wt-t" id="wtt"></table></div>
         <div class="inside">
-          <div class="sec"><h2>Inside devops-operator</h2><span class="ln"></span></div>
+          <div class="sec"><h2>Inside DOP Operator</h2><span class="ln"></span></div>
           <div class="tabs fbar" id="itabs" role="tablist"></div>
           <div id="ibody"></div>
         </div>
@@ -707,7 +707,7 @@ const ago=m=>t0-m*M;
 
 /* ---------------- operators ---------------- */
 const OPS={
- devops:{n:"DevOps Operator",s:"DevOps",m:"DO",c:"var(--o-do)",url:null},
+ devops:{n:"DOP Operator",s:"DevOps",m:"DO",c:"var(--o-do)",url:null},
  skt:{n:"SKT Operator",s:"SKT",m:"SK",c:"var(--o-sk)",url:"https://hypersurgery.dev/skt-operator/dashboard/"},
  subnet:{n:"Subnet Operator",s:"Subnet",m:"SN",c:"var(--o-sn)",url:"https://hypersurgery.dev/dashboard/"},
  alert:{n:"Alert Operator",s:"Alert",m:"AL",c:"var(--o-al)",url:"https://hypersurgery.dev/alert-operator/dashboard/"},
@@ -1399,15 +1399,15 @@ const CREDCMD="devops-operator creds add globex/gcp-staging --from gcloud";
 function paneFix(i){const ok=fixed.globex;
   const h=`${ob("devops")}<span class="key">globex / gcp-staging</span><span class="grow"></span><span class="pill ${ok?"ok":"bad"}">${ok?"Ready":"Invalid"}</span>`;
   const b=`<p class="small" style="margin:0 0 4px">Fix a credential</p><h2 class="pt">The gcp-staging credential is invalid</h2><p class="why">The keychain item <span class="mono">gcloud-refresh-token</span> is missing on this machine, so every Globex task on gcp-staging would stop at the credential broker. Globex works on Thursday.</p>
-    <section class="nf ${ok?"":"you"}"><p class="lbl">Next for you</p><p>${ok?"Nothing: the credential is back.":"Run this once on the machine where devops-operator runs, sign in to Google when the browser opens, then mark it fixed."}</p>${ok?"":`<pre class="code" style="margin-top:10px;white-space:pre-wrap">${esc(CREDCMD)}</pre>`}<p class="me"><b>Next for me:</b> check the credential at once, then mint a 30-minute token for each of Thursday's tasks; the token never reaches the model.</p></section>
+    <section class="nf ${ok?"":"you"}"><p class="lbl">Next for you</p><p>${ok?"Nothing: the credential is back.":"Run this once on the machine where DOP Operator runs, sign in to Google when the browser opens, then mark it fixed."}</p>${ok?"":`<pre class="code" style="margin-top:10px;white-space:pre-wrap">${esc(CREDCMD)}</pre>`}<p class="me"><b>Next for me:</b> check the credential at once, then mint a 30-minute token for each of Thursday's tasks; the token never reaches the model.</p></section>
     <dl class="kv"><dt>Kind</dt><dd>GCP service account impersonation</dd><dt>Stored in</dt><dd>the OS keychain, through the keychain bridge</dd><dt>Used by</dt><dd>GLX-229, GLX-225</dd></dl>`;
   return{h,b,f:ok?`<span class="made">Fixed</span>`:i?footFor(i,"Nothing is sent anywhere; this only re-checks the keychain"):""};}
 function paneOp(o){const h0=opHealth(o),inst=INST[ws].includes(o);
   const h=`${ob(o)}<span style="font-weight:600">${OPS[o].n}</span><span class="grow"></span><span class="pill ${h0[0]==="good"?"ok":h0[0]==="warn"?"you":h0[0]==="bad"?"bad":"wt"}">${h0[1]}</span>`;
-  if(!inst)return{h,b:`<p class="why">${OPS[o].n} is ${AVAIL[ws].includes(o)?"turned off":"not connected"} in the ${ws==="acme"?"ACME":"Globex"} profile. <button class="link" data-sel="opset:${o}" data-mode-to="settings">Settings</button>. When it is, devops-operator reads its objects through a read-only watch and puts what needs a person in your inbox.</p>`};
+  if(!inst)return{h,b:`<p class="why">${OPS[o].n} is ${AVAIL[ws].includes(o)?"turned off":"not connected"} in the ${ws==="acme"?"ACME":"Globex"} profile. <button class="link" data-sel="opset:${o}" data-mode-to="settings">Settings</button>. When it is, DOP Operator reads its objects through a read-only watch and puts what needs a person in your inbox.</p>`};
   const its=ITEMS.filter(i=>i.op===o),W=watches().filter(x=>x.op===o);
   let b=`<p class="small" style="margin:0 0 4px">${esc(WHERE[o][ws]||"")}</p><h2 class="pt">${o==="slack"?"Listens for asks":o==="devops"?"Works your tickets":o==="skt"?"Tunes kernels with proof":o==="subnet"?"Watches IP capacity":"Grades alert rules"}</h2>
-    <dl class="kv" style="margin-bottom:14px"><dt>Now</dt><dd data-lv="now:${o}">${esc(opNow(o))}</dd><dt>Health</dt><dd>${esc(h0[1])}</dd>${o!=="devops"?`<dt>How I read it</dt><dd>${esc(FLEETX[ws][o].feed)} · 0 tokens</dd><dt>Changes</dt><dd>${o==="slack"?"replies only in threads, as the devops-operator bot, after your click":o==="skt"?"only approved, rolloutApproved or abort, after your click":"none: findings become tickets for the owning team"}</dd>`:`<dt>Spend</dt><dd>$${spent().toFixed(2)} of $${BUDGET} today</dd>`}</dl>`;
+    <dl class="kv" style="margin-bottom:14px"><dt>Now</dt><dd data-lv="now:${o}">${esc(opNow(o))}</dd><dt>Health</dt><dd>${esc(h0[1])}</dd>${o!=="devops"?`<dt>How I read it</dt><dd>${esc(FLEETX[ws][o].feed)} · 0 tokens</dd><dt>Changes</dt><dd>${o==="slack"?"replies only in threads, as the DOP Operator bot, after your click":o==="skt"?"only approved, rolloutApproved or abort, after your click":"none: findings become tickets for the owning team"}</dd>`:`<dt>Spend</dt><dd>$${spent().toFixed(2)} of $${BUDGET} today</dd>`}</dl>`;
   b+=`<div class="psec"><p class="lbl">Needs you · ${its.length}</p>${its.length?`<ul class="kvlist">${its.map(i=>`<li><button class="link" data-goitem="${i.id}">${esc(i.title)}</button><span class="small">${esc(i.why)}</span></li>`).join("")}</ul>`:`<p class="small">Nothing.</p>`}</div>`;
   b+=`<div class="psec"><p class="lbl">Waiting on · ${W.length}</p>${W.length?`<ul class="kvlist">${W.map(x=>`<li><span class="v">${esc(x.what)}${x.tk?` <span class="key">${x.tk}</span>`:""}</span><span class="small" data-lv="wn:${x.id}">${wNext(x)}</span></li>`).join("")}</ul>`:`<p class="small">Nothing.</p>`}</div>`;
   b+=`<div class="psec"><p class="lbl">Today</p>${tlHtml(e=>e.op===o)}</div>`;
@@ -1523,7 +1523,7 @@ function renderInside(){
 
 /* ---------------- render all + live tick ---------------- */
 function counts(){const n=ITEMS.length;["#cntTop","#cntTab"].forEach(s=>{const e=$(s);e.textContent=n;e.classList.toggle("z",!n);});
-  document.title=`${n?"("+n+") ":""}devops-operator · ${mode}`;}
+  document.title=`${n?"("+n+") ":""}DOP Operator · ${mode}`;}
 function focusKey(){const a=document.activeElement;if(!a||a===document.body||!a.dataset||a.closest("#pane"))return null;
   if(a.dataset.item)return `[data-item="${a.dataset.item}"]`;if(a.dataset.do)return `[data-do="${a.dataset.do}"][data-id="${a.dataset.id}"]`;
   if(a.dataset.sel)return `#main [data-sel="${a.dataset.sel}"]`;if(a.dataset.of)return `[data-of="${a.dataset.of}"]`;return null;}
@@ -1659,7 +1659,7 @@ ${it.fix}
 Estimated saving
 About ${it.save} h of people's time a month.
 
-Created by devops-operator from the recurring-work scan. This ticket changes nothing by itself.`;
+Created by DOP Operator from the recurring-work scan. This ticket changes nothing by itself.`;
   $("#tlinks").innerHTML=(it.links.map(k=>`<a href="${tJira(k)}" target="_blank" rel="noopener">${k}</a>`).join("")+(op?`<a href="${OPS[op].url}" target="_blank" rel="noopener">${OPS[op].s}${it.obj?": "+esc(it.obj.split(" · ")[0]):""}</a>`:""))||"<span>none</span>";
   const lab=it.g==="T"?["recurring-work",it.kl.toLowerCase().replace(/ /g,"-")]:it.g==="B"?["bottleneck"]:it.g==="S"?["kernel-skt"]:it.g==="N"?["subnets",it.kl.toLowerCase().replace(/ /g,"-")]:["alerts",it.kl.toLowerCase().replace(/ /g,"-")];
   $("#tlabels").innerHTML=lab.map(l=>`<span>${l}</span>`).join("");
@@ -1866,7 +1866,7 @@ function paneSlack(id,i){const s=slk(id),rel=s.kind==="slackrel",made=slkMade[id
     :rel?`Confirm that this message belongs to ${s.tk}, or mark it as not related. The classifier scored it ${s.score.toFixed(2)}; below the auto-link rules (same thread, ticket key or PR link), so I do nothing until you decide.`
     :`${esc(s.who)} asked ${esc(s.grp)} and there is no ticket. Create one (it becomes a normal task), reply in the thread, or mark it as not ours.`;
   const me=made?`work ${made} and post updates in this ${s.ch} thread.`:rel?`if you confirm, pass the message to the ${s.tk} agent as an event; it may change its plan, and a higher tier needs a new approval.`:`nothing until you decide; I never reply on my own to a message without a ticket.`;
-  b+=`<section class="nf ${i?"you":""}"><p class="lbl">Next for you</p><p>${you}</p>${i&&!rel?`<label class="lbl" for="sreply" style="display:block;margin-top:12px">Reply in thread</label><textarea id="sreply" rows="2" placeholder="e.g. Looking at it now, I'll post the cause here"></textarea><div class="sugg"><button data-sendreply="${id}">Send reply</button><span class="small" style="align-self:center">posted as the devops-operator bot</span></div>`:""}<p class="me"><b>Next for me:</b> ${esc(me)}</p></section>`;
+  b+=`<section class="nf ${i?"you":""}"><p class="lbl">Next for you</p><p>${you}</p>${i&&!rel?`<label class="lbl" for="sreply" style="display:block;margin-top:12px">Reply in thread</label><textarea id="sreply" rows="2" placeholder="e.g. Looking at it now, I'll post the cause here"></textarea><div class="sugg"><button data-sendreply="${id}">Send reply</button><span class="small" style="align-self:center">posted as the DOP Operator bot</span></div>`:""}<p class="me"><b>Next for me:</b> ${esc(me)}</p></section>`;
   b+=`<div class="links"><a class="btn sm" href="${slkUrl(s.ws,s.ch,s.p)}" target="_blank" rel="noopener">${SLI}Open in Slack ${EXT}${SR}</a>${rel?`<button class="btn sm" data-sel-go="task:${s.tk}">Show ${s.tk}</button>`:""}${made?`<button class="btn sm" data-sel-go="task:${made}">Show ${made}</button>`:""}</div>`;
   b+=`<div class="psec"><p class="lbl">Thread · ${s.thread.length+(slkReplies[id]||[]).length} replies</p>${slkThreadHtml(s)}</div>`;
   b+=`<div class="psec"><dl class="kv"><dt>Channel</dt><dd>${esc(s.ch)} · the bot is invited</dd><dt>Mentioned</dt><dd>${esc(s.who)} → ${esc(s.grp)}</dd><dt>Ticket</dt><dd>${made?made:rel?`maybe ${s.tk} (${s.score.toFixed(2)})`:"none yet"}</dd><dt>How it got here</dt><dd>${rel?"Haiku classifier, below the auto-link threshold":"a user-group mention with no ticket key or PR link"}</dd></dl></div>`;
@@ -1889,7 +1889,7 @@ ${s.who} (${s.role}) asked ${s.grp} in ${s.ch}:
 Thread: ${slkUrl(s.ws,s.ch,s.p)}
 ${s.thread.map(([w,t])=>`- ${w}: ${t}`).join("\n")}
 
-Created by devops-operator from Slack intake. Updates are posted in the thread.`;
+Created by DOP Operator from Slack intake. Updates are posted in the thread.`;
   $("#tlinks").innerHTML=`<a href="${slkUrl(s.ws,s.ch,s.p)}" target="_blank" rel="noopener">${esc(s.ch)} thread</a>`;
   $("#tlabels").innerHTML=["slack-ask",s.ch.slice(1)].map(l=>`<span>${l}</span>`).join("");
   $("#tdlgw").classList.add("on");setTimeout(()=>$("#ttitle").focus(),30);}
@@ -1904,7 +1904,7 @@ function slkCreate(d){const s=slk(d.slack);if(slkMade[s.id]){draftClose();return
   if(wasItem&&mode==="inbox")afterDecision(ix);else renderAll(false);toast(`Created ${key} in Jira`,true);}
 function slkReply(id){const ta=$("#sreply");const v=ta?ta.value.trim():"";if(!v){if(ta){ta.focus();ta.placeholder="Type a reply first";}return;}
   (slkReplies[id]=slkReplies[id]||[]).push(v);const s=slk(id);
-  addEv({k:"rep",op:"slack",ws:s.ws,sid:id,x:`You replied in the ${s.ch} thread as the devops-operator bot`,m:`“${v.slice(0,70)}”`,mine:"rp:"+id,byYou:1});
+  addEv({k:"rep",op:"slack",ws:s.ws,sid:id,x:`You replied in the ${s.ch} thread as the DOP Operator bot`,m:`“${v.slice(0,70)}”`,mine:"rp:"+id,byYou:1});
   undoFn=()=>{slkReplies[id].pop();EV=EV.filter(e=>e.mine!=="rp:"+id);renderAll(false);};
   ta.value="";renderAll(false);toast("Reply posted in the thread",true);}
 function slkApply(i,a){const s=i.s,yes=a==="yes";
@@ -1922,7 +1922,7 @@ function slkCard(){const W=SLACKWS[ws],its=ITEMS.filter(i=>i.op==="slack");
     <dt>Joins a task</dt><dd>same thread, ticket key or PR link; the classifier only suggests (“maybe related”)</dd>
     <dt>Needs you</dt><dd>${its.length?`<button class="link" data-of-go="slack">${w(its.length,"ask")}</button>`:"nothing"}</dd></dl>
    <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true" data-spark="slack"><path class="a"/><path class="s"/></svg>
-   <p class="note" style="margin-top:8px">Reads only channels the bot is invited to. Posts only in threads, as the devops-operator bot, after your click.</p>
+   <p class="note" style="margin-top:8px">Reads only channels the bot is invited to. Posts only in threads, as the DOP Operator bot, after your click.</p>
    <div class="fcf"><button class="btn sm" data-sel="op:slack">Details</button>${its.length?`<button class="btn sm" data-of-go="slack">Show in inbox</button>`:""}<a class="btn sm" href="https://${W.host}/" target="_blank" rel="noopener">Open Slack ${EXT}${SR}</a></div></article>`;}
 SPK.slack=[];
 
@@ -2316,7 +2316,7 @@ const OPKEY="do-ops-v1";
 (function(){try{const v=JSON.parse(localStorage.getItem(OPKEY)||"null");if(v)for(const w of ["acme","globex"])if(Array.isArray(v[w]))INST[w]=["devops",...OPK.filter(o=>o!=="devops"&&v[w].includes(o))];}catch(e){}})();
 function saveOps(){try{localStorage.setItem(OPKEY,JSON.stringify({acme:INST.acme,globex:INST.globex}));}catch(e){}}
 const WSN=()=>ws==="acme"?"ACME":"Globex";
-const OPDO={devops:"works your Jira tickets and Slack asks",skt:"tunes kernels with proof; devops-operator shows experiments awaiting approval",subnet:"watches IP capacity; devops-operator shows capacity risks",alert:"grades alert rules; devops-operator shows noisy alerts",slack:"reads team channels for asks"};
+const OPDO={devops:"works your Jira tickets and Slack asks",skt:"tunes kernels with proof; DOP Operator shows experiments awaiting approval",subnet:"watches IP capacity; DOP Operator shows capacity risks",alert:"grades alert rules; DOP Operator shows noisy alerts",slack:"reads team channels for asks"};
 function opImpact(o){const its=ITEMS.filter(i=>i.op===o).length;
   const ws_=(()=>{const keep=INST[ws];if(!keep.includes(o))return 0;return watches().filter(x=>x.op===o).length;})();
   return {its,ws:ws_};}
@@ -2352,16 +2352,16 @@ function paneOpSet(o){
   const lab=`${OPS[o].n}${o==="slack"?" intake":""}`;
   const h=`${ob(o)}<span style="font-weight:600">${esc(lab)}</span><span class="grow"></span>${core?`<span class="pill ok">Always on</span>`:inst?`<span class="pill ok">On</span>`:av?`<span class="pill wt">Off</span>`:`<span class="pill wt">Not connected</span>`}`;
   let b=`<p class="small" style="margin:0 0 6px">Profile ${WSN()} · ${esc(OPDO[o]||"")}</p>`;
-  if(core){b+=`<p class="why">This is devops-operator itself, so it cannot be turned off here. To stop all work, use <b>Pause all</b> in the header; running steps stop and credentials are revoked.</p>`;return{h,b};}
+  if(core){b+=`<p class="why">This is DOP Operator itself, so it cannot be turned off here. To stop all work, use <b>Pause all</b> in the header; running steps stop and credentials are revoked.</p>`;return{h,b};}
   if(!av){b+=`<p class="why">${esc(OPS[o].n)} is not connected in the ${WSN()} profile. Connecting it needs its endpoint and a read-only credential: add a <span class="mono">Connection</span> resource below (W1, a second person approves), then turn it on here.</p>`;return{h,b};}
   const im=opImpact(o);
-  b+=`<dl class="kv"><dt>State</dt><dd>${inst?"On: devops-operator reads it":"Off: nothing is read"}</dd>${FLEETX[ws][o]?`<dt>How it is read</dt><dd>${esc(FLEETX[ws][o].feed)} · 0 tokens</dd>`:""}${WHERE[o]&&WHERE[o][ws]?`<dt>Where</dt><dd>${esc(WHERE[o][ws])}</dd>`:""}</dl>`;
+  b+=`<dl class="kv"><dt>State</dt><dd>${inst?"On: DOP Operator reads it":"Off: nothing is read"}</dd>${FLEETX[ws][o]?`<dt>How it is read</dt><dd>${esc(FLEETX[ws][o].feed)} · 0 tokens</dd>`:""}${WHERE[o]&&WHERE[o][ws]?`<dt>Where</dt><dd>${esc(WHERE[o][ws])}</dd>`:""}</dl>`;
   b+=`<div class="opset-imp"><b>${inst?"Turning it off":"Turning it on"}</b><ul>${inst
     ?`<li>${im.its} inbox item${im.its===1?"":"s"} from it ${im.its===1?"is":"are"} hidden, and ${im.ws} watch${im.ws===1?"":"es"} on it pause${im.ws===1?"s":""}.</li>
       <li>Agents lose its tools; a plan step that needs them waits as Blocked, it does not fail.</li>
-      <li>${o==="slack"?"The bot stops reading channels. Nothing is posted.":esc(OPS[o].n)+" itself keeps running; only devops-operator stops reading it."}</li>
+      <li>${o==="slack"?"The bot stops reading channels. Nothing is posted.":esc(OPS[o].n)+" itself keeps running; only DOP Operator stops reading it."}</li>
       <li>Nothing is deleted. Turn it on again and everything is back.</li>`
-    :`<li>devops-operator reads it again (read-only) and puts what needs a person in your inbox.</li><li>Watches on it resume.</li>`}</ul></div>`;
+    :`<li>DOP Operator reads it again (read-only) and puts what needs a person in your inbox.</li><li>Watches on it resume.</li>`}</ul></div>`;
   b+=`<p class="small">A change is saved as a new version in <span class="mono">config.db</span> with who and when. Turning off needs no approval; turning on a connection that was never approved does (W1).</p>`;
   const f=`<button class="btn ${inst?"":"pri"}" data-opsw="${o}">${inst?"Turn off":"Turn on"}</button>${OPS[o].url?`<a class="btn" href="${OPS[o].url}" target="_blank" rel="noopener">Open ${OPS[o].s} dashboard ${EXT}${SR}</a>`:""}`;
   return{h,b:b+`<div class="pfoot-inline" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${f}</div>`};
