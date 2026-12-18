@@ -11,13 +11,13 @@
 <meta property="og:url" content="https://hypersurgery.dev/">
 <meta property="og:title" content="Hypersurgery — Kubernetes operators">
 <meta property="og:description" content="Hypersurgery makes open-source Kubernetes operators for the parts of infrastructure nobody owns: Subnet Operator for cloud networks, Alert Operator for Prometheus alert rules. Every one starts read-only.">
-<meta property="og:image" content="https://hypersurgery.dev/dashboard/icon-512.png">
+<meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1020'/%3E%3Cg fill='none' stroke='%232dd4bf' stroke-width='2.4'%3E%3Crect x='7' y='7' width='8' height='8' rx='2'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2'/%3E%3C/g%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%238b5cf6'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%2360a5fa'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
   /* Light theme. Text colours meet WCAG AA on --bg and --surface; the bright brand
@@ -99,7 +99,9 @@ nav {
 }
 nav .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; color: var(--text); }
-.brand svg { width: 28px; height: 28px; }
+/* Company brand: a prompt and the name in mono. */
+.brand { font-family: var(--mono); font-size: 17px; letter-spacing: -0.02em; }
+.brand-p { color: #0d9488; }
 .nav-links { display: flex; gap: 20px; margin-left: auto; flex: none; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
 .nav-links a:hover { color: var(--text); }
 .nav-gh { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
@@ -296,8 +298,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 <nav>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Hypersurgery home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f172a"/><g fill="none" stroke="#2dd4bf" stroke-width="2.4"><rect x="7" y="7" width="8" height="8" rx="2"/><rect x="17" y="17" width="8" height="8" rx="2"/></g><rect x="17" y="7" width="8" height="8" rx="2" fill="#8b5cf6"/><rect x="7" y="17" width="8" height="8" rx="2" fill="#60a5fa"/></svg>
-      Hypersurgery
+      <span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery
     </a>
     <div class="nav-links">
       <details class="nav-menu">
