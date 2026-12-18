@@ -545,6 +545,7 @@ a.btn-demo { text-decoration: none; }
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/" aria-current="page"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
           <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
+          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -557,7 +558,7 @@ a.btn-demo { text-decoration: none; }
       <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
     </a>
     <a class="btn-demo" href="./dashboard/"><span class="live"></span>Live demo</a>
-    <span class="pill hide-sm"><span class="dot concept"></span>Observe agent · G1</span>
+    <span class="pill hide-sm"><span class="dot concept"></span>G1 built · G2 on emulation</span>
   </div>
 </nav>
 
@@ -983,11 +984,11 @@ notebooks-02/gpu2       <span class="t-bad">XID 48</span>       health gate on, 
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker b">Status</div>
-      <h2>The observe-only agent is built; measurements on real GPUs are next.</h2>
+      <h2>The observe-only agent is built; tuning is in progress on emulation.</h2>
       <p>SKT for GPU nodes is a module of <a href="/skt-operator/">SKT Operator</a>, open source on
         <a href="https://github.com/aivandrago/skt-operator">GitHub</a>. The
         <a href="https://github.com/aivandrago/skt-operator/blob/main/docs/gpu.md">specification v0.1</a> describes the detectors, the bounds and the verdict.
-        The observe-only <code>skt-gpu-agent</code> (G1) is on the main branch, tested against NVML fakes; nothing is released, and nothing has been measured on real GPUs yet. NVIDIA first.</p>
+        The observe-only <code>skt-gpu-agent</code> (G1) is on the main branch, tested against NVML fakes. The applier (G2) is being built on emulation; a check on real GPUs is planned. Nothing is released, and nothing has been measured on real GPUs yet. NVIDIA first.</p>
     </div>
     <div class="next4">
       <div class="card reveal"><div class="top"><span class="status done">DONE · G0</span></div>
@@ -1004,12 +1005,12 @@ notebooks-02/gpu2       <span class="t-bad">XID 48</span>       health gate on, 
           <li>A GPU section in <code>kubectl skt report</code>.</li>
           <li>Tested on NVML fakes, without a GPU: <a class="inline-link" href="https://github.com/aivandrago/skt-operator/blob/main/docs/gpu-agent.md">docs/gpu-agent.md</a>.</li>
         </ul></div>
-      <div class="card reveal"><div class="top"><span class="status now">NEXT · G2</span></div>
+      <div class="card reveal"><div class="top"><span class="status now">NOW · G2</span></div>
         <h3>The applier and goals</h3>
         <ul>
           <li>Power limit and locked graphics clocks with snapshot, verify and restore; the health gate.</li>
           <li>Goals <code>efficiency</code>, <code>latency</code>, <code>throughput</code>; GD4 and GD5.</li>
-          <li>First measurements on real GPUs, including a forced regression that must roll back within 60 s.</li>
+          <li>Built and tested on emulation first; then a run on real GPUs, including a forced regression that must roll back within 60 s.</li>
         </ul></div>
       <div class="card reveal"><div class="top"><span class="status soon">LATER · G3</span></div>
         <h3>Reports with money</h3>

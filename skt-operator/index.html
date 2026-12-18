@@ -533,6 +533,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/" aria-current="page"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
           <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
+          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -1112,7 +1113,7 @@ api-softnet-0        api      <span class="t-bad">RolledBack</span>   +1.5%    <
     </div>
     <p class="notin reveal"><b>More:</b> <a class="inline-link" href="/skt-operator/gpu/">SKT for GPU nodes</a>, the module page with the detectors, the bounds, the verdict and a demo on simulated data.</p>
     <p class="notin reveal">Status: specification v0.1 is written (<a class="inline-link" href="https://github.com/aivandrago/skt-operator/blob/main/docs/gpu.md">docs/gpu.md</a>).
-      The GPU agent in observe mode is built (<a class="inline-link" href="https://github.com/aivandrago/skt-operator/blob/main/docs/gpu-agent.md">docs/gpu-agent.md</a>), tested on NVML fakes without a GPU; measurements on real GPUs come next.
+      The GPU agent in observe mode is built (<a class="inline-link" href="https://github.com/aivandrago/skt-operator/blob/main/docs/gpu-agent.md">docs/gpu-agent.md</a>), tested on NVML fakes without a GPU. Power limits and clocks with rollback (G2) are in progress on emulation; a check on real GPUs is planned.
       NVIDIA first.</p>
   </div>
 </section>
@@ -1121,7 +1122,7 @@ api-softnet-0        api      <span class="t-bad">RolledBack</span>   +1.5%    <
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker b">Status</div>
-      <h2>Open source and being built: the agent, the applier and the controller work.</h2>
+      <h2>Being built: the agent, the applier and the controller work, on Kubernetes and on plain machines.</h2>
       <p>The code is on <a class="inline-link" href="https://github.com/aivandrago/skt-operator">GitHub</a> under Apache 2.0. Nothing is released yet:
         the API is <code>v1alpha1</code> and will change. We are looking for a few clusters with real network load to work with.</p>
     </div>
@@ -1132,23 +1133,34 @@ api-softnet-0        api      <span class="t-bad">RolledBack</span>   +1.5%    <
           <li><b>Done:</b> detectors for listen queue, conntrack and softnet; <code>kubectl skt report</code>.</li>
           <li><b>Done:</b> the applier: snapshot, write, verify and restore, per node and per pod network namespace.</li>
           <li><b>Done:</b> <code>TuningPolicy</code> and <code>TuningExperiment</code>: canary against control, verdicts with a 95% CI, rollback in seconds.</li>
-          <li><b>Now:</b> ports, socket memory and retransmits with eBPF; Grafana dashboards; gains measured per lab scenario.</li>
-          <li>Then: a pilot with design partners.</li>
+          <li><b>Done:</b> ports, socket memory and retransmits, with eBPF; pod sysctls through a webhook; Grafana dashboards and alerts.</li>
+          <li><b>Done:</b> a p99 rise inside 2% is noise, not a regression; a rollback needs a symptom that is new on the changed node.</li>
+          <li><b>Now:</b> gains measured per lab scenario. Then: a pilot with design partners.</li>
         </ul></div>
       <div class="card reveal"><div class="top"><span class="status soon">NEXT · v2</span></div>
         <h3>Memory, files, hugepages, NUMA</h3>
         <ul>
-          <li>Writeback stalls, allocation failures, inotify and <code>mmap</code> limits, PID and file limits.</li>
-          <li>Transparent hugepages and NUMA balancing per node pool.</li>
+          <li><b>Done:</b> detectors D9–D14 for atomic allocations, inotify, <code>mmap</code>, PID and file limits, transparent hugepages and NUMA.</li>
+          <li>Transparent hugepages and NUMA balancing are recommended, never written.</li>
           <li>Owner checks for TuneD and the node image.</li>
         </ul></div>
       <div class="card reveal"><div class="top"><span class="status soon">LATER · v3</span></div>
         <h3>NIC, interrupts, disks</h3>
         <ul>
           <li>Ring sizes, coalescing, IRQ affinity, RPS/RFS/XPS, working with irqbalance.</li>
-          <li>Block scheduler and read-ahead for local NVMe.</li>
+          <li><b>Done:</b> disk queues (scheduler, <code>nr_requests</code>, read-ahead) named by role, such as the kubelet's data disk or every NVMe, and resolved on each node.</li>
           <li>Tier B reports: CPU power states, boot parameters, kernel and NIC upgrades.</li>
         </ul></div>
+    </div>
+    <div class="card reveal" style="margin-top:18px">
+      <div class="top"><span class="status done">DONE · WITHOUT KUBERNETES</span></div>
+      <h3>The agent on a plain Linux machine</h3>
+      <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:6px">
+        <li>The same agent as a systemd service, with a configuration file instead of a <code>TuningPolicy</code>: <code>observe</code> by default, <code>manual</code>, or <code>auto</code> with guards.</li>
+        <li>Each change is a trial: original stored, guards read during the trial, rolled back after three bad readings or a reboot, then blocked for a day.</li>
+        <li>It also tunes the disks (dirty page limits, scheduler, <code>nr_requests</code>, read-ahead) and shows what each trial won.</li>
+        <li><code>skt-agent top</code>: a terminal interface with the bottlenecks, the parameters and their defaults, the events, and colour charts of CPU, memory, pressure, network and TCP with every change marked. A kill switch, Prometheus alerts, a versioned installer with a checksum.</li>
+      </ul>
     </div>
     <div class="cta reveal" style="margin-top:28px"><a class="btn btn-primary" href="mailto:hello@hypersurgery.dev?subject=SKT%20Operator">Become a design partner <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-ghost" href="https://github.com/aivandrago/skt-operator">Code on GitHub</a></div>
