@@ -307,8 +307,8 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
           <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
-          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
-          <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
+          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
+          <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
           <a class="all" href="#products"><b>All products</b></a>
         </div>
@@ -337,7 +337,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         something you query with <code>kubectl</code>: who owns each thing, and what is wrong with it.
         Subnet Operator and Alert Operator are open source and start <strong>read-only</strong>;
         Team Network Operator is commercial and only proposes VPN access until you opt in.
-        And <a class="inline-link" href="/devops-operator/">DOP Operator</a>, in alpha, works the DevOps ticket queue
+        And <a class="inline-link" href="/devops-operator/">DOP Operator</a>, free and stable, works the DevOps ticket queue
         with agents and asks before it changes anything; <a class="inline-link" href="https://hyperhands.dev">Hyperhands</a>,
         in early access, puts a real DevOps engineer behind those agents.
       </p>
@@ -423,23 +423,23 @@ monitoring  KubeAPIDown       team-platform  <span class="t-bad">false</span>   
         <div class="for"><span>AWS</span><span>Karpenter</span><span>Tailscale</span><span>commercial</span></div>
         <div class="links"><a href="/team-network/">Overview</a><a href="/team-network/dashboard/">Live demo</a></div>
       </article>
-      <article class="card product concept reveal">
+      <article class="card product reveal">
         <div class="top">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></div>
-          <span class="status concept">EARLY CODE</span>
+          <span class="status done">STABLE · v1.0.0</span>
         </div>
         <h3>SKT Operator</h3>
         <p class="value">System Kernel Tuning: find the kernel limit a node hits, fix it, prove it.</p>
         <p>The network stack first, then memory, files, hugepages, NICs and interrupts: measured on every node and pod.
           A kernel parameter change is tried on one canary node against control nodes and kept only when latency gets better.
-          A GPU module applies the same method to power limits and clocks, and an agent mode tunes plain Linux machines without Kubernetes.</p>
+          An agent mode tunes plain Linux machines without Kubernetes; a GPU module (experimental, tested on emulation only) applies the same method to power limits and clocks.</p>
         <div class="for"><span>Linux kernel</span><span>sysctl</span><span>eBPF</span><span>NVIDIA GPU</span><span>Apache 2.0</span></div>
-        <div class="links"><a href="/skt-operator/">Overview</a><a href="/skt-operator/dashboard/">Live demo</a><a href="https://github.com/aivandrago/skt-operator">GitHub</a></div>
+        <div class="links"><a href="/skt-operator/">Overview</a><a href="/skt-operator/#install">Install</a><a href="/skt-operator/dashboard/">Live demo</a><a href="https://github.com/aivandrago/skt-operator">GitHub</a></div>
       </article>
-      <article class="card product concept reveal">
+      <article class="card product reveal">
         <div class="top">
           <div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/><path d="M8 21h8"/></svg></div>
-          <span class="status now">ALPHA · NOT RELEASED</span>
+          <span class="status done">STABLE · v1.0.0 · FREE</span>
         </div>
         <h3>DOP Operator</h3>
         <p class="value">An AI DevOps engineer that shows you the exact plan before it changes anything.</p>
@@ -447,8 +447,8 @@ monitoring  KubeAPIDown       team-platform  <span class="t-bad">false</span>   
           isolated worker with credentials per step, on clusters, Linux servers over SSH and SQL databases. You approve the exact plan
           or command, and its own code, not the model, runs it. A knowledge tree gives each step only what its service needs;
           it reads our other operators and shows their dashboards inside. “dop” for short.</p>
-        <div class="for"><span>Claude</span><span>Jira</span><span>Linear</span><span>Slack</span><span>Kubernetes</span><span>SSH</span><span>PostgreSQL</span><span>Docker</span></div>
-        <div class="links"><a href="/devops-operator/">Overview</a><a href="/devops-operator/#screens">Screens</a></div>
+        <div class="for"><span>free</span><span>Claude</span><span>Jira</span><span>Linear</span><span>Slack</span><span>Kubernetes</span><span>SSH</span><span>PostgreSQL</span><span>Docker</span></div>
+        <div class="links"><a href="/devops-operator/">Overview</a><a href="/devops-operator/#install">Install</a><a href="/devops-operator/#screens">Screens</a></div>
       </article>
       <article class="card product alpha reveal" id="hyperhands">
         <div class="top">

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SKT for GPU nodes — SKT Operator — Hypersurgery</title>
-<meta name="description" content="SKT for GPU nodes, a module of the open-source SKT Operator (System Kernel Tuning), in design: it finds idle GPU allocations, throttling, host starvation and quiet hardware faults, tries a bounded power-limit or clock change on a canary GPU node against control nodes with automatic rollback, and keeps it only with a verdict and a 95% confidence interval on energy per unit of work.">
+<meta name="description" content="SKT for GPU nodes, a module of the open-source SKT Operator (System Kernel Tuning), experimental: it finds idle GPU allocations, throttling, host starvation and quiet hardware faults, tries a bounded power-limit or clock change on a canary GPU node against control nodes with automatic rollback, and keeps it only with a verdict and a 95% confidence interval on energy per unit of work.">
 <link rel="canonical" href="https://hypersurgery.dev/skt-operator/gpu/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hypersurgery.dev/skt-operator/gpu/">
 <meta property="og:title" content="SKT for GPU nodes — SKT Operator — Hypersurgery">
-<meta property="og:description" content="SKT for GPU nodes, a module of the open-source SKT Operator (System Kernel Tuning), in design: it finds idle GPU allocations, throttling, host starvation and quiet hardware faults, tries a bounded power-limit or clock change on a canary GPU node against control nodes with automatic rollback, and keeps it only with a verdict and a 95% confidence interval on energy per unit of work.">
+<meta property="og:description" content="SKT for GPU nodes, a module of the open-source SKT Operator (System Kernel Tuning), experimental: it finds idle GPU allocations, throttling, host starvation and quiet hardware faults, tries a bounded power-limit or clock change on a canary GPU node against control nodes with automatic rollback, and keeps it only with a verdict and a 95% confidence interval on energy per unit of work.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
@@ -543,8 +543,8 @@ a.btn-demo { text-decoration: none; }
           <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
           <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
-          <a href="/skt-operator/" aria-current="page"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
-          <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
+          <a href="/skt-operator/" aria-current="page"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
+          <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
@@ -558,7 +558,7 @@ a.btn-demo { text-decoration: none; }
       <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
     </a>
     <a class="btn-demo" href="./dashboard/"><span class="live"></span>Live demo</a>
-    <span class="pill hide-sm"><span class="dot concept"></span>G1 built · G2 on emulation</span>
+    <span class="pill hide-sm"><span class="dot concept"></span>Experimental · emulation only</span>
   </div>
 </nav>
 
@@ -567,7 +567,7 @@ a.btn-demo { text-decoration: none; }
   <div class="grid-bg"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow b">SKT for GPU nodes · a module of SKT Operator · in design</div>
+      <div class="eyebrow b">SKT for GPU nodes · a module of SKT Operator · experimental</div>
       <h1>Your GPUs run on defaults. <span class="grad-b">Measure what that costs, then fix it.</span></h1>
       <p class="lead">
         GPU nodes are the most expensive nodes in a cluster, and most run with every setting at its default:
@@ -603,7 +603,7 @@ embed-power-1       embed      <span class="t-warn">Evaluating</span>   -       
 ml-research/jupyter-*   <span class="t-warn">151</span>          MIG 3g.40gb, 2 per GPU
 <span class="t-head">HEALTH</span>
 notebooks-02/gpu2       <span class="t-bad">XID 48</span>       health gate on, never tuned
-<span class="t-dim"># the module is in design: this output is a mock-up</span>
+<span class="t-dim"># example output on simulated data</span>
 </div>
     </div>
   </div>
@@ -984,11 +984,11 @@ notebooks-02/gpu2       <span class="t-bad">XID 48</span>       health gate on, 
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker b">Status</div>
-      <h2>The observe-only agent is built; tuning is in progress on emulation.</h2>
+      <h2>Experimental in SKT Operator 1.0.0: built, tested on emulation only.</h2>
       <p>SKT for GPU nodes is a module of <a href="/skt-operator/">SKT Operator</a>, open source on
         <a href="https://github.com/aivandrago/skt-operator">GitHub</a>. The
         <a href="https://github.com/aivandrago/skt-operator/blob/main/docs/gpu.md">specification v0.1</a> describes the detectors, the bounds and the verdict.
-        The observe-only <code>skt-gpu-agent</code> (G1) is on the main branch, tested against NVML fakes. The applier (G2) is being built on emulation; a check on real GPUs is planned. Nothing is released, and nothing has been measured on real GPUs yet. NVIDIA first.</p>
+        The <code>skt-gpu-agent</code> ships with <a href="/skt-operator/#install">SKT Operator 1.0.0</a> as an <b>experimental</b> module: the observe agent (G1), the applier for power limits and clock locks with rollback (G2) and the utilization report (G3) are built and tested end to end on emulated GPUs. Nothing has been measured on real GPUs yet; use it to observe. NVIDIA first.</p>
     </div>
     <div class="next4">
       <div class="card reveal"><div class="top"><span class="status done">DONE · G0</span></div>
@@ -1005,14 +1005,14 @@ notebooks-02/gpu2       <span class="t-bad">XID 48</span>       health gate on, 
           <li>A GPU section in <code>kubectl skt report</code>.</li>
           <li>Tested on NVML fakes, without a GPU: <a class="inline-link" href="https://github.com/aivandrago/skt-operator/blob/main/docs/gpu-agent.md">docs/gpu-agent.md</a>.</li>
         </ul></div>
-      <div class="card reveal"><div class="top"><span class="status now">NOW · G2</span></div>
+      <div class="card reveal"><div class="top"><span class="status concept">EXPERIMENTAL · G2</span></div>
         <h3>The applier and goals</h3>
         <ul>
           <li>Power limit and locked graphics clocks with snapshot, verify and restore; the health gate.</li>
           <li>Goals <code>efficiency</code>, <code>latency</code>, <code>throughput</code>; GD4 and GD5.</li>
-          <li>Built and tested on emulation first; then a run on real GPUs, including a forced regression that must roll back within 60 s.</li>
+          <li>Built and tested on emulation (a forced regression rolls back within 60 s there); a run on real GPUs is next.</li>
         </ul></div>
-      <div class="card reveal"><div class="top"><span class="status soon">LATER · G3</span></div>
+      <div class="card reveal"><div class="top"><span class="status concept">EXPERIMENTAL · G3</span></div>
         <h3>Reports with money</h3>
         <ul>
           <li>Idle allocations with a MIG profile that fits and the GPU-hours it costs.</li>
@@ -1031,7 +1031,7 @@ notebooks-02/gpu2       <span class="t-bad">XID 48</span>       health gate on, 
 
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · SKT for GPU nodes · a module of <a href="/skt-operator/">SKT Operator</a> · in design · 2026 · <a href="./dashboard/">Dashboard demo</a> · <a href="https://github.com/aivandrago/skt-operator/blob/main/docs/gpu.md">Specification</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · Article: <a href="/articles/skt-gpu-tuning-without-breaking-gpus/">Tuning GPUs without breaking them</a></span>
+    <span><a href="/">Hypersurgery</a> · SKT for GPU nodes · a module of <a href="/skt-operator/">SKT Operator</a> · experimental · 2026 · <a href="./dashboard/">Dashboard demo</a> · <a href="https://github.com/aivandrago/skt-operator/blob/main/docs/gpu.md">Specification</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · Article: <a href="/articles/skt-gpu-tuning-without-breaking-gpus/">Tuning GPUs without breaking them</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>
