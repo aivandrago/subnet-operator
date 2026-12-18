@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="2Z_rxXwrxGnvxQqOUcYxZepDE3kxRsMBURyFjuw9cOQ">
 <title>Hypersurgery — Kubernetes operators</title>
-<meta name="description" content="Hypersurgery makes open-source Kubernetes operators for the parts of infrastructure nobody owns: Subnet Operator for cloud networks, Alert Operator for Prometheus alert rules. Every one starts read-only.">
+<meta name="description" content="Hypersurgery makes Kubernetes operators for the parts of infrastructure nobody owns: Subnet Operator for cloud networks and Alert Operator for Prometheus alert rules, open source and read-only first; Team Network and SKT Operator; DOP Operator, an AI DevOps engineer that asks before it changes anything; and Hyperhands, real engineers behind its agents.">
 <link rel="canonical" href="https://hypersurgery.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hypersurgery.dev/">
 <meta property="og:title" content="Hypersurgery — Kubernetes operators">
-<meta property="og:description" content="Hypersurgery makes open-source Kubernetes operators for the parts of infrastructure nobody owns: Subnet Operator for cloud networks, Alert Operator for Prometheus alert rules. Every one starts read-only.">
+<meta property="og:description" content="Hypersurgery makes Kubernetes operators for the parts of infrastructure nobody owns: Subnet Operator for cloud networks and Alert Operator for Prometheus alert rules, open source and read-only first; Team Network and SKT Operator; DOP Operator, an AI DevOps engineer that asks before it changes anything; and Hyperhands, real engineers behind its agents.">
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
@@ -309,6 +309,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
           <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
+          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
           <a class="all" href="#products"><b>All products</b></a>
         </div>
       </details>
@@ -336,8 +337,9 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         something you query with <code>kubectl</code>: who owns each thing, and what is wrong with it.
         Subnet Operator and Alert Operator are open source and start <strong>read-only</strong>;
         Team Network Operator is commercial and only proposes VPN access until you opt in.
-        And <a class="inline-link" href="/devops-operator/">devops-operator</a>, in alpha, works the DevOps ticket queue
-        with agents and asks before it changes anything.
+        And <a class="inline-link" href="/devops-operator/">DOP Operator</a>, in alpha, works the DevOps ticket queue
+        with agents and asks before it changes anything; <a class="inline-link" href="https://hyperhands.dev">Hyperhands</a>,
+        in early access, puts a real DevOps engineer behind those agents.
       </p>
       <div class="cta">
         <a class="btn btn-primary" href="#products">See the products
@@ -442,12 +444,26 @@ monitoring  KubeAPIDown       team-platform  <span class="t-bad">false</span>   
         <h3>DOP Operator</h3>
         <p class="value">An AI DevOps engineer that shows you the exact plan before it changes anything.</p>
         <p>Tickets from Jira, Linear, Gitea issues and Slack become playbook plans; one Claude agent per ticket works in an
-          isolated worker with credentials per step. You approve the exact plan, and its own code, not the model, applies it.
-          Reads our other operators and shows their dashboards inside. “dop” for short.</p>
-        <div class="for"><span>Claude</span><span>Jira</span><span>Linear</span><span>Slack</span><span>Kubernetes</span><span>Docker</span></div>
+          isolated worker with credentials per step, on clusters, Linux servers over SSH and SQL databases. You approve the exact plan
+          or command, and its own code, not the model, runs it. A knowledge tree gives each step only what its service needs;
+          it reads our other operators and shows their dashboards inside. “dop” for short.</p>
+        <div class="for"><span>Claude</span><span>Jira</span><span>Linear</span><span>Slack</span><span>Kubernetes</span><span>SSH</span><span>PostgreSQL</span><span>Docker</span></div>
         <div class="links"><a href="/devops-operator/">Overview</a><a href="/devops-operator/#screens">Screens</a></div>
       </article>
-      <article class="card product next reveal">
+      <article class="card product alpha reveal" id="hyperhands">
+        <div class="top">
+          <div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3.4 3.4-5.5 6.5-5.5s5.6 2.1 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></div>
+          <span class="status now">EARLY ACCESS · PILOT 2027</span>
+        </div>
+        <h3>Hyperhands</h3>
+        <p class="value">A marketplace of real DevOps engineers behind DOP agents.</p>
+        <p>Companies hire a DevOps engineer who works through DOP agents installed in their own infrastructure. The agents do
+          the routine; the engineer approves every change and answers for the result. Keys never leave your side, every
+          command is recorded, and reputation comes from measured work, not certificates.</p>
+        <div class="for"><span>DOP Operator</span><span>marketplace</span><span>early access</span></div>
+        <div class="links"><a href="https://hyperhands.dev">hyperhands.dev</a><a href="/devops-operator/#hyperhands">With DOP Operator</a></div>
+      </article>
+      <article class="card product next reveal" style="grid-column: 1 / -1">
         <div class="top"><span class="status soon">NEXT</span></div>
         <h3>What should we build next?</h3>
         <p>The next operator starts where yours hurts: a part of the platform that everybody uses, nobody owns
@@ -518,7 +534,7 @@ monitoring  KubeAPIDown       team-platform  <span class="t-bad">false</span>   
 
 <footer>
   <div class="wrap">
-    <span>Hypersurgery · 2026 · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">devops-operator</a> · <a href="/docs/">Install</a> · <a href="/article/">Article</a> · <a href="https://charts.hypersurgery.dev">Charts</a> · <a href="https://github.com/aivandrago">GitHub</a></span>
+    <span>Hypersurgery · 2026 · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a> · <a href="/docs/">Install</a> · <a href="/article/">Article</a> · <a href="https://charts.hypersurgery.dev">Charts</a> · <a href="https://github.com/aivandrago">GitHub</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>

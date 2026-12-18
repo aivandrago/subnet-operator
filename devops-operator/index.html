@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DOP Operator — an AI DevOps engineer that asks before it changes anything — Hypersurgery</title>
-<meta name="description" content="DOP Operator, alpha: tickets from Jira, Linear, Gitea and Slack become playbook plans; one Claude agent per ticket works in an isolated worker; you approve the exact plan, and the operator&#39;s own code applies it. Self-hosted on Kubernetes or Docker.">
+<meta name="description" content="DOP Operator, alpha: tickets from Jira, Linear, Gitea and Slack become playbook plans; one Claude agent per ticket works in an isolated worker, on your clusters, servers over SSH and databases; you approve the exact plan or command, and the operator&#39;s own code runs it. A knowledge tree of your services, self-hosted on Kubernetes or Docker.">
 <link rel="canonical" href="https://hypersurgery.dev/devops-operator/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hypersurgery.dev/devops-operator/">
 <meta property="og:title" content="DOP Operator — an AI DevOps engineer that asks before it changes anything — Hypersurgery">
-<meta property="og:description" content="DOP Operator, alpha: tickets from Jira, Linear, Gitea and Slack become playbook plans; one Claude agent per ticket works in an isolated worker; you approve the exact plan, and the operator&#39;s own code applies it. Self-hosted on Kubernetes or Docker.">
+<meta property="og:description" content="DOP Operator, alpha: tickets from Jira, Linear, Gitea and Slack become playbook plans; one Claude agent per ticket works in an isolated worker, on your clusters, servers over SSH and databases; you approve the exact plan or command, and the operator&#39;s own code runs it. A knowledge tree of your services, self-hosted on Kubernetes or Docker.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
@@ -524,12 +524,14 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · early code</span></a>
           <a href="/devops-operator/" aria-current="page"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · alpha</span></a>
+          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>DevOps engineers behind DOP agents · early access</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
       <a class="wide" href="#how">How it works</a>
       <a class="wide" href="#safety">Safety</a>
       <a class="wide" href="#screens">Screens</a>
+      <a class="wide" href="#hyperhands">Hyperhands</a>
       <a class="wide" href="#faq">FAQ</a>
     </div>
     <span class="pill hide-sm"><span class="dot alpha"></span>Alpha · not released</span>
@@ -557,7 +559,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Dry-run by default</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>No model on apply</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Self-hosted: Kubernetes or Docker</span>
-        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Apache 2.0</span>
+        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Every command recorded</span>
       </div>
     </div>
     <figure class="shot hero-shot reveal">
@@ -587,7 +589,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         <h3>Where it stands</h3>
         <ul>
           <li><b>Alpha.</b> It runs every day on our own infrastructure and tickets, in a dry-run and a sandbox profile.</li>
-          <li><b>Not released.</b> No version is published yet; the source on GitHub is an earlier snapshot.</li>
+          <li><b>Not released.</b> No version, image or chart is published yet.</li>
           <li><b>Claude first.</b> A Claude subscription token or an API key; other providers may come later.</li>
         </ul>
         <p class="ver">Looking for a few platform teams with a busy queue: <a class="inline-link" href="mailto:hello@hypersurgery.dev?subject=devops-operator">hello@hypersurgery.dev</a>.</p>
@@ -726,10 +728,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         <span class="k">verify</span>: [<span class="s">"terraform plan -detailed-exitcode"</span>]
 </pre></div>
       <div class="fit reveal">
-        <div><b>Playbooks today</b><span>Unknown ticket (questions + a proposed plan), access request with an expiry, new repository with CI, red CI (cause + fix PR), Terraform change on GitHub or Gitea.</span></div>
+        <div><b>Playbooks today</b><span>Unknown ticket (questions + a proposed plan), access request with an expiry, new repository with CI, red CI (cause + fix PR), Terraform change on GitHub or Gitea. Templates add crashloops, scaling, rollbacks, secret rotation, certificates, full disks, a service down on a server, slow queries and data fixes.</span></div>
         <div><b>Tickets from</b><span>Jira, Linear, Gitea issues and Slack channels or team mentions. Alertmanager alerts become findings.</span></div>
-        <div><b>Agents work with</b><span>GitHub, Bitbucket, Gitea, git over HTTPS, AWS, Kubernetes, Terraform, and MCP servers you add.</span></div>
-        <div><b>Resources</b><span><code>Workspace</code>, <code>Agent</code>, <code>ToolServer</code>, <code>Credential</code>, <code>Playbook</code>, <code>Policy</code>, <code>Intake</code>, <code>Source</code>: YAML, validated, versioned.</span></div>
+        <div><b>Agents work with</b><span>GitHub, Bitbucket, Gitea, git over HTTPS, AWS, Kubernetes, Terraform, Linux servers over SSH, PostgreSQL, MySQL and SQLite, and MCP servers you add.</span></div>
+        <div><b>Resources</b><span><code>Workspace</code>, <code>Agent</code>, <code>ToolServer</code>, <code>Credential</code>, <code>Playbook</code>, <code>Policy</code>, <code>Intake</code>, <code>Source</code>, and <code>OrgUnit</code> and <code>Service</code> for the knowledge tree: YAML, validated, versioned. Or start from one of 64 templates and five starter packs.</span></div>
       </div>
     </div>
   </div>
@@ -744,11 +746,13 @@ footer a:hover { color: var(--text); text-decoration: underline; }
     </div>
     <div class="principles">
       <div class="principle reveal"><div class="icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><h4>A tier on every step and command</h4><p><code>R</code> read runs, <code>W0</code> reversible runs by policy, <code>W1</code> production or access waits for a person, <code>X</code> is never offered. Injected ticket text cannot raise a tier.</p></div></div>
-      <div class="principle reveal"><div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><path d="M11 12h2"/></svg></div><div><h4>Four eyes</h4><p>Changes to policies, credentials, agents' tools, profiles and cluster settings are proposals a second person approves, never the author.</p></div></div>
+      <div class="principle reveal"><div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><path d="M11 12h2"/></svg></div><div><h4>Four eyes</h4><p>Changes to policies, credentials, agents' tools, profiles and cluster settings are proposals a second person approves, never the author. Working alone? Solo owner mode lets the one person approve their own change with a typed confirmation, recorded as self-approved.</p></div></div>
       <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div><div><h4>Only core applies</h4><p>An apply step runs fixed commands in the task's worker, started by core. The model is not called and the agent is never granted <code>terraform apply</code>.</p></div></div>
       <div class="principle reveal"><div class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><h4>Credentials per step</h4><p>Root secrets stay in the OS keychain or an encrypted store. A step gets short-lived credentials through the worker's exec stream, never in a pod spec, revoked after.</p></div></div>
       <div class="principle reveal"><div class="icon r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 15l4 4M21 15l-4 4"/></svg></div><div><h4>Redaction everywhere</h4><p>Every secret value it handed out is stripped from output before it reaches the model, the dashboard, a ticket or Slack.</p></div></div>
       <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h4>An audit you can verify</h4><p>Every call, approval, refusal and message in a hash-chained log. One kill switch stops every agent and revokes every credential.</p></div></div>
+      <div class="principle reveal"><div class="icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><div><h4>Servers and databases under the same rules</h4><p>On SSH hosts a command is argv, never a shell; reads run, changes wait, destructive ones are refused, and host keys are pinned after a person compares the fingerprint. A SQL change gets a dry run and a row bound first, a person approves the exact statement, and the database client runs in a short-lived container or pod of its own.</p></div></div>
+      <div class="principle reveal"><div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><div><h4>AI suggests, people confirm</h4><p>What agents learn about your services waits for review. An AI suggestion for a fact shows where it came from and how sure it is; it is never saved, or confirmed, by itself.</p></div></div>
     </div>
     <p class="section-note reveal">Workers run without root, with a read-only filesystem and no capabilities. In Kubernetes they live in a
       namespace of their own, reach only core's egress proxy and DNS, and core needs a Role in that namespace only.</p>
@@ -771,6 +775,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           the model gets the plan, the steps and the ticket as context, and says what it looked at.</p>
         <ul>
           <li><b>Topic tags</b> on every conversation, from a fixed vocabulary: Kubernetes, CI/CD, cloud, DNS and TLS…</li>
+          <li><b>+ Issue</b>: a conversation becomes a Jira, Linear or Gitea issue, drafted from the chat; you edit it and press Create.</li>
           <li><b>Kill switch</b> on the same page, per profile.</li>
           <li>Works on a phone: the chat stacks under the list at 390 px.</li>
         </ul>
@@ -841,20 +846,69 @@ footer a:hover { color: var(--text); text-decoration: underline; }
       connections, models, agents, playbooks, policy, intakes, sign-ins and data. A new one starts in dry-run with the strictest
       policy, and copying a profile never copies a secret.</p>
 
-    <div class="where" style="margin-top:56px">
-      <div class="card reveal">
-        <div class="top"><span class="chip wip">in progress</span></div>
-        <h3>A knowledge tree</h3>
-        <p>Company, department, team, service, then the repository, environment or cloud account, filled first from the
-          <code>docs/</code> folders of your repositories. Each step of a task gets only the knowledge and the tools of its
-          service, so the context stays small and apart.</p>
+    <div class="feat reveal" style="margin-top:72px">
+      <div>
+        <span class="chip built">built</span>
+        <h3>A knowledge tree, and a map of it</h3>
+        <p>Company, departments, teams, services, then their repositories and environments, filled from the
+          <code>docs/</code> folders of your repositories and from facts people add. Each step of a task gets only the
+          knowledge and the tools of its service, so the context stays small and apart.</p>
+        <ul>
+          <li><b>Map</b>: the tree on a sphere, dependencies as arrows, coloured by level, by use in tasks or by the age of the docs.</li>
+          <li><b>Templates</b> for a small company, a product company or an agency, with starter facts that have blanks to fill.</li>
+          <li><b>What a task gets</b>: a preview of the exact knowledge and tools a step would receive.</li>
+        </ul>
       </div>
-      <div class="card reveal">
-        <div class="top"><span class="chip wip">in progress</span></div>
-        <h3>Live worker screens</h3>
-        <p>Watch what an agent does in its worker while it works: the commands, their output (redacted) and where it is in
-          the plan, next to the task.</p>
+      <figure class="shot"><img src="img/knowledge-map.jpg" width="1360" height="900" loading="lazy" alt="Knowledge map: the company Acme at the top of a sphere, departments, teams and services below it, dependencies drawn as violet arrows"><figcaption>The knowledge tree of an example company, on a sphere.</figcaption></figure>
+    </div>
+
+    <div class="feat flip reveal">
+      <div>
+        <span class="chip built">built</span>
+        <h3>Starter facts, filled with evidence</h3>
+        <p>A starter fact is a sentence with blanks: who approves production, where incidents are reported, how a
+          service is deployed. Fill them in place, or all at once with <b>Fill all</b>.</p>
+        <ul>
+          <li><b>Suggest with AI</b> proposes a value only from what dop can read: its settings, the docs and a few files of the service's repositories.</li>
+          <li>Each value names its evidence and a confidence; a low one is never filled in, and with no evidence the blank stays empty.</li>
+          <li>Nothing is saved until a person presses <b>Save and confirm</b>. A cap per fact and per run, inside the daily budget.</li>
+        </ul>
       </div>
+      <figure class="shot"><img src="img/facts-ai.jpg" width="1360" height="1100" loading="lazy" alt="Knowledge, Fill all: four starter facts with blanks; AI suggestions with their evidence and confidence, one not found, one low confidence not filled in"><figcaption>Fill all: two suggested with evidence, one unsure, one not found.</figcaption></figure>
+    </div>
+
+    <div class="feat reveal">
+      <div>
+        <span class="chip built">built</span>
+        <h3>Servers over SSH, approved from the chat</h3>
+        <p>Plain Linux servers are tools too. Ask in the chat why a site answers 502: the agent reads the service state,
+          and a change comes back as a card with the exact command, the host and the reason.</p>
+        <ul>
+          <li>Read-only commands run at once, reloads may go by policy, changes wait for <b>Approve and run</b>, and some are never allowed.</li>
+          <li>dop makes the key pair; the private key stays in its encrypted store and the agent never sees it.</li>
+          <li>A host whose key changed is stopped with an alert, never trusted by itself.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="img/ssh-approval.jpg" width="1440" height="900" loading="lazy" alt="Inbox: a W1 card to run systemctl restart nginx on web-1.example.com in staging, with Approve and run and Reject, and the chat that proposed it"><figcaption>A restart on a staging server, waiting for one click.</figcaption></figure>
+    </div>
+
+    <div class="feat flip reveal">
+      <div>
+        <span class="chip built">built</span>
+        <h3>Worker screens</h3>
+        <p>Watch what an agent does in its worker, live or afterwards: every command with its output (redacted), exit code
+          and duration, tool calls, file writes and pull requests, step by step.</p>
+        <ul>
+          <li><b>Fleet → Workers</b> lists the running workers and the history; each opens its screen.</li>
+          <li>Read-only: nothing can be typed into a worker from there.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="img/worker-screen.jpg" width="1280" height="1000" loading="lazy" alt="Fleet, Workers: the live screen of task PLAT-7, a terraform plan streaming its output, with search, step filter and Follow"><figcaption>A Terraform plan streaming in the worker of PLAT-7.</figcaption></figure>
+    </div>
+
+    <div class="shots2" style="margin-top:40px">
+      <figure class="shot reveal"><img src="img/sql-change.jpg" width="1440" height="900" loading="lazy" alt="A SQL change card: an UPDATE on a staging Postgres database, the dry run changed two rows and was rolled back, stopped above two rows, waiting for approval"><figcaption>Databases: a SQL change with its dry run and row bound, waiting for approval.</figcaption></figure>
+      <figure class="shot reveal"><img src="img/starter-packs.jpg" width="1280" height="560" loading="lazy" alt="Starter packs: Kubernetes and Terraform on AWS, Kubernetes on GCP, GitHub and GitHub Actions, self-hosted Gitea or GitLab, and a company knowledge starter"><figcaption>Starter packs: you see every item before anything is made.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -872,6 +926,8 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <li>Core, the pollers and the webhook receiver in one namespace, next to the operators it reads.</li>
           <li>Task workers as pods in a separate namespace, so core never gets exec on the operators' pods.</li>
           <li>NetworkPolicies: workers reach only core's egress proxy and DNS.</li>
+          <li>Database clients in a short-lived pod per call, allowed to reach only that database.</li>
+          <li>Short-lived ServiceAccount tokens per step, for example for Terraform state kept in a Kubernetes Secret.</li>
           <li><code>kubectl apply -k kubernetes/</code></li>
         </ul>
       </div>
@@ -888,6 +944,37 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   </div>
 </section>
 
+<section id="hyperhands">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker b">Hyperhands · early access</div>
+      <h2>Want a person behind it? Hyperhands.</h2>
+      <p>Not every team has a DevOps engineer to approve the plans. <a href="https://hyperhands.dev">Hyperhands</a> is our
+        marketplace of real DevOps engineers who work through DOP agents installed in your own infrastructure: the agents do
+        the routine, the engineer you choose approves every change and answers for the result. Early access, with a pilot in 2027.</p>
+    </div>
+    <div class="where">
+      <div class="card reveal">
+        <h3>For your company</h3>
+        <ul>
+          <li>A senior engineer's judgement without a full-time hire, picked by stack, time zone and measured track record.</li>
+          <li>Alerts, tickets, infrastructure changes and broken CI, worked in one chat you can read and step into.</li>
+          <li>Knowledge about your services stays in your agent if you change engineers.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>Built for trust</h3>
+        <ul>
+          <li>Keys stay with you: lent to one task for minutes, never held by the engineer.</li>
+          <li>Every command, approval and result is in an audit log you own.</li>
+          <li>Reputation from measured work, not certificates. One click removes an engineer's access.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta reveal" style="margin-top:28px"><a class="btn btn-primary" href="https://hyperhands.dev">Get early access at hyperhands.dev <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
 <section id="faq" class="alt">
   <div class="wrap">
     <div class="section-head reveal">
@@ -901,7 +988,8 @@ footer a:hover { color: var(--text); text-decoration: underline; }
       <details><summary>What if a ticket text tries to talk the agent into something?</summary><p>Ticket and chat text is treated as data. Tiers are enforced outside the model, a playbook the model names but code did not offer never runs, and tools that are not declared are never offered.</p></details>
       <details><summary>Does it post to Jira or Slack on its own?</summary><p>Not by default. Every message is a draft until a person presses Send; you can let chosen kinds go alone later. A new profile also starts in dry-run: it plans and writes nothing.</p></details>
       <details><summary>Is “dop” a different product?</summary><p>No. dop is just the short name of DOP Operator, used in the dashboard and in conversation.</p></details>
-      <details><summary>What does it cost?</summary><p>The code is Apache 2.0. Model usage is billed by your Claude plan or API account; the dashboard shows the spend.</p></details>
+      <details><summary>Can someone run it for us?</summary><p>Yes, that is <a class="inline-link" href="https://hyperhands.dev">Hyperhands</a>, in early access: a DevOps engineer you choose works through DOP agents in your infrastructure and approves every change; your keys stay with you.</p></details>
+      <details><summary>What does it cost?</summary><p>Nothing is sold yet: during the alpha we work with a few teams directly. Model usage is billed by your Claude plan or API account; the dashboard shows the spend.</p></details>
     </div>
     <div class="cta reveal" style="margin-top:28px"><a class="btn btn-primary" href="mailto:hello@hypersurgery.dev?subject=devops-operator">Try it with us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <p class="notin reveal">Write to <a class="inline-link" href="mailto:hello@hypersurgery.dev?subject=devops-operator">hello@hypersurgery.dev</a> with your ticket system,
@@ -911,7 +999,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · DOP Operator · alpha · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a></span>
+    <span><a href="/">Hypersurgery</a> · DOP Operator · alpha · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>
