@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinOps Operator — cost per team and savings you can approve — Hypersurgery</title>
+<meta name="description" content="FinOps Operator (in development, v0.1) prices every Kubernetes node by itself, from cloud labels or a bare-metal inventory, allocates cost to teams and services with idle shown apart, and lists savings with euros per month, risk and approver. Demo with illustrative data.">
+<link rel="canonical" href="https://hypersurgery.dev/finops-operator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hypersurgery.dev/finops-operator/">
+<meta property="og:title" content="FinOps Operator — cost per team and savings you can approve — Hypersurgery">
+<meta property="og:description" content="FinOps Operator (in development, v0.1) prices every Kubernetes node by itself, from cloud labels or a bare-metal inventory, allocates cost to teams and services with idle shown apart, and lists savings with euros per month, risk and approver. Demo with illustrative data.">
+<meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F6F3EE">
+<link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/nordic-product.css?v=1">
+<link rel="stylesheet" href="/assets/nordic.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Hypersurgery home"><span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery</a>
+    <div class="nav-links">
+      <details class="nav-menu">
+        <summary>Products</summary>
+        <div class="menu">
+          <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
+          <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
+          <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
+          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
+          <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
+          <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · in development</span></a>
+          <a href="/finops-operator/" aria-current="page"><b>FinOps Operator</b><span>Cost per team and savings you can approve · in development</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a class="all" href="/#products"><b>All products</b></a>
+        </div>
+      </details>
+      <a class="wide" href="#short">How it works</a>
+      <a class="wide" href="#demo">Demo</a>
+      <a class="wide" href="#status">Status</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <span class="pill"><span class="dot dev"></span>In development · v0.1</span>
+  </div>
+</nav>
+<main id="main">
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">FinOps Operator · cost per team</div>
+      <h1>What each team really costs, <span>and what you can stop paying.</span></h1>
+      <p class="lead">FinOps Operator works out the price of every node by itself: <strong>cloud instance type, region and spot</strong> from node labels,
+        and an inventory of <strong>bare-metal hardware</strong> read without changing anything. It allocates the cost to namespaces, teams,
+        services and departments, shows idle capacity separately, and lists savings with their <strong>€ per month, risk and approver</strong>.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#demo">See the demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#status">Where it stands</a>
+        <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=FinOps%20Operator%20early%20access">Ask for early access</a>
+      </div>
+      <ul class="meta" aria-label="Principles"><li>Read-only by default</li><li>Cloud and bare metal</li><li>Idle shown apart</li><li>Apache-2.0</li></ul>
+    </div>
+    <div class="term" role="img" aria-label="Illustration: kubectl get costreports and kubectl get nodeprices">
+      <div class="bar"><i></i><span>kubectl · example cluster</span><em>demo data</em></div>
+<pre><span class="pp">$</span> kubectl get costreports
+<span class="hd">NAME        PERIOD   TEAMS  COST/MO  IDLE   SAVINGS/MO</span>
+monthly     30d      5      €9,910   <span class="w">26%</span>    <span class="g">€1,315</span>
+
+<span class="pp">$</span> kubectl get nodeprices
+<span class="hd">NODE           TYPE                  SOURCE      PRICE</span>
+ip-10-20-1-14  m6i.2xlarge on-demand node-labels €0.42/h
+ip-10-20-2-31  m6i.2xlarge spot      node-labels €0.15/h
+bm-rack2-05    bare-metal            <span class="w">ai-estimate</span> €310/mo</pre>
+    </div>
+  </div>
+</header>
+
+<section class="band wash" id="short">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">In short</div>
+      <h2>A bill your teams can read.</h2>
+      <p>The cloud invoice says what the company paid. It does not say which team, which service, or how much of it sat idle.</p>
+    </div>
+    <div class="grid2">
+      <ol class="steps-plain">
+        <li><span><b>Price every node.</b> Cloud nodes from their labels: instance type, region, zone, on-demand or spot. Bare-metal nodes from a read-only inventory of CPU, memory, disks, NICs and GPUs.</span></li>
+        <li><span><b>Estimate what has no price list.</b> On request, an AI estimates a bare-metal server's class and monthly cost, with its sources and a confidence. A person accepts it into the <code>PriceBook</code>; nothing is used until then.</span></li>
+        <li><span><b>Allocate.</b> Cost goes to namespace, team, service and department by the larger of requests and real usage. Idle capacity is its own line, never hidden inside a team.</span></li>
+        <li><span><b>Propose savings.</b> Right-sizing, another instance type (ARM included), spot, consolidation, idle bare metal: each with € per month, a risk and who has to approve it.</span></li>
+        <li><span><b>Apply by tiers.</b> <i class="opt">later</i> Approved savings run under the R, W0 and W1 tiers with a canary and a rollback.</span></li>
+      </ol>
+      <div class="safe-plain">
+        <h3>Safe by design</h3>
+        <ul>
+          <li>Read-only by default: nodes, pods, metrics and hardware inventory are read, nothing is changed.</li>
+          <li>AI estimates show their sources and confidence and wait for a person.</li>
+          <li>Every saving names its risk and its approver before anyone acts on it.</li>
+          <li>Reports are CRDs: <code>kubectl</code>, GitOps and RBAC work on them.</li>
+        </ul>
+        <p class="ver">In development, v0.1. Open source under Apache-2.0 when released. Nothing here is generally available yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Demo</div>
+      <h2>One month of an example cluster.</h2>
+      <p>Switch between the cost by team, the nodes with their detected prices and the savings. Tick savings to add them up. <span class="note-demo">Demo data · illustrative, not from a real cluster</span></p>
+    </div>
+    <div class="demo" id="fin-demo">
+      <div class="demo-top"><b>Cost report · example cluster · 30 days</b>
+        <div class="tabs" role="tablist" aria-label="Demo views">
+          <button role="tab" id="t-cost" aria-controls="p-cost" aria-selected="true">Cost</button>
+          <button role="tab" id="t-nodes" aria-controls="p-nodes" aria-selected="false" tabindex="-1">Nodes</button>
+          <button role="tab" id="t-save" aria-controls="p-save" aria-selected="false" tabindex="-1">Savings</button>
+        </div>
+      </div>
+      <div class="demo-body" id="p-cost" role="tabpanel" aria-labelledby="t-cost">
+        <div class="kpis">
+          <div class="kpi"><b id="k-total">€9,910</b><span>allocated this month</span></div>
+          <div class="kpi hand"><b id="k-idle">26%</b><span>idle: paid for, not used</span></div>
+          <div class="kpi pine"><b>€1,315</b><span>savings proposed per month</span></div>
+          <div class="kpi"><b>6</b><span>nodes priced, 2 by AI estimate (1 accepted)</span></div>
+        </div>
+        <div class="chips" role="group" aria-label="Group cost by">
+          <button aria-pressed="true" data-g="team">By team</button><button aria-pressed="false" data-g="service">By service</button><button aria-pressed="false" data-g="department">By department</button>
+        </div>
+        <div id="cost-rows"></div>
+        <div class="legend"><span><i style="background:var(--fjord)"></i>used (max of requests and usage)</span><span><i style="background:repeating-linear-gradient(45deg,var(--fjord-l) 0 4px,var(--fjord-t) 4px 8px)"></i>idle</span></div>
+      </div>
+      <div class="demo-body" id="p-nodes" role="tabpanel" aria-labelledby="t-nodes" hidden>
+        <div class="tscroll" tabindex="0" role="region" aria-label="Nodes with their detected type and price">
+          <table class="dt">
+            <thead><tr><th>Node</th><th>Detected type</th><th class="r">Price</th><th>Source</th><th class="r">Use</th></tr></thead>
+            <tbody><tr><td><b>ip-10-20-1-14</b></td><td>m6i.2xlarge · eu-west-1 · on-demand</td><td class="r">€0.42/h</td><td><span class="tag">from node labels</span></td><td class="r">61%</td></tr><tr><td><b>ip-10-20-2-31</b></td><td>m6i.2xlarge · eu-west-1 · spot</td><td class="r">€0.15/h</td><td><span class="tag">from node labels</span></td><td class="r">74%</td></tr><tr><td><b>ip-10-20-3-07</b></td><td>r6g.xlarge · eu-west-1 · on-demand (ARM)</td><td class="r">€0.24/h</td><td><span class="tag">from node labels</span></td><td class="r">38%</td></tr><tr><td><b>gpu-a-01</b></td><td>g5.xlarge · eu-west-1 · on-demand</td><td class="r">€1.12/h</td><td><span class="tag">from node labels</span></td><td class="r">22%</td></tr><tr><td><b>bm-rack2-05</b></td><td>bare metal · 2×EPYC 7313, 256 GB, 4×NVMe → AI estimate €310/mo</td><td class="r">€310/mo</td><td><span class="tag ochre">AI estimate, confidence 0.7, accepted into PriceBook</span></td><td class="r">29%</td></tr><tr><td><b>bm-rack2-09</b></td><td>bare metal · 1×Xeon E-2388G, 64 GB, 2×SSD → AI estimate €95/mo</td><td class="r">€95/mo</td><td><span class="tag ochre">AI estimate, confidence 0.6, waiting for a person</span></td><td class="r">4%</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="demo-body" id="p-save" role="tabpanel" aria-labelledby="t-save" hidden>
+        <div class="tscroll" tabindex="0" role="region" aria-label="Savings candidates">
+          <table class="dt">
+            <thead><tr><th><span class="sr">Pick</span></th><th>Saving</th><th class="r">€/month</th><th>Risk</th><th>Approver</th></tr></thead>
+            <tbody><tr><td><input type="checkbox" data-v="410" aria-label="Pick: Right-size search-indexer" checked></td><td><b>Right-size search-indexer</b><small>requests 8 CPU, p95 usage 2.1 CPU</small></td><td class="r">€410</td><td><span class="tag pine">low</span></td><td>team lead</td></tr><tr><td><input type="checkbox" data-v="380" aria-label="Pick: Move spark-batch to spot" checked></td><td><b>Move spark-batch to spot</b><small>interruptible batch, checkpoints every 10 min</small></td><td class="r">€380</td><td><span class="tag ochre">medium</span></td><td>team lead</td></tr><tr><td><input type="checkbox" data-v="290" aria-label="Pick: Consolidate platform node pool" checked></td><td><b>Consolidate platform node pool</b><small>3 of 9 nodes below 30% after packing</small></td><td class="r">€290</td><td><span class="tag ochre">medium</span></td><td>platform owner</td></tr><tr><td><input type="checkbox" data-v="140" aria-label="Pick: Switch fraud-scorer to ARM (r6g)" checked></td><td><b>Switch fraud-scorer to ARM (r6g)</b><small>image builds for arm64 already</small></td><td class="r">€140</td><td><span class="tag pine">low</span></td><td>team lead</td></tr><tr><td><input type="checkbox" data-v="95" aria-label="Pick: Retire idle bare metal bm-rack2-09" checked></td><td><b>Retire idle bare metal bm-rack2-09</b><small>4% average use over 30 days</small></td><td class="r">€95</td><td><span class="tag hh">high</span></td><td>infrastructure head</td></tr></tbody>
+          </table>
+        </div>
+        <div class="save-total" aria-live="polite"><span>Picked savings per month</span><b id="save-sum">€1,315</b></div>
+      </div>
+      <div class="demo-foot">Demo data. Names, prices and numbers are illustrative and do not come from a real cluster, invoice or customer.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band wash" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">How it fits</div>
+      <h2>From a number on a report to a change someone approved.</h2>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3>Hyperhands Cost Cutter</h3><p>The savings list is what the <a href="https://hyperhands.dev">Hyperhands</a> Cost Cutter agent works from: it prepares each change and its rollback, and your approver signs it off.</p></div>
+      <div class="card"><h3>DOP Operator tiers</h3><p>Approved savings run through <a href="/devops-operator/">DOP Operator</a>: W0 outside production first, W1 waits for a person, a canary before the whole pool.</p></div>
+      <div class="card"><h3>SKT Operator next to it</h3><p>Right-sizing and kernel tuning meet: <a href="/skt-operator/">SKT Operator</a> shows where a node is limited, FinOps Operator shows what that node costs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="status">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Status</div>
+      <h2>In development: v0.1 prices, allocates and proposes.</h2>
+      <p>No release, no install yet. Early access goes through Hyperhands; write to us if you want to run the first build on a real cluster.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="top"><span class="status dev">IN DEVELOPMENT · v0.1</span></div><h3>Price and allocate</h3><ul><li>Instance type, region and spot from node labels</li><li>Read-only bare-metal inventory</li><li>AI estimate accepted into a PriceBook</li><li>Cost by namespace, team, service, department; idle apart</li></ul></div>
+      <div class="card"><div class="top"><span class="status dev">IN DEVELOPMENT · v0.1</span></div><h3>Savings candidates</h3><ul><li>Right-sizing, instance type incl. ARM, spot</li><li>Consolidation, idle bare metal</li><li>€ per month, risk and approver for each</li></ul></div>
+      <div class="card"><div class="top"><span class="status soon">LATER</span></div><h3>Apply by tiers</h3><ul><li>R, W0, W1 with a canary and a rollback</li><li>Savings measured after the change</li></ul></div>
+    </div>
+    <div class="cta"><a class="btn btn-primary" href="https://hyperhands.dev">Early access via Hyperhands <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=FinOps%20Operator">Follow progress</a></div>
+  </div>
+</section>
+
+<section class="band wash" id="faq">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Questions</div><h2>Before you ask.</h2></div>
+    <div class="faq">
+      <details><summary>Does it need access to my cloud bill?</summary><p>Not for v0.1. It prices nodes from their labels and public price lists, and bare metal from its hardware inventory. Reconciling with the invoice can come later.</p></details>
+      <details><summary>How good is the AI estimate for bare metal?</summary><p>It is an estimate with its sources and a confidence, nothing more. A person accepts it into the PriceBook or corrects it; until then it is not used.</p></details>
+      <details><summary>Why max of requests and usage?</summary><p>A team pays for what it reserves, even unused, and for what it really uses above its reservation. The rest of the node is idle and shown on its own line.</p></details>
+      <details><summary>When can I install it?</summary><p>There is no release yet. Ask for early access through Hyperhands or write to hello@hypersurgery.dev.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span><a href="/">Hypersurgery</a> · FinOps Operator · in development · 2026 · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · <a href="/articles/">Articles</a></span>
+    <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var m = document.querySelector(".nav-menu");
+  document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
+})();
+
+function tabs(root) {
+  var bs = root.querySelectorAll('[role="tab"]');
+  bs.forEach(function (b, i) {
+    b.addEventListener("click", function () { select(i); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (k) { e.preventDefault(); var n = (i + k + bs.length) % bs.length; select(n); bs[n].focus(); }
+    });
+  });
+  function select(i) {
+    bs.forEach(function (b, j) {
+      b.setAttribute("aria-selected", i === j ? "true" : "false"); b.tabIndex = i === j ? 0 : -1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden = i !== j;
+    });
+  }
+}
+var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+var G = {"team": [{"n": "payments", "s": "4 services", "c": 3120, "i": 0.18}, {"n": "search", "s": "3 services", "c": 2480, "i": 0.34}, {"n": "platform", "s": "9 services", "c": 1960, "i": 0.22}, {"n": "data", "s": "5 services", "c": 1740, "i": 0.41}, {"n": "growth", "s": "2 services", "c": 610, "i": 0.12}], "service": [{"n": "search-indexer", "s": "search", "c": 1520, "i": 0.38}, {"n": "checkout-api", "s": "payments", "c": 1390, "i": 0.15}, {"n": "spark-batch", "s": "data", "c": 1210, "i": 0.47}, {"n": "ingress", "s": "platform", "c": 820, "i": 0.2}, {"n": "fraud-scorer", "s": "payments", "c": 760, "i": 0.22}, {"n": "18 other services", "s": "all teams", "c": 4210, "i": 0.21}], "department": [{"n": "Product engineering", "s": "payments, search, growth", "c": 6210, "i": 0.23}, {"n": "Infrastructure", "s": "platform", "c": 1960, "i": 0.22}, {"n": "Analytics", "s": "data", "c": 1740, "i": 0.41}]};
+tabs(document.getElementById("fin-demo"));
+var box = document.getElementById("cost-rows");
+var eur = function (v) { return "€" + v.toLocaleString("en-US"); };
+function render(g) {
+  var list = G[g], max = Math.max.apply(null, list.map(function (x) { return x.c; }));
+  box.innerHTML = list.map(function (x) {
+    var w = Math.round(x.c / max * 100), idle = Math.round(x.i * 100);
+    return '<div class="cost-row"><div><b>' + esc(x.n) + '</b><small>' + esc(x.s) + '</small></div><div class="stack" role="img" aria-label="' + esc(x.n) + ': ' + idle + '% idle" style="width:' + w + '%"><i class="use" style="width:' + (100 - idle) + '%"></i><i class="idle" style="width:' + idle + '%"></i></div><div class="r"><b>' + eur(x.c) + '</b><small>' + idle + '% idle</small></div></div>';
+  }).join("");
+}
+document.querySelectorAll("#p-cost .chips button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    document.querySelectorAll("#p-cost .chips button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    render(b.dataset.g);
+  });
+});
+render("team");
+var boxes = document.querySelectorAll("#p-save input[type=checkbox]"), sum = document.getElementById("save-sum");
+function total() { var t = 0; boxes.forEach(function (c) { if (c.checked) t += +c.dataset.v; }); sum.textContent = eur(t); }
+boxes.forEach(function (c) { c.addEventListener("change", total); });
+total();
+
+</script>
+</body>
+</html>

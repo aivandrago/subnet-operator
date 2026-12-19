@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ward Operator — Kubernetes security ranked by reachability — Hypersurgery</title>
+<meta name="description" content="Ward Operator (in development, v0.1) ranks Kubernetes security findings by reachability: exposure, privileges and access to sensitive data. Read-only by default, with CIS Kubernetes Benchmark, SOC 2 and ISO 27001 evidence. Demo with illustrative data.">
+<link rel="canonical" href="https://hypersurgery.dev/ward-operator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hypersurgery.dev/ward-operator/">
+<meta property="og:title" content="Ward Operator — Kubernetes security ranked by reachability — Hypersurgery">
+<meta property="og:description" content="Ward Operator (in development, v0.1) ranks Kubernetes security findings by reachability: exposure, privileges and access to sensitive data. Read-only by default, with CIS Kubernetes Benchmark, SOC 2 and ISO 27001 evidence. Demo with illustrative data.">
+<meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F6F3EE">
+<link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/nordic-product.css?v=1">
+<link rel="stylesheet" href="/assets/nordic.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Hypersurgery home"><span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery</a>
+    <div class="nav-links">
+      <details class="nav-menu">
+        <summary>Products</summary>
+        <div class="menu">
+          <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
+          <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
+          <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
+          <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
+          <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
+          <a href="/ward-operator/" aria-current="page"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · in development</span></a>
+          <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · in development</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a class="all" href="/#products"><b>All products</b></a>
+        </div>
+      </details>
+      <a class="wide" href="#short">How it works</a>
+      <a class="wide" href="#demo">Demo</a>
+      <a class="wide" href="#status">Status</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <span class="pill"><span class="dot dev"></span>In development · v0.1</span>
+  </div>
+</nav>
+<main id="main">
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Ward Operator · Kubernetes security</div>
+      <h1>The five holes that are really dangerous, <span>not two thousand CVEs.</span></h1>
+      <p class="lead">Ward Operator ranks the security findings of a cluster by how <strong>reachable</strong> they are:
+        exposure to the network, times the privileges of the workload, times its access to sensitive data. It starts
+        <strong>read-only</strong>, with an observer role that can only get, list and watch, and it maps every finding
+        to the CIS Kubernetes Benchmark, SOC 2 and ISO 27001 so the evidence is ready when someone asks.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#demo">See the demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#status">Where it stands</a>
+        <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=Ward%20Operator%20early%20access">Ask for early access</a>
+      </div>
+      <ul class="meta" aria-label="Principles"><li>Read-only by default</li><li>Ranked by reachability</li><li>CIS · SOC 2 · ISO 27001 evidence</li><li>Apache-2.0</li></ul>
+    </div>
+    <div class="term" role="img" aria-label="Illustration: kubectl get securityfindings, the ranked list Ward Operator keeps">
+      <div class="bar"><i></i><span>kubectl · example cluster</span><em>demo data</em></div>
+<pre><span class="pp">$</span> kubectl get securityfindings -A --sort-by=.status.rank
+<span class="hd">RANK  NAMESPACE  FINDING                        REACH  CIS</span>
+1     payments   privileged-behind-lb           <span class="b">0.87</span>   5.2.2
+2     ci         sa-reads-all-secrets           <span class="b">0.79</span>   5.1.2
+3     orders     db-password-in-env             <span class="b">0.58</span>   5.4.1
+4     marketing  ingress-without-netpol         <span class="b">0.56</span>   5.3.2
+5     monitoring hostpath-runtime-socket        <span class="b">0.51</span>   5.2.9
+
+<span class="pp">$</span> kubectl get securityreport cluster
+<span class="hd">FINDINGS  RANKED-HIGH  CIS-PASS  MODE</span>
+214       <span class="b">5</span>            <span class="g">71%</span>       observe</pre>
+    </div>
+  </div>
+</header>
+
+<section class="band wash" id="short">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">In short</div>
+      <h2>A ranked list, not a wall of red.</h2>
+      <p>Scanners already find thousands of issues. The hard part is the order: which few can actually be reached, by whom, and with what behind them.</p>
+    </div>
+    <div class="grid2">
+      <ol class="steps-plain">
+        <li><span><b>Observe.</b> An observer role with get, list and watch only reads RBAC, workloads, Services, Ingresses, NetworkPolicies, images and Secrets metadata. It never reads secret values.</span></li>
+        <li><span><b>Rank by reachability.</b> Each finding gets a score from exposure (internet, cluster, node), the privileges of the workload and its access to sensitive data. A privileged pod behind a public load balancer comes first; the same pod with no route to it comes last.</span></li>
+        <li><span><b>Map to evidence.</b> Every finding carries its CIS Kubernetes Benchmark id and the SOC 2 and ISO 27001 controls it touches, kept as Kubernetes objects you can export.</span></li>
+        <li><span><b>Dry-run policies.</b> <i class="opt">later</i> Before a policy is enforced, Ward shows what it would have blocked over the last days.</span></li>
+        <li><span><b>Fix by tiers.</b> <i class="opt">later</i> Fixes run under the R, W0 and W1 tiers used by DOP Operator: tried on a canary first, rolled back automatically when health checks fail.</span></li>
+      </ol>
+      <div class="safe-plain">
+        <h3>Safe by design</h3>
+        <ul>
+          <li>Observe-only and read-only by default: an observer ClusterRole with get, list and watch.</li>
+          <li>Secret values are never read; only names, ages, mounts and references.</li>
+          <li>No fix runs without a tier, a canary and a way back.</li>
+          <li>Findings and reports are CRDs: <code>kubectl</code>, GitOps and RBAC work on them.</li>
+        </ul>
+        <p class="ver">In development, v0.1. Open source under Apache-2.0 when released. Nothing here is generally available yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Demo</div>
+      <h2>A cluster's findings, ranked.</h2>
+      <p>Click a finding to see why it ranks where it does, which CIS control it maps to and which Hyperhands agent would fix it. <span class="note-demo">Demo data · illustrative, not from a real cluster</span></p>
+    </div>
+    <div class="demo" id="ward-demo">
+      <div class="demo-top"><b>Security findings · example cluster</b>
+        <div class="tabs" role="tablist" aria-label="Demo views">
+          <button role="tab" id="t-rank" aria-controls="p-rank" aria-selected="true">Ranked findings</button>
+          <button role="tab" id="t-rep" aria-controls="p-rep" aria-selected="false" tabindex="-1">Report</button>
+        </div>
+      </div>
+      <div class="demo-body" id="p-rank" role="tabpanel" aria-labelledby="t-rank">
+        <div class="chips" role="group" aria-label="Filter by check">
+          <button aria-pressed="true" data-c="">All</button><button aria-pressed="false" data-c="RBAC">RBAC</button><button aria-pressed="false" data-c="Workloads">Workloads</button><button aria-pressed="false" data-c="Network">Network</button><button aria-pressed="false" data-c="Images">Images</button><button aria-pressed="false" data-c="Secrets">Secrets</button>
+        </div>
+        <div class="tscroll" tabindex="0" role="region" aria-label="Ranked findings, scroll sideways on small screens">
+          <table class="dt">
+            <thead><tr><th>#</th><th>Finding</th><th>Reachability</th><th>Score</th><th>CIS</th><th>Fix agent</th></tr></thead>
+            <tbody id="ward-rows"></tbody>
+          </table>
+        </div>
+        <div class="detail" id="ward-detail" aria-live="polite"></div>
+      </div>
+      <div class="demo-body" id="p-rep" role="tabpanel" aria-labelledby="t-rep" hidden>
+        <div class="kpis">
+          <div class="kpi"><b>214</b><span>findings from all checks</span></div>
+          <div class="kpi hand"><b>5</b><span>ranked high: score 0.50 or more</span></div>
+          <div class="kpi pine"><b>71%</b><span>CIS Kubernetes Benchmark checks passing</span></div>
+          <div class="kpi"><b>observe</b><span>mode: nothing changed</span></div>
+        </div>
+        <div class="tscroll" tabindex="0" role="region" aria-label="Report by check">
+          <table class="dt">
+            <thead><tr><th>Check</th><th>What v0.1 looks at</th><th class="r">Findings</th><th class="r">Ranked high</th><th>Evidence</th></tr></thead>
+            <tbody>
+              <tr><td><b>RBAC</b></td><td>wildcards, cluster-wide secret access, bindings to default accounts</td><td class="r">38</td><td class="r">1</td><td><span class="tag">CIS 5.1 · SOC 2 CC6.1</span></td></tr>
+              <tr><td><b>Workloads</b></td><td>privileged, hostPath, root user, host network, capabilities</td><td class="r">97</td><td class="r">2</td><td><span class="tag">CIS 5.2 · ISO A.8.9</span></td></tr>
+              <tr><td><b>Network</b></td><td>exposed Services and Ingresses without a NetworkPolicy, expiring certificates</td><td class="r">29</td><td class="r">1</td><td><span class="tag">CIS 5.3 · SOC 2 CC6.6</span></td></tr>
+              <tr><td><b>Images</b></td><td>:latest, no digest, no signature</td><td class="r">41</td><td class="r">0</td><td><span class="tag">CIS 5.5 · ISO A.8.8</span></td></tr>
+              <tr><td><b>Secrets</b></td><td>secrets in env, long-lived tokens, old secrets</td><td class="r">9</td><td class="r">1</td><td><span class="tag">CIS 5.4 · SOC 2 CC6.1</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="demo-foot">Demo data. Names, numbers and findings are illustrative and do not come from a real cluster or customer.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band wash" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">How it fits</div>
+      <h2>Findings that reach a person, and a hand that fixes them.</h2>
+      <p>Ward Operator works on its own. With the rest of the family, a finding becomes a fix you approve.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3>Hyperhands Security view</h3><p>The ranked list feeds the <a href="https://hyperhands.dev">Hyperhands</a> Security view and its store agents: Access Auditor, Secret Rotator, Patch Keeper and Cert Sentinel. Each proposes the fix for its kind of finding.</p></div>
+      <div class="card"><h3>DOP Operator tiers</h3><p>Fixes run through <a href="/devops-operator/">DOP Operator</a>: R reads, W0 changes outside production, W1 waits for a person. The canary and the rollback are part of the plan, not an afterthought.</p></div>
+      <div class="card"><h3>Kubernetes objects</h3><p><code>SecurityFinding</code> and <code>SecurityReport</code> are custom resources with status conditions, so alerts, GitOps and audits work on them like on anything else.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="status">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Status</div>
+      <h2>In development: v0.1 observes and ranks.</h2>
+      <p>No release, no install yet. Early access goes through Hyperhands; write to us if you want to run the first build on a real cluster.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="top"><span class="status dev">IN DEVELOPMENT · v0.1</span></div><h3>Observe and rank</h3><ul><li>Checks: RBAC, workloads, network exposure, images, secrets</li><li>Reachability score per finding</li><li>CIS, SOC 2, ISO 27001 mapping</li><li>Observer role: get, list, watch</li></ul></div>
+      <div class="card"><div class="top"><span class="status soon">LATER</span></div><h3>Policy dry-run</h3><ul><li>"What would it have blocked" over the last days</li><li>Enforce only after the dry-run is clean</li></ul></div>
+      <div class="card"><div class="top"><span class="status soon">LATER</span></div><h3>Fixes by tiers</h3><ul><li>R, W0, W1 with a canary and automatic rollback</li><li>Every fix recorded with its evidence</li></ul></div>
+    </div>
+    <div class="cta"><a class="btn btn-primary" href="https://hyperhands.dev">Early access via Hyperhands <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=Ward%20Operator">Follow progress</a></div>
+  </div>
+</section>
+
+<section class="band wash" id="faq">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Questions</div><h2>Before you ask.</h2></div>
+    <div class="faq">
+      <details><summary>Is it another scanner?</summary><p>No. It uses what scanners and the cluster already know and puts it in order of real danger. A long list is a starting point; the order is the product.</p></details>
+      <details><summary>Can it change my cluster?</summary><p>Not in v0.1. It runs with an observer role that can only get, list and watch. Fixes come later, through tiers and with a person approving production changes.</p></details>
+      <details><summary>Does it read my secrets?</summary><p>No. It reads metadata: which Secret exists, how old it is, where it is mounted and who can read it. Never the value.</p></details>
+      <details><summary>When can I install it?</summary><p>There is no release yet. Ask for early access through Hyperhands or write to hello@hypersurgery.dev.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span><a href="/">Hypersurgery</a> · Ward Operator · in development · 2026 · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · <a href="/articles/">Articles</a></span>
+    <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var m = document.querySelector(".nav-menu");
+  document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
+})();
+
+function tabs(root) {
+  var bs = root.querySelectorAll('[role="tab"]');
+  bs.forEach(function (b, i) {
+    b.addEventListener("click", function () { select(i); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (k) { e.preventDefault(); var n = (i + k + bs.length) % bs.length; select(n); bs[n].focus(); }
+    });
+  });
+  function select(i) {
+    bs.forEach(function (b, j) {
+      b.setAttribute("aria-selected", i === j ? "true" : "false"); b.tabIndex = i === j ? 0 : -1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden = i !== j;
+    });
+  }
+}
+var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+var F = [{"id": "W-001", "t": "Public LoadBalancer reaches a pod that runs privileged", "w": "payments/checkout-api", "c": "Workloads", "e": 95, "p": 90, "s": 70, "cis": "CIS 5.2.2", "a": "Patch Keeper", "why": "Reachable from the internet through a LoadBalancer Service; the container runs privileged, so a code execution bug becomes node access.", "fix": "Drop privileged, add a seccomp profile; try on one canary replica, roll back on failed readiness.", "tier": "W1"}, {"id": "W-002", "t": "Service account can read every Secret in the cluster", "w": "ci/runner", "c": "RBAC", "e": 60, "p": 95, "s": 95, "cis": "CIS 5.1.2", "a": "Access Auditor", "why": "A ClusterRoleBinding gives get/list on secrets in all namespaces to a service account that CI jobs from pull requests can use.", "fix": "Replace the ClusterRoleBinding with a namespaced Role limited to the runner's own secrets.", "tier": "W1"}, {"id": "W-003", "t": "Database password in a plain environment variable", "w": "orders/orders-worker", "c": "Secrets", "e": 45, "p": 50, "s": 90, "cis": "CIS 5.4.1", "a": "Secret Rotator", "why": "The password is set as a literal env value in the Deployment, visible to anyone who can read Deployments, and has not changed in 400 days.", "fix": "Move it to a Secret mounted as a file and rotate it; the old password is revoked after the new one is verified.", "tier": "W1"}, {"id": "W-004", "t": "Namespace with an Ingress and no NetworkPolicy", "w": "marketing/landing", "c": "Network", "e": 85, "p": 30, "s": 35, "cis": "CIS 5.3.2", "a": "Access Auditor", "why": "Every pod in the namespace accepts traffic from every other pod, and one of them is published through an Ingress.", "fix": "Add a default-deny policy and allow only the Ingress controller; dry-run shows what it would have blocked in the last 7 days.", "tier": "W0"}, {"id": "W-005", "t": "Image by tag :latest, no digest, no signature", "w": "payments/fraud-scorer", "c": "Images", "e": 40, "p": 40, "s": 60, "cis": "CIS 5.5.1", "a": "Patch Keeper", "why": "The tag can change under the same name; nothing proves which build runs in production.", "fix": "Pin the image by digest and require a signature from the team's key on the next rollout.", "tier": "W0"}, {"id": "W-006", "t": "hostPath mount of /var/run on a node agent", "w": "monitoring/log-shipper", "c": "Workloads", "e": 20, "p": 85, "s": 65, "cis": "CIS 5.2.9", "a": "Patch Keeper", "why": "The DaemonSet mounts the container runtime socket; whoever controls the pod controls every container on the node.", "fix": "Mount only the log directory read-only; the runtime socket is removed.", "tier": "W1"}, {"id": "W-007", "t": "Long-lived service account token stored as a Secret", "w": "legacy/batch-reports", "c": "Secrets", "e": 30, "p": 55, "s": 60, "cis": "CIS 5.1.6", "a": "Secret Rotator", "why": "A token Secret created by hand never expires and is mounted into a CronJob that also has internet egress.", "fix": "Use a projected, expiring token; delete the stored one after the next successful run.", "tier": "W0"}, {"id": "W-008", "t": "Container runs as root with a writable root filesystem", "w": "search/indexer", "c": "Workloads", "e": 25, "p": 45, "s": 30, "cis": "CIS 5.2.6", "a": "Patch Keeper", "why": "Not reachable from outside the cluster, so it ranks low; it is still listed with its fix.", "fix": "Run as a non-root user and mount the root filesystem read-only.", "tier": "W0"}, {"id": "W-009", "t": "TLS certificate for an Ingress expires in 9 days", "w": "shop/storefront", "c": "Network", "e": 70, "p": 10, "s": 20, "cis": "CIS 5.7.4", "a": "Cert Sentinel", "why": "The certificate is not managed by an issuer and nobody owns its renewal.", "fix": "Move it under an issuer with automatic renewal, or renew it and set an owner.", "tier": "W0"}];
+tabs(document.getElementById("ward-demo"));
+var tb = document.getElementById("ward-rows"), det = document.getElementById("ward-detail"), filter = "", sel = null;
+function reach(f) { return Math.round((f.e * 0.45 + f.p * 0.3 + f.s * 0.25)) / 100; }
+F.forEach(function (f) { f.r = reach(f); });
+F.sort(function (a, b) { return b.r - a.r; });
+function show(f) {
+  sel = f.id;
+  det.innerHTML = "<h3>" + esc(f.t) + "</h3><p>" + esc(f.why) + "</p><dl><dt>Workload</dt><dd>" + esc(f.w) + "</dd><dt>Score</dt><dd>" + f.r.toFixed(2) + " = weighted exposure " + f.e + " · privileges " + f.p + " · sensitive " + f.s + "</dd><dt>Evidence</dt><dd>" + esc(f.cis) + " (CIS Kubernetes Benchmark)</dd><dt>Suggested fix</dt><dd>" + esc(f.fix) + "</dd><dt>Fix agent · tier</dt><dd>" + esc(f.a) + " · " + esc(f.tier) + (f.tier === "W1" ? " (waits for a person)" : " (outside production first)") + "</dd></dl>";
+  tb.querySelectorAll("tr").forEach(function (r) { r.setAttribute("aria-selected", r.dataset.id === sel ? "true" : "false"); });
+}
+function render() {
+  var list = F.filter(function (f) { return !filter || f.c === filter; });
+  tb.innerHTML = list.map(function (f, i) {
+    return '<tr tabindex="0" data-id="' + f.id + '"><td class="num">' + (i + 1) + '</td><td><b>' + esc(f.t) + '</b><small>' + esc(f.w) + ' · ' + esc(f.c) + '</small></td>' +
+      '<td><div class="bars"><span>exposure<i style="--v:' + f.e + '%"></i></span><span>privileges<i style="--v:' + f.p + '%"></i></span><span class="sens">sensitive<i style="--v:' + f.s + '%"></i></span></div></td>' +
+      '<td class="score">' + f.r.toFixed(2) + '</td><td><span class="tag">' + esc(f.cis) + '</span></td><td><span class="tag hh">' + esc(f.a) + '</span></td></tr>';
+  }).join("");
+  tb.querySelectorAll("tr").forEach(function (r) {
+    var f = F.find(function (x) { return x.id === r.dataset.id; });
+    r.addEventListener("click", function () { show(f); });
+    r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(f); } });
+  });
+  show(list[0]);
+}
+document.querySelectorAll("#p-rank .chips button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    filter = b.dataset.c;
+    document.querySelectorAll("#p-rank .chips button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    render();
+  });
+});
+render();
+
+</script>
+</body>
+</html>
