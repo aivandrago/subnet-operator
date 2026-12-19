@@ -512,7 +512,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 <meta name="theme-color" content="#F6F3EE">
 <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nordic.css?v=1">
+<link rel="stylesheet" href="/assets/nordic.css?v=2">
 </head>
 <body>
 
@@ -560,19 +560,14 @@ footer a:hover { color: var(--text); text-decoration: underline; }
     <div>
       <div class="eyebrow b">SKT Operator · System Kernel Tuning · v1.0.0</div>
       <h1>Find the kernel limit your nodes hit. <span class="grad-b">Fix it, and prove it worked.</span></h1>
-      <p class="lead">
-        The SKT Operator reads the kernel of every Kubernetes node and every pod namespace, and finds
-        <strong>where it runs out</strong>: listen queues, conntrack and socket memory first, then dirty pages, inotify
-        watches, hugepages, NIC rings and interrupts. It proposes the kernel parameter change that removes that limit,
-        tries it on <strong>one canary node against control nodes</strong>,
-        and keeps it only if your latency gets better, with a confidence interval to show for it.
-      </p>
+      <p class="lead">Finds the kernel limit your nodes hit, fixes it on a canary, proves it.</p>
       <div class="cta">
         <a class="btn btn-primary" href="mailto:hello@hypersurgery.dev?subject=SKT%20Operator">Talk to us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <button class="btn btn-ghost" type="button" data-open-demo>Open the live dashboard</button>
       </div>
       <p class="contact-line">Design partners wanted: <a href="mailto:hello@hypersurgery.dev?subject=SKT%20Operator">hello@hypersurgery.dev</a></p>
-      <div class="hero-meta">
+      <div class="hero-meta facts">
+        <span class="fact-st">Stable · v1.0.0</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Observe-only by default</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Canary vs control</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Rollback on SLO</span>
@@ -600,6 +595,14 @@ api-softnet-0        api      <span class="t-bad">RolledBack</span>   +1.5%    <
     </div>
   </div>
 </header>
+
+<section class="intro-more" aria-label="Overview">
+  <div class="wrap"><p>The SKT Operator reads the kernel of every Kubernetes node and every pod namespace, and finds
+        <strong>where it runs out</strong>: listen queues, conntrack and socket memory first, then dirty pages, inotify
+        watches, hugepages, NIC rings and interrupts. It proposes the kernel parameter change that removes that limit,
+        tries it on <strong>one canary node against control nodes</strong>,
+        and keeps it only if your latency gets better, with a confidence interval to show for it.</p></div>
+</section>
 
 <section id="in-short">
   <div class="wrap">

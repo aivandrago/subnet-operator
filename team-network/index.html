@@ -444,7 +444,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 <meta name="theme-color" content="#F6F3EE">
 <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nordic.css?v=1">
+<link rel="stylesheet" href="/assets/nordic.css?v=2">
 </head>
 <body>
 
@@ -491,18 +491,14 @@ footer a:hover { color: var(--text); text-decoration: underline; }
     <div>
       <div class="eyebrow b">Team Network Operator · commercial · early access</div>
       <h1>One object per team. <span class="grad-b">Subnets, nodes and VPN access, in order.</span></h1>
-      <p class="lead">
-        A platform team writes one cluster-scoped <code>TeamNetwork</code>. The operator gives that team
-        <strong>its own subnet in every zone</strong>, a security group, Karpenter nodes, a VPN route and
-        <strong>VPN access for the team's group to exactly those CIDRs</strong> — and takes it all down
-        again in reverse.
-      </p>
+      <p class="lead">One object per team: subnets, nodes and VPN access, in order.</p>
       <div class="cta">
         <a class="btn btn-primary" href="mailto:hello@hypersurgery.dev?subject=Team%20Network%20Operator%20early%20access">Request early access <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <button class="btn btn-ghost" type="button" data-open-demo>Open the live dashboard</button>
       </div>
       <p class="contact-line">Early access by e-mail: <a href="mailto:hello@hypersurgery.dev?subject=Team%20Network%20Operator%20early%20access">hello@hypersurgery.dev</a></p>
-      <div class="hero-meta">
+      <div class="hero-meta facts">
+        <span class="fact-st">Commercial · early access</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Commercial, in development</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Subnets via Subnet Operator</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Karpenter</span>
@@ -525,6 +521,13 @@ search      2         5         external    <span class="t-ok">Granted</span>   
     </div>
   </div>
 </header>
+
+<section class="intro-more" aria-label="Overview">
+  <div class="wrap"><p>A platform team writes one cluster-scoped <code>TeamNetwork</code>. The operator gives that team
+        <strong>its own subnet in every zone</strong>, a security group, Karpenter nodes, a VPN route and
+        <strong>VPN access for the team's group to exactly those CIDRs</strong> — and takes it all down
+        again in reverse.</p></div>
+</section>
 
 <section id="in-short">
   <div class="wrap">

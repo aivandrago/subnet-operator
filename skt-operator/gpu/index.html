@@ -524,7 +524,7 @@ a.btn-demo { text-decoration: none; }
 <meta name="theme-color" content="#F6F3EE">
 <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nordic.css?v=1">
+<link rel="stylesheet" href="/assets/nordic.css?v=2">
 </head>
 <body>
 
@@ -569,20 +569,14 @@ a.btn-demo { text-decoration: none; }
     <div>
       <div class="eyebrow b">SKT for GPU nodes · a module of SKT Operator · experimental</div>
       <h1>Your GPUs run on defaults. <span class="grad-b">Measure what that costs, then fix it.</span></h1>
-      <p class="lead">
-        GPU nodes are the most expensive nodes in a cluster, and most run with every setting at its default:
-        <strong>idle allocations</strong>, power and clock defaults nobody tested, throttling the utilization graph
-        hides, GPUs <strong>starved by their host</strong>, and hardware faults that stay quiet until a node fails.
-        The GPU module of SKT Operator detects these, recommends a bounded change, tries it on
-        <strong>one canary node against control nodes with automatic rollback</strong>, and keeps it only with a
-        verdict and a 95% confidence interval.
-      </p>
+      <p class="lead">Measures what default GPU settings cost, then fixes them on a canary.</p>
       <div class="cta">
         <a class="btn btn-primary" href="mailto:hello@hypersurgery.dev?subject=SKT%20for%20GPU%20nodes">Talk to us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="./dashboard/">Open the live demo</a>
       </div>
       <p class="contact-line">Headline metric: <b>energy per unit of work</b>, for example joules per token. Results are measured per experiment; none are claimed yet.</p>
-      <div class="hero-meta">
+      <div class="hero-meta facts">
+        <span class="fact-st">Experimental · emulation only</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Observe-only by default</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Canary vs control</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Never above the default power limit</span>
@@ -608,6 +602,15 @@ notebooks-02/gpu2       <span class="t-bad">XID 48</span>       health gate on, 
     </div>
   </div>
 </header>
+
+<section class="intro-more" aria-label="Overview">
+  <div class="wrap"><p>GPU nodes are the most expensive nodes in a cluster, and most run with every setting at its default:
+        <strong>idle allocations</strong>, power and clock defaults nobody tested, throttling the utilization graph
+        hides, GPUs <strong>starved by their host</strong>, and hardware faults that stay quiet until a node fails.
+        The GPU module of SKT Operator detects these, recommends a bounded change, tries it on
+        <strong>one canary node against control nodes with automatic rollback</strong>, and keeps it only with a
+        verdict and a 95% confidence interval.</p></div>
+</section>
 
 <section id="problem">
   <div class="wrap">

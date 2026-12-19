@@ -503,7 +503,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 <meta name="theme-color" content="#F6F3EE">
 <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nordic.css?v=1">
+<link rel="stylesheet" href="/assets/nordic.css?v=2">
 </head>
 <body>
 
@@ -548,18 +548,15 @@ footer a:hover { color: var(--text); text-decoration: underline; }
     <div>
       <div class="eyebrow b">DOP Operator · v1.0.0 · free</div>
       <h1>Your DevOps queue, worked by agents. <span class="grad-b">You approve the exact plan.</span></h1>
-      <p class="lead">
-        DOP Operator takes tickets from Jira, Linear, Gitea issues and Slack, sorts each one to a playbook,
-        and lets <strong>one Claude agent per ticket</strong> do the work in an isolated worker: a pull request, a plan, a written cause.
-        When something must change, <strong>you approve the exact plan</strong>, and the operator's own code, not the model, applies it.
-      </p>
+      <p class="lead">Agents work your DevOps tickets; you approve the exact plan.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#how">How a ticket becomes a change <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#install">Install v1.0.0</a>
         <a class="btn btn-ghost" href="#screens">See the screens</a>
         <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=devops-operator">Talk to us</a>
       </div>
-      <div class="hero-meta">
+      <div class="hero-meta facts">
+        <span class="fact-st">Stable · v1.0.0 · free</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Dry-run by default</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>No model on apply</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Self-hosted: Kubernetes or Docker</span>
@@ -573,6 +570,12 @@ footer a:hover { color: var(--text); text-decoration: underline; }
     </figure>
   </div>
 </header>
+
+<section class="intro-more" aria-label="Overview">
+  <div class="wrap"><p>DOP Operator takes tickets from Jira, Linear, Gitea issues and Slack, sorts each one to a playbook,
+        and lets <strong>one Claude agent per ticket</strong> do the work in an isolated worker: a pull request, a plan, a written cause.
+        When something must change, <strong>you approve the exact plan</strong>, and the operator's own code, not the model, applies it.</p></div>
+</section>
 
 <section id="in-short">
   <div class="wrap">

@@ -248,3 +248,10 @@ p code, li code, td code, dd code, .card code, .fit code, .safe-plain code { ove
 /* In development (Ward Operator, FinOps Operator): a calm fjord label, not a release colour. */
 .status.dev, .st.dev { background: var(--fjord-t); color: var(--fjord-d); }
 .pill .dot.dev { background: var(--fjord); }
+
+/* Short hero: one line + key facts above the fold, the long overview right below */
+.hero .lead { max-width: 34em; }
+.facts .fact-st { background: var(--fjord-t, #E3EBF2); color: var(--fjord-d, #1F3A52); border-color: transparent; font-weight: 700; }
+.intro-more { padding: clamp(36px, 5vw, 64px) 0 0; }
+.intro-more p { max-width: 46em; margin: 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.65; color: var(--mute, #4A5560); }
+.intro-more code { overflow-wrap: anywhere; }

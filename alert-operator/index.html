@@ -532,7 +532,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 <meta name="theme-color" content="#F6F3EE">
 <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nordic.css?v=1">
+<link rel="stylesheet" href="/assets/nordic.css?v=2">
 </head>
 <body>
 
@@ -583,18 +583,14 @@ footer a:hover { color: var(--text); text-decoration: underline; }
     <div>
       <div class="eyebrow v">Alert Operator · Prometheus alert rule inventory</div>
       <h1>Every alert rule, <span class="grad-v">with an owner and a verdict.</span></h1>
-      <p class="lead">
-        Alert Operator reads what Prometheus <strong>actually loaded</strong>, joins it with your
-        <code>PrometheusRule</code> objects and grades every rule from <strong>Prometheus' own history</strong>.
-        One read-only <code>AlertRule</code> per rule says who owns it, whether it runs at all, and whether it can
-        fire, never fires, fires all the time or is always silenced — before the night it was supposed to wake someone.
-      </p>
+      <p class="lead">Every Prometheus alert rule gets an owner and a verdict.</p>
       <div class="cta">
         <button class="btn btn-primary" type="button" data-open-demo>Open the live dashboard <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <a class="btn btn-ghost" href="#install">Install</a>
         <a class="btn btn-ghost" href="https://github.com/aivandrago/alert-operator">Source on GitHub</a>
       </div>
-      <div class="hero-meta">
+      <div class="hero-meta facts">
+        <span class="fact-st">Stable · v1.0.1</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Read-only: changes no rule, route or silence</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>prometheus-operator</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Prometheus, Thanos or Mimir API</span>
@@ -620,6 +616,13 @@ PaymentsLedgerMismatch     0       <span class="t-bad">LoadError</span>
     </div>
   </div>
 </header>
+
+<section class="intro-more" aria-label="Overview">
+  <div class="wrap"><p>Alert Operator reads what Prometheus <strong>actually loaded</strong>, joins it with your
+        <code>PrometheusRule</code> objects and grades every rule from <strong>Prometheus' own history</strong>.
+        One read-only <code>AlertRule</code> per rule says who owns it, whether it runs at all, and whether it can
+        fire, never fires, fires all the time or is always silenced — before the night it was supposed to wake someone.</p></div>
+</section>
 
 <section id="in-short">
   <div class="wrap">

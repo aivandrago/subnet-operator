@@ -192,8 +192,25 @@ nav .wrap { display: flex; align-items: center; gap: 18px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap; padding-top: 34px; padding-bottom: 64px; }
 footer .foot-nav { display: flex; gap: 10px 22px; flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { .tile { animation: none; } .plane { transition: none; } }
+
+/* Short home: cards are links, blocks are a title and a line */
+a.pc { text-decoration: none; color: var(--ink-n); }
+.pc .go { margin-top: auto; font-weight: 700; color: var(--fjord); }
+.pc.hh .go { color: var(--hand-d); }
+.pc .d { flex: 0 1 auto; font-size: 15.5px; }
+.pc.next { gap: 16px; }
+.band.slim { padding: clamp(48px, 6vw, 80px) 0; }
+.rules { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 22px 0 0; padding: 0; }
+.rules li { font: 700 15px/1 var(--sans); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 12px 16px; box-shadow: var(--shadow-s); }
+.titles { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.titles a { display: block; padding: 16px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; font: 700 17px/1.35 var(--disp); color: var(--ink-n); text-decoration: none; box-shadow: var(--shadow-s); }
+.titles a:hover { border-color: var(--fjord-l); }
+.store-list:empty { display: none; }
+.store-list { min-height: 0; }
+#contact h2 { font-size: clamp(30px, 3.4vw, 46px); margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { a.pc { transition: none; } }
 </style>
-<link rel="stylesheet" href="/assets/nordic.css?v=1">
+<link rel="stylesheet" href="/assets/nordic.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -230,27 +247,12 @@ footer .foot-nav { display: flex; gap: 10px 22px; flex-wrap: wrap; }
   <div class="wrap hgrid">
     <div>
       <div class="eyebrow">Hypersurgery · Kubernetes operators</div>
-      <h1 style="margin-top:20px">Operators for the parts of infrastructure <span>nobody owns.</span></h1>
-      <p class="lede">
-        We build small Kubernetes operators that turn a neglected corner of your platform
-        (<strong>cloud networks</strong>, <strong>alert rules</strong>, <strong>team networks</strong>) into
-        something you query with <code>kubectl</code>: who owns each thing, and what is wrong with it.
-        Subnet Operator and Alert Operator are open source and start <strong>read-only</strong>;
-        Team Network Operator is commercial and only proposes VPN access until you opt in.
-        And <a class="inline-link" href="/devops-operator/">DOP Operator</a>, free and stable, works the DevOps ticket queue
-        with agents and asks before it changes anything; <a class="inline-link" href="https://hyperhands.dev">Hyperhands</a>,
-        in pilot, sells the solved problem: our agents work through your DOP and our team supervises them.
-        Next in development: <a class="inline-link" href="/ward-operator/">Ward Operator</a> for security and
-        <a class="inline-link" href="/finops-operator/">FinOps Operator</a> for cost.
-      </p>
+      <h1 style="margin-top:20px">Operators for the parts <span>nobody owns.</span></h1>
+      <p class="lede">Small Kubernetes operators: who owns each thing, and what is wrong.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#products">See the products <span class="ar" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="/article/">Read the article</a>
-        <a class="btn btn-ghost" href="#contact">Contact</a>
+        <a class="btn btn-ghost" href="/articles/">Read the articles</a>
       </div>
-      <ul class="meta" aria-label="Principles">
-        <li>Read-only first</li><li>Kubernetes-native APIs</li><li>Prometheus-native</li><li>Open source: Subnet and Alert Operator</li>
-      </ul>
     </div>
     <div class="board" aria-hidden="true">
       <div class="plane" id="plane">
@@ -272,144 +274,75 @@ footer .foot-nav { display: flex; gap: 10px 22px; flex-wrap: wrap; }
 
 <section class="band wash" id="products" aria-labelledby="h-prod">
   <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow eb">Products</div><h2 id="h-prod">One operator per problem nobody owns.</h2></div>
-      <p class="lede">Each one takes one part of your infrastructure, names an owner for every item in it and says what is
-        wrong: in Kubernetes objects, Prometheus metrics and a Grafana dashboard. The open-source ones start
-        read-only; Team Network Operator proposes its VPN rules before it writes any.</p>
-    </div>
+    <div class="ahead"><div><div class="eyebrow eb">Products</div><h2 id="h-prod">One operator per problem nobody owns.</h2></div></div>
     <div class="prods">
-      <article class="pc" id="subnet-operator">
+      <a class="pc" id="subnet-operator" href="/subnet-operator/">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 12h16M12 6v12"/></svg></span><span class="st ok">STABLE · v3.3.0</span></div>
         <h3>Subnet Operator</h3>
-        <p class="v">Cloud network inventory, maintained by the cloud itself.</p>
-        <p class="d">Every VPC and subnet in AWS, Google Cloud and Azure, discovered from resource tags, with its owner,
-          free addresses, missing tags and overlaps. If you opt in, it also allocates subnets on request.</p>
-        <div class="tags"><span>AWS</span><span>Google Cloud</span><span>Azure</span><span>API v1</span><span>Apache 2.0</span></div>
-        <div class="lk"><a href="/subnet-operator/">Overview</a><a href="/docs/">Install</a><a href="/dashboard/">Live demo</a><a href="https://github.com/aivandrago/subnet-operator">GitHub</a></div>
-      </article>
-      <article class="pc" id="alert-operator">
+        <p class="d">Cloud network inventory across AWS, Google Cloud and Azure.</p>
+        <span class="go">Overview <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="pc" id="alert-operator" href="/alert-operator/">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg></span><span class="st ok">STABLE · v1.0.1</span></div>
         <h3>Alert Operator</h3>
-        <p class="v">An owner and a verdict for every Prometheus alert rule.</p>
-        <p class="d">Which rules never loaded, can never fire, fire all the time, are always silenced or have no runbook:
-          found before the night they were supposed to wake someone. It changes nothing it did not create.</p>
-        <div class="tags"><span>Prometheus</span><span>Alertmanager</span><span>API v1</span><span>OLM</span><span>Apache 2.0</span></div>
-        <div class="lk"><a href="/alert-operator/">Overview</a><a href="https://github.com/aivandrago/alert-operator/blob/v1.0.1/docs/install.md">Install</a><a href="/alert-operator/dashboard/">Live demo</a><a href="https://github.com/aivandrago/alert-operator">GitHub</a></div>
-      </article>
-      <article class="pc" id="team-network">
+        <p class="d">An owner and a verdict for every Prometheus alert rule.</p>
+        <span class="go">Overview <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="pc" id="team-network" href="/team-network/">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a3 3 0 1 0 0 .1M16 8a3 3 0 1 0 0 .1M3 19c.5-3 2.5-5 5-5s4.5 2 5 5M11 19c.5-3 2.5-5 5-5s4.5 2 5 5"/></svg></span><span class="st co">COMMERCIAL · EARLY ACCESS</span></div>
         <h3>Team Network Operator</h3>
-        <p class="v">One object per team: its subnets, nodes and VPN access.</p>
-        <p class="d">A subnet in every zone, a security group, Karpenter nodes, a VPN route and a grant for the team's group
-          to exactly those CIDRs, created in order and removed in reverse. v0.2.0 is available to early-access customers.</p>
-        <div class="tags"><span>AWS</span><span>Karpenter</span><span>Tailscale</span><span>commercial</span></div>
-        <div class="lk"><a href="/team-network/">Overview</a><a href="/team-network/dashboard/">Live demo</a></div>
-      </article>
-      <article class="pc" id="skt-operator">
-        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><span class="st ok">STABLE · v1.0.0<br>GPU experimental</span></div>
+        <p class="d">One object per team: subnets, nodes and VPN access.</p>
+        <span class="go">Overview <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="pc" id="skt-operator" href="/skt-operator/">
+        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><span class="st ok">STABLE · v1.0.0</span></div>
         <h3>SKT Operator</h3>
-        <p class="v">System Kernel Tuning: find the kernel limit a node hits, fix it, prove it.</p>
-        <p class="d">The network stack first, then memory, files, hugepages, NICs and interrupts: measured on every node and pod.
-          A kernel parameter change is tried on one canary node against control nodes and kept only when latency gets better.
-          An agent mode tunes plain Linux machines without Kubernetes; a GPU module (experimental, tested on emulation only) applies the same method to power limits and clocks.</p>
-        <div class="tags"><span>Linux kernel</span><span>sysctl</span><span>eBPF</span><span>NVIDIA GPU</span></div>
-        <div class="lk"><a href="/skt-operator/">Overview</a><a href="/skt-operator/#install">Install</a><a href="/skt-operator/dashboard/">Live demo</a><a href="/skt-operator/gpu/">GPU module</a></div>
-      </article>
-      <article class="pc" id="devops-operator">
+        <p class="d">Kernel limits found, fixed on a canary, proven. GPU: experimental.</p>
+        <span class="go">Overview <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="pc" id="devops-operator" href="/devops-operator/">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H5zM9 20h6M12 16v4M8.5 9l2 2-2 2M13 13h3"/></svg></span><span class="st ok">STABLE · v1.0.0 · FREE</span></div>
         <h3>DOP Operator</h3>
-        <p class="v">An AI DevOps engineer that shows you the exact plan before it changes anything.</p>
-        <p class="d">Tickets from Jira, Linear, Gitea issues and Slack become playbook plans; one Claude agent per ticket works in an
-          isolated worker with credentials per step, on clusters, Linux servers over SSH and SQL databases. You approve the exact plan
-          or command, and its own code, not the model, runs it. A knowledge tree gives each step only what its service needs;
-          it reads our other operators and shows their dashboards inside. “dop” for short.</p>
-        <div class="tags"><span>free</span><span>Claude</span><span>Jira</span><span>Linear</span><span>Slack</span><span>Kubernetes</span><span>SSH</span><span>PostgreSQL</span><span>Docker</span></div>
-        <div class="lk"><a href="/devops-operator/">Overview</a><a href="/devops-operator/#install">Install</a><a href="/devops-operator/#screens">Screens</a></div>
-      </article>
-      <article class="pc" id="ward-operator">
+        <p class="d">An AI DevOps engineer that shows the plan before any change.</p>
+        <span class="go">Overview <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="pc" id="ward-operator" href="/ward-operator/">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg></span><span class="st dev">IN DEVELOPMENT · v0.1</span></div>
         <h3>Ward Operator</h3>
-        <p class="v">Kubernetes security ranked by reachability: the five holes that matter, not two thousand CVEs.</p>
-        <p class="d">Findings from RBAC, workloads, network exposure, images and secrets, ordered by exposure, privileges and access to sensitive data.
-          Observe-only by default with a get, list and watch role; evidence mapped to the CIS Kubernetes Benchmark, SOC 2 and ISO 27001.
-          Later: policy dry-runs and fixes by tiers with a canary and a rollback.</p>
-        <div class="tags"><span>security</span><span>RBAC</span><span>CIS</span><span>read-only</span><span>Apache 2.0</span></div>
-        <div class="lk"><a href="/ward-operator/">Overview</a><a href="/ward-operator/#demo">Demo</a><a href="/ward-operator/#status">Status</a></div>
-      </article>
-      <article class="pc" id="finops-operator">
+        <p class="d">Kubernetes security findings ranked by real reachability.</p>
+        <span class="go">Overview <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="pc" id="finops-operator" href="/finops-operator/">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V10M12 16V6M17 16v-4M15 6.5a3 3 0 0 0-5 1.5"/></svg></span><span class="st dev">IN DEVELOPMENT · v0.1</span></div>
         <h3>FinOps Operator</h3>
-        <p class="v">What each team really costs, and the savings you can approve.</p>
-        <p class="d">Prices every node by itself: cloud type, region and spot from node labels, bare metal from a read-only hardware inventory,
-          with an AI estimate a person accepts. Cost by namespace, team, service and department, idle shown apart, and savings with
-          € per month, risk and approver.</p>
-        <div class="tags"><span>cost</span><span>cloud</span><span>bare metal</span><span>spot</span><span>Apache 2.0</span></div>
-        <div class="lk"><a href="/finops-operator/">Overview</a><a href="/finops-operator/#demo">Demo</a><a href="/finops-operator/#status">Status</a></div>
-      </article>
-      <article class="pc hh" id="hyperhands">
+        <p class="d">Cost per team, idle apart, savings you can approve.</p>
+        <span class="go">Overview <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="pc hh" id="hyperhands" href="https://hyperhands.dev">
         <div class="ph"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#hh"/></svg></span><span class="st pi">PILOT</span></div>
         <h3>Hyperhands</h3>
-        <p class="v">Service-as-a-Software: solved DevOps problems, not tools or hours.</p>
-        <p class="d">Trust first: start with <b>Scout</b>, a free, read-only agent built on SKT Operator and node_exporter
-          that ranks your narrowest places in hours; it cannot change anything and you can read every payload it sends.
-          Then pick an outcome such as CI kept green, alerts triaged or a cloud cost cut. Our agents do the work through your
-          free DOP Operator and our own team supervises them and answers for the result. You link DOP with a one-time
-          code, choose what we see, keep the keys and approve every production change. Pricing on request.</p>
-        <div class="tags"><span>Scout · free</span><span>DOP Operator</span><span>solutions</span><span>pilot</span></div>
-        <div class="lk"><a href="https://hyperhands.dev">hyperhands.dev</a><a href="https://hyperhands.dev/#scout">Scout</a><a href="https://hyperhands.dev/#store">Agent store</a><a href="/devops-operator/#hyperhands">With DOP Operator</a></div>
-      </article>
-      <article class="pc next">
-        <div><h3>What should we build next?</h3><p>The next operator starts where yours hurts: a part of the platform that everybody uses, nobody owns
-          and a spreadsheet pretends to track. Tell us which one.</p></div>
-        <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev">Suggest a problem</a>
-      </article>
+        <p class="d">Solved DevOps problems as a service. Start free with Scout.</p>
+        <span class="go">hyperhands.dev <span aria-hidden="true">→</span></span>
+      </a>
+      <div class="pc next"><h3>What should we build next?</h3><a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev">Suggest a problem</a></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="approach" aria-labelledby="h-ap">
+<section class="band slim" id="approach" aria-labelledby="h-ap">
   <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow eb">How we build</div><h2 id="h-ap">The same rules for every operator.</h2></div>
-      <p class="lede">So that the second one is as safe to install on day one as the first.</p>
-    </div>
-    <div class="ap">
-      <div class="prin">
-        <div class="pr"><i></i><h3>Read-only first</h3><p>Each operator starts by looking. Anything that writes is a separate, opt-in layer with its own permissions, and nothing deletes what it did not create.</p></div>
-        <div class="pr"><i></i><h3>Kubernetes-native</h3><p>The inventory is custom resources with status conditions and owners: <code>kubectl</code>, GitOps and RBAC work on it as on anything else in the cluster.</p></div>
-        <div class="pr"><i></i><h3>Observable out of the box</h3><p>Prometheus metrics, alerting rules with runbooks and a Grafana dashboard ship with every chart, so a finding reaches a person, not only a status field.</p></div>
-        <div class="pr"><i></i><h3>Open and checkable</h3><p>Subnet Operator and Alert Operator are Apache-2.0 and developed in the open, with CI, security scans and OpenSSF Scorecard published, and a plain statement of what has not been proven yet. Team Network Operator is commercial.</p></div>
-      </div>
-      <div class="term" role="img" aria-label="Example output: kubectl get networkscopes from Subnet Operator and kubectl get alertrules from Alert Operator">
-        <div class="bar"><i></i><span>kubectl · example cluster</span></div>
-<pre><span class="pp">$</span> kubectl get networkscopes              <span class="dm"># Subnet Operator</span>
-<span class="hd">NAME          PROVIDER  NETWORKS  SUBNETS  UNMANAGED  READY</span>
-organization  aws       42        318      <span class="w">7</span>          <span class="g">True</span>
-
-<span class="pp">$</span> kubectl get hssubnet -l hs/owner=team-payments
-<span class="hd">NAME             CIDR          ZONE           FREE IPS  USED %</span>
-subnet-0e4f5a6b  10.20.2.0/24  eu-central-1b  <span class="w">31</span>        <span class="w">87</span>
-
-<span class="pp">$</span> kubectl get alertrules -A               <span class="dm"># Alert Operator</span>
-<span class="hd">NAMESPACE   ALERT             TEAM           LOADED  FINDINGS</span>
-payments    HighErrorRate     team-payments  <span class="g">true</span>
-payments    CheckoutSlow      team-payments  <span class="g">true</span>    <span class="w">Noisy,Flapping</span>
-platform    NodeDiskFilling   <span class="b">&lt;none&gt;</span>         <span class="g">true</span>    <span class="b">Unowned,NoRunbook</span>
-monitoring  KubeAPIDown       team-platform  <span class="b">false</span>   <span class="b">NotLoaded</span></pre>
-      </div>
-    </div>
+    <div class="eyebrow eb">How we build</div>
+    <h2 id="h-ap">The same rules for every operator.</h2>
+    <ul class="rules" aria-label="Rules"><li>Read-only first</li><li>Kubernetes-native</li><li>Observable out of the box</li><li>Open and checkable</li></ul>
   </div>
 </section>
 
-<section class="band wash" id="store" aria-labelledby="h-store">
+<section class="band wash slim" id="store" aria-labelledby="h-store">
   <div class="wrap">
     <div class="teaser">
       <div>
         <div class="eyebrow hh eb"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><use href="#hh"/></svg>Hyperhands agent store</div>
         <h2 id="h-store">Describe the problem. Meet the agent.</h2>
-        <p class="lede">Each agent is a solved problem, not a tool. It runs in your free DOP Operator, driven by Hyperhands agents and owned by its team; every production step waits for your hand. Not sure where to start? Scout, free and read-only, finds the narrowest places first.</p>
-        <div class="cta"><a class="btn btn-primary" id="tgo" href="https://hyperhands.dev/#store">Open the store <span class="ar" aria-hidden="true">→</span></a></div>
       </div>
       <div>
         <div class="search" role="search">
@@ -417,63 +350,32 @@ monitoring  KubeAPIDown       team-platform  <span class="b">false</span>   <spa
           <label class="sr" for="tq">Describe your problem</label>
           <input id="tq" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. cloud bill too high" aria-controls="store-list">
         </div>
-        <div class="store-list" id="store-list" aria-live="polite">
-          <a href="https://hyperhands.dev/?q=CI%20kept%20green#store"><small>CI/CD</small><b>CI Medic</b><span>CI kept green</span></a>
-          <a href="https://hyperhands.dev/?q=cloud%20cost#store"><small>Cloud</small><b>Cost Cutter</b><span>Cloud cost cut</span></a>
-          <a href="https://hyperhands.dev/?q=alerts%20triaged#store"><small>Operations</small><b>First Responder</b><span>Alerts triaged, first response</span></a>
-          <a href="https://hyperhands.dev/?q=kubernetes%20upgrade#store"><small>Kubernetes</small><b>Upgrade Navigator</b><span>Kubernetes version upgrade</span></a>
-        </div>
-        <div class="tfoot"><span id="tcount">Popular agents</span><span>24 agents · pilot</span></div>
+        <div class="store-list" id="store-list" aria-live="polite"></div>
+        <div class="tfoot"><span id="tcount"></span><a id="tgo" href="https://hyperhands.dev/#store">24 agents · open the store →</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="read" aria-labelledby="h-art">
+<section class="band slim" id="read" aria-labelledby="h-art">
   <div class="wrap">
     <div class="ahead" id="articles">
       <div><div class="eyebrow eb">Articles</div><h2 id="h-art">What is built, what is measured.</h2></div>
       <a class="btn btn-ghost" href="/articles/">All articles <span class="ar" aria-hidden="true">→</span></a>
     </div>
-    <div class="arts" tabindex="0" role="region" aria-label="Articles, scroll sideways">
-      <a class="art h" href="/articles/hyperhands-service-as-a-software/"><span class="am"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>18 Dec 2026</span></span><h3>Service-as-a-Software: why Hyperhands sells solved DevOps problems</h3><p>Outcomes instead of tools or hours: our agents work through your free DOP, our team supervises them, and the link is scoped, signed and revocable.</p><span class="rd">Read →</span></a>
-      <a class="art" href="/articles/dop-tiers-instead-of-trust/"><span class="am"><b>DOP Operator</b><span>18 Dec 2026</span></span><h3>Tiers instead of trust: how DOP decides what an AI agent may run</h3><p>R, W0, W1 and never; four eyes, solo owner mode, approval cards, argv-only SSH, SQL dry runs and Terraform plans applied by core.</p><span class="rd">Read →</span></a>
-      <a class="art" href="/articles/dop-knowledge-an-agent-can-use/"><span class="am"><b>DOP Operator</b><span>18 Dec 2026</span></span><h3>Knowledge an agent can use</h3><p>The company to service tree, docs from repositories, a small cited context per step, and AI suggestions that carry evidence and never confirm.</p><span class="rd">Read →</span></a>
-      <a class="art" href="/articles/dop-from-ticket-to-change/"><span class="am"><b>DOP Operator</b><span>18 Dec 2026</span></span><h3>From ticket to change: one incident through DOP</h3><p>An illustrated incident: alert, Inbox, chat by urgency, an approval card, core runs the change, and an issue from the chat.</p><span class="rd">Read →</span></a>
-      <a class="art" href="/articles/skt-kernel-tuning-with-proof/"><span class="am"><b>SKT Operator</b><span>18 Dec 2026</span></span><h3>Kernel tuning with proof: canary, control and a rollback</h3><p>Sysctls per node as experiments: canary and control, bootstrap confidence intervals, a 2% p99 noise bar, rollback on new symptoms.</p><span class="rd">Read →</span></a>
-      <a class="art" href="/articles/skt-gpu-tuning-without-breaking-gpus/"><span class="am"><b>SKT Operator</b><span>18 Dec 2026</span></span><h3>Tuning GPUs without breaking them</h3><p>Power limits and clock locks behind a health gate. Emulation results so far, labelled as such; a bad lock rolled back.</p><span class="rd">Read →</span></a>
-    </div>
-    <a class="readnext" href="/article/">
-      <img src="/article/img/cover.png?v=2" alt="Cover of the article I Must Break Your Spreadsheet" loading="lazy" width="1200" height="630">
-      <div class="rn-body">
-        <div class="rn-meta">Article · Subnet Operator · 12 min</div>
-        <h3>I Must Break Your Spreadsheet</h3>
-        <p>Why the tags are the inventory and the table never was, what happens in the five
-          minutes after somebody creates a subnet by hand, and what the alerts, the Grafana
-          dashboard and the manifests actually look like.</p>
-        <span class="btn btn-ghost">Read the article</span>
-      </div>
-    </a>
+    <ul class="titles">
+      <li><a href="/articles/hyperhands-service-as-a-software/">Service-as-a-Software: why Hyperhands sells solved DevOps problems</a></li>
+      <li><a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust: how DOP decides what an AI agent may run</a></li>
+      <li><a href="/articles/skt-kernel-tuning-with-proof/">Kernel tuning with proof: canary, control and a rollback</a></li>
+    </ul>
   </div>
 </section>
 
-<section class="band wash" id="contact" aria-labelledby="h-c">
-  <div class="wrap contact-g">
-    <div>
-      <div class="eyebrow eb">Contact</div>
-      <h2 id="h-c">Try one, and tell us what it found.</h2>
-      <p class="lede">Write to <a class="mail" href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a>, or open an issue
-        on GitHub. Replies come from the people who write the code.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="mailto:hello@hypersurgery.dev">Write to us <span class="ar" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="https://github.com/aivandrago">GitHub</a>
-      </div>
-    </div>
-    <ul>
-      <li>A run of the read-only core of either operator in a real organization, and a report of what it found</li>
-      <li>Feedback on the APIs: the <code>v1</code> of both Subnet Operator and Alert Operator only grows now</li>
-      <li>Contributors, and the next part of the platform that nobody owns</li>
-    </ul>
+<section class="band wash slim" id="contact" aria-labelledby="h-c">
+  <div class="wrap">
+    <div class="eyebrow eb">Contact</div>
+    <h2 id="h-c">Try one, and tell us what it found.</h2>
+    <p class="lede"><a class="mail" href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></p>
   </div>
 </section>
 </main>
@@ -529,16 +431,15 @@ monitoring  KubeAPIDown       team-platform  <span class="b">false</span>   <spa
     return hit < Math.ceil(qw.length / 2) ? 0 : hit / qw.length + (norm(a.name + " " + a.problem).indexOf(norm(q)) >= 0 ? 1 : 0);
   }
   var q = $("#tq"), list = $("#store-list"), cnt = $("#tcount"), go = $("#tgo");
-  var FEAT = ["ci-green", "cloud-cost", "alerts-triage", "kubernetes-upgrade"];
   var storeUrl = function (v) { return "https://hyperhands.dev/" + (v ? "?q=" + encodeURIComponent(v) : "") + "#store"; };
   function render() {
     var v = q.value.trim();
     var found = v ? AGENTS.map(function (a) { return [a, score(a, v)]; }).filter(function (x) { return x[1] > 0; }).sort(function (x, y) { return y[1] - x[1]; }).map(function (x) { return x[0]; })
-                  : FEAT.map(function (id) { return AGENTS.find(function (a) { return a.id === id; }); }).filter(Boolean);
+                  : [];
     var n = found.length;
-    list.innerHTML = n ? found.slice(0, 4).map(function (a) { return '<a href="' + esc(storeUrl(v || a.problem)) + '"><small>' + esc(a.cat) + "</small><b>" + esc(a.name) + "</b><span>" + esc(a.problem) + "</span></a>"; }).join("")
+    list.innerHTML = !v ? "" : n ? found.slice(0, 4).map(function (a) { return '<a href="' + esc(storeUrl(v || a.problem)) + '"><small>' + esc(a.cat) + "</small><b>" + esc(a.name) + "</b><span>" + esc(a.problem) + "</span></a>"; }).join("")
                        : '<p class="none">No agent for that yet. Tell Hyperhands about it: agents are built for the problems pilots bring.</p>';
-    cnt.textContent = v ? n + " agent" + (n === 1 ? "" : "s") + " for “" + v + "”" : "Popular agents";
+    cnt.textContent = v ? n + " agent" + (n === 1 ? "" : "s") + " for “" + v + "”" : "";
     go.href = storeUrl(v);
   }
   q.addEventListener("input", render);

@@ -18,7 +18,7 @@
 <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/nordic-product.css?v=1">
-<link rel="stylesheet" href="/assets/nordic.css?v=1">
+<link rel="stylesheet" href="/assets/nordic.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,15 +54,13 @@
     <div>
       <div class="eyebrow">FinOps Operator · cost per team</div>
       <h1>What each team really costs, <span>and what you can stop paying.</span></h1>
-      <p class="lead">FinOps Operator works out the price of every node by itself: <strong>cloud instance type, region and spot</strong> from node labels,
-        and an inventory of <strong>bare-metal hardware</strong> read without changing anything. It allocates the cost to namespaces, teams,
-        services and departments, shows idle capacity separately, and lists savings with their <strong>€ per month, risk and approver</strong>.</p>
+      <p class="lead">Cost per team, idle shown apart, savings you can approve.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#demo">See the demo <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#status">Where it stands</a>
         <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=FinOps%20Operator%20early%20access">Ask for early access</a>
       </div>
-      <ul class="meta" aria-label="Principles"><li>Read-only by default</li><li>Cloud and bare metal</li><li>Idle shown apart</li><li>Apache-2.0</li></ul>
+      <ul class="meta facts" aria-label="Key facts"><li class="fact-st">In development · v0.1</li><li>Read-only by default</li><li>Cloud and bare metal</li><li>Idle shown apart</li><li>Apache-2.0</li></ul>
     </div>
     <div class="term" role="img" aria-label="Illustration: kubectl get costreports and kubectl get nodeprices">
       <div class="bar"><i></i><span>kubectl · example cluster</span><em>demo data</em></div>
@@ -78,6 +76,12 @@ bm-rack2-05    bare-metal            <span class="w">ai-estimate</span> €310/m
     </div>
   </div>
 </header>
+
+<section class="intro-more" aria-label="Overview">
+  <div class="wrap"><p>FinOps Operator works out the price of every node by itself: <strong>cloud instance type, region and spot</strong> from node labels,
+        and an inventory of <strong>bare-metal hardware</strong> read without changing anything. It allocates the cost to namespaces, teams,
+        services and departments, shows idle capacity separately, and lists savings with their <strong>€ per month, risk and approver</strong>.</p></div>
+</section>
 
 <section class="band wash" id="short">
   <div class="wrap">

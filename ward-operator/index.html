@@ -18,7 +18,7 @@
 <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/nordic-product.css?v=1">
-<link rel="stylesheet" href="/assets/nordic.css?v=1">
+<link rel="stylesheet" href="/assets/nordic.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,16 +54,13 @@
     <div>
       <div class="eyebrow">Ward Operator · Kubernetes security</div>
       <h1>The five holes that are really dangerous, <span>not two thousand CVEs.</span></h1>
-      <p class="lead">Ward Operator ranks the security findings of a cluster by how <strong>reachable</strong> they are:
-        exposure to the network, times the privileges of the workload, times its access to sensitive data. It starts
-        <strong>read-only</strong>, with an observer role that can only get, list and watch, and it maps every finding
-        to the CIS Kubernetes Benchmark, SOC 2 and ISO 27001 so the evidence is ready when someone asks.</p>
+      <p class="lead">Security findings ranked by how reachable they really are.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#demo">See the demo <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#status">Where it stands</a>
         <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=Ward%20Operator%20early%20access">Ask for early access</a>
       </div>
-      <ul class="meta" aria-label="Principles"><li>Read-only by default</li><li>Ranked by reachability</li><li>CIS · SOC 2 · ISO 27001 evidence</li><li>Apache-2.0</li></ul>
+      <ul class="meta facts" aria-label="Key facts"><li class="fact-st">In development · v0.1</li><li>Read-only by default</li><li>Ranked by reachability</li><li>CIS · SOC 2 · ISO 27001 evidence</li><li>Apache-2.0</li></ul>
     </div>
     <div class="term" role="img" aria-label="Illustration: kubectl get securityfindings, the ranked list Ward Operator keeps">
       <div class="bar"><i></i><span>kubectl · example cluster</span><em>demo data</em></div>
@@ -81,6 +78,13 @@
     </div>
   </div>
 </header>
+
+<section class="intro-more" aria-label="Overview">
+  <div class="wrap"><p>Ward Operator ranks the security findings of a cluster by how <strong>reachable</strong> they are:
+        exposure to the network, times the privileges of the workload, times its access to sensitive data. It starts
+        <strong>read-only</strong>, with an observer role that can only get, list and watch, and it maps every finding
+        to the CIS Kubernetes Benchmark, SOC 2 and ISO 27001 so the evidence is ready when someone asks.</p></div>
+</section>
 
 <section class="band wash" id="short">
   <div class="wrap">
