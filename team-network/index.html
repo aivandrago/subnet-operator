@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <title>Team Network Operator — Hypersurgery</title>
 <meta name="description" content="Team Network Operator, a commercial product in development: one Kubernetes object per team gives it subnets in every zone, a security group, Karpenter nodes, a VPN route and VPN access for the team's group to exactly those CIDRs, in order and reversed on deletion.">
 <link rel="canonical" href="https://hypersurgery.dev/team-network/">
@@ -441,10 +443,9 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .safe-plain .ver { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
 @media (max-width: 900px) { .inshort { grid-template-columns: 1fr; } }
 </style>
-<meta name="theme-color" content="#F6F3EE">
-<link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nordic.css?v=2">
+<meta name="theme-color" content="#F3EFE7">
+<link rel="stylesheet" href="/assets/canvas.css?v=1">
+<script src="/assets/canvas.js?v=1" defer></script>
 </head>
 <body>
 
