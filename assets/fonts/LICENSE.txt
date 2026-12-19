@@ -1,0 +1,5 @@
+Manrope, Nunito Sans and JetBrains Mono are licensed under the SIL Open Font License, Version 1.1.
+Manrope: Copyright 2018 The Manrope Project Authors.
+Nunito Sans: Copyright 2016 The Nunito Sans Project Authors.
+JetBrains Mono: Copyright 2020 The JetBrains Mono Project Authors.
+License text: https://openfontlicense.org/open-font-license-official-text/
