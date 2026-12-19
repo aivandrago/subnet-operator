@@ -14,292 +14,194 @@
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F6F3EE">
+<link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root {
-  /* Light theme. Text colours meet WCAG AA on --bg and --surface; the bright brand
-     tints (--teal-b, --blue-b, --violet-b) are for fills and borders, never body text. */
-  --bg: #f7f9fc;
-  --bg-2: #eef3f9;
-  --surface: #ffffff;
-  --surface-2: #f3f6fb;
-  --border: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --text: #0f172a;
-  --muted: #475569;
-  --faint: #5b6678;
-  --teal: #0f766e;
-  --violet: #6d28d9;
-  --blue: #1d4ed8;
-  --amber: #b45309;
-  --red: #b91c1c;
-  --green: #15803d;
-  --teal-b: #14b8a6;
-  --blue-b: #3b82f6;
-  --violet-b: #8b5cf6;
-  --ink: #0f172a;           /* the dark terminal and code blocks */
-  --ink-2: #1e293b;
-  --ink-text: #dbe3ef;
-  --ink-faint: #94a3b8;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
-  --shadow-lg: 0 30px 60px -28px rgba(15, 23, 42, 0.35);
-  --radius: 16px;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --max: 1160px;
-  color-scheme: light;
-}
+/* Home: layout of the company page. Colours, fonts, buttons and the header come from /assets/nordic.css. */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 16px/1.6 var(--sans);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-a { color: inherit; text-decoration: none; }
-code, pre { font-family: var(--mono); }
-p code, li code, .note code, .fit code { font-size: .88em; background: rgba(15, 23, 42, 0.06); padding: 1px 5px; border-radius: 5px; }
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-.inline-link { color: var(--teal); font-weight: 500; }
-.inline-link:hover, .section-note a:hover, .fit a:hover, .section-head p a:hover { text-decoration: underline; }
-.section-note a, .fit a, .section-head p a { color: var(--teal); font-weight: 500; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; font: 17.5px/1.7 var(--sans); }
+a { color: var(--fjord); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(5vw, 18px); }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 99; background: var(--paper); color: var(--ink-n); padding: 10px 14px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h2 { margin: 0; }
+h3 { margin: 0; font-size: 19px; line-height: 1.3; letter-spacing: -.012em; }
+p { margin: 0; }
+.lede { font-size: clamp(17.5px, 1.45vw, 19.5px); color: var(--mute); max-width: 620px; margin-top: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; cursor: pointer; }
+.btn .ar { font-family: var(--mono); }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+.eb { margin-bottom: 20px; }
+.band { padding: clamp(72px, 10vw, 140px) 0; }
+.band.wash { background: var(--birch); }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; align-items: end; margin-bottom: clamp(38px, 5vw, 64px); }
+.head .lede { margin-top: 0; }
+@media (max-width: 900px) { .head { grid-template-columns: 1fr; } }
 
-/* Background decoration: soft brand tints behind the hero */
-.glow {
-  position: absolute; inset: 0 0 auto 0; height: 820px; pointer-events: none; z-index: 0;
-  background:
-    radial-gradient(620px 380px at 12% 8%, rgba(20, 184, 166, 0.13), transparent 70%),
-    radial-gradient(720px 420px at 88% 0%, rgba(139, 92, 246, 0.12), transparent 70%),
-    radial-gradient(520px 320px at 60% 70%, rgba(59, 130, 246, 0.07), transparent 70%);
-}
-.grid-bg {
-  position: absolute; inset: 0 0 auto 0; height: 820px; pointer-events: none; z-index: 0;
-  background-image:
-    linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
-}
-
-/* Nav */
-nav {
-  position: sticky; top: 0; z-index: 50;
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  background: rgba(255, 255, 255, 0.82);
-  border-bottom: 1px solid var(--border);
-}
-nav .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; color: var(--text); }
-/* Company brand: a prompt and the name in mono. */
-.brand { font-family: var(--mono); font-size: 17px; letter-spacing: -0.02em; }
-.brand-p { color: #0d9488; }
-.nav-links { display: flex; gap: 20px; margin-left: auto; flex: none; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
-.nav-links a:hover { color: var(--text); }
-.nav-gh { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
-  border-radius: 9px; border: 1px solid var(--border-strong); color: var(--muted); background: var(--surface); }
-.nav-gh:hover { color: var(--text); border-color: rgba(15, 23, 42, 0.28); }
-.pill {
-  /* In a crowded nav a shrinking flex item wraps its text and the rounded corners turn it
-     into a blob, so it keeps its width and its line. */
-  display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap;
-  font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
-  padding: 4px 10px; border-radius: 999px;
-  border: 1px solid var(--border-strong); color: var(--muted); background: var(--surface);
-}
-.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-
-/* Hero */
-header.hero { position: relative; padding: 88px 0 64px; }
-.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: center; }
-.hero .wrap > * { min-width: 0; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--teal); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
-h1 {
-  font-size: clamp(38px, 5.2vw, 60px); line-height: 1.05; letter-spacing: -0.035em; margin: 16px 0 20px; font-weight: 800;
-}
-.grad {
-  /* Large bold text only: every stop is at least 3:1 on the page background. */
-  background: linear-gradient(100deg, #0d9488 0%, #2563eb 50%, #7c3aed 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.lead { font-size: 19px; color: var(--muted); max-width: 560px; margin: 0 0 32px; }
-.lead strong { color: var(--text); font-weight: 600; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 12px;
-  font-weight: 600; font-size: 15px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
-}
-.btn-primary { background: linear-gradient(100deg, #0f766e, #1d4ed8); color: #fff; box-shadow: 0 8px 24px -10px rgba(15, 118, 110, 0.55); }
-.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -10px rgba(15, 118, 110, 0.7); }
-.btn-ghost { border: 1px solid var(--border-strong); color: var(--text); background: var(--surface); box-shadow: var(--shadow-sm); }
-.btn-ghost:hover { border-color: rgba(15, 23, 42, 0.3); background: #fff; }
-.hero-meta { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 28px; font-size: 13px; color: var(--faint); }
-.hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
-.hero-meta svg { width: 14px; height: 14px; color: var(--teal); }
-
-/* Terminal: dark on purpose, the one contrast block of the hero */
-.terminal {
-  background: var(--ink); border: 1px solid #1e293b; border-radius: 18px; overflow: hidden;
-  box-shadow: var(--shadow-lg);
-}
-.term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); background: #131c2e; }
-.term-bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-.term-bar i:nth-child(1) { background: #ff5f57; } .term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; }
-.term-bar span { margin-left: 10px; font: 12px var(--mono); color: var(--ink-faint); }
-.term-body { padding: 18px 18px 20px; font: 12px/1.75 var(--mono); color: var(--ink-text); overflow-x: auto; white-space: pre; }
-.t-prompt { color: #2dd4bf; } .t-cmd { color: #f1f5f9; } .t-head { color: var(--ink-faint); }
-.t-ok { color: #4ade80; } .t-warn { color: #fbbf24; } .t-bad { color: #f87171; } .t-dim { color: var(--ink-faint); } .t-vio { color: #c4b5fd; }
-
-/* Sections */
-section { position: relative; padding: 88px 0; }
-section.alt { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.section-head { max-width: 720px; margin-bottom: 44px; }
-.kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet); }
-h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -0.028em; margin: 10px 0 14px; font-weight: 800; }
-.section-head p { color: var(--muted); font-size: 17px; margin: 0; }
-.section-note { margin: 22px 0 0; color: var(--muted); font-size: 15.5px; max-width: 720px; }
-.checks li em { font-style: normal; color: var(--text); font-weight: 600; }
-
-/* Cards */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.card {
-  position: relative; padding: 26px; border-radius: var(--radius);
-  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
-  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
-}
-.card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-.card h3 { font-size: 18px; margin: 14px 0 8px; letter-spacing: -0.01em; }
-.card p { color: var(--muted); margin: 0; font-size: 15px; }
-/* Products */
-
-.product { border-top: 3px solid var(--teal-b); }
-.product.alpha { border-top-color: var(--violet-b); }
-.product .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.product h3 { font-size: 21px; }
-.product .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; font-size: 14px; font-weight: 600; }
-.product .links a { color: var(--teal); }
-.product.alpha .links a { color: var(--violet); }
-.product .links a:hover { text-decoration: underline; }
-.status { font: 600 11.5px var(--mono); padding: 3px 9px; border-radius: 999px; letter-spacing: 0.03em; white-space: nowrap; }
-.status.done { color: var(--teal); background: rgba(15, 118, 110, 0.09); border: 1px solid rgba(15, 118, 110, 0.22); }
-.status.now { color: var(--violet); background: rgba(109, 40, 217, 0.08); border: 1px solid rgba(109, 40, 217, 0.22); }
-.status.concept { color: var(--blue); background: rgba(29, 78, 216, 0.08); border: 1px solid rgba(29, 78, 216, 0.22); }
-.product.concept { border-top-color: var(--blue-b); }
-.product.concept .links a { color: var(--blue); }
-
-.icon {
-  width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
-  background: rgba(20, 184, 166, 0.10); color: var(--teal); border: 1px solid rgba(15, 118, 110, 0.20);
-}
-.icon.v { background: rgba(139, 92, 246, 0.10); color: var(--violet); border-color: rgba(109, 40, 217, 0.20); }
-.icon.b { background: rgba(59, 130, 246, 0.10); color: var(--blue); border-color: rgba(29, 78, 216, 0.20); }
-.icon.a { background: rgba(245, 158, 11, 0.12); color: var(--amber); border-color: rgba(180, 83, 9, 0.22); }
-.icon.r { background: rgba(239, 68, 68, 0.09); color: var(--red); border-color: rgba(185, 28, 28, 0.20); }
-.icon svg { width: 20px; height: 20px; }
-
-/* The product grid grows one card per product: two fill the row, three to six wrap in thirds. */
-.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 20px; }
-.product { display: flex; flex-direction: column; padding: 28px; }
-.product .value { color: var(--text); font-weight: 600; font-size: 16px; margin: 0 0 8px; }
-.product .for { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.product .for span { font: 500 12px var(--mono); color: var(--muted); padding: 3px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); }
-.product .links { margin-top: auto; padding-top: 20px; }
-.product.next { border: 1px dashed var(--border-strong); border-top-width: 1px; background: transparent; box-shadow: none; justify-content: center; }
-.product.next:hover { transform: none; }
-.product.next h3 { margin-top: 0; }
-.status.soon { color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); }
-.products-note { margin: 20px 0 0; font-size: 14px; color: var(--faint); }
-
-/* Principles */
-.principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.principle { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 22px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm); }
-.principle h4 { margin: 0 0 4px; font-size: 16px; }
-.principle p { margin: 0; color: var(--muted); font-size: 14.5px; }
-
-/* Read next */
-.readnext { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center;
-  border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
-  background: var(--surface); box-shadow: var(--shadow); transition: border-color .2s ease, transform .2s ease; }
-.readnext:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-.readnext img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
-.readnext .rn-body { padding: 26px 28px 26px 4px; }
-.readnext h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.01em; }
-.readnext p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
-.readnext .rn-meta { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-bottom: 14px; }
-@media (max-width: 720px) { .readnext { grid-template-columns: 1fr; } .readnext .rn-body { padding: 0 20px 24px; } }
-
-footer { padding: 40px 0 52px; border-top: 1px solid var(--border); background: var(--surface); color: var(--faint); font-size: 13.5px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
-footer a { color: var(--muted); }
-footer a:hover { color: var(--text); text-decoration: underline; }
-
-/* Contact */
-.contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center;
-  padding: 36px; border-radius: 20px; border: 1px solid var(--border);
-  background: linear-gradient(140deg, rgba(20, 184, 166, 0.08), rgba(139, 92, 246, 0.08)), var(--surface); box-shadow: var(--shadow); }
-.contact h2 { margin-top: 8px; }
-.contact p { color: var(--muted); margin: 0; font-size: 16.5px; }
-.contact ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
-.contact .cta { margin-top: 22px; }
-.mail { font: 500 15px var(--mono); color: var(--teal); }
-.mail:hover { text-decoration: underline; }
-
-/* Reveal on scroll */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
-
-@media (max-width: 980px) {
-  .hero .wrap, .contact { grid-template-columns: 1fr; }
-  .principles { grid-template-columns: 1fr; }
-  .nav-links { gap: 16px; }
-  .nav-links .wide { display: none; }
-}
-@media (max-width: 640px) {
-  .wrap { padding: 0 16px; }
-  header.hero { padding: 56px 0 44px; }
-  section { padding: 64px 0; }
-  .contact { padding: 24px; }
-  nav .wrap { gap: 14px; }
-}
-
-/* Products menu: one entry that opens the product list, so the menu does not grow with every product */
+/* Header */
+nav { position: sticky; top: 0; z-index: 50; transition: box-shadow .4s; }
+nav.scrolled { box-shadow: 0 10px 30px -26px rgba(60, 48, 34, .5); }
+nav .wrap { display: flex; align-items: center; gap: 18px; }
+.brand { display: inline-flex; align-items: center; white-space: nowrap; }
+.nav-links { display: flex; align-items: center; margin-left: auto; white-space: nowrap; }
 .nav-menu { position: relative; }
-.nav-menu > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.nav-menu > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
 .nav-menu > summary::-webkit-details-marker { display: none; }
 .nav-menu > summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
 .nav-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
-.nav-menu > summary:hover, .nav-menu[open] > summary { color: var(--text); }
-.nav-menu > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
-.nav-menu .menu { position: absolute; top: calc(100% + 12px); left: -14px; z-index: 60; min-width: 260px; display: grid; gap: 2px; padding: 8px;
-  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: 0 12px 32px rgba(15, 23, 42, .14); white-space: normal; }
-.nav-menu .menu a { display: grid; gap: 2px; padding: 9px 12px; border-radius: 8px; color: var(--text); }
-.nav-menu .menu a:hover, .nav-menu .menu a:focus-visible { background: rgba(15, 23, 42, .05); }
-.nav-menu .menu b { font-size: 14px; font-weight: 600; }
-.nav-menu .menu span { font-size: 12.5px; color: var(--muted); font-weight: 400; }
-.nav-menu .menu .all { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 10px; border-radius: 0 0 8px 8px; }
-@media (max-width: 640px) { .nav-menu .menu { position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); min-width: 0; } }
+.nav-menu > summary:hover, .nav-menu[open] > summary { color: var(--ink-n); }
+.nav-menu .menu { position: absolute; top: calc(100% + 14px); left: -14px; z-index: 60; min-width: 290px; display: grid; gap: 2px; white-space: normal; }
+.nav-menu .menu a { display: grid; gap: 2px; padding: 10px 12px; }
+.nav-menu .menu span { font-size: 13px; font-weight: 500; }
+@media (max-width: 900px) { .nav-links .wide { display: none; } }
+@media (max-width: 640px) { .nav-menu .menu { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); min-width: 0; } .nav-links { gap: 16px; } }
+
+/* Hero: ceramic tiles on a birch board, one per product */
+.hero { position: relative; overflow: hidden; padding: clamp(48px, 7vw, 104px) 0 clamp(56px, 7vw, 110px); }
+.hero::before { content: ""; position: absolute; inset: -25% -15% auto auto; width: 75%; height: 110%; background: radial-gradient(closest-side, rgba(227, 233, 238, .95), rgba(227, 233, 238, 0)); pointer-events: none; }
+.hgrid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.hero h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.02; margin: 0; }
+.hero h1 span { color: var(--fjord); font-weight: 500; }
+.hero .lede { max-width: 620px; margin-top: 26px; }
+.hero .lede strong { color: var(--ink-n); }
+.hero .lede code { background: var(--fjord-t); color: var(--fjord-d); padding: 1px 6px; border-radius: 6px; font-size: .88em; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0 0; padding: 0; list-style: none; }
+.meta li { font: 600 13px/1 var(--sans); color: var(--mute); background: var(--paper); border: 1px solid var(--line); padding: 9px 13px; border-radius: 999px; display: inline-flex; gap: 7px; align-items: center; }
+.meta li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pine); }
+.board { perspective: 1600px; height: clamp(340px, 36vw, 500px); display: grid; place-items: center; }
+.plane { position: relative; width: min(480px, 92%); aspect-ratio: 1 / 1; transform: rotateX(56deg) rotateZ(-38deg); transform-style: preserve-3d; transition: transform 1.4s var(--slow); }
+.plane::before { content: ""; position: absolute; inset: -8%; border-radius: 36px; background: repeating-linear-gradient(90deg, rgba(150, 124, 92, .10) 0 1px, transparent 1px 64px), linear-gradient(135deg, #F3ECE1, #E6DCCB); box-shadow: 0 1px 0 #fff inset, 40px 60px 80px -30px rgba(60, 44, 26, .35); transform: translateZ(-2px); }
+.tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7%; transform-style: preserve-3d; }
+.tile { position: relative; border-radius: 22%; transform-style: preserve-3d; transform: translateZ(var(--z, 18px)); animation: bob 9s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.tile .face { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(145deg, #FFFEFB, #F1ECE3); display: grid; place-items: center; align-content: center; gap: 6%; box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(150, 130, 100, .12); }
+.tile .side { position: absolute; inset: 0; border-radius: inherit; background: #D9CFBF; transform: translateZ(-14px); box-shadow: 22px 26px 30px -10px rgba(60, 44, 26, .28); }
+.tile .side::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #E2D9CB; transform: translateZ(7px); }
+.tile svg { width: 42%; height: 42%; }
+.tile svg path { fill: none; stroke: var(--fjord); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tile b { font: 800 clamp(11px, 1.15vw, 15px)/1.1 var(--sans); color: var(--ink-n); text-align: center; padding: 0 6%; }
+.tile.hh .face { background: linear-gradient(145deg, #FFFBFA, #F6E5E2); }
+.tile.hh { --z: 34px; }
+.tile.empty .face { background: transparent; box-shadow: none; border: 1.5px dashed rgba(45, 75, 102, .35); }
+.tile.empty .side { display: none; }
+.tile.empty b { color: var(--faint-n); font-weight: 600; }
+@keyframes bob { 0%, 100% { transform: translateZ(var(--z, 18px)); } 50% { transform: translateZ(calc(var(--z, 18px) + 12px)); } }
+@media (max-width: 900px) { .hgrid { grid-template-columns: 1fr; } .board { height: clamp(280px, 74vw, 440px); margin-top: -10px; } .plane { width: min(400px, 62%); } }
+
+/* Products */
+.prods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pc { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-s); transition: transform .6s var(--slow), box-shadow .6s var(--slow); }
+.pc:hover { transform: translateY(-4px); box-shadow: var(--shadow-l); }
+.pc .ph { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ic { width: 50px; height: 50px; border-radius: 15px; background: var(--fjord-t); display: grid; place-items: center; flex: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 6px 12px -8px rgba(34, 59, 81, .5); }
+.ic svg { width: 26px; height: 26px; }
+.ic path { fill: none; stroke: var(--fjord); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pc.hh .ic { background: var(--hand-t); }
+.pc.hh { border-color: var(--hand-l); }
+.st { font: 700 11.5px/1.3 var(--mono); letter-spacing: .02em; padding: 6px 9px; border-radius: 8px; text-align: right; }
+.st.ok { background: var(--pine-t); color: var(--pine-d); }
+.st.co { background: var(--ochre-t); color: var(--ochre); }
+.st.pi { background: var(--hand-t); color: var(--hand-d); }
+.pc h3 { font-size: 21px; }
+.pc .v { font: 700 16px/1.45 var(--sans); color: var(--ink-n); }
+.pc .d b { color: var(--ink-n); }
+.pc .d { color: var(--mute); font-size: 15px; line-height: 1.6; flex: 1; }
+.pc .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc .tags span { font: 600 12px/1 var(--mono); color: var(--faint-n); background: var(--oat); padding: 6px 8px; border-radius: 7px; }
+.pc .lk { display: flex; flex-wrap: wrap; gap: 6px 18px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
+.pc .lk a { font-weight: 700; font-size: 15px; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
+.pc .lk a:hover { text-decoration: underline; }
+.pc.next { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; background: transparent; border-style: dashed; border-color: var(--line-2); box-shadow: none; }
+.pc.next:hover { transform: none; box-shadow: none; }
+.pc.next p { color: var(--mute); max-width: 680px; margin-top: 6px; }
+@media (max-width: 1060px) { .prods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 660px) { .prods { grid-template-columns: 1fr; gap: 14px; } .pc { padding: 22px 18px 18px; } }
+
+/* How we build */
+.ap { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.prin { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pr { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 22px 22px 24px; box-shadow: var(--shadow-s); }
+.pr i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--fjord); margin-bottom: 16px; }
+.pr:nth-child(2) i { background: var(--pine); } .pr:nth-child(3) i { background: var(--fjord-l); } .pr:nth-child(4) i { background: #B08A4A; }
+.pr h3 { font-size: 17.5px; margin-bottom: 8px; }
+.pr p { color: var(--mute); font-size: 15px; line-height: 1.6; }
+.pr code { background: var(--fjord-t); color: var(--fjord-d); padding: 1px 6px; border-radius: 6px; font-size: .88em; }
+.term { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-l); }
+.term .bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--oat); font: 600 13px/1.3 var(--mono); color: var(--mute); }
+.term .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-2); box-shadow: 16px 0 0 var(--line-2), 32px 0 0 var(--line-2); margin-right: 36px; flex: none; }
+.term pre { margin: 0; padding: 20px; font: 12.5px/1.75 var(--mono); color: var(--ink-n); overflow-x: auto; }
+.term .pp { color: var(--fjord); font-weight: 700; } .term .dm { color: var(--faint-n); } .term .hd { color: var(--faint-n); font-weight: 700; } .term .w { color: var(--ochre); font-weight: 700; } .term .b { color: var(--hand-d); font-weight: 700; } .term .g { color: var(--pine); font-weight: 700; }
+@media (max-width: 1000px) { .ap { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .prin { grid-template-columns: 1fr; } }
+
+/* Agent store teaser */
+.teaser { background: var(--paper); border: 1px solid var(--line); border-radius: 30px; box-shadow: var(--shadow-l); padding: clamp(24px, 4vw, 52px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 60px); align-items: start; }
+.teaser .eyebrow::before { display: none; }
+.teaser .eyebrow .hm { width: 22px; height: 22px; }
+.teaser h2 { font-size: clamp(28px, 3vw, 42px); }
+.search { position: relative; display: flex; align-items: center; background: var(--oat); border: 1.5px solid var(--line-2); border-radius: 20px; margin-bottom: 16px; transition: border-color .4s, box-shadow .4s; }
+.search:focus-within { border-color: var(--fjord); background: var(--paper); box-shadow: 0 0 0 5px rgba(45, 75, 102, .12); }
+.search svg { position: absolute; left: 18px; width: 24px; height: 24px; pointer-events: none; }
+.search path { fill: none; stroke: var(--fjord); stroke-width: 2; stroke-linecap: round; }
+.search input { flex: 1; width: 100%; border: 0; background: transparent; font: 600 18px/1.2 var(--sans); color: var(--ink-n); padding: 18px 18px 18px 54px; min-height: 64px; border-radius: 20px; -webkit-appearance: none; appearance: none; }
+.search input:focus { outline: none; }
+.search input::placeholder { color: #636A71; font-weight: 500; }
+.store-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 208px; align-content: start; }
+.store-list a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; text-decoration: none; color: var(--ink-n); background: var(--paper); transition: border-color .4s, transform .5s var(--slow), box-shadow .5s var(--slow); }
+.store-list a:hover { border-color: var(--fjord-l); transform: translateY(-2px); box-shadow: var(--shadow-m); }
+.store-list b { font: 700 15.5px/1.3 var(--disp); }
+.store-list span { font-size: 14px; color: var(--mute); line-height: 1.4; }
+.store-list small { font: 600 11.5px/1 var(--mono); color: var(--faint-n); }
+.store-list .none { grid-column: 1 / -1; color: var(--mute); font-size: 15px; padding: 12px 0; }
+.tfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; font: 600 13.5px/1.3 var(--mono); color: var(--faint-n); }
+@media (max-width: 900px) { .teaser { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .store-list { grid-template-columns: 1fr; } }
+
+/* Articles */
+.ahead { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 34px; }
+.arts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(290px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 22px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.art { scroll-snap-align: start; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink-n); box-shadow: var(--shadow-s); transition: transform .6s var(--slow), box-shadow .6s var(--slow); }
+.art:hover { transform: translateY(-3px); box-shadow: var(--shadow-m); }
+.art .am { display: flex; justify-content: space-between; gap: 10px; font: 600 12.5px/1 var(--mono); color: var(--faint-n); }
+.art .am b { color: var(--fjord); }
+.art.h .am b { color: var(--hand-d); }
+.art h3 { font-size: 18px; line-height: 1.3; }
+.art p { font-size: 14.5px; color: var(--mute); line-height: 1.55; flex: 1; }
+.art .rd { font-weight: 700; color: var(--fjord); font-size: 15px; }
+.readnext { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center; overflow: hidden; margin-top: 18px; text-decoration: none; color: var(--ink-n); transition: transform .6s var(--slow), box-shadow .6s var(--slow); }
+.readnext:hover { transform: translateY(-3px); box-shadow: var(--shadow-m); }
+.readnext img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+.readnext .rn-body { padding: 26px 28px 26px 4px; }
+.readnext h3 { margin: 0 0 8px; font-size: 22px; }
+.readnext p { margin: 0 0 16px; color: var(--mute); font-size: 15px; }
+.readnext .rn-meta { font: 600 12.5px var(--mono); margin-bottom: 12px; }
+@media (max-width: 720px) { .readnext { grid-template-columns: 1fr; } .readnext .rn-body { padding: 0 20px 24px; } }
+
+/* Contact */
+.contact-g { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.contact-g h2 { font-size: clamp(34px, 4.6vw, 60px); letter-spacing: -.04em; line-height: 1.04; }
+.contact-g ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.contact-g li { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px 16px 46px; position: relative; color: var(--mute); font-size: 16px; box-shadow: var(--shadow-s); }
+.contact-g li::before { content: ""; position: absolute; left: 20px; top: 1.45em; width: 9px; height: 9px; border-radius: 50%; background: var(--fjord); }
+.contact-g li code { background: var(--fjord-t); color: var(--fjord-d); padding: 1px 6px; border-radius: 6px; font-size: .88em; }
+@media (max-width: 900px) { .contact-g { grid-template-columns: 1fr; } }
+
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap; padding-top: 34px; padding-bottom: 64px; }
+footer .foot-nav { display: flex; gap: 10px 22px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .tile { animation: none; } .plane { transition: none; } }
 </style>
+<link rel="stylesheet" href="/assets/nordic.css?v=1">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hh" viewBox="0 0 32 32"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></symbol></svg>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-</svg>
-
-<nav>
+<nav id="topbar" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Hypersurgery home">
-      <span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery
-    </a>
+    <a class="brand" href="#top" aria-label="Hypersurgery home"><span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery</a>
     <div class="nav-links">
       <details class="nav-menu">
         <summary>Products</summary>
@@ -309,194 +211,239 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
           <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
-          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · in development</span></a>
+          <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · in development</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><use href="#hh"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
           <a class="all" href="#products"><b>All products</b></a>
         </div>
       </details>
       <a class="wide" href="#approach">How we build</a>
+      <a class="wide" href="#store">Agent store</a>
       <a class="wide" href="/articles/">Articles</a>
-      <a class="wide" href="https://charts.hypersurgery.dev">Charts</a>
-      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="#contact">Contact</a>
     </div>
-    <a class="nav-gh" href="https://github.com/aivandrago" aria-label="Hypersurgery on GitHub" title="Hypersurgery on GitHub">
-      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-    </a>
   </div>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
-  <div class="glow"></div>
-  <div class="grid-bg"></div>
-  <div class="wrap">
+  <div class="wrap hgrid">
     <div>
       <div class="eyebrow">Hypersurgery · Kubernetes operators</div>
-      <h1>Operators for the parts of infrastructure <span class="grad">nobody owns.</span></h1>
-      <p class="lead">
+      <h1 style="margin-top:20px">Operators for the parts of infrastructure <span>nobody owns.</span></h1>
+      <p class="lede">
         We build small Kubernetes operators that turn a neglected corner of your platform
-        — <strong>cloud networks</strong>, <strong>alert rules</strong>, <strong>team networks</strong> — into
+        (<strong>cloud networks</strong>, <strong>alert rules</strong>, <strong>team networks</strong>) into
         something you query with <code>kubectl</code>: who owns each thing, and what is wrong with it.
         Subnet Operator and Alert Operator are open source and start <strong>read-only</strong>;
         Team Network Operator is commercial and only proposes VPN access until you opt in.
         And <a class="inline-link" href="/devops-operator/">DOP Operator</a>, free and stable, works the DevOps ticket queue
         with agents and asks before it changes anything; <a class="inline-link" href="https://hyperhands.dev">Hyperhands</a>,
         in pilot, sells the solved problem: our agents work through your DOP and our team supervises them.
+        Next in development: <a class="inline-link" href="/ward-operator/">Ward Operator</a> for security and
+        <a class="inline-link" href="/finops-operator/">FinOps Operator</a> for cost.
       </p>
       <div class="cta">
-        <a class="btn btn-primary" href="#products">See the products
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        <a class="btn btn-primary" href="#products">See the products <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="/article/">Read the article</a>
         <a class="btn btn-ghost" href="#contact">Contact</a>
       </div>
-      <div class="hero-meta">
-        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Read-only first</span>
-        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Kubernetes-native APIs</span>
-        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Prometheus-native</span>
-        <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Open source: Subnet and Alert Operator</span>
-      </div>
+      <ul class="meta" aria-label="Principles">
+        <li>Read-only first</li><li>Kubernetes-native APIs</li><li>Prometheus-native</li><li>Open source: Subnet and Alert Operator</li>
+      </ul>
     </div>
-
-    <div class="terminal reveal" role="img" aria-label="Example output: kubectl get networkscopes from Subnet Operator and kubectl get alertrules from Alert Operator">
-      <div class="term-bar"><i></i><i></i><i></i><span>kubectl — prod-hub</span></div>
-<div class="term-body"><span class="t-prompt">$</span> <span class="t-cmd">kubectl get networkscopes</span>              <span class="t-dim"># Subnet Operator</span>
-<span class="t-head">NAME          PROVIDER  NETWORKS  SUBNETS  UNMANAGED  READY</span>
-organization  aws       42        318      <span class="t-warn">7</span>          <span class="t-ok">True</span>
-
-<span class="t-prompt">$</span> <span class="t-cmd">kubectl get hssubnet -l hs/owner=team-payments</span>
-<span class="t-head">NAME             CIDR          ZONE           FREE IPS  USED %</span>
-subnet-0e4f5a6b  10.20.2.0/24  eu-central-1b  <span class="t-warn">31</span>        <span class="t-warn">87</span>
-
-<span class="t-prompt">$</span> <span class="t-cmd">kubectl get alertrules -A</span>               <span class="t-dim"># Alert Operator</span>
-<span class="t-head">NAMESPACE   ALERT             TEAM           LOADED  FINDINGS</span>
-payments    HighErrorRate     team-payments  true
-payments    CheckoutSlow      team-payments  true    <span class="t-warn">Noisy,Flapping</span>
-platform    NodeDiskFilling   <span class="t-bad">&lt;none&gt;</span>         true    <span class="t-bad">Unowned,NoRunbook</span>
-monitoring  KubeAPIDown       team-platform  <span class="t-bad">false</span>   <span class="t-bad">NotLoaded</span>
-</div>
+    <div class="board" aria-hidden="true">
+      <div class="plane" id="plane">
+        <div class="tiles">
+          <div class="tile" style="--d:0s"><div class="side"></div><div class="face"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 12h16M12 6v12"/></svg><b>Subnet</b></div></div>
+          <div class="tile" style="--d:-1.5s;--z:24px"><div class="side"></div><div class="face"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><b>Alert</b></div></div>
+          <div class="tile" style="--d:-3s"><div class="side"></div><div class="face"><svg viewBox="0 0 24 24"><path d="M8 8a3 3 0 1 0 0 .1M16 8a3 3 0 1 0 0 .1M3 19c.5-3 2.5-5 5-5s4.5 2 5 5M11 19c.5-3 2.5-5 5-5s4.5 2 5 5"/></svg><b>Team Network</b></div></div>
+          <div class="tile" style="--d:-4.5s;--z:26px"><div class="side"></div><div class="face"><svg viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><b>SKT</b></div></div>
+          <div class="tile" style="--d:-6s"><div class="side"></div><div class="face"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H5zM9 20h6M12 16v4M8.5 9l2 2-2 2M13 13h3"/></svg><b>DOP</b></div></div>
+          <div class="tile" style="--d:-2.5s;--z:22px"><div class="side"></div><div class="face"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg><b>Ward</b></div></div>
+          <div class="tile" style="--d:-5s"><div class="side"></div><div class="face"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 16V10M12 16V6M17 16v-4"/></svg><b>FinOps</b></div></div>
+          <div class="tile hh" style="--d:-7.5s"><div class="side"></div><div class="face"><svg viewBox="0 0 32 32"><use href="#hh"/></svg><b>Hyperhands</b></div></div>
+          <div class="tile empty" style="--d:-2s;--z:6px"><div class="face"><b>next</b></div></div>
+        </div>
+      </div>
     </div>
   </div>
 </header>
 
-<section id="products">
+<section class="band wash" id="products" aria-labelledby="h-prod">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Products</div>
-      <h2>One operator per problem nobody owns.</h2>
-      <p>Each one takes one part of your infrastructure, names an owner for every item in it and says what is
-        wrong — in Kubernetes objects, Prometheus metrics and a Grafana dashboard. The open-source ones start
+    <div class="head">
+      <div><div class="eyebrow eb">Products</div><h2 id="h-prod">One operator per problem nobody owns.</h2></div>
+      <p class="lede">Each one takes one part of your infrastructure, names an owner for every item in it and says what is
+        wrong: in Kubernetes objects, Prometheus metrics and a Grafana dashboard. The open-source ones start
         read-only; Team Network Operator proposes its VPN rules before it writes any.</p>
     </div>
-    <div class="products">
-      <article class="card product reveal" id="subnet-operator">
-        <div class="top">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" opacity=".5"/><rect x="3" y="13" width="8" height="8" rx="2" opacity=".5"/></svg></div>
-          <span class="status done">STABLE · v3.3.0</span>
-        </div>
+    <div class="prods">
+      <article class="pc" id="subnet-operator">
+        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 12h16M12 6v12"/></svg></span><span class="st ok">STABLE · v3.3.0</span></div>
         <h3>Subnet Operator</h3>
-        <p class="value">Cloud network inventory, maintained by the cloud itself.</p>
-        <p>Every VPC and subnet in AWS, Google Cloud and Azure, discovered from resource tags, with its owner,
+        <p class="v">Cloud network inventory, maintained by the cloud itself.</p>
+        <p class="d">Every VPC and subnet in AWS, Google Cloud and Azure, discovered from resource tags, with its owner,
           free addresses, missing tags and overlaps. If you opt in, it also allocates subnets on request.</p>
-        <div class="for"><span>AWS</span><span>Google Cloud</span><span>Azure</span><span>API v1</span></div>
-        <div class="links"><a href="/subnet-operator/">Overview</a><a href="/docs/">Install</a><a href="/dashboard/">Live demo</a><a href="https://github.com/aivandrago/subnet-operator">GitHub</a></div>
+        <div class="tags"><span>AWS</span><span>Google Cloud</span><span>Azure</span><span>API v1</span><span>Apache 2.0</span></div>
+        <div class="lk"><a href="/subnet-operator/">Overview</a><a href="/docs/">Install</a><a href="/dashboard/">Live demo</a><a href="https://github.com/aivandrago/subnet-operator">GitHub</a></div>
       </article>
-      <article class="card product reveal">
-        <div class="top">
-          <div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
-          <span class="status done">STABLE · v1.0.1</span>
-        </div>
+      <article class="pc" id="alert-operator">
+        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg></span><span class="st ok">STABLE · v1.0.1</span></div>
         <h3>Alert Operator</h3>
-        <p class="value">An owner and a verdict for every Prometheus alert rule.</p>
-        <p>Which rules never loaded, can never fire, fire all the time, are always silenced or have no runbook
-          — found before the night they were supposed to wake someone. It changes nothing it did not create.</p>
-        <div class="for"><span>Prometheus</span><span>Alertmanager</span><span>API v1</span><span>OLM</span></div>
-        <div class="links"><a href="/alert-operator/">Overview</a><a href="https://github.com/aivandrago/alert-operator/blob/v1.0.1/docs/install.md">Install</a><a href="/alert-operator/dashboard/">Live demo</a><a href="https://github.com/aivandrago/alert-operator">GitHub</a></div>
+        <p class="v">An owner and a verdict for every Prometheus alert rule.</p>
+        <p class="d">Which rules never loaded, can never fire, fire all the time, are always silenced or have no runbook:
+          found before the night they were supposed to wake someone. It changes nothing it did not create.</p>
+        <div class="tags"><span>Prometheus</span><span>Alertmanager</span><span>API v1</span><span>OLM</span><span>Apache 2.0</span></div>
+        <div class="lk"><a href="/alert-operator/">Overview</a><a href="https://github.com/aivandrago/alert-operator/blob/v1.0.1/docs/install.md">Install</a><a href="/alert-operator/dashboard/">Live demo</a><a href="https://github.com/aivandrago/alert-operator">GitHub</a></div>
       </article>
-      <article class="card product concept reveal">
-        <div class="top">
-          <div class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg></div>
-          <span class="status concept">COMMERCIAL · EARLY ACCESS · v0.2.0</span>
-        </div>
+      <article class="pc" id="team-network">
+        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a3 3 0 1 0 0 .1M16 8a3 3 0 1 0 0 .1M3 19c.5-3 2.5-5 5-5s4.5 2 5 5M11 19c.5-3 2.5-5 5-5s4.5 2 5 5"/></svg></span><span class="st co">COMMERCIAL · EARLY ACCESS</span></div>
         <h3>Team Network Operator</h3>
-        <p class="value">One object per team: its subnets, nodes and VPN access.</p>
-        <p>A subnet in every zone, a security group, Karpenter nodes, a VPN route and a grant for the team's group
-          to exactly those CIDRs — created in order, removed in reverse. v0.2.0 is available to early-access customers.</p>
-        <div class="for"><span>AWS</span><span>Karpenter</span><span>Tailscale</span><span>commercial</span></div>
-        <div class="links"><a href="/team-network/">Overview</a><a href="/team-network/dashboard/">Live demo</a></div>
+        <p class="v">One object per team: its subnets, nodes and VPN access.</p>
+        <p class="d">A subnet in every zone, a security group, Karpenter nodes, a VPN route and a grant for the team's group
+          to exactly those CIDRs, created in order and removed in reverse. v0.2.0 is available to early-access customers.</p>
+        <div class="tags"><span>AWS</span><span>Karpenter</span><span>Tailscale</span><span>commercial</span></div>
+        <div class="lk"><a href="/team-network/">Overview</a><a href="/team-network/dashboard/">Live demo</a></div>
       </article>
-      <article class="card product reveal">
-        <div class="top">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></div>
-          <span class="status done">STABLE · v1.0.0</span>
-        </div>
+      <article class="pc" id="skt-operator">
+        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><span class="st ok">STABLE · v1.0.0<br>GPU experimental</span></div>
         <h3>SKT Operator</h3>
-        <p class="value">System Kernel Tuning: find the kernel limit a node hits, fix it, prove it.</p>
-        <p>The network stack first, then memory, files, hugepages, NICs and interrupts: measured on every node and pod.
+        <p class="v">System Kernel Tuning: find the kernel limit a node hits, fix it, prove it.</p>
+        <p class="d">The network stack first, then memory, files, hugepages, NICs and interrupts: measured on every node and pod.
           A kernel parameter change is tried on one canary node against control nodes and kept only when latency gets better.
           An agent mode tunes plain Linux machines without Kubernetes; a GPU module (experimental, tested on emulation only) applies the same method to power limits and clocks.</p>
-        <div class="for"><span>Linux kernel</span><span>sysctl</span><span>eBPF</span><span>NVIDIA GPU</span><span>Apache 2.0</span></div>
-        <div class="links"><a href="/skt-operator/">Overview</a><a href="/skt-operator/#install">Install</a><a href="/skt-operator/dashboard/">Live demo</a><a href="https://github.com/aivandrago/skt-operator">GitHub</a></div>
+        <div class="tags"><span>Linux kernel</span><span>sysctl</span><span>eBPF</span><span>NVIDIA GPU</span></div>
+        <div class="lk"><a href="/skt-operator/">Overview</a><a href="/skt-operator/#install">Install</a><a href="/skt-operator/dashboard/">Live demo</a><a href="/skt-operator/gpu/">GPU module</a></div>
       </article>
-      <article class="card product reveal">
-        <div class="top">
-          <div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/><path d="M8 21h8"/></svg></div>
-          <span class="status done">STABLE · v1.0.0 · FREE</span>
-        </div>
+      <article class="pc" id="devops-operator">
+        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H5zM9 20h6M12 16v4M8.5 9l2 2-2 2M13 13h3"/></svg></span><span class="st ok">STABLE · v1.0.0 · FREE</span></div>
         <h3>DOP Operator</h3>
-        <p class="value">An AI DevOps engineer that shows you the exact plan before it changes anything.</p>
-        <p>Tickets from Jira, Linear, Gitea issues and Slack become playbook plans; one Claude agent per ticket works in an
+        <p class="v">An AI DevOps engineer that shows you the exact plan before it changes anything.</p>
+        <p class="d">Tickets from Jira, Linear, Gitea issues and Slack become playbook plans; one Claude agent per ticket works in an
           isolated worker with credentials per step, on clusters, Linux servers over SSH and SQL databases. You approve the exact plan
           or command, and its own code, not the model, runs it. A knowledge tree gives each step only what its service needs;
           it reads our other operators and shows their dashboards inside. “dop” for short.</p>
-        <div class="for"><span>free</span><span>Claude</span><span>Jira</span><span>Linear</span><span>Slack</span><span>Kubernetes</span><span>SSH</span><span>PostgreSQL</span><span>Docker</span></div>
-        <div class="links"><a href="/devops-operator/">Overview</a><a href="/devops-operator/#install">Install</a><a href="/devops-operator/#screens">Screens</a></div>
+        <div class="tags"><span>free</span><span>Claude</span><span>Jira</span><span>Linear</span><span>Slack</span><span>Kubernetes</span><span>SSH</span><span>PostgreSQL</span><span>Docker</span></div>
+        <div class="lk"><a href="/devops-operator/">Overview</a><a href="/devops-operator/#install">Install</a><a href="/devops-operator/#screens">Screens</a></div>
       </article>
-      <article class="card product alpha reveal" id="hyperhands">
-        <div class="top">
-          <div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3.4 3.4-5.5 6.5-5.5s5.6 2.1 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></div>
-          <span class="status now">PILOT · PRICING ON REQUEST</span>
-        </div>
+      <article class="pc" id="ward-operator">
+        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg></span><span class="st dev">IN DEVELOPMENT · v0.1</span></div>
+        <h3>Ward Operator</h3>
+        <p class="v">Kubernetes security ranked by reachability: the five holes that matter, not two thousand CVEs.</p>
+        <p class="d">Findings from RBAC, workloads, network exposure, images and secrets, ordered by exposure, privileges and access to sensitive data.
+          Observe-only by default with a get, list and watch role; evidence mapped to the CIS Kubernetes Benchmark, SOC 2 and ISO 27001.
+          Later: policy dry-runs and fixes by tiers with a canary and a rollback.</p>
+        <div class="tags"><span>security</span><span>RBAC</span><span>CIS</span><span>read-only</span><span>Apache 2.0</span></div>
+        <div class="lk"><a href="/ward-operator/">Overview</a><a href="/ward-operator/#demo">Demo</a><a href="/ward-operator/#status">Status</a></div>
+      </article>
+      <article class="pc" id="finops-operator">
+        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V10M12 16V6M17 16v-4M15 6.5a3 3 0 0 0-5 1.5"/></svg></span><span class="st dev">IN DEVELOPMENT · v0.1</span></div>
+        <h3>FinOps Operator</h3>
+        <p class="v">What each team really costs, and the savings you can approve.</p>
+        <p class="d">Prices every node by itself: cloud type, region and spot from node labels, bare metal from a read-only hardware inventory,
+          with an AI estimate a person accepts. Cost by namespace, team, service and department, idle shown apart, and savings with
+          € per month, risk and approver.</p>
+        <div class="tags"><span>cost</span><span>cloud</span><span>bare metal</span><span>spot</span><span>Apache 2.0</span></div>
+        <div class="lk"><a href="/finops-operator/">Overview</a><a href="/finops-operator/#demo">Demo</a><a href="/finops-operator/#status">Status</a></div>
+      </article>
+      <article class="pc hh" id="hyperhands">
+        <div class="ph"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#hh"/></svg></span><span class="st pi">PILOT</span></div>
         <h3>Hyperhands</h3>
-        <p class="value">Service-as-a-Software: solved DevOps problems, not tools or hours.</p>
-        <p>Pick an outcome such as CI kept green, alerts triaged or a cloud cost cut. Our agents do the work through your
+        <p class="v">Service-as-a-Software: solved DevOps problems, not tools or hours.</p>
+        <p class="d">Trust first: start with <b>Scout</b>, a free, read-only agent built on SKT Operator and node_exporter
+          that ranks your narrowest places in hours; it cannot change anything and you can read every payload it sends.
+          Then pick an outcome such as CI kept green, alerts triaged or a cloud cost cut. Our agents do the work through your
           free DOP Operator and our own team supervises them and answers for the result. You link DOP with a one-time
-          code, choose what we see, keep the keys and approve every production change.</p>
-        <div class="for"><span>DOP Operator</span><span>solutions</span><span>pilot</span></div>
-        <div class="links"><a href="https://hyperhands.dev">hyperhands.dev</a><a href="/devops-operator/#hyperhands">With DOP Operator</a></div>
+          code, choose what we see, keep the keys and approve every production change. Pricing on request.</p>
+        <div class="tags"><span>Scout · free</span><span>DOP Operator</span><span>solutions</span><span>pilot</span></div>
+        <div class="lk"><a href="https://hyperhands.dev">hyperhands.dev</a><a href="https://hyperhands.dev/#scout">Scout</a><a href="https://hyperhands.dev/#store">Agent store</a><a href="/devops-operator/#hyperhands">With DOP Operator</a></div>
       </article>
-      <article class="card product next reveal" style="grid-column: 1 / -1">
-        <div class="top"><span class="status soon">NEXT</span></div>
-        <h3>What should we build next?</h3>
-        <p>The next operator starts where yours hurts: a part of the platform that everybody uses, nobody owns
-          and a spreadsheet pretends to track. Tell us which one.</p>
-        <div class="links"><a href="mailto:hello@hypersurgery.dev">Suggest a problem</a></div>
+      <article class="pc next">
+        <div><h3>What should we build next?</h3><p>The next operator starts where yours hurts: a part of the platform that everybody uses, nobody owns
+          and a spreadsheet pretends to track. Tell us which one.</p></div>
+        <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev">Suggest a problem</a>
       </article>
     </div>
   </div>
 </section>
 
-<section id="approach" class="alt">
+<section class="band" id="approach" aria-labelledby="h-ap">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">How we build</div>
-      <h2>The same rules for every operator.</h2>
-      <p>So that the second one is as safe to install on day one as the first.</p>
+    <div class="head">
+      <div><div class="eyebrow eb">How we build</div><h2 id="h-ap">The same rules for every operator.</h2></div>
+      <p class="lede">So that the second one is as safe to install on day one as the first.</p>
     </div>
-    <div class="principles">
-      <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div><h4>Read-only first</h4><p>Each operator starts by looking. Anything that writes is a separate, opt-in layer with its own permissions, and nothing deletes what it did not create.</p></div></div>
-      <div class="principle reveal"><div class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/></svg></div><div><h4>Kubernetes-native</h4><p>The inventory is custom resources with status conditions and owners: <code>kubectl</code>, GitOps and RBAC work on it as on anything else in the cluster.</p></div></div>
-      <div class="principle reveal"><div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16V9M11 16V5M16 16v-5M21 16V8"/></svg></div><div><h4>Observable out of the box</h4><p>Prometheus metrics, alerting rules with runbooks and a Grafana dashboard ship with every chart, so a finding reaches a person, not only a status field.</p></div></div>
-      <div class="principle reveal"><div class="icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.5-2 8-6 8-11V5l-8-3-8 3v6c0 5 2.5 9 8 11z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h4>Open and checkable</h4><p>Subnet Operator and Alert Operator are Apache-2.0 and developed in the open, with CI, security scans and OpenSSF Scorecard published — and a plain statement of what has not been proven yet. Team Network Operator is commercial.</p></div></div>
+    <div class="ap">
+      <div class="prin">
+        <div class="pr"><i></i><h3>Read-only first</h3><p>Each operator starts by looking. Anything that writes is a separate, opt-in layer with its own permissions, and nothing deletes what it did not create.</p></div>
+        <div class="pr"><i></i><h3>Kubernetes-native</h3><p>The inventory is custom resources with status conditions and owners: <code>kubectl</code>, GitOps and RBAC work on it as on anything else in the cluster.</p></div>
+        <div class="pr"><i></i><h3>Observable out of the box</h3><p>Prometheus metrics, alerting rules with runbooks and a Grafana dashboard ship with every chart, so a finding reaches a person, not only a status field.</p></div>
+        <div class="pr"><i></i><h3>Open and checkable</h3><p>Subnet Operator and Alert Operator are Apache-2.0 and developed in the open, with CI, security scans and OpenSSF Scorecard published, and a plain statement of what has not been proven yet. Team Network Operator is commercial.</p></div>
+      </div>
+      <div class="term" role="img" aria-label="Example output: kubectl get networkscopes from Subnet Operator and kubectl get alertrules from Alert Operator">
+        <div class="bar"><i></i><span>kubectl · example cluster</span></div>
+<pre><span class="pp">$</span> kubectl get networkscopes              <span class="dm"># Subnet Operator</span>
+<span class="hd">NAME          PROVIDER  NETWORKS  SUBNETS  UNMANAGED  READY</span>
+organization  aws       42        318      <span class="w">7</span>          <span class="g">True</span>
+
+<span class="pp">$</span> kubectl get hssubnet -l hs/owner=team-payments
+<span class="hd">NAME             CIDR          ZONE           FREE IPS  USED %</span>
+subnet-0e4f5a6b  10.20.2.0/24  eu-central-1b  <span class="w">31</span>        <span class="w">87</span>
+
+<span class="pp">$</span> kubectl get alertrules -A               <span class="dm"># Alert Operator</span>
+<span class="hd">NAMESPACE   ALERT             TEAM           LOADED  FINDINGS</span>
+payments    HighErrorRate     team-payments  <span class="g">true</span>
+payments    CheckoutSlow      team-payments  <span class="g">true</span>    <span class="w">Noisy,Flapping</span>
+platform    NodeDiskFilling   <span class="b">&lt;none&gt;</span>         <span class="g">true</span>    <span class="b">Unowned,NoRunbook</span>
+monitoring  KubeAPIDown       team-platform  <span class="b">false</span>   <span class="b">NotLoaded</span></pre>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="read">
+<section class="band wash" id="store" aria-labelledby="h-store">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Read</div>
-      <h2>Why the tags are the inventory.</h2>
+    <div class="teaser">
+      <div>
+        <div class="eyebrow hh eb"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><use href="#hh"/></svg>Hyperhands agent store</div>
+        <h2 id="h-store">Describe the problem. Meet the agent.</h2>
+        <p class="lede">Each agent is a solved problem, not a tool. It runs in your free DOP Operator, driven by Hyperhands agents and owned by its team; every production step waits for your hand. Not sure where to start? Scout, free and read-only, finds the narrowest places first.</p>
+        <div class="cta"><a class="btn btn-primary" id="tgo" href="https://hyperhands.dev/#store">Open the store <span class="ar" aria-hidden="true">→</span></a></div>
+      </div>
+      <div>
+        <div class="search" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20"/></svg>
+          <label class="sr" for="tq">Describe your problem</label>
+          <input id="tq" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. cloud bill too high" aria-controls="store-list">
+        </div>
+        <div class="store-list" id="store-list" aria-live="polite">
+          <a href="https://hyperhands.dev/?q=CI%20kept%20green#store"><small>CI/CD</small><b>CI Medic</b><span>CI kept green</span></a>
+          <a href="https://hyperhands.dev/?q=cloud%20cost#store"><small>Cloud</small><b>Cost Cutter</b><span>Cloud cost cut</span></a>
+          <a href="https://hyperhands.dev/?q=alerts%20triaged#store"><small>Operations</small><b>First Responder</b><span>Alerts triaged, first response</span></a>
+          <a href="https://hyperhands.dev/?q=kubernetes%20upgrade#store"><small>Kubernetes</small><b>Upgrade Navigator</b><span>Kubernetes version upgrade</span></a>
+        </div>
+        <div class="tfoot"><span id="tcount">Popular agents</span><span>24 agents · pilot</span></div>
+      </div>
     </div>
-    <a class="readnext reveal" href="/article/">
+  </div>
+</section>
+
+<section class="band" id="read" aria-labelledby="h-art">
+  <div class="wrap">
+    <div class="ahead" id="articles">
+      <div><div class="eyebrow eb">Articles</div><h2 id="h-art">What is built, what is measured.</h2></div>
+      <a class="btn btn-ghost" href="/articles/">All articles <span class="ar" aria-hidden="true">→</span></a>
+    </div>
+    <div class="arts" tabindex="0" role="region" aria-label="Articles, scroll sideways">
+      <a class="art h" href="/articles/hyperhands-service-as-a-software/"><span class="am"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>18 Dec 2026</span></span><h3>Service-as-a-Software: why Hyperhands sells solved DevOps problems</h3><p>Outcomes instead of tools or hours: our agents work through your free DOP, our team supervises them, and the link is scoped, signed and revocable.</p><span class="rd">Read →</span></a>
+      <a class="art" href="/articles/dop-tiers-instead-of-trust/"><span class="am"><b>DOP Operator</b><span>18 Dec 2026</span></span><h3>Tiers instead of trust: how DOP decides what an AI agent may run</h3><p>R, W0, W1 and never; four eyes, solo owner mode, approval cards, argv-only SSH, SQL dry runs and Terraform plans applied by core.</p><span class="rd">Read →</span></a>
+      <a class="art" href="/articles/dop-knowledge-an-agent-can-use/"><span class="am"><b>DOP Operator</b><span>18 Dec 2026</span></span><h3>Knowledge an agent can use</h3><p>The company to service tree, docs from repositories, a small cited context per step, and AI suggestions that carry evidence and never confirm.</p><span class="rd">Read →</span></a>
+      <a class="art" href="/articles/dop-from-ticket-to-change/"><span class="am"><b>DOP Operator</b><span>18 Dec 2026</span></span><h3>From ticket to change: one incident through DOP</h3><p>An illustrated incident: alert, Inbox, chat by urgency, an approval card, core runs the change, and an issue from the chat.</p><span class="rd">Read →</span></a>
+      <a class="art" href="/articles/skt-kernel-tuning-with-proof/"><span class="am"><b>SKT Operator</b><span>18 Dec 2026</span></span><h3>Kernel tuning with proof: canary, control and a rollback</h3><p>Sysctls per node as experiments: canary and control, bootstrap confidence intervals, a 2% p99 noise bar, rollback on new symptoms.</p><span class="rd">Read →</span></a>
+      <a class="art" href="/articles/skt-gpu-tuning-without-breaking-gpus/"><span class="am"><b>SKT Operator</b><span>18 Dec 2026</span></span><h3>Tuning GPUs without breaking them</h3><p>Power limits and clock locks behind a health gate. Emulation results so far, labelled as such; a bad lock rolled back.</p><span class="rd">Read →</span></a>
+    </div>
+    <a class="readnext" href="/article/">
       <img src="/article/img/cover.png?v=2" alt="Cover of the article I Must Break Your Spreadsheet" loading="lazy" width="1200" height="630">
       <div class="rn-body">
         <div class="rn-meta">Article · Subnet Operator · 12 min</div>
@@ -510,62 +457,97 @@ monitoring  KubeAPIDown       team-platform  <span class="t-bad">false</span>   
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="contact reveal">
-      <div>
-        <div class="kicker">Contact</div>
-        <h2>Try one, and tell us what it found.</h2>
-        <p>Write to <a class="mail" href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a>, or open an issue
-          on GitHub. Replies come from the people who write the code.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="mailto:hello@hypersurgery.dev">Write to us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="https://github.com/aivandrago">GitHub</a>
-        </div>
+<section class="band wash" id="contact" aria-labelledby="h-c">
+  <div class="wrap contact-g">
+    <div>
+      <div class="eyebrow eb">Contact</div>
+      <h2 id="h-c">Try one, and tell us what it found.</h2>
+      <p class="lede">Write to <a class="mail" href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a>, or open an issue
+        on GitHub. Replies come from the people who write the code.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:hello@hypersurgery.dev">Write to us <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="https://github.com/aivandrago">GitHub</a>
       </div>
-      <ul>
-        <li>A run of the read-only core of either operator in a real organization, and a report of what it found</li>
-        <li>Feedback on the APIs: the <code>v1</code> of both Subnet Operator and Alert Operator only grows now</li>
-        <li>Contributors, and the next part of the platform that nobody owns</li>
-      </ul>
     </div>
+    <ul>
+      <li>A run of the read-only core of either operator in a real organization, and a report of what it found</li>
+      <li>Feedback on the APIs: the <code>v1</code> of both Subnet Operator and Alert Operator only grows now</li>
+      <li>Contributors, and the next part of the platform that nobody owns</li>
+    </ul>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
-    <span>Hypersurgery · 2026 · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a> · <a href="/docs/">Install</a> · <a href="/articles/">Articles</a> · <a href="https://charts.hypersurgery.dev">Charts</a> · <a href="https://github.com/aivandrago">GitHub</a></span>
-    <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
+    <a class="brand" href="#top" aria-label="Hypersurgery home"><span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery</a>
+    <nav class="foot-nav" aria-label="Footer"><a href="/subnet-operator/">Subnet Operator</a><a href="/alert-operator/">Alert Operator</a><a href="/team-network/">Team Network</a><a href="/skt-operator/">SKT Operator</a><a href="/devops-operator/">DOP Operator</a><a href="/ward-operator/">Ward Operator</a><a href="/finops-operator/">FinOps Operator</a><a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><use href="#hh"/></svg>Hyperhands</a><a href="/docs/">Install</a><a href="/articles/">Articles</a><a href="https://charts.hypersurgery.dev">Charts</a><a href="https://github.com/aivandrago">GitHub</a></nav>
+    <span>Hypersurgery · 2026 · Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>
 
 <script>
-  // Reveal sections as they scroll into view; everything stays visible without JS.
-  (function () {
-    var els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach(function (e) { io.observe(e); });
-  })();
+(function () {
+  "use strict";
   // Old links to the product story (/#how, /#evidence, /#dashboard …) now live on /subnet-operator/.
-  (function () {
-    var moved = ['problem', 'product', 'how', 'onboarding', 'alerting', 'features', 'api', 'principles', 'evidence', 'roadmap', 'clouds', 'cncf', 'dashboard'];
-    var h = location.hash.slice(1);
-    if (moved.indexOf(h) >= 0) location.replace('/subnet-operator/#' + (['features', 'roadmap', 'clouds', 'cncf'].indexOf(h) >= 0 ? 'top' : h));
-  })();
-</script>
+  var moved = ['problem', 'product', 'how', 'onboarding', 'alerting', 'features', 'api', 'principles', 'evidence', 'roadmap', 'clouds', 'cncf', 'dashboard'];
+  var h = location.hash.slice(1);
+  if (moved.indexOf(h) >= 0) location.replace('/subnet-operator/#' + (['features', 'roadmap', 'clouds', 'cncf'].indexOf(h) >= 0 ? 'top' : h));
+})();
+(function () {
+  "use strict";
+  var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s) { return document.querySelector(s); };
+  var bar = $("#topbar");
+  addEventListener("scroll", function () { bar.classList.toggle("scrolled", scrollY > 8); }, { passive: true });
 
-<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
-<script>
   // Close the Products menu on a click outside it or on Escape.
-  (function () {
-    var m = document.querySelector('.nav-menu');
-    if (!m) return;
-    document.addEventListener('click', function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
-  })();
+  var m = $(".nav-menu");
+  document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
+
+  // The board tilts gently with the pointer.
+  var plane = $("#plane");
+  if (!RM && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    addEventListener("pointermove", function (e) {
+      var x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+      plane.style.transform = "rotateX(" + (56 - y * 6) + "deg) rotateZ(" + (-38 + x * 8) + "deg)";
+    }, { passive: true });
+  }
+
+  // Agent store teaser: instant problem search over the Hyperhands agents.
+  const AGENTS = [{"id":"ci-green","name":"CI Medic","cat":"CI/CD","problem":"CI kept green","does":"Every red pipeline gets a root cause and the smallest fix.","tags":["red build","failing tests","pipeline broken","flaky tests","github actions","gitlab ci","jenkins","build fails"]},{"id":"flaky-tests","name":"Flake Hunter","cat":"CI/CD","problem":"Flaky tests found and fixed","does":"Finds tests that fail at random, quarantines them and proposes the fix.","tags":["flaky","random failures","intermittent","retry","unstable tests"]},{"id":"release","name":"Release Pilot","cat":"CI/CD","problem":"Releases without the drama","does":"Version, changelog, tags, signed images and rollout, step by step with your approvals.","tags":["release","deploy","version","changelog","rollout","tag"]},{"id":"dependency-updates","name":"Patch Keeper","cat":"Security","problem":"Dependency and security updates","does":"Vulnerable and outdated packages and base images bumped, repository by repository.","tags":["cve","vulnerability","outdated","npm","pip","go modules","dependabot","base image","security update"]},{"id":"secrets-rotation","name":"Secret Rotator","cat":"Security","problem":"Stale secrets and keys rotated","does":"Finds old tokens and keys, rotates them on a schedule, without downtime.","tags":["secrets","tokens","keys","rotation","leaked","credentials","password"]},{"id":"access-review","name":"Access Auditor","cat":"Security","problem":"Who has access, and should they","does":"Monthly review of cloud, cluster and repository access; removals proposed for your approval.","tags":["access","iam","permissions","offboarding","rbac","least privilege","audit"]},{"id":"alerts-triage","name":"First Responder","cat":"Operations","problem":"Alerts triaged, first response","does":"Every alert gets a first look: impact, likely cause, the safest next step.","tags":["alert","pager","on-call","incident","noise","prometheus","grafana","night"]},{"id":"alert-noise","name":"Noise Cutter","cat":"Operations","problem":"Too many alerts","does":"Groups, tunes and retires noisy alerts so the ones left matter.","tags":["alert fatigue","noise","too many alerts","false positives","alertmanager"]},{"id":"postmortem","name":"Postmortem Writer","cat":"Operations","problem":"Incidents written up","does":"Timeline, cause and follow-up tasks from the incident trail, ready for review.","tags":["postmortem","incident report","rca","root cause","outage"]},{"id":"kubernetes-care","name":"Cluster Nurse","cat":"Kubernetes","problem":"Kubernetes kept healthy","does":"Crash loops, failed rollouts and full volumes handled before they hurt.","tags":["kubernetes","k8s","crashloop","pod","oomkilled","pvc","rollout","node"]},{"id":"kubernetes-upgrade","name":"Upgrade Navigator","cat":"Kubernetes","problem":"Kubernetes version upgrade","does":"Your cluster moved to a supported version, with a rollback plan.","tags":["upgrade","end of life","eks","gke","aks","deprecated api","version"]},{"id":"right-sizing","name":"Right-Sizer","cat":"Kubernetes","problem":"Requests and limits that fit","does":"Measures real usage and proposes CPU and memory settings per workload.","tags":["requests","limits","oom","throttling","resources","autoscaling","hpa"]},{"id":"cloud-cost","name":"Cost Cutter","cat":"Cloud","problem":"Cloud cost cut","does":"A monthly look at the bill and usage; each saving is its own reviewed change.","tags":["cost","bill","aws","gcp","azure","finops","savings","expensive","budget"]},{"id":"terraform-drift","name":"Drift Watcher","cat":"Cloud","problem":"Infrastructure matches its code","does":"Finds drift between Terraform and the real cloud and proposes the fix either way.","tags":["terraform","drift","iac","opentofu","state","manual changes"]},{"id":"infra-requests","name":"Request Desk","cat":"Cloud","problem":"Infrastructure requests desk","does":"Access, new repositories, Terraform changes and certificates handled from tickets.","tags":["ticket","request","jira","new repository","access request","terraform change"]},{"id":"databases","name":"DB Caretaker","cat":"Data","problem":"Databases looked after","does":"Slow queries explained, filling disks caught early, data fixes done safely.","tags":["database","postgres","mysql","slow query","index","disk full","replication"]},{"id":"backups","name":"Backup Verifier","cat":"Data","problem":"Backups that really restore","does":"Restores backups on a schedule into a scratch place and reports what came back.","tags":["backup","restore","disaster recovery","dr","snapshot","pitr"]},{"id":"migrations","name":"Migration Guard","cat":"Data","problem":"Schema changes without outages","does":"Reviews migrations for locks and long rewrites; plans them in safe steps.","tags":["migration","schema","lock","alter table","zero downtime"]},{"id":"servers","name":"Server Keeper","cat":"Servers","problem":"Servers and certificates","does":"Full disks, failed services, expiring certificates and stale secrets handled.","tags":["server","vm","disk full","systemd","service down","linux","ssh"]},{"id":"certificates","name":"Cert Sentinel","cat":"Servers","problem":"Certificates never expire by surprise","does":"Tracks every certificate and domain and renews them ahead of time.","tags":["certificate","tls","ssl","expired","https","lets encrypt","domain"]},{"id":"kernel-tuning","name":"Kernel Tuner","cat":"Servers","problem":"Network and disk tuned with proof","does":"Measures, tunes kernel settings and keeps only changes that prove a gain.","tags":["sysctl","latency","throughput","network","disk io","performance","tuning"]},{"id":"gpu-tuning","name":"GPU Tuner","cat":"Servers","problem":"GPUs doing more per watt","does":"Power and clock tuning with automatic rollback on errors. Experimental.","tags":["gpu","nvidia","power","energy","ml","inference","training"]},{"id":"docs","name":"Runbook Writer","cat":"Knowledge","problem":"Runbooks that exist and are right","does":"Writes and refreshes runbooks and service pages from what the agents see.","tags":["documentation","runbook","wiki","onboarding","knowledge","readme"]},{"id":"onboarding","name":"Repo Onboarder","cat":"Knowledge","problem":"New services set up the same way","does":"New repositories with CI, alerts, owners and docs from your templates.","tags":["new service","template","scaffold","repository","golden path","platform"]}];
+  var STOP = new Set("a an the our my we us i is are be it its to of in on at for and or with too very so keep keeps get got has have do does not no can just all any this that they me".split(" "));
+  var norm = function (x) { return x.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+  var stem = function (w) { return w.length > 4 ? w.replace(/(ing|ed|es|s|e)$/, "") : w; };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  AGENTS.forEach(function (a) { a.words = norm([a.name, a.problem, a.tags.join(" "), a.cat, a.does].join(" ")).split(" "); });
+  function score(a, q) {
+    var qw = norm(q).split(" ").filter(function (x) { return x && !STOP.has(x); }); if (!qw.length) return 0;
+    var hit = 0;
+    qw.forEach(function (w) { var s = stem(w); if (a.words.some(function (x) { return x === w || (s.length >= 3 && stem(x) === s) || (w.length >= 2 && x.indexOf(w) === 0); })) hit++; });
+    return hit < Math.ceil(qw.length / 2) ? 0 : hit / qw.length + (norm(a.name + " " + a.problem).indexOf(norm(q)) >= 0 ? 1 : 0);
+  }
+  var q = $("#tq"), list = $("#store-list"), cnt = $("#tcount"), go = $("#tgo");
+  var FEAT = ["ci-green", "cloud-cost", "alerts-triage", "kubernetes-upgrade"];
+  var storeUrl = function (v) { return "https://hyperhands.dev/" + (v ? "?q=" + encodeURIComponent(v) : "") + "#store"; };
+  function render() {
+    var v = q.value.trim();
+    var found = v ? AGENTS.map(function (a) { return [a, score(a, v)]; }).filter(function (x) { return x[1] > 0; }).sort(function (x, y) { return y[1] - x[1]; }).map(function (x) { return x[0]; })
+                  : FEAT.map(function (id) { return AGENTS.find(function (a) { return a.id === id; }); }).filter(Boolean);
+    var n = found.length;
+    list.innerHTML = n ? found.slice(0, 4).map(function (a) { return '<a href="' + esc(storeUrl(v || a.problem)) + '"><small>' + esc(a.cat) + "</small><b>" + esc(a.name) + "</b><span>" + esc(a.problem) + "</span></a>"; }).join("")
+                       : '<p class="none">No agent for that yet. Tell Hyperhands about it: agents are built for the problems pilots bring.</p>';
+    cnt.textContent = v ? n + " agent" + (n === 1 ? "" : "s") + " for “" + v + "”" : "Popular agents";
+    go.href = storeUrl(v);
+  }
+  q.addEventListener("input", render);
+  q.closest(".search").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); location.href = storeUrl(q.value.trim()); } });
+  var EX = ["cloud bill too high", "our builds keep failing", "too many alerts at night", "certificate expired", "disk is full again"];
+  var i = 0;
+  if (!RM) setInterval(function () { if (document.activeElement !== q && !q.value) { i = (i + 1) % EX.length; q.placeholder = "e.g. " + EX[i]; } }, 3200);
+  render();
+})();
 </script>
 </body>
 </html>
