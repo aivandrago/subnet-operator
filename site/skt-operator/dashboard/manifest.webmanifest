@@ -1,0 +1,13 @@
+{
+  "name": "Kernel tuning (demo)",
+  "short_name": "Kernel tuning",
+  "description": "Demo of the SKT Operator (System Kernel Tuning): kernel network-stack symptoms per node, canary experiments and verdicts.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

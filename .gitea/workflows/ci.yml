@@ -1,0 +1,327 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  # Weekly, so the Kubernetes matrix and the upgrade from the published release are exercised
+  # against the world as it is (a new published chart, a pulled image) even in a quiet week.
+  schedule:
+    - cron: "17 3 * * 1"
+
+# A new push supersedes the previous run of the same branch. The event is part of the group so
+# the weekly run on master and a push to master do not cancel each other.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# The Kubernetes versions e2e runs against: the newest and the oldest supported minor, as Kind
+# node images pinned by digest (Kind publishes these per release; see its release notes). Keep
+# them in step with KIND_VERSION in the Makefile and the table in docs/policy.md.
+env:
+  KIND_NODE_NEWEST: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+  KIND_NODE_OLDEST: kindest/node:v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d
+
+jobs:
+  # Site-only changes take a fast lane. A pull request or push that touches nothing but the static site
+  # (site/, except the dashboard app and site.go that are compiled into the operator) skips the operator
+  # jobs below and runs only `site`: the link and anchor check of test/docs. Anything else, the weekly run,
+  # or a diff that cannot be worked out, runs everything.
+  changes:
+    runs-on: operator
+    outputs:
+      heavy: ${{ steps.diff.outputs.heavy }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -u
+          heavy=true
+          base=""
+          if [ "$EVENT" = pull_request ] && git fetch -q origin "$BASE_REF" 2>/dev/null; then
+            base=$(git merge-base FETCH_HEAD HEAD 2>/dev/null || true)
+          elif [ "$EVENT" = push ] && [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            base=$BEFORE
+          fi
+          if [ -n "$base" ]; then
+            files=$(git diff --name-only "$base" HEAD)
+            echo "changed files:"; printf '%s\n' "$files"
+            if [ -n "$files" ] && ! printf '%s\n' "$files" | grep -Ev '^site/' | grep -q . \
+               && ! printf '%s\n' "$files" | grep -Eq '^site/(dashboard/|assets/dashboard\.|site\.go$)'; then
+              heavy=false
+            fi
+          fi
+          echo "heavy=$heavy"
+          echo "heavy=$heavy" >> "$GITHUB_OUTPUT"
+
+  site:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'false'
+    runs-on: operator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      # Every Go test that reads site/: the links and anchors, the metric names the pages may
+      # mention, and the dashboard the operator embeds. A site change that breaks one of them must
+      # not reach master green (#139 did, through the metric names).
+      - name: The tests that read site/
+        run: go test ./test/docs/ ./internal/metrics/ ./internal/dashboard/
+
+  # Every job runs on this project's own runner (label `operator`, a VM that serves this
+  # repository only), so its CI neither waits for nor delays the owner's other projects.
+  lint:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
+    runs-on: operator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          # The runner executes on the host, where the module and build caches persist
+          # between jobs. Restoring a 2 GB archive over them took minutes and failed on every
+          # file that was already there.
+          cache: false
+      - name: Lint
+        run: make lint
+      # The public mirror runs Semgrep only once a release is there, which is too late to learn
+      # of a finding: 3.1.0 was published with two. Run the same rules here.
+      - name: Semgrep
+        run: make semgrep
+      # Likewise govulncheck: 3.0.0 was published the week a vulnerability in an indirect
+      # dependency was disclosed, and only the mirror's scan said so. Its database is live, so
+      # this step can turn red without a change to the code; the weekly run is what notices that
+      # between pull requests. It checks the built binaries: the scan of the sources needs more
+      # memory than this runner has, and stays with the mirror (make govulncheck-source).
+      - name: govulncheck
+        run: make govulncheck
+      # The OLM bundle is generated from config/manifests and the +operator-sdk markers in api/;
+      # the regenerated CSV base must match the committed one, and the bundle must pass the
+      # validation OperatorHub runs.
+      - name: OLM bundle validates
+        run: |
+          make bundle-validate
+          git diff --exit-code
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
+    runs-on: operator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          # The runner executes on the host, where the module and build caches persist
+          # between jobs. Restoring a 2 GB archive over them took minutes and failed on every
+          # file that was already there.
+          cache: false
+      - name: Generated code, manifests and API reference are up to date
+        run: |
+          make manifests generate api-docs
+          git diff --exit-code
+      - name: Helm chart lints and renders
+        run: |
+          make helm-lint
+          git diff --exit-code charts/
+      - name: Alerts fire when they should, and only then
+        run: make test-alerts
+
+      - name: Unit and envtest tests
+        run: make test
+      - name: Dashboard app
+        run: make test-dashboard
+      - name: Build
+        run: make build
+
+  # A pilot (#149), not a gate: the AWS provider and the reconcilers against AWS Emulator, which
+  # evaluates IAM and keeps state, in a container started and removed by `make test-emulator`
+  # (docs/testing-emulator.md). The emulator is pinned and runs with telemetry off; the only
+  # network it needs is the build of its pinned image, once per runner. A failing suite does not
+  # fail the job, so it never turns the combined status red: the job says so in a warning, and
+  # the step's own log has the details.
+  emulator:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
+    runs-on: operator
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          # No module cache, for the reason given in the e2e job.
+          cache: false
+      - name: AWS Emulator suite (non-blocking)
+        id: suite
+        continue-on-error: true
+        run: make test-emulator
+      - name: Report a failing emulator suite
+        if: steps.suite.outcome == 'failure'
+        run: echo "::warning title=AWS Emulator suite failed::the emulator job is non-blocking; see the step above"
+
+  e2e:
+    # The suite also passes on the MacBook (#28); that runner is kept for the owner's other
+    # projects and is a one-line fallback here.
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
+    runs-on: operator
+    env:
+      # A cluster and kubeconfig per run, so parallel runs on the same runner do not collide.
+      KIND_CLUSTER: aso-e2e-${{ github.run_id }}
+      KUBECONFIG: ${{ github.workspace }}/.e2e-kubeconfig
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          # No module cache here. Go marks everything in the module cache read-only, and the
+          # cache archive is unpacked with the system tar, which on macOS cannot overwrite a
+          # read-only file — the restore dies with "Can't unlink already-existing object".
+          # This job compiles only the test binary; the operator itself is built in the image.
+          cache: false
+      - name: E2E tests (Kind + Moto), newest supported Kubernetes
+        run: make test-e2e KIND_CLUSTER="$KIND_CLUSTER" KIND_NODE_IMAGE="$KIND_NODE_NEWEST"
+      - name: Clean up
+        if: always()
+        run: make cleanup-test-e2e KIND_CLUSTER="$KIND_CLUSTER" || true
+
+  # The same e2e on the oldest supported Kubernetes minor. Not on pull requests: the runner runs
+  # two jobs at a time and has room for two Kind clusters, which a pull request already fills
+  # with e2e and the upgrade test; a pull request rarely changes which API versions the operator
+  # uses, and a break shows up in the run on master after the merge, or weekly. The newest minor
+  # runs on every pull request above, because that is where deprecations land.
+  e2e-oldest-kubernetes:
+    needs: changes
+    if: github.event_name != 'pull_request' && needs.changes.outputs.heavy == 'true'
+    runs-on: operator
+    env:
+      KIND_CLUSTER: aso-e2e-old-${{ github.run_id }}
+      KUBECONFIG: ${{ github.workspace }}/.e2e-old-kubeconfig
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          # No module cache, for the reason given in the e2e job.
+          cache: false
+      - name: E2E tests (Kind + Moto), oldest supported Kubernetes
+        run: make test-e2e KIND_CLUSTER="$KIND_CLUSTER" KIND_NODE_IMAGE="$KIND_NODE_OLDEST"
+      - name: Clean up
+        if: always()
+        run: make cleanup-test-e2e KIND_CLUSTER="$KIND_CLUSTER" || true
+
+  # Installs the OLM bundle through OLM on Kind, as OperatorHub users get it: the webhooks with
+  # OLM's certificates, conversion through OLM's configuration, and scorecard (docs/olm.md).
+  olm:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
+    runs-on: operator
+    env:
+      KIND_CLUSTER: aso-olm-${{ github.run_id }}
+      KUBECONFIG: ${{ github.workspace }}/.olm-kubeconfig
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          # No module cache, for the reason given in the e2e job.
+          cache: false
+      - name: Install the bundle through OLM (Kind), then scorecard
+        run: make test-olm KIND_CLUSTER="$KIND_CLUSTER" KIND_NODE_IMAGE="$KIND_NODE_NEWEST"
+      - name: Clean up
+        if: always()
+        run: make cleanup-test-e2e KIND_CLUSTER="$KIND_CLUSTER" || true
+
+  # Installs the latest published chart, fills it with every kind of object, upgrades to this
+  # commit the way the release notes say (CRDs first, then helm upgrade) and checks that nothing
+  # was lost or reported as new again. A job of its own so a failure here reads as "upgrades
+  # break", not as "e2e is flaky". It runs on pull requests too: an upgrade regression is cheap
+  # to fix before the merge and expensive after a release. The test picks its checks from the
+  # version it starts from; from 1.x, that storage and conversion are left as they are.
+  upgrade:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
+    runs-on: operator
+    env:
+      KIND_CLUSTER: aso-upgrade-${{ github.run_id }}
+      KUBECONFIG: ${{ github.workspace }}/.upgrade-kubeconfig
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          # No module cache, for the reason given in the e2e job.
+          cache: false
+      - name: Upgrade from the latest release (Kind + Moto)
+        run: make test-upgrade KIND_CLUSTER="$KIND_CLUSTER" KIND_NODE_IMAGE="$KIND_NODE_NEWEST"
+      - name: Clean up
+        if: always()
+        run: make cleanup-test-e2e KIND_CLUSTER="$KIND_CLUSTER" || true
+
+  # The upgrade from 0.9, the last release that stores network.hypersurgery.dev/v1beta1: the
+  # operator rewrites every object at v1, trims storedVersions and turns the conversion webhook
+  # on. Users still on 0.9 (or passing through it from older releases) take this path, which the
+  # `upgrade` job stopped covering once 1.0 was published. Not on pull requests, for the reason
+  # given at e2e-oldest-kubernetes: the migration code rarely changes, and a break shows up on
+  # master after the merge, or weekly.
+  upgrade-from-0-9:
+    needs: changes
+    if: github.event_name != 'pull_request' && needs.changes.outputs.heavy == 'true'
+    runs-on: operator
+    env:
+      KIND_CLUSTER: aso-upgrade-beta-${{ github.run_id }}
+      KUBECONFIG: ${{ github.workspace }}/.upgrade-beta-kubeconfig
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          # No module cache, for the reason given in the e2e job.
+          cache: false
+      - name: Upgrade from 0.9 (Kind + Moto)
+        run: make test-upgrade UPGRADE_FROM=0.9.0 KIND_CLUSTER="$KIND_CLUSTER" KIND_NODE_IMAGE="$KIND_NODE_NEWEST"
+      - name: Clean up
+        if: always()
+        run: make cleanup-test-e2e KIND_CLUSTER="$KIND_CLUSTER" || true
+
+  # The webhooks with a certificate from cert-manager, in both installs that offer it: the
+  # kustomize one with its [WEBHOOK] and [CERTMANAGER] sections uncommented, where cert-manager's
+  # CA injector also feeds the CRDs' conversion, and the chart with
+  # webhook.certificate.certManager=true, where the operator copies the CA into the CRDs.
+  # Admission, the conversion between v1beta1 and v1, and both again after the certificate is
+  # issued under a new CA. Not on pull requests, for the reason given at e2e-oldest-kubernetes:
+  # it is one more Kind cluster, plus cert-manager, on a runner that a pull request already
+  # fills. What a pull request can break here, the wiring in the chart's templates and in
+  # config/, is checked on every pull request by the render tests (test/chart, test/kustomize)
+  # and envtest; what only this job sees is how a real cert-manager, CA injector and kubelet
+  # behave, which changes with their releases and not with a pull request, so master and the
+  # weekly run are where it shows.
+  e2e-cert-manager:
+    needs: changes
+    if: github.event_name != 'pull_request' && needs.changes.outputs.heavy == 'true'
+    runs-on: operator
+    env:
+      KIND_CLUSTER: aso-certs-${{ github.run_id }}
+      KUBECONFIG: ${{ github.workspace }}/.certs-kubeconfig
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          # No module cache, for the reason given in the e2e job.
+          cache: false
+      - name: Webhooks with cert-manager, kustomize and chart (Kind + Moto)
+        run: make test-e2e-certmanager KIND_CLUSTER="$KIND_CLUSTER" KIND_NODE_IMAGE="$KIND_NODE_NEWEST"
+      - name: Clean up
+        if: always()
+        run: make cleanup-test-e2e KIND_CLUSTER="$KIND_CLUSTER" || true
