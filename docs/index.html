@@ -76,16 +76,16 @@ main li { margin-bottom: 6px; }
 main li::marker { color: var(--faint); }
 
 pre {
-  background: var(--ink); border: 1px solid #1E2730; border-radius: 12px;
+  background: var(--plate); border: 1px solid var(--line); border-radius: 12px;
   padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.7; color: var(--ink-text); margin: 0 0 18px;
 }
 p code, li code, td code { background: rgba(30, 39, 48, 0.06); padding: 1.5px 6px; border-radius: 6px; font-size: 13px; color: #1E2730; }
-pre .c { color: var(--ink-faint); } pre .s { color: #C9D8C8; } pre .k { color: #9DB1C2; } pre .n { color: #C9A766; }
+pre .c { color: var(--faint-c); } pre .s { color: var(--okc-d); } pre .k { color: var(--acc-d); font-weight: 600; } pre .n { color: var(--warnc); }
 
 .step { display: grid; grid-template-columns: 34px 1fr; gap: 16px; margin-bottom: 28px; }
 .step .num {
   width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-  border: 1px solid var(--border-strong); color: var(--teal); font: 600 13px var(--mono); background: rgba(45, 75, 102, 0.10);
+  border: 1px solid var(--border-strong); color: var(--acc-d); font: 600 13px var(--mono); background: var(--acc-t);
 }
 .step h3 { margin: 4px 0 8px; }
 .step > div { min-width: 0; }
@@ -130,8 +130,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 @media (max-width: 640px) { .nav-menu .menu { position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); min-width: 0; } }
 </style>
 <meta name="theme-color" content="#F3EFE7">
-<link rel="stylesheet" href="/assets/canvas.css?v=1">
-<script src="/assets/canvas.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/canvas.css?v=2">
+<script src="/assets/site.js?v=1" defer></script>
 </head>
 <body>
 

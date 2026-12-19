@@ -2,17 +2,17 @@
    The demo is static and its data is generated in the browser, so a cached shell works offline.
    Paths are relative to this file, so the app works under any prefix — the site root, or
    kubectl proxy's --www-prefix. */
-const CACHE = 'subnet-dashboard-v12';
+const CACHE = 'subnet-dashboard-v13';
 const SHELL = [
   './',
   'index.html',
   'app.js?v=13',
-  'app.css?v=14',
+  'app.css?v=15',
   'manifest.webmanifest',
   'icon.svg',
   'icon-192.png',
   'icon-512.png',
-  '../assets/dashboard.css?v=13',
+  '../assets/dashboard.css?v=14',
   '../assets/dashboard.js?v=13',
 ].map((p) => new URL(p, self.location).href);
 

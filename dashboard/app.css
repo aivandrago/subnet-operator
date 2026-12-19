@@ -18,6 +18,8 @@ body.is-offline .offline { display: block; }
 .back { display: block; max-width: 1200px; margin: 12px auto 0; font: 13px "Inter", system-ui, sans-serif; color: #8e97ad; text-decoration: none; }
 .back:hover { color: #e7eaf3; }
 .back[hidden] { display: none; }
+body.theme-daylight .back { color: #4b5675; }
+body.theme-daylight .back:hover { color: #0f172a; }
 /* Phones: tiles share the row instead of growing to their longest value */
 .dash-body { grid-template-columns: minmax(0, 1fr); }
 .dash-tiles > *, .dash-grid > * { min-width: 0; }
