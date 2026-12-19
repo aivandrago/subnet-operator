@@ -19,8 +19,12 @@
 <meta name="twitter:title" content="Knowledge an agent can use: the knowledge tree, starter facts and AI suggestions with evidence">
 <meta name="twitter:description" content="How DOP Operator keeps what a team knows on a company, department, team and service tree, imports docs from repositories, gives each step a small cited context, and lets AI suggest facts only with evidence and never confirm them.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="/articles/articles.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/articles/articles.css?v=2">
+<meta name="theme-color" content="#F6F3EE">
+<link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/nordic.css?v=1">
 </head>
 <body>
 <nav>
@@ -35,7 +39,9 @@
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
           <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
-          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · in development</span></a>
+          <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · in development</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -92,33 +98,33 @@ spec:
 <svg viewBox="0 0 640 380" role="img" aria-labelledby="k-t k-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
   <title id="k-t">What a step about the billing service reads</title>
   <desc id="k-d">A tree with the company at the top, a platform department, a payments team, and the services billing and ledger. A task about billing reads billing's facts and docs, the always-given facts above it, and the best hits of ledger, which billing depends on. Other teams are not read.</desc>
-  <g stroke="#94a3b8" stroke-width="2" fill="none">
+  <g stroke="#9AA3AB" stroke-width="2" fill="none">
     <path d="M320 64 L 180 128"/><path d="M320 64 L 470 128"/>
     <path d="M180 160 L 180 210"/>
     <path d="M180 242 L 110 296"/><path d="M180 242 L 270 296"/>
     <path d="M470 160 L 470 296"/>
   </g>
-  <path d="M150 314 C 170 350, 240 350, 250 330" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-dasharray="6 5"/>
-  <text x="140" y="368" font-size="13" fill="#6d28d9">dependsOn: top hits only</text>
+  <path d="M150 314 C 170 350, 240 350, 250 330" fill="none" stroke="#A8343F" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="140" y="368" font-size="13" fill="#8C2732">dependsOn: top hits only</text>
   <g font-size="16">
-    <rect x="250" y="28" width="140" height="38" rx="10" fill="#ecfdf5" stroke="#14b8a6" stroke-width="2"/>
-    <text x="320" y="53" text-anchor="middle" font-weight="700" fill="#0f172a">acme</text>
-    <rect x="100" y="126" width="160" height="38" rx="10" fill="#ecfdf5" stroke="#14b8a6" stroke-width="2"/>
-    <text x="180" y="151" text-anchor="middle" font-weight="600" fill="#0f172a">platform</text>
-    <rect x="400" y="126" width="140" height="38" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-    <text x="470" y="151" text-anchor="middle" fill="#94a3b8">mobile</text>
-    <rect x="100" y="208" width="160" height="38" rx="10" fill="#ecfdf5" stroke="#14b8a6" stroke-width="2"/>
-    <text x="180" y="233" text-anchor="middle" font-weight="600" fill="#0f172a">payments</text>
-    <rect x="40" y="294" width="140" height="42" rx="10" fill="#0f766e"/>
+    <rect x="250" y="28" width="140" height="38" rx="10" fill="#E2EAE1" stroke="#4F6E8A" stroke-width="2"/>
+    <text x="320" y="53" text-anchor="middle" font-weight="700" fill="#1E2730">acme</text>
+    <rect x="100" y="126" width="160" height="38" rx="10" fill="#E2EAE1" stroke="#4F6E8A" stroke-width="2"/>
+    <text x="180" y="151" text-anchor="middle" font-weight="600" fill="#1E2730">platform</text>
+    <rect x="400" y="126" width="140" height="38" rx="10" fill="#FFFDF9" stroke="#D3CBBE"/>
+    <text x="470" y="151" text-anchor="middle" fill="#9AA3AB">mobile</text>
+    <rect x="100" y="208" width="160" height="38" rx="10" fill="#E2EAE1" stroke="#4F6E8A" stroke-width="2"/>
+    <text x="180" y="233" text-anchor="middle" font-weight="600" fill="#1E2730">payments</text>
+    <rect x="40" y="294" width="140" height="42" rx="10" fill="#2D4B66"/>
     <text x="110" y="321" text-anchor="middle" font-weight="700" fill="#fff">billing</text>
-    <rect x="210" y="294" width="120" height="42" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
-    <text x="270" y="321" text-anchor="middle" font-weight="600" fill="#0f172a">ledger</text>
-    <rect x="400" y="294" width="140" height="42" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-    <text x="470" y="321" text-anchor="middle" fill="#94a3b8">ios-app</text>
+    <rect x="210" y="294" width="120" height="42" rx="10" fill="#F6E5E2" stroke="#A8343F" stroke-width="2"/>
+    <text x="270" y="321" text-anchor="middle" font-weight="600" fill="#1E2730">ledger</text>
+    <rect x="400" y="294" width="140" height="42" rx="10" fill="#FFFDF9" stroke="#D3CBBE"/>
+    <text x="470" y="321" text-anchor="middle" fill="#9AA3AB">ios-app</text>
   </g>
-  <text x="400" y="52" font-size="13" fill="#0f766e">always-given facts</text>
-  <text x="560" y="230" font-size="13" fill="#94a3b8" text-anchor="end">not read</text>
-  <text x="20" y="282" font-size="13" fill="#0f766e">the task's service</text>
+  <text x="400" y="52" font-size="13" fill="#2D4B66">always-given facts</text>
+  <text x="560" y="230" font-size="13" fill="#9AA3AB" text-anchor="end">not read</text>
+  <text x="20" y="282" font-size="13" fill="#2D4B66">the task's service</text>
 </svg>
 <figcaption><b>A task about billing</b> reads billing's own facts and docs, the always-given facts on the way up, and the best few hits of ledger, which billing depends on. The mobile team's knowledge is not read. Names are examples.</figcaption>
 </figure>
@@ -204,7 +210,7 @@ The on-call rotation lives in [to fill: where].</code></pre>
 </article>
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · 2026 · <a href="/articles/">Articles</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a></span>
+    <span><a href="/">Hypersurgery</a> · 2026 · <a href="/articles/">Articles</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>

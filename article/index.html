@@ -20,9 +20,6 @@
 <meta name="twitter:title" content="I Must Break Your Spreadsheet">
 <meta name="twitter:description" content="Your subnet inventory is a rumour in a table. A Kubernetes operator reads the tags instead.">
 <meta name="twitter:image" content="https://hypersurgery.dev/article/img/cover.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans+Narrow:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
 <style>
 /* A newspaper has two inks and the paper underneath. Everything here obeys that. */
 :root {
@@ -154,12 +151,38 @@ footer a:hover { color: var(--red); }
   .strip .wrap { gap: 12px; letter-spacing: .04em; font-size: 12px; }
 }
 </style>
+<meta name="theme-color" content="#F6F3EE">
+<link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/nordic.css?v=1">
+<style>
+/* Nordic edition of the newspaper: same columns and rules, the site's paper and inks. */
+:root { --ink: #1E2730; --red: #8C2732; --red-dark: #6F1F28; --faint: #5E6670; --hair: #E4DED3; --max: 860px; }
+body { background-image: none; font-size: 18px; }
+a { color: var(--fjord); border-bottom-color: var(--fjord-l); }
+a:hover { border-bottom-color: var(--fjord); }
+.strip { position: sticky; top: 0; z-index: 50; background: rgba(246, 243, 238, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.strip .wrap { height: 72px; font: 600 15px var(--sans); text-transform: none; letter-spacing: 0; max-width: 1240px; padding: 0 max(5vw, 18px); }
+.strip a { color: var(--mute); }
+.strip a:hover { color: var(--ink-n); }
+.strip .brand { display: inline-flex; align-items: center; color: var(--ink-n); }
+.mast h1 { font-family: var(--disp); letter-spacing: -.01em; }
+.dateline, .byline, h2, h3, blockquote cite, figcaption b, .box .box-head, .results .head, .results td.l, footer { font-family: var(--sans); }
+h2 { font-family: var(--disp); letter-spacing: .02em; }
+code { background: var(--fjord-t); color: var(--fjord-d); border-radius: 6px; padding: 1px 6px; }
+pre { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-s); }
+figure img { border: 1px solid var(--line); border-radius: 18px; }
+.box, .results { border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: var(--shadow-s); }
+footer { border-top: 1px solid var(--line); background: #E9E3D8; text-transform: none; letter-spacing: 0; font-size: 14.5px; }
+footer a { color: var(--mute); }
+@media (max-width: 620px) { .strip { position: static; } .strip .wrap { gap: 4px 14px; font-size: 13.5px; flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; } .strip .sp { flex-basis: 100%; height: 0; } .strip .brand { font-size: 15px; } .strip .brand-p { width: 26px; height: 26px; margin-right: 7px; } }
+</style>
 </head>
 <body>
 
 <div class="strip">
   <div class="wrap">
-    <a href="https://hypersurgery.dev">Hypersurgery</a>
+    <a class="brand" href="https://hypersurgery.dev" aria-label="Hypersurgery home"><span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery</a>
     <span class="sp"></span>
     <a href="https://hypersurgery.dev/subnet-operator/">Subnet Operator</a>
     <a href="https://hypersurgery.dev/docs/">Install</a>
@@ -357,7 +380,7 @@ spec:
     hs/owner: team-data
     hs/env: prod
     hs/tier: private
-  requestedBy: anton (ticket NET-412)   # free text, for the audit trail
+  requestedBy: alex (ticket NET-412)   # free text, for the audit trail
   dryRun: false</code></pre>
 
   <h3>Three: you press nothing.</h3>
@@ -701,12 +724,12 @@ kubectl get hssubnet -o wide</code></pre>
 
 <footer>
   <div class="wrap">
-    <span><a href="https://hypersurgery.dev">Hypersurgery</a> · <a href="https://hypersurgery.dev/subnet-operator/">Subnet Operator</a> · <a href="https://hypersurgery.dev/docs/">Install</a> · <a href="https://hypersurgery.dev/dashboard/">Dashboard</a> · <a href="https://github.com/aivandrago/subnet-operator">GitHub</a> · Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
+    <span><a href="https://hypersurgery.dev">Hypersurgery</a> · <a href="https://hypersurgery.dev/subnet-operator/">Subnet Operator</a> · <a href="https://hypersurgery.dev/docs/">Install</a> · <a href="https://hypersurgery.dev/dashboard/">Dashboard</a> · <a href="https://github.com/aivandrago/subnet-operator">GitHub</a> · Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a> · <a href="/ward-operator/">Ward Operator</a> · <a href="/finops-operator/">FinOps Operator</a></span>
     <span>Apache-2.0 · 2026</span>
   </div>
   <div class="wrap">
     <p class="colophon">
-      Set in PT Serif and PT Sans Narrow. Ivan Drago is the maintainer name this project
+      Set in Nunito Sans, Manrope and JetBrains Mono. Ivan Drago is the maintainer name this project
       publishes under, and the voice here is an affectionate parody of a film character — not a
       quotation from one, and not a claim of any association with the film or its rights holders.
       Every drawing is original. The technical claims are not a parody: each one is checkable in

@@ -19,8 +19,12 @@
 <meta name="twitter:title" content="Kernel tuning with proof: canary, control and a rollback on new symptoms">
 <meta name="twitter:description" content="How SKT Operator tunes sysctls per node as experiments: a canary against a control group, a paired bootstrap confidence interval, a 2% p99 noise threshold, and a rollback when a symptom appears that is new on the changed node. Also on plain machines without Kubernetes.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="/articles/articles.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/articles/articles.css?v=2">
+<meta name="theme-color" content="#F6F3EE">
+<link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/nordic.css?v=1">
 </head>
 <body>
 <nav>
@@ -35,7 +39,9 @@
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
           <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
-          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · in development</span></a>
+          <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · in development</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -96,21 +102,21 @@
   <title id="s-t">Canary against control</title>
   <desc id="s-d">Two lines of p99 latency over time. Control stays flat with noise. The canary drops after the change, which gives an improved verdict. A second scenario shows a new symptom on the canary and an immediate rollback.</desc>
   <rect x="0" y="0" width="640" height="330" fill="#fff"/>
-  <text x="24" y="34" font-size="15" font-weight="700" fill="#0f172a">p99 latency, per 30 s window</text>
-  <g stroke="#e2e8f0" stroke-width="1">
+  <text x="24" y="34" font-size="15" font-weight="700" fill="#1E2730">p99 latency, per 30 s window</text>
+  <g stroke="#E4DED3" stroke-width="1">
     <line x1="60" y1="70" x2="616" y2="70"/><line x1="60" y1="130" x2="616" y2="130"/><line x1="60" y1="190" x2="616" y2="190"/>
   </g>
-  <line x1="60" y1="230" x2="616" y2="230" stroke="#94a3b8" stroke-width="1.5"/>
-  <line x1="230" y1="56" x2="230" y2="236" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5 5"/>
-  <text x="236" y="66" font-size="13" fill="#1d4ed8">change on canary</text>
-  <polyline fill="none" stroke="#94a3b8" stroke-width="3" points="60,112 90,106 120,116 150,108 180,114 210,104 240,112 270,108 300,118 330,106 360,112 390,110 420,104 450,114 480,108 510,112 540,106 570,114 600,110"/>
-  <polyline fill="none" stroke="#0f766e" stroke-width="3" points="60,108 90,114 120,104 150,112 180,106 210,110 240,128 270,146 300,152 330,148 360,154 390,150 420,156 450,148 480,152 510,150 540,156 570,150 600,152"/>
-  <text x="604" y="100" font-size="14" fill="#64748b" text-anchor="end">control</text>
-  <text x="604" y="176" font-size="14" fill="#0f766e" text-anchor="end">canary</text>
-  <text x="400" y="206" font-size="13" fill="#0f766e">lower = better</text>
-  <rect x="24" y="252" width="592" height="62" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="40" y="278" font-size="14" fill="#0f172a"><tspan font-weight="700">Verdict</tspan> from paired windows: median of canary/control − 1,</text>
-  <text x="40" y="300" font-size="14" fill="#0f172a">bootstrap 95% CI. Improved only if the CI is below 0 and the symptom fell.</text>
+  <line x1="60" y1="230" x2="616" y2="230" stroke="#9AA3AB" stroke-width="1.5"/>
+  <line x1="230" y1="56" x2="230" y2="236" stroke="#4F6E8A" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="236" y="66" font-size="13" fill="#2D4B66">change on canary</text>
+  <polyline fill="none" stroke="#9AA3AB" stroke-width="3" points="60,112 90,106 120,116 150,108 180,114 210,104 240,112 270,108 300,118 330,106 360,112 390,110 420,104 450,114 480,108 510,112 540,106 570,114 600,110"/>
+  <polyline fill="none" stroke="#2D4B66" stroke-width="3" points="60,108 90,114 120,104 150,112 180,106 210,110 240,128 270,146 300,152 330,148 360,154 390,150 420,156 450,148 480,152 510,150 540,156 570,150 600,152"/>
+  <text x="604" y="100" font-size="14" fill="#5E6670" text-anchor="end">control</text>
+  <text x="604" y="176" font-size="14" fill="#2D4B66" text-anchor="end">canary</text>
+  <text x="400" y="206" font-size="13" fill="#2D4B66">lower = better</text>
+  <rect x="24" y="252" width="592" height="62" rx="12" fill="#FFFDF9" stroke="#E4DED3"/>
+  <text x="40" y="278" font-size="14" fill="#1E2730"><tspan font-weight="700">Verdict</tspan> from paired windows: median of canary/control − 1,</text>
+  <text x="40" y="300" font-size="14" fill="#1E2730">bootstrap 95% CI. Improved only if the CI is below 0 and the symptom fell.</text>
 </svg>
 <figcaption><b>Schematic, not measured data.</b> The canary is judged against nodes that saw the same traffic in the same minutes, not against yesterday.</figcaption>
 </figure>
@@ -189,7 +195,7 @@
 </article>
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · 2026 · <a href="/articles/">Articles</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a></span>
+    <span><a href="/">Hypersurgery</a> · 2026 · <a href="/articles/">Articles</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/team-network/">Team Network</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>

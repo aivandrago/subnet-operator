@@ -12,42 +12,39 @@
 <meta property="og:description" content="DOP Operator 1.0, free: tickets from Jira, Linear, Gitea and Slack become playbook plans; one Claude agent per ticket works in an isolated worker, on your clusters, servers over SSH and databases; you approve the exact plan or command, and the operator&#39;s own code runs it. A knowledge tree of your services, self-hosted on Kubernetes or Docker.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%238b5cf6'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23e2e8f0'/%3E%3Cpath d='M24 21.5h2.6' stroke='%23ffffff' stroke-width='.7' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
 <style>
 :root {
   /* Light theme. Text colours meet WCAG AA on --bg and --surface; the bright brand
      tints (--teal-b, --blue-b, --violet-b) are for fills and borders, never body text. */
-  --bg: #f7f9fc;
-  --bg-2: #eef3f9;
+  --bg: #F6F3EE;
+  --bg-2: #EEE8DE;
   --surface: #ffffff;
-  --surface-2: #f3f6fb;
-  --border: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --text: #0f172a;
-  --muted: #475569;
+  --surface-2: #F6F3EE;
+  --border: rgba(30, 39, 48, 0.09);
+  --border-strong: rgba(30, 39, 48, 0.16);
+  --text: #1E2730;
+  --muted: #4D5762;
   --faint: #5b6678;
-  --teal: #0f766e;
-  --violet: #6d28d9;
-  --blue: #1d4ed8;
-  --amber: #b45309;
-  --red: #b91c1c;
-  --green: #15803d;
-  --teal-b: #14b8a6;
-  --blue-b: #3b82f6;
-  --violet-b: #8b5cf6;
-  --ink: #0f172a;           /* the dark terminal and code blocks */
-  --ink-2: #1e293b;
-  --ink-text: #dbe3ef;
-  --ink-faint: #94a3b8;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
-  --shadow-lg: 0 30px 60px -28px rgba(15, 23, 42, 0.35);
+  --teal: #2D4B66;
+  --violet: #8C2732;
+  --blue: #2D4B66;
+  --amber: #7E5A17;
+  --red: #8C2732;
+  --green: #46664F;
+  --teal-b: #4F6E8A;
+  --blue-b: #4F6E8A;
+  --violet-b: #A8343F;
+  --ink: #1E2730;           /* the dark terminal and code blocks */
+  --ink-2: #1E2730;
+  --ink-text: #1E2730;
+  --ink-faint: #9AA3AB;
+  --shadow-sm: 0 1px 2px rgba(30, 39, 48, 0.05), 0 1px 1px rgba(30, 39, 48, 0.03);
+  --shadow: 0 1px 2px rgba(30, 39, 48, 0.04), 0 8px 24px -12px rgba(30, 39, 48, 0.12);
+  --shadow-lg: 0 30px 60px -28px rgba(30, 39, 48, 0.35);
   --radius: 16px;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --max: 1160px;
   color-scheme: light;
 }
@@ -63,7 +60,7 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 code, pre { font-family: var(--mono); }
-p code, li code, .note code, .fit code { font-size: .88em; background: rgba(15, 23, 42, 0.06); padding: 1px 5px; border-radius: 5px; }
+p code, li code, .note code, .fit code { font-size: .88em; background: rgba(30, 39, 48, 0.06); padding: 1px 5px; border-radius: 5px; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .inline-link { color: var(--teal); font-weight: 500; }
 .inline-link:hover, .section-note a:hover, .fit a:hover, .section-head p a:hover { text-decoration: underline; }
@@ -73,15 +70,15 @@ p code, li code, .note code, .fit code { font-size: .88em; background: rgba(15, 
 .glow {
   position: absolute; inset: 0 0 auto 0; height: 820px; pointer-events: none; z-index: 0;
   background:
-    radial-gradient(620px 380px at 12% 8%, rgba(20, 184, 166, 0.13), transparent 70%),
-    radial-gradient(720px 420px at 88% 0%, rgba(139, 92, 246, 0.12), transparent 70%),
-    radial-gradient(520px 320px at 60% 70%, rgba(59, 130, 246, 0.07), transparent 70%);
+    radial-gradient(620px 380px at 12% 8%, rgba(45, 75, 102, 0.13), transparent 70%),
+    radial-gradient(720px 420px at 88% 0%, rgba(168, 52, 63, 0.12), transparent 70%),
+    radial-gradient(520px 320px at 60% 70%, rgba(45, 75, 102, 0.07), transparent 70%);
 }
 .grid-bg {
   position: absolute; inset: 0 0 auto 0; height: 820px; pointer-events: none; z-index: 0;
   background-image:
-    linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(30, 39, 48, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 39, 48, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
@@ -99,12 +96,12 @@ nav .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; color: var(--text); }
 /* Company brand: a prompt and the name in mono. */
 .brand { font-family: var(--mono); font-size: 17px; letter-spacing: -0.02em; }
-.brand-p { color: #0d9488; }
+.brand-p { color: #2D4B66; }
 .nav-links { display: flex; gap: 20px; margin-left: auto; flex: none; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
 .nav-links a:hover { color: var(--text); }
 .nav-gh { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
   border-radius: 9px; border: 1px solid var(--border-strong); color: var(--muted); background: var(--surface); }
-.nav-gh:hover { color: var(--text); border-color: rgba(15, 23, 42, 0.28); }
+.nav-gh:hover { color: var(--text); border-color: rgba(30, 39, 48, 0.28); }
 .pill {
   /* In a crowded nav a shrinking flex item wraps its text and the rounded corners turn it
      into a blob, so it keeps its width and its line. */
@@ -124,7 +121,7 @@ h1 {
 }
 .grad {
   /* Large bold text only: every stop is at least 3:1 on the page background. */
-  background: linear-gradient(100deg, #0d9488 0%, #2563eb 50%, #7c3aed 100%);
+  background: linear-gradient(100deg, #2D4B66 0%, #2D4B66 50%, #8C2732 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .lead { font-size: 19px; color: var(--muted); max-width: 560px; margin: 0 0 32px; }
@@ -134,26 +131,26 @@ h1 {
   display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 12px;
   font-weight: 600; font-size: 15px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
 }
-.btn-primary { background: linear-gradient(100deg, #0f766e, #1d4ed8); color: #fff; box-shadow: 0 8px 24px -10px rgba(15, 118, 110, 0.55); }
-.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -10px rgba(15, 118, 110, 0.7); }
+.btn-primary { background: linear-gradient(100deg, #2D4B66, #2D4B66); color: #fff; box-shadow: 0 8px 24px -10px rgba(45, 75, 102, 0.55); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -10px rgba(45, 75, 102, 0.7); }
 .btn-ghost { border: 1px solid var(--border-strong); color: var(--text); background: var(--surface); box-shadow: var(--shadow-sm); }
-.btn-ghost:hover { border-color: rgba(15, 23, 42, 0.3); background: #fff; }
+.btn-ghost:hover { border-color: rgba(30, 39, 48, 0.3); background: #fff; }
 .hero-meta { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 28px; font-size: 13px; color: var(--faint); }
 .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .hero-meta svg { width: 14px; height: 14px; color: var(--teal); }
 
 /* Terminal: dark on purpose, the one contrast block of the hero */
 .terminal {
-  background: var(--ink); border: 1px solid #1e293b; border-radius: 18px; overflow: hidden;
+  background: var(--ink); border: 1px solid #1E2730; border-radius: 18px; overflow: hidden;
   box-shadow: var(--shadow-lg);
 }
-.term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); background: #131c2e; }
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(154, 163, 171, 0.16); background: #F6F3EE; }
 .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 .term-bar i:nth-child(1) { background: #ff5f57; } .term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; }
 .term-bar span { margin-left: 10px; font: 12px var(--mono); color: var(--ink-faint); }
 .term-body { padding: 18px 18px 20px; font: 12px/1.75 var(--mono); color: var(--ink-text); overflow-x: auto; white-space: pre; }
-.t-prompt { color: #2dd4bf; } .t-cmd { color: #f1f5f9; } .t-head { color: var(--ink-faint); }
-.t-ok { color: #4ade80; } .t-warn { color: #fbbf24; } .t-bad { color: #f87171; } .t-dim { color: var(--ink-faint); } .t-vio { color: #c4b5fd; }
+.t-prompt { color: #9DB1C2; } .t-cmd { color: #F6F3EE; } .t-head { color: var(--ink-faint); }
+.t-ok { color: #8FAF97; } .t-warn { color: #B08A4A; } .t-bad { color: #C9707A; } .t-dim { color: var(--ink-faint); } .t-vio { color: #E7B9B3; }
 
 /* Sections */
 section { position: relative; padding: 88px 0; }
@@ -193,26 +190,26 @@ h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -0.
 .product.alpha .links a { color: var(--violet); }
 .product .links a:hover { text-decoration: underline; }
 .status { font: 600 11.5px var(--mono); padding: 3px 9px; border-radius: 999px; letter-spacing: 0.03em; white-space: nowrap; }
-.status.done { color: var(--teal); background: rgba(15, 118, 110, 0.09); border: 1px solid rgba(15, 118, 110, 0.22); }
-.status.now { color: var(--violet); background: rgba(109, 40, 217, 0.08); border: 1px solid rgba(109, 40, 217, 0.22); }
+.status.done { color: var(--teal); background: rgba(45, 75, 102, 0.09); border: 1px solid rgba(45, 75, 102, 0.22); }
+.status.now { color: var(--violet); background: rgba(140, 39, 50, 0.08); border: 1px solid rgba(140, 39, 50, 0.22); }
 @media (max-width: 640px) { .products { grid-template-columns: 1fr; } }
 .icon {
   width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
-  background: rgba(20, 184, 166, 0.10); color: var(--teal); border: 1px solid rgba(15, 118, 110, 0.20);
+  background: rgba(45, 75, 102, 0.10); color: var(--teal); border: 1px solid rgba(45, 75, 102, 0.20);
 }
-.icon.v { background: rgba(139, 92, 246, 0.10); color: var(--violet); border-color: rgba(109, 40, 217, 0.20); }
-.icon.b { background: rgba(59, 130, 246, 0.10); color: var(--blue); border-color: rgba(29, 78, 216, 0.20); }
-.icon.a { background: rgba(245, 158, 11, 0.12); color: var(--amber); border-color: rgba(180, 83, 9, 0.22); }
-.icon.r { background: rgba(239, 68, 68, 0.09); color: var(--red); border-color: rgba(185, 28, 28, 0.20); }
+.icon.v { background: rgba(168, 52, 63, 0.10); color: var(--violet); border-color: rgba(140, 39, 50, 0.20); }
+.icon.b { background: rgba(45, 75, 102, 0.10); color: var(--blue); border-color: rgba(45, 75, 102, 0.20); }
+.icon.a { background: rgba(126, 90, 23, 0.12); color: var(--amber); border-color: rgba(126, 90, 23, 0.22); }
+.icon.r { background: rgba(168, 52, 63, 0.09); color: var(--red); border-color: rgba(140, 39, 50, 0.20); }
 .icon svg { width: 20px; height: 20px; }
 
 /* Code: dark blocks, the same ink as the terminal */
 .code-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
-.code { border: 1px solid #1e293b; border-radius: 16px; overflow: hidden; background: var(--ink); box-shadow: var(--shadow); }
-.code-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); background: #131c2e; font: 12px var(--mono); color: var(--ink-faint); }
-.code-head b { color: #cbd5e1; font-weight: 500; }
+.code { border: 1px solid #1E2730; border-radius: 16px; overflow: hidden; background: var(--ink); box-shadow: var(--shadow); }
+.code-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid rgba(154, 163, 171, 0.16); background: #F6F3EE; font: 12px var(--mono); color: var(--ink-faint); }
+.code-head b { color: #D3CBBE; font-weight: 500; }
 .code pre { margin: 0; padding: 18px; font-size: 12.5px; line-height: 1.7; color: var(--ink-text); overflow-x: auto; }
-.code .k { color: #7dd3fc; } .code .s { color: #a7f3d0; } .code .c { color: var(--ink-faint); } .code .n { color: #fcd34d; } .code .w { color: #fbbf24; } .code .e { color: #f87171; }
+.code .k { color: #9DB1C2; } .code .s { color: #C9D8C8; } .code .c { color: var(--ink-faint); } .code .n { color: #C9A766; } .code .w { color: #B08A4A; } .code .e { color: #C9707A; }
 
 /* Principles */
 .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -240,7 +237,7 @@ h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -0.
 .fit div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 14.5px; }
 .fit b { color: var(--text); font-weight: 600; }
 .fit span { color: var(--muted); }
-.fit .open { border-color: rgba(180, 83, 9, 0.30); background: #fffaf0; }
+.fit .open { border-color: rgba(126, 90, 23, 0.30); background: #F3E8D3; }
 
 /* Get involved */
 .involve { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: start; }
@@ -260,24 +257,24 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 10px;
   flex: none; white-space: nowrap;
   font: 600 13.5px var(--sans); cursor: pointer;
-  border: 1px solid rgba(15, 118, 110, 0.35); color: var(--teal); background: rgba(20, 184, 166, 0.08);
+  border: 1px solid rgba(45, 75, 102, 0.35); color: var(--teal); background: rgba(45, 75, 102, 0.08);
   transition: background .15s ease, border-color .15s ease;
 }
-.btn-demo:hover { background: rgba(20, 184, 166, 0.15); border-color: var(--teal); }
-.btn-demo .live { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-b); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18); }
+.btn-demo:hover { background: rgba(45, 75, 102, 0.15); border-color: var(--teal); }
+.btn-demo .live { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-b); box-shadow: 0 0 0 3px rgba(45, 75, 102, 0.18); }
 @media (prefers-reduced-motion: no-preference) { .btn-demo .live { animation: pulse 2.4s ease-in-out infinite; } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 .demo-backdrop {
   position: fixed; inset: 0; z-index: 100; display: none;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(30, 39, 48, 0.45);
   padding: 24px; overflow-y: auto;
 }
 .demo-backdrop[open] { display: block; }
 /* The blur sits on a pseudo-element: a backdrop-filter on the dialog itself would make it the containing
    block of the demo's position:fixed detail drawer, which then scrolls away with the dialog. */
 .demo-backdrop::before { content: ""; position: fixed; inset: 0; z-index: -1; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.demo-backdrop .dash { max-width: 1200px; margin: 0 auto; box-shadow: 0 40px 90px -30px rgba(15, 23, 42, 0.55); }
+.demo-backdrop .dash { max-width: 1200px; margin: 0 auto; box-shadow: 0 40px 90px -30px rgba(30, 39, 48, 0.55); }
 @media (max-width: 640px) { .demo-backdrop { padding: 10px; } }
 
 /* Reveal on scroll */
@@ -319,21 +316,21 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .nav-menu > summary:hover, .nav-menu[open] > summary { color: var(--text); }
 .nav-menu > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
 .nav-menu .menu { position: absolute; top: calc(100% + 12px); left: -14px; z-index: 60; min-width: 260px; display: grid; gap: 2px; padding: 8px;
-  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: 0 12px 32px rgba(15, 23, 42, .14); white-space: normal; }
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: 0 12px 32px rgba(30, 39, 48, .14); white-space: normal; }
 .nav-menu .menu a { display: grid; gap: 2px; padding: 9px 12px; border-radius: 8px; color: var(--text); }
-.nav-menu .menu a:hover, .nav-menu .menu a:focus-visible { background: rgba(15, 23, 42, .05); }
+.nav-menu .menu a:hover, .nav-menu .menu a:focus-visible { background: rgba(30, 39, 48, .05); }
 .nav-menu .menu b { font-size: 14px; font-weight: 600; }
 .nav-menu .menu span { font-size: 12.5px; color: var(--muted); font-weight: 400; }
 .nav-menu .menu .all { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 10px; border-radius: 0 0 8px 8px; }
 @media (max-width: 640px) { .nav-menu .menu { position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); min-width: 0; } }
 
 /* ---- Team Network page ---- */
-.demo-backdrop .tn { max-width: 1320px; margin: 0 auto; box-shadow: 0 40px 90px -30px rgba(15, 23, 42, 0.55); }
+.demo-backdrop .tn { max-width: 1320px; margin: 0 auto; box-shadow: 0 40px 90px -30px rgba(30, 39, 48, 0.55); }
 .eyebrow.b, .kicker.b { color: var(--blue); }
 .pill .dot.concept { background: var(--blue-b); }
-.grad-b { background: linear-gradient(100deg, #1d4ed8 0%, #0d9488 60%, #7c3aed 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.status.concept { color: var(--blue); background: rgba(29, 78, 216, 0.08); border: 1px solid rgba(29, 78, 216, 0.22); }
-.status.def { color: var(--teal); background: rgba(15, 118, 110, 0.09); border: 1px solid rgba(15, 118, 110, 0.22); }
+.grad-b { background: linear-gradient(100deg, #2D4B66 0%, #2D4B66 60%, #8C2732 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.status.concept { color: var(--blue); background: rgba(45, 75, 102, 0.08); border: 1px solid rgba(45, 75, 102, 0.22); }
+.status.def { color: var(--teal); background: rgba(45, 75, 102, 0.09); border: 1px solid rgba(45, 75, 102, 0.22); }
 .status.soon { color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); }
 
 /* Steps: five, in order */
@@ -342,13 +339,13 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .steps5 .step { position: relative; padding: 20px 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm); }
 .steps5 .n { font: 600 12px var(--mono); color: var(--blue); }
 .steps5 h4 { margin: 6px 0 4px; font-size: 16px; }
-.steps5 .cond { display: inline-block; font: 600 11.5px var(--mono); color: var(--green); background: rgba(21, 128, 61, 0.08); border: 1px solid rgba(21, 128, 61, 0.2); border-radius: 6px; padding: 1px 6px; margin-bottom: 8px; }
+.steps5 .cond { display: inline-block; font: 600 11.5px var(--mono); color: var(--green); background: rgba(70, 102, 79, 0.08); border: 1px solid rgba(70, 102, 79, 0.2); border-radius: 6px; padding: 1px 6px; margin-bottom: 8px; }
 .steps5 p { margin: 0; color: var(--muted); font-size: 14px; }
 .steps5 .step:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -12px; width: 10px; height: 10px; border-top: 2px solid var(--border-strong); border-right: 2px solid var(--border-strong); transform: translateY(-50%) rotate(45deg); }
 .order { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
 .order > div { padding: 16px 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 14.5px; color: var(--muted); }
 .order b { color: var(--text); }
-.order code { font-size: .88em; background: rgba(15, 23, 42, 0.06); padding: 1px 5px; border-radius: 5px; }
+.order code { font-size: .88em; background: rgba(30, 39, 48, 0.06); padding: 1px 5px; border-radius: 5px; }
 .kube { margin-top: 26px; }
 .terminal.wide .term-body { font-size: 12px; }
 
@@ -362,10 +359,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .modes .mode h3 code { font-size: .9em; }
 .modes .mode p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
 .modes .mode ul { margin: 0 0 16px; padding-left: 18px; color: var(--muted); font-size: 14.5px; display: grid; gap: 6px; }
-.modes .mode ul code, .modes .mode p code { font-size: .86em; background: rgba(15, 23, 42, 0.06); padding: 1px 5px; border-radius: 5px; }
+.modes .mode ul code, .modes .mode p code { font-size: .86em; background: rgba(30, 39, 48, 0.06); padding: 1px 5px; border-radius: 5px; }
 .modes .mode .code { margin-top: auto; box-shadow: none; }
 .modes .mode .code pre { font-size: 12px; }
-.code .hl { color: #fcd34d; }
+.code .hl { color: #C9A766; }
 .policy { margin-top: 22px; display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
 .policy .fit { grid-template-columns: repeat(3, 1fr); }
 #object .code-grid { grid-template-columns: 1fr 1fr; }
@@ -405,9 +402,9 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .mini b { font-family: var(--mono); font-size: 13px; }
 .mini span { color: var(--muted); font-family: var(--mono); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mini i { font: 600 11px var(--mono); font-style: normal; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-.mini i.ok { color: var(--green); background: rgba(21, 128, 61, 0.08); }
-.mini i.warn { color: var(--amber); background: rgba(180, 83, 9, 0.09); }
-.mini i.bad { color: var(--red); background: rgba(185, 28, 28, 0.08); }
+.mini i.ok { color: var(--green); background: rgba(70, 102, 79, 0.08); }
+.mini i.warn { color: var(--amber); background: rgba(126, 90, 23, 0.09); }
+.mini i.bad { color: var(--red); background: rgba(140, 39, 50, 0.08); }
 
 @media (max-width: 1100px) {
   .steps5 { grid-template-columns: repeat(3, 1fr); }
@@ -434,7 +431,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .steps-plain li { counter-increment: st; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start;
   padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); font-size: 15px; color: var(--muted); }
 .steps-plain li::before { content: counter(st); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
-  font-weight: 700; font-size: 14px; color: #fff; background: linear-gradient(135deg, #0d9488, #2563eb); }
+  font-weight: 700; font-size: 14px; color: #fff; background: linear-gradient(135deg, #2D4B66, #2D4B66); }
 .steps-plain b { color: var(--text); font-weight: 600; }
 .steps-plain .opt { font-size: 12px; font-weight: 600; color: var(--violet); margin-left: 6px; }
 .safe-plain { padding: 20px 22px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
@@ -470,7 +467,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .shot img { display: block; width: 100%; height: auto; }
 .shot figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); background: var(--surface-2); }
 .hero-shot { position: relative; }
-.hero-shot .tag { position: absolute; top: 12px; right: 12px; font: 600 11px var(--mono); color: var(--violet); background: #fff; border: 1px solid rgba(109, 40, 217, .25); border-radius: 999px; padding: 3px 9px; }
+.hero-shot .tag { position: absolute; top: 12px; right: 12px; font: 600 11px var(--mono); color: var(--violet); background: #fff; border: 1px solid rgba(140, 39, 50, .25); border-radius: 999px; padding: 3px 9px; }
 .feat { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: center; margin-top: 56px; }
 .feat:first-of-type { margin-top: 0; }
 .feat.flip > :first-child { order: 2; }
@@ -480,8 +477,8 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .feat ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
 .feat ul b { color: var(--text); font-weight: 600; }
 .chip { display: inline-block; font: 600 11px var(--mono); padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
-.chip.built { color: var(--green); background: rgba(21, 128, 61, .08); border: 1px solid rgba(21, 128, 61, .22); }
-.chip.wip { color: var(--amber); background: rgba(180, 83, 9, .08); border: 1px solid rgba(180, 83, 9, .25); }
+.chip.built { color: var(--green); background: rgba(70, 102, 79, .08); border: 1px solid rgba(70, 102, 79, .22); }
+.chip.wip { color: var(--amber); background: rgba(126, 90, 23, .08); border: 1px solid rgba(126, 90, 23, .25); }
 .shots2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .shots2 > * { min-width: 0; }
 .faq { display: grid; gap: 10px; max-width: 860px; }
@@ -503,6 +500,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .hero.dop .lead { font-size: 17.5px; }
 @media (max-width: 980px) { .hero.dop .wrap { grid-template-columns: 1fr; } .feat, .feat.flip, .shots2, .where, .status-grid { grid-template-columns: 1fr; } .feat.flip > :first-child { order: 0; } }
 </style>
+<meta name="theme-color" content="#F6F3EE">
+<link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/nordic.css?v=1">
 </head>
 <body>
 
@@ -524,7 +525,9 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
           <a href="/devops-operator/" aria-current="page"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
-          <a href="https://hyperhands.dev"><b>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · in development</span></a>
+          <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · in development</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -607,7 +610,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
     .flow-svg .t { font-weight: 700; font-size: 15px; fill: var(--text); letter-spacing: -.01em; }
     .flow-svg .s { font-size: 12px; fill: var(--muted); }
     .flow-svg .k { font: 700 10.5px var(--mono); letter-spacing: .08em; }
-    .flow-svg .wire { fill: none; stroke: #94a3b8; stroke-width: 1.8; }
+    .flow-svg .wire { fill: none; stroke: #9AA3AB; stroke-width: 1.8; }
     .flow-svg .badge text { font: 700 11.5px var(--sans); fill: #fff; text-anchor: middle; dominant-baseline: central; }
     .flow-svg .badge circle { stroke: #fff; stroke-width: 2.5; }
     .flow-svg .lg { font-size: 12.5px; fill: var(--muted); }
@@ -627,46 +630,46 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   <title id="flow-title">How a ticket becomes a change in DOP Operator</title>
   <desc id="flow-desc">Ten steps. A ticket from Jira, Linear, Gitea issues or Slack is read by code. The model triages it to one of the playbooks code offered and fills in a plan with a tier per step. An agent works in its own worker with credentials minted per step. Core opens the pull request. Core runs terraform plan itself and records the plan file's hash and commit. A person approves that exact plan. Core applies exactly that plan with no model involved, then verifies. The reply to the ticket is a draft a person sends.</desc>
   <defs>
-    <marker id="fa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
-    <filter id="fsh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity=".08"/></filter>
+    <marker id="fa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9AA3AB"/></marker>
+    <filter id="fsh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1E2730" flood-opacity=".08"/></filter>
   </defs>
 
   <!-- row 1, left to right -->
   <g filter="url(#fsh)">
-    <rect x="20"  y="40" width="196" height="112" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
-    <rect x="256" y="40" width="196" height="112" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/>
-    <rect x="492" y="40" width="196" height="112" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/>
-    <rect x="728" y="40" width="196" height="112" rx="14" fill="#f0fdfa" stroke="#5eead4"/>
-    <rect x="964" y="40" width="176" height="112" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="20"  y="40" width="196" height="112" rx="14" fill="#FFFDF9" stroke="#D3CBBE"/>
+    <rect x="256" y="40" width="196" height="112" rx="14" fill="#F6E5E2" stroke="#E7B9B3"/>
+    <rect x="492" y="40" width="196" height="112" rx="14" fill="#F6E5E2" stroke="#E7B9B3"/>
+    <rect x="728" y="40" width="196" height="112" rx="14" fill="#E3E9EE" stroke="#9DB1C2"/>
+    <rect x="964" y="40" width="176" height="112" rx="14" fill="#FFFDF9" stroke="#D3CBBE"/>
   </g>
-  <text class="k" x="36" y="64" fill="#475569">CODE</text><text class="t" x="36" y="88">Ticket comes in</text>
+  <text class="k" x="36" y="64" fill="#4D5762">CODE</text><text class="t" x="36" y="88">Ticket comes in</text>
   <text class="s" x="36" y="108">Jira, Linear, Gitea issues,</text><text class="s" x="36" y="125">Slack; read by pollers,</text><text class="s" x="36" y="142">no tokens spent</text>
-  <text class="k" x="272" y="64" fill="#6d28d9">MODEL</text><text class="t" x="272" y="88">Triage</text>
+  <text class="k" x="272" y="64" fill="#8C2732">MODEL</text><text class="t" x="272" y="88">Triage</text>
   <text class="s" x="272" y="108">picks one of the playbooks</text><text class="s" x="272" y="125">code offered; fills inputs,</text><text class="s" x="272" y="142">environment, topic tags</text>
-  <text class="k" x="508" y="64" fill="#6d28d9">MODEL + PLAYBOOK</text><text class="t" x="508" y="88">Plan</text>
+  <text class="k" x="508" y="64" fill="#8C2732">MODEL + PLAYBOOK</text><text class="t" x="508" y="88">Plan</text>
   <text class="s" x="508" y="108">steps from the playbook,</text><text class="s" x="508" y="125">a tier on each: R, W0,</text><text class="s" x="508" y="142">W1 or never</text>
-  <text class="k" x="744" y="64" fill="#0f766e">WORKER</text><text class="t" x="744" y="88">Agent works</text>
+  <text class="k" x="744" y="64" fill="#2D4B66">WORKER</text><text class="t" x="744" y="88">Agent works</text>
   <text class="s" x="744" y="108">own pod or container, no</text><text class="s" x="744" y="125">root; credentials per step;</text><text class="s" x="744" y="142">egress through a proxy</text>
-  <text class="k" x="980" y="64" fill="#475569">CODE</text><text class="t" x="980" y="88">Pull request</text>
+  <text class="k" x="980" y="64" fill="#4D5762">CODE</text><text class="t" x="980" y="88">Pull request</text>
   <text class="s" x="980" y="108">core opens it with the</text><text class="s" x="980" y="125">diff and plan summary;</text><text class="s" x="980" y="142">a person merges</text>
 
   <!-- row 2, right to left -->
   <g filter="url(#fsh)">
-    <rect x="964" y="250" width="176" height="112" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
-    <rect x="728" y="250" width="196" height="112" rx="14" fill="#fffbeb" stroke="#fcd34d"/>
-    <rect x="492" y="250" width="196" height="112" rx="14" fill="#1e293b" stroke="#0f172a"/>
-    <rect x="256" y="250" width="196" height="112" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
-    <rect x="20"  y="250" width="196" height="112" rx="14" fill="#fffbeb" stroke="#fcd34d"/>
+    <rect x="964" y="250" width="176" height="112" rx="14" fill="#FFFDF9" stroke="#D3CBBE"/>
+    <rect x="728" y="250" width="196" height="112" rx="14" fill="#F3E8D3" stroke="#C9A766"/>
+    <rect x="492" y="250" width="196" height="112" rx="14" fill="#1E2730" stroke="#1E2730"/>
+    <rect x="256" y="250" width="196" height="112" rx="14" fill="#FFFDF9" stroke="#D3CBBE"/>
+    <rect x="20"  y="250" width="196" height="112" rx="14" fill="#F3E8D3" stroke="#C9A766"/>
   </g>
-  <text class="k" x="980" y="274" fill="#475569">CODE</text><text class="t" x="980" y="298">Core plans</text>
+  <text class="k" x="980" y="274" fill="#4D5762">CODE</text><text class="t" x="980" y="298">Core plans</text>
   <text class="s" x="980" y="318">terraform plan on the PR</text><text class="s" x="980" y="335">branch; keeps the plan</text><text class="s" x="980" y="352">file's sha256 + commit</text>
-  <text class="k" x="744" y="274" fill="#b45309">YOU</text><text class="t" x="744" y="298">Approve the exact plan</text>
+  <text class="k" x="744" y="274" fill="#7E5A17">YOU</text><text class="t" x="744" y="298">Approve the exact plan</text>
   <text class="s" x="744" y="318">W1 waits in the Inbox with</text><text class="s" x="744" y="335">the plan and the diff;</text><text class="s" x="744" y="352">bound to that hash</text>
-  <text class="k" x="508" y="274" fill="#94a3b8">CODE, NO MODEL</text><text class="t" x="508" y="298" style="fill:#f1f5f9">Core applies</text>
-  <text class="s" x="508" y="318" style="fill:#cbd5e1">exactly the approved file;</text><text class="s" x="508" y="335" style="fill:#cbd5e1">refuses if hash or commit</text><text class="s" x="508" y="352" style="fill:#cbd5e1">changed; at most once</text>
-  <text class="k" x="272" y="274" fill="#475569">CODE</text><text class="t" x="272" y="298">Verify</text>
+  <text class="k" x="508" y="274" fill="#9AA3AB">CODE, NO MODEL</text><text class="t" x="508" y="298" style="fill:#F6F3EE">Core applies</text>
+  <text class="s" x="508" y="318" style="fill:#D3CBBE">exactly the approved file;</text><text class="s" x="508" y="335" style="fill:#D3CBBE">refuses if hash or commit</text><text class="s" x="508" y="352" style="fill:#D3CBBE">changed; at most once</text>
+  <text class="k" x="272" y="274" fill="#4D5762">CODE</text><text class="t" x="272" y="298">Verify</text>
   <text class="s" x="272" y="318">plan again: no changes left;</text><text class="s" x="272" y="335">CI green, DNS answers,</text><text class="s" x="272" y="352">a wait costs no tokens</text>
-  <text class="k" x="36" y="274" fill="#b45309">YOU</text><text class="t" x="36" y="298">Reply, reviewed</text>
+  <text class="k" x="36" y="274" fill="#7E5A17">YOU</text><text class="t" x="36" y="298">Reply, reviewed</text>
   <text class="s" x="36" y="318">a draft in the ticket's</text><text class="s" x="36" y="335">language; edit, regenerate,</text><text class="s" x="36" y="352">then Send</text>
 
   <!-- wires -->
@@ -683,24 +686,24 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 
   <!-- badges -->
   <g class="badge">
-    <circle cx="208" cy="44" r="12" fill="#475569"/><text x="208" y="44">1</text>
-    <circle cx="444" cy="44" r="12" fill="#6d28d9"/><text x="444" y="44">2</text>
-    <circle cx="680" cy="44" r="12" fill="#6d28d9"/><text x="680" y="44">3</text>
-    <circle cx="916" cy="44" r="12" fill="#0f766e"/><text x="916" y="44">4</text>
-    <circle cx="1132" cy="44" r="12" fill="#475569"/><text x="1132" y="44">5</text>
-    <circle cx="1132" cy="254" r="12" fill="#475569"/><text x="1132" y="254">6</text>
-    <circle cx="916" cy="254" r="12" fill="#b45309"/><text x="916" y="254">7</text>
-    <circle cx="680" cy="254" r="12" fill="#0f172a"/><text x="680" y="254">8</text>
-    <circle cx="444" cy="254" r="12" fill="#475569"/><text x="444" y="254">9</text>
-    <circle cx="208" cy="254" r="12" fill="#b45309"/><text x="208" y="254">10</text>
+    <circle cx="208" cy="44" r="12" fill="#4D5762"/><text x="208" y="44">1</text>
+    <circle cx="444" cy="44" r="12" fill="#8C2732"/><text x="444" y="44">2</text>
+    <circle cx="680" cy="44" r="12" fill="#8C2732"/><text x="680" y="44">3</text>
+    <circle cx="916" cy="44" r="12" fill="#2D4B66"/><text x="916" y="44">4</text>
+    <circle cx="1132" cy="44" r="12" fill="#4D5762"/><text x="1132" y="44">5</text>
+    <circle cx="1132" cy="254" r="12" fill="#4D5762"/><text x="1132" y="254">6</text>
+    <circle cx="916" cy="254" r="12" fill="#7E5A17"/><text x="916" y="254">7</text>
+    <circle cx="680" cy="254" r="12" fill="#1E2730"/><text x="680" y="254">8</text>
+    <circle cx="444" cy="254" r="12" fill="#4D5762"/><text x="444" y="254">9</text>
+    <circle cx="208" cy="254" r="12" fill="#7E5A17"/><text x="208" y="254">10</text>
   </g>
 
   <!-- legend -->
   <g transform="translate(20,412)">
-    <rect width="14" height="14" rx="4" fill="#f5f3ff" stroke="#c4b5fd"/><text class="lg" x="22" y="12">a Claude model</text>
-    <rect x="150" width="14" height="14" rx="4" fill="#f0fdfa" stroke="#5eead4"/><text class="lg" x="172" y="12">an agent in its own worker</text>
-    <rect x="360" width="14" height="14" rx="4" fill="#f8fafc" stroke="#cbd5e1"/><text class="lg" x="382" y="12">the operator's own code (core)</text>
-    <rect x="590" width="14" height="14" rx="4" fill="#fffbeb" stroke="#fcd34d"/><text class="lg" x="612" y="12">a person</text>
+    <rect width="14" height="14" rx="4" fill="#F6E5E2" stroke="#E7B9B3"/><text class="lg" x="22" y="12">a Claude model</text>
+    <rect x="150" width="14" height="14" rx="4" fill="#E3E9EE" stroke="#9DB1C2"/><text class="lg" x="172" y="12">an agent in its own worker</text>
+    <rect x="360" width="14" height="14" rx="4" fill="#FFFDF9" stroke="#D3CBBE"/><text class="lg" x="382" y="12">the operator's own code (core)</text>
+    <rect x="590" width="14" height="14" rx="4" fill="#F3E8D3" stroke="#C9A766"/><text class="lg" x="612" y="12">a person</text>
     <text class="lg" x="720" y="12">Example: the Terraform playbook.</text>
   </g>
 </svg>
@@ -987,11 +990,12 @@ docker compose logs core | grep -A1 sign-in     <span class="c"># the one-time s
 <section id="hyperhands">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="kicker b">Hyperhands · pilot</div>
+      <div class="kicker hh">Hyperhands · pilot</div>
       <h2>Want the problem solved for you? Hyperhands.</h2>
-      <p>DOP Operator is free and stays free. <a href="https://hyperhands.dev">Hyperhands</a> is the paid part: a service
+      <p>DOP Operator is free and stays free. <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> is the paid part: a service
         that sells solved problems, not engineers' hours. Pick a solution such as CI kept green or alerts triaged; our agents
-        do the work through your DOP and our own team supervises them and answers for the outcome. Pilot, pricing on request.</p>
+        do the work through your DOP and our own team supervises them and answers for the outcome. Pilot, pricing on request.
+        The first step is <a class="inline-link" href="https://hyperhands.dev/#scout">Scout</a>: free and read-only, it ranks your narrowest places before anything else is decided.</p>
     </div>
     <div class="where">
       <div class="card reveal">
@@ -1029,7 +1033,7 @@ docker compose logs core | grep -A1 sign-in     <span class="c"># the one-time s
       <details><summary>Does it post to Jira or Slack on its own?</summary><p>Not by default. Every message is a draft until a person presses Send; you can let chosen kinds go alone later. A new profile also starts in dry-run: it plans and writes nothing.</p></details>
       <details><summary>Is “dop” a different product?</summary><p>No. dop is just the short name of DOP Operator, used in the dashboard and in conversation.</p></details>
       <details><summary>Can someone run it for us?</summary><p>Yes, that is <a class="inline-link" href="https://hyperhands.dev">Hyperhands</a>, in pilot: you pick a solution, our agents do the work through your DOP and our team supervises them; your keys stay with you and production changes wait for your approval.</p></details>
-      <details><summary>What does it cost?</summary><p>DOP Operator is free. You pay only for model usage, through your own Claude plan or API account; the dashboard shows the spend. The paid part is <a href="https://hyperhands.dev">Hyperhands</a>, the service: solved problems delivered through your DOP by our agents and our team.</p></details>
+      <details><summary>What does it cost?</summary><p>DOP Operator is free. You pay only for model usage, through your own Claude plan or API account; the dashboard shows the spend. The paid part is <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a>, the service: solved problems delivered through your DOP by our agents and our team.</p></details>
     </div>
     <div class="cta reveal" style="margin-top:28px"><a class="btn btn-primary" href="#install">Install v1.0.0 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <p class="notin reveal">Write to <a class="inline-link" href="mailto:hello@hypersurgery.dev?subject=devops-operator">hello@hypersurgery.dev</a> with your ticket system,
@@ -1039,7 +1043,7 @@ docker compose logs core | grep -A1 sign-in     <span class="c"># the one-time s
 
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · DOP Operator · v1.0.0 · free · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="https://hyperhands.dev">Hyperhands</a> · Articles: <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a> · <a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a> · <a href="/articles/dop-from-ticket-to-change/">From ticket to change</a> · <a href="/articles/hyperhands-service-as-a-software/">Hyperhands</a></span>
+    <span><a href="/">Hypersurgery</a> · DOP Operator · v1.0.0 · free · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · Articles: <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a> · <a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a> · <a href="/articles/dop-from-ticket-to-change/">From ticket to change</a> · <a href="/articles/hyperhands-service-as-a-software/">Hyperhands</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>
