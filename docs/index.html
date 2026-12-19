@@ -252,7 +252,7 @@ aws eks create-pod-identity-association \
         <h3>Install the chart</h3>
         <p>The image is public and signed, so there is no pull secret and nothing to log in to.
           If you would rather check what you are about to run before you run it:</p>
-<pre>cosign verify ghcr.io/aivandrago/subnet-operator:v3.2.0 \
+<pre>cosign verify ghcr.io/aivandrago/subnet-operator:v3.3.0 \
   --certificate-identity-regexp <span class="s">'^https://github.com/aivandrago/subnet-operator/\.github/workflows/release\.yml@'</span> \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com</pre>
         <p>The signature names the workflow file and the tag that built the image, so it says
