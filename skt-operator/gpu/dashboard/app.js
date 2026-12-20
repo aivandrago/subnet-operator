@@ -13,11 +13,11 @@
   var DEFAULT_STYLE = 'light';
   // Styles: id, label, dark?, page background (for the host page around the app).
   var STYLES = [
-    ['light', 'Classic light', false, '#f3f6fb'],
+    ['light', 'Classic light', false, '#E4E7EA'],
     ['paper', 'Paper', false, '#f4f1ea'],
     ['graphite', 'Graphite', true, '#0d0f12'],
     ['console', 'Console', true, '#05070a'],
-    ['dark', 'Classic dark', true, '#0b1120']
+    ['dark', 'Classic dark', true, '#43484E']
   ];
   function styleOf(id) { for (var i = 0; i < STYLES.length; i++) if (STYLES[i][0] === id) return STYLES[i]; return null; }
   var TICK_MS = 2000;

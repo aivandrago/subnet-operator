@@ -456,9 +456,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .safe-plain .ver { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
 @media (max-width: 900px) { .inshort { grid-template-columns: 1fr; } }
 </style>
-<meta name="theme-color" content="#F3EFE7">
-<link rel="stylesheet" href="/assets/canvas.css?v=2">
-<script src="/assets/site.js?v=1" defer></script>
+<meta name="theme-color" content="#E4E7EA">
+<link rel="stylesheet" href="/assets/canvas.css?v=3">
+<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/demos.js?v=1" defer></script>
 </head>
 <body>
 
@@ -527,6 +528,18 @@ footer a:hover { color: var(--text); text-decoration: underline; }
       </div>
     </div>
 
+    <div class="hp hp-demo" data-demo="subnet" role="region" aria-label="Interactive example: IP space used per VPC and subnet, example data">
+      <div class="hp-bar"><b>Subnet Operator · IP space</b><span class="sp"></span><span class="hp-ex">example data</span></div>
+      <p class="hp-ns">Three VPCs with eleven subnets: two above 80% used, two without an owner.</p>
+    </div>
+  </div>
+</header>
+
+<section class="intro-more" aria-label="Overview">
+  <div class="wrap has-term"><p>Subnet Operator discovers VPCs and subnets across every account and region from <strong>resource tags</strong>,
+        keeps them as Kubernetes objects and flags what is wrong. <strong>No more spreadsheets.</strong>
+        Untagged networks are one click from being managed, and when you are ready it can also
+        <strong>allocate subnets automatically</strong>.</p>
     <div class="terminal reveal" role="img" aria-label="Example output of kubectl get subnets">
       <div class="term-bar"><i></i><i></i><i></i><span>kubectl — prod-hub</span></div>
 <div class="term-body"><span class="t-prompt">$</span> <span class="t-cmd">kubectl get networkscopes</span>
@@ -548,13 +561,6 @@ subnet-0f1a2b3c  vpc-0bbb  100.64.0.0/20  eu-west-1a     3812      <span class="
 </div>
     </div>
   </div>
-</header>
-
-<section class="intro-more" aria-label="Overview">
-  <div class="wrap"><p>Subnet Operator discovers VPCs and subnets across every account and region from <strong>resource tags</strong>,
-        keeps them as Kubernetes objects and flags what is wrong. <strong>No more spreadsheets.</strong>
-        Untagged networks are one click from being managed, and when you are ready it can also
-        <strong>allocate subnets automatically</strong>.</p></div>
 </section>
 
 <div class="wrap reveal">

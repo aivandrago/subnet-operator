@@ -38,7 +38,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Nav: the same bar as the product pages */
 nav { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
-  background: rgba(255, 255, 255, 0.86); border-bottom: 1px solid var(--border); }
+  background: var(--panel, rgba(232, 235, 238, .94)); border-bottom: 1px solid var(--border); }
 nav .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 17px var(--mono); letter-spacing: -0.02em; white-space: nowrap; color: var(--text); }
 

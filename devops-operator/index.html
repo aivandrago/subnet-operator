@@ -502,9 +502,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .hero.dop .lead { font-size: 17.5px; }
 @media (max-width: 980px) { .hero.dop .wrap { grid-template-columns: 1fr; } .feat, .feat.flip, .shots2, .where, .status-grid { grid-template-columns: 1fr; } .feat.flip > :first-child { order: 0; } }
 </style>
-<meta name="theme-color" content="#F3EFE7">
-<link rel="stylesheet" href="/assets/canvas.css?v=2">
-<script src="/assets/site.js?v=1" defer></script>
+<meta name="theme-color" content="#E4E7EA">
+<link rel="stylesheet" href="/assets/canvas.css?v=3">
+<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/demos.js?v=1" defer></script>
 </head>
 <body>
 
@@ -564,18 +565,67 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Every command recorded</span>
       </div>
     </div>
-    <figure class="shot hero-shot reveal">
-      <img src="img/inbox.jpg" width="1360" height="860" alt="The DOP Operator Inbox: a rail with the connected operators on the left, one approval waiting for the apply step of ticket PLAT-7 in the middle, the chat column on the right" fetchpriority="high">
-      <span class="tag">example data</span>
-      <figcaption>The Inbox: what needs you, the operators it reads, today's spend, and a chat beside it.</figcaption>
-    </figure>
+    <div class="hp hp-demo" data-demo="dop" role="region" aria-label="Interactive example of the DOP Operator Inbox: approve, reject or ask about a production step, example data">
+      <div class="hp-bar"><b>dop · Inbox</b><span class="sp"></span><span class="hp-ex">example data</span></div>
+      <p class="hp-ns">Three production steps wait for a person: a rollback, a scale-up and a certificate renewal. Approve, reject or ask; nothing here touches a real system.</p>
+    </div>
   </div>
 </header>
 
 <section class="intro-more" aria-label="Overview">
-  <div class="wrap"><p>DOP Operator takes tickets from Jira, Linear, Gitea issues and Slack, sorts each one to a playbook,
+  <div class="wrap has-term"><p>DOP Operator takes tickets from Jira, Linear, Gitea issues and Slack, sorts each one to a playbook,
         and lets <strong>one Claude agent per ticket</strong> do the work in an isolated worker: a pull request, a plan, a written cause.
-        When something must change, <strong>you approve the exact plan</strong>, and the operator's own code, not the model, applies it.</p></div>
+        When something must change, <strong>you approve the exact plan</strong>, and the operator's own code, not the model, applies it.</p>
+    <figure class="shot hero-shot reveal">
+      <img src="img/inbox.jpg" width="1360" height="860" alt="The DOP Operator Inbox: a rail with the connected operators on the left, one approval waiting for the apply step of ticket PLAT-7 in the middle, the chat column on the right" loading="lazy">
+      <span class="tag">example data</span>
+      <figcaption>The Inbox: what needs you, the operators it reads, today's spend, and a chat beside it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="pollers" aria-labelledby="h-pollers">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker b">Pollers</div>
+      <h2 id="h-pollers">Pollers watch everything at no model cost. The model wakes only when something needs thinking.</h2>
+      <p>Watching a queue should not cost tokens. Pollers are plain code: they read your trackers, CI, alerts and clusters through
+        their APIs on a schedule, settle what code can settle, and hand the model only the new ticket, the failed check, the alert
+        that needs a cause.</p>
+    </div>
+    <div class="pl-grid">
+      <ol class="pl-steps">
+        <li><b>Code looks.</b> Intakes poll Jira, Linear and Gitea for tickets and comments; watches check CI, ticket status, HTTP,
+          DNS and timers; operator reads take in the other operators' objects; Alertmanager pushes its alerts.</li>
+        <li><b>Code settles.</b> A ticket already taken, a comment already seen, a check still running: settled by code, with no model
+          call. Slack chatter that code cannot route is the one exception: the small model sorts it in batches.</li>
+        <li><b>The model wakes for real work.</b> Only a new ticket, a new comment or a finished check is handed on, to its task,
+          under per-task and per-day budgets and the kill switch.</li>
+      </ol>
+      <div class="hp hp-demo pl-demo" data-demo="pollers" role="region" aria-label="Interactive example: what the pollers did today and what reached the model, example data">
+        <div class="hp-bar"><b>Pollers · today</b><span class="sp"></span><span class="hp-ex">example data</span></div>
+        <p class="hp-ns">Example: 1,240 checks settled by code with no model call; 3 items woke a model.</p>
+      </div>
+    </div>
+    <p class="section-note">The Pollers page in the dashboard shows the same per poller: what it read, what code settled, what went to the model, and an estimate of the tokens saved.</p>
+
+    <div class="pl-ent" id="enterprise">
+      <div class="pl-ent-h">
+        <div class="kicker b">For enterprise</div>
+        <h3>AI spend that follows the work, not the size of the fleet.</h3>
+      </div>
+      <ul class="pl-points">
+        <li><b>Predictable spend.</b> Watching ten services or a thousand costs no model calls; model spend comes from real tasks and is capped by per-task and per-day budgets and a kill switch.</li>
+        <li><b>A deterministic layer you can read.</b> Pollers are code set up in Settings, a query, a check, an interval, never a prompt. Every run, what it read and what it handed on are counted on the Pollers page; every model call, approval and command lands in the audit log.</li>
+        <li><b>Data stays put.</b> Pollers run inside your network, next to core. Nothing reaches a model until a task needs it, and what a task reads is redacted first.</li>
+        <li><b>Fewer tokens, fewer questions.</b> Less text sent to a model means less to review with your vendor and data-protection teams.</li>
+      </ul>
+      <div class="hp hp-demo pl-scale" data-demo="scale" role="region" aria-label="Interactive example: as the fleet grows from 10 to 1,000 services, checks by code grow while model spend follows incidents, example data">
+        <div class="hp-bar"><b>Fleet size vs model spend</b><span class="sp"></span><span class="hp-ex">example data</span></div>
+        <p class="hp-ns">Example: from 10 to 1,000 services, checks by code grow a hundredfold while model spend grows only with the number of incidents.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="in-short">

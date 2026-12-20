@@ -17,7 +17,7 @@
     de.classList.toggle("dark", t === "dark");
     try { localStorage.setItem("hs-theme", t); } catch (e) {}
     [].forEach.call(d.querySelectorAll(".hs-theme"), function (b) { b.setAttribute("aria-pressed", t === "dark" ? "true" : "false"); });
-    var m = d.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#121417" : "#F3EFE7";
+    var m = d.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#43484E" : "#E4E7EA";
   }
   function init() {
     var links = d.querySelector("nav .nav-links");

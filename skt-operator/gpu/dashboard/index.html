@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GPU tuning — demo</title>
 <meta name="description" content="Live demo of SKT for GPU nodes, the GPU module of the SKT Operator (System Kernel Tuning), experimental: GPU detectors GD1–GD9 per GPU, a power-limit canary judged on energy per token against control nodes, verdicts with confidence intervals, idle allocations with their cost and GPU health, on simulated data.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#E4E7EA">
 <link rel="canonical" href="https://hypersurgery.dev/skt-operator/gpu/dashboard/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hypersurgery.dev/skt-operator/gpu/dashboard/">
@@ -15,16 +15,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <!-- No web fonts and no other requests: the app uses the system fonts when it runs on its own. -->
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 <style>
-  html, body { margin: 0; background: #f3f6fb; }
-  body.dark { background: #0b1120; }
+  html, body { margin: 0; background: #E4E7EA; }
+  body.dark { background: #43484E; }
   body { padding: 16px; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
   #app { max-width: 1320px; margin: 0 auto; }
-  .back { display: block; max-width: 1320px; margin: 14px auto 0; font: 600 13px "Inter", system-ui, sans-serif; color: #1d4ed8; text-decoration: none; }
+  .back { display: block; max-width: 1320px; margin: 14px auto 0; font: 600 13px system-ui, sans-serif; color: #3D5A80; text-decoration: none; }
   .back a { color: inherit; text-decoration: none; }
   .back a:hover { text-decoration: underline; }
-  body.dark .back { color: #93c5fd; }
+  body.dark .back { color: #B4C7DD; }
   @media (max-width: 640px) { body { padding: 0 0 16px; } #app.skt { border-radius: 0; border-left: 0; border-right: 0; } .back { padding: 0 16px; } }
 </style>
 </head>
@@ -32,12 +32,12 @@
   <div id="app"></div>
   <p class="back"><a href="/skt-operator/gpu/">← SKT for GPU nodes</a> · <a href="/skt-operator/">SKT Operator</a></p>
 <script src="data.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 <script>
   window.SktGpuDashboard.mount(document.getElementById('app'), {
     onTheme: function (t, s) { document.body.classList.toggle('dark', t === 'dark');
       if (s && s.background) document.body.style.background = s.background;
-      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = (s && s.background) || (t === 'dark' ? '#111a2e' : '#ffffff'); }
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = (s && s.background) || (t === 'dark' ? '#43484E' : '#E4E7EA'); }
   });
 </script>
 </body>

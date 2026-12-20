@@ -17,26 +17,23 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#F3EFE7">
-<link rel="stylesheet" href="/assets/canvas.css?v=2">
+<meta name="theme-color" content="#E4E7EA">
+<link rel="stylesheet" href="/assets/canvas.css?v=3">
 <style>
-/* Home: a short hero, the product cards, how we build, articles and contact. No animation, no map.
-   Shared tokens, header, buttons and footer come from /assets/canvas.css. */
+/* Home: a compact control-panel hero (example data), the products with one number each, how we build, articles, contact.
+   Shared tokens, header, buttons, panels and footer come from /assets/canvas.css; the panels are drawn by /assets/demos.js. */
 * { box-sizing: border-box; }
-html { scroll-padding-top: 84px; }
-body { margin: 0; font: 17px/1.65 var(--sans); }
+html { scroll-padding-top: 76px; }
+body { margin: 0; font: 17px/1.62 var(--sans); }
 a { color: var(--acc); }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 18px); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 18px); }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 99; background: var(--plate); color: var(--text-c); padding: 10px 14px; border-radius: 10px; font-weight: 700; }
 .skip:focus { top: 12px; }
 h1, h2, h3, p { margin: 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; }
 .btn .ar { font-family: var(--mono); }
-.lede { font-size: clamp(17px, 1.4vw, 19px); color: var(--muted-c); max-width: 36em; }
+.lede { font-size: clamp(17px, 1.4vw, 19px); color: var(--muted-c); max-width: 34em; }
 .hm { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; }
-
-/* No framed plates on the home page: plain background, cards only */
-.hero > .wrap, section[id] > .wrap { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
 
 /* Header */
 .brand { display: inline-flex; align-items: center; white-space: nowrap; }
@@ -51,40 +48,54 @@ nav .wrap { position: relative; justify-content: space-between; gap: 18px; }
 .nav-menu .menu span { font-size: 13px; font-weight: 500; }
 @media (max-width: 640px) { .nav-menu .menu { position: fixed; left: 8px; right: 8px; width: auto; } }
 
-/* Hero */
-.hero { padding: clamp(56px, 8vw, 110px) 0 clamp(36px, 5vw, 64px); }
-.hero h1 { font-size: clamp(38px, 5.4vw, 68px); line-height: 1.04; margin: 18px 0 18px; max-width: 14em; }
+/* Hero: words on the left, the control panel on the right */
+.hero { padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 64px); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.hero h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; margin: 16px 0 18px; }
 .hero h1 em { font-style: normal; color: var(--acc); }
-.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.hero .facts { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 8px; font-size: 15.5px; color: var(--muted-c); }
+.hero .facts li { display: flex; gap: 10px; }
+.hero .facts li::before { content: ""; flex: 0 0 6px; height: 6px; border-radius: 50%; background: var(--acc); margin-top: 10px; }
+.hp-demo.home { min-height: 560px; }
+.hero .facts b { color: var(--text-c); }
+@media (max-width: 1060px) { .hero .wrap { grid-template-columns: 1fr; } .hero h1 { max-width: 16em; } }
 
 /* Sections */
-.band { padding: clamp(36px, 5vw, 64px) 0; }
+.band { padding: clamp(40px, 5vw, 68px) 0; }
 .band h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12; margin-top: 14px; }
-.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 30px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 28px; }
 .head .lede { max-width: 30em; }
 
-/* Product cards */
-.prods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.pc { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 14px; text-decoration: none; color: var(--text-c);
-  background: var(--plate); border: 1px solid var(--line); box-shadow: var(--shadow-s); }
+/* Product cards: one meaningful number each */
+.prods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pc { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 14px; text-decoration: none; color: var(--text-c);
+  background: var(--plate); border: 1px solid var(--line-2); box-shadow: var(--shadow-s); }
 .pc:hover { border-color: var(--acc-l); }
 .pc .ph { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.pc .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--plate-2); color: var(--c); border: 1px solid var(--line); }
-.pc .ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pc .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--plate-2); color: var(--c); border: 1px solid var(--line); }
+.pc .ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .pc.hh .ic svg { stroke: none; }
 .pc h3 { font-size: 19px; line-height: 1.3; letter-spacing: -.012em; }
 .pc .st { font: 700 11px/1.3 var(--mono); letter-spacing: .04em; padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; text-align: right; }
 .pc .st.ok { color: var(--okc-d); } .pc .st.co { color: var(--warnc); } .pc .st.dev { color: var(--muted-c); } .pc .st.pi { color: var(--coral-d); }
 .pc .d { color: var(--muted-c); font-size: 15.5px; line-height: 1.5; }
-.pc .go { margin-top: auto; padding-top: 6px; font-weight: 700; font-size: 15px; color: var(--acc); }
-.pc.dev { background: transparent; border-style: dashed; box-shadow: none; }
+.pc .go { margin-top: auto; padding-top: 4px; font-weight: 700; font-size: 15px; color: var(--acc); }
+.pc.dev { border-style: dashed; }
 .pc.next { border: 1.5px dashed var(--line-2); background: transparent; box-shadow: none; justify-content: center; align-items: flex-start; gap: 14px; }
+.pc-m { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 4px 14px; align-items: end; padding: 10px 12px; border-radius: 10px; background: var(--plate-2); border: 1px solid var(--line); }
+.pc-m .v { font-size: 14px; color: var(--muted-c); line-height: 1.3; }
+.pc-m .v b { display: block; font: 560 24px/1.1 var(--sans); color: var(--text-c); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.pc-m .x { grid-column: 1 / -1; font: 600 11px/1 var(--mono); color: var(--faint-c); }
+.pc-m [data-mini] { height: 28px; display: flex; align-items: flex-end; }
+.pc-m [data-mini] > * { width: 100%; }
+.pc-m svg { display: block; width: 100%; height: 28px; overflow: visible; }
 @media (max-width: 1000px) { .prods { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .prods { grid-template-columns: 1fr; } }
 
 /* How we build */
-.rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; list-style: none; margin: 30px 0 0; padding: 0; }
-.rules li { padding: 20px; border-radius: 14px; background: var(--plate); border: 1px solid var(--line); }
+.rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 28px 0 0; padding: 0; }
+.rules li { padding: 20px; border-radius: 14px; background: var(--plate); border: 1px solid var(--line-2); }
 .rules .n { display: block; font: 600 12.5px/1 var(--mono); color: var(--acc); margin-bottom: 12px; }
 .rules b { display: block; font-size: 18px; line-height: 1.25; margin-bottom: 6px; color: var(--text-c); }
 .rules span:not(.n) { font-size: 15px; line-height: 1.5; color: var(--muted-c); }
@@ -92,25 +103,26 @@ nav .wrap { position: relative; justify-content: space-between; gap: 18px; }
 @media (max-width: 560px) { .rules { grid-template-columns: 1fr; } }
 
 /* Articles */
-.titles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.titles a { display: flex; flex-direction: column; height: 100%; min-height: 140px; padding: 20px; border-radius: 14px; border: 1px solid var(--line); background: var(--plate);
+.titles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.titles a { display: flex; flex-direction: column; height: 100%; min-height: 136px; padding: 20px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--plate);
   color: var(--text-c); text-decoration: none; font-weight: 700; font-size: 17px; line-height: 1.35; }
 .titles a::after { content: "Read →"; margin-top: auto; padding-top: 12px; font-size: 15px; color: var(--acc); }
 .titles a:hover { border-color: var(--acc-l); }
 @media (max-width: 900px) { .titles { grid-template-columns: 1fr; } .titles a { min-height: 0; } }
 
 /* Contact */
-.contact-c { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px; padding: clamp(24px, 3vw, 36px); border-radius: 16px; background: var(--plate); border: 1px solid var(--line); }
+.contact-c { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px; padding: clamp(24px, 3vw, 36px); border-radius: 16px; background: var(--plate); border: 1px solid var(--line-2); }
 .contact-c .mail { font: 650 clamp(17px, 2vw, 21px)/1.2 var(--mono); overflow-wrap: anywhere; }
 footer { padding: 34px 0 40px; margin-top: 30px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; }
 .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 </style>
-<script src="/assets/site.js?v=1" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/demos.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hh" viewBox="0 0 32 32"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2F62C8"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2F62C8"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#C2412A"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hh" viewBox="0 0 32 32"><rect x="5" y="4" width="6" height="24" rx="3" fill="#3D5A80"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#3D5A80"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A5503F"/></symbol></svg>
 
 <nav id="topbar" aria-label="Main">
   <div class="wrap">
@@ -140,66 +152,86 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 <main id="main">
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow">Hypersurgery · Kubernetes operators</div>
-    <h1>Operators for the parts <em>nobody owns.</em></h1>
-    <p class="lede">Small Kubernetes operators: who owns each thing, what is wrong, and a plan a person approves.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="#products">See the products <span class="ar" aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="/articles/">Read the articles</a>
+    <div>
+      <div class="eyebrow">Hypersurgery · Kubernetes operators</div>
+      <h1>Operators for the parts <em>nobody owns.</em></h1>
+      <p class="lede">Small Kubernetes operators: who owns each thing, what is wrong, and a plan a person approves.</p>
+      <ul class="facts">
+        <li><span><b>Pollers watch everything at no model cost;</b> the model wakes only for real work</span></li>
+        <li>Read-only first; changes wait for a person</li>
+        <li>Installed in your own cluster; every plan, decision and command written down</li>
+        <li><span>For enterprise: AI spend follows the work, not the size of the fleet. <a href="/devops-operator/#enterprise">How</a></span></li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-primary" href="#products">See the products <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/articles/">Read the articles</a>
+      </div>
+    </div>
+    <div class="hp hp-demo home" data-demo="home" role="region" aria-label="Interactive example of a control panel, example data">
+      <div class="hp-bar"><b>Control panel</b><span class="sp"></span><span class="hp-ex">example data</span></div>
+      <p class="hp-ns">An example control panel: 3 decisions need you, 7 of 9 sources are connected, 4 jobs run, 17 changes were applied in 24 hours, none rolled back; pollers made 1,240 checks by code at no model cost.</p>
     </div>
   </div>
 </header>
 
 <section class="band" id="products" aria-labelledby="h-prod">
   <div class="wrap">
-    <div class="head"><div><div class="eyebrow">Products</div><h2 id="h-prod">One operator per problem nobody owns.</h2></div><p class="lede">Each one plugs into your own cluster. Pick one; they also work together.</p></div>
+    <div class="head"><div><div class="eyebrow">Products</div><h2 id="h-prod">One operator per problem nobody owns.</h2></div><p class="lede">Each one plugs into your own cluster. Pick one; they also work together. The numbers on the cards are examples.</p></div>
     <div class="prods">
       <a class="pc" id="devops-operator" href="/devops-operator/" style="--c:var(--a1)">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H5zM9 20h6M12 16v4M8.5 9l2 2-2 2M13 13h3"/></svg></span><span class="st ok">STABLE · v1.0.0 · FREE</span></div>
         <h3>DOP Operator</h3>
         <p class="d">An AI DevOps engineer that shows the plan before any change.</p>
+        <div class="pc-m"><span class="v"><b>3</b>decisions need you</span><div data-mini="2,4,3,5,2,6,4,3,5,7,4,6,5,3" data-kind="bars" aria-label="Decisions per day, 14 days, example data"></div><span class="x">example · decisions per day, 14 days</span></div>
         <span class="go">Overview <span aria-hidden="true">→</span></span>
       </a>
       <a class="pc hh" id="hyperhands" href="https://hyperhands.dev" style="--c:var(--a6)">
         <div class="ph"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#hh"/></svg></span><span class="st pi">PILOT</span></div>
         <h3>Hyperhands</h3>
         <p class="d">Solved DevOps problems as a service. Start free with Scout.</p>
+        <div class="pc-m"><span class="v"><b>Linked</b>2 agents working, 1 idle</span><div data-mini="1,1,1" data-kind="segs" data-cls="ok,ok,mute" aria-label="Three agents: two working, one idle, example data"></div><span class="x">example · agents through your DOP</span></div>
         <span class="go">hyperhands.dev <span aria-hidden="true">→</span></span>
       </a>
       <a class="pc" id="skt-operator" href="/skt-operator/" style="--c:var(--a3)">
-        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><span class="st ok">STABLE · v1.0.0</span></div>
+        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><span class="st ok">STABLE · v1.1.0</span></div>
         <h3>SKT Operator</h3>
         <p class="d">Kernel limits found, fixed on a canary, proven. GPU: experimental.</p>
+        <div class="pc-m"><span class="v"><b>−14.4%</b>p99 latency on the canary</span><div data-mini="640,650,630,645,620,560,540,555,548,552,546,549" data-kind="line" aria-label="p99 latency of the canary before and after tuning, example data"></div><span class="x">example · p99 before and after</span></div>
         <span class="go">Overview <span aria-hidden="true">→</span></span>
       </a>
       <a class="pc" id="subnet-operator" href="/subnet-operator/" style="--c:var(--a2)">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 12h16M12 6v12"/></svg></span><span class="st ok">STABLE · v3.3.0</span></div>
         <h3>Subnet Operator</h3>
         <p class="d">Cloud network inventory across AWS, Google Cloud and Azure.</p>
+        <div class="pc-m"><span class="v"><b>87%</b>used, busiest subnet</span><div data-mini="87,13" data-kind="segs" data-cls="warn,mute" aria-label="87 percent of the busiest subnet used, example data"></div><span class="x">example · IP space of one subnet</span></div>
         <span class="go">Overview <span aria-hidden="true">→</span></span>
       </a>
       <a class="pc" id="alert-operator" href="/alert-operator/" style="--c:var(--a5)">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg></span><span class="st ok">STABLE · v1.0.1</span></div>
         <h3>Alert Operator</h3>
         <p class="d">An owner and a verdict for every Prometheus alert rule.</p>
+        <div class="pc-m"><span class="v"><b>12</b>noisy rules of 55</span><div data-mini="9,14,11,16,12,18,13,10,15,17,12,14" data-kind="bars" aria-label="Alert firings per day, example data"></div><span class="x">example · firings per day</span></div>
         <span class="go">Overview <span aria-hidden="true">→</span></span>
       </a>
       <a class="pc" id="team-network" href="/team-network/" style="--c:var(--a4)">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a3 3 0 1 0 0 .1M16 8a3 3 0 1 0 0 .1M3 19c.5-3 2.5-5 5-5s4.5 2 5 5M11 19c.5-3 2.5-5 5-5s4.5 2 5 5"/></svg></span><span class="st co">COMMERCIAL · EARLY ACCESS</span></div>
         <h3>Team Network Operator</h3>
         <p class="d">One object per team: subnets, nodes and VPN access.</p>
+        <div class="pc-m"><span class="v"><b>4 / 8</b>teams ready</span><div data-mini="4,1,1,2" data-kind="segs" data-cls="ok,warn,bad,mute" aria-label="Teams: 4 ready, 1 proposed, 1 broken, 2 waiting, example data"></div><span class="x">example · ready, proposed, broken, waiting</span></div>
         <span class="go">Overview <span aria-hidden="true">→</span></span>
       </a>
       <a class="pc dev" id="ward-operator" href="/ward-operator/" style="--c:var(--a8)">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg></span><span class="st dev">IN DEVELOPMENT · v0.1</span></div>
         <h3>Ward Operator</h3>
         <p class="d">Kubernetes security findings ranked by real reachability.</p>
+        <div class="pc-m"><span class="v"><b>5</b>ranked high, of 214</span><div data-mini="5,31,178" data-kind="segs" data-cls="bad,warn,mute" aria-label="Findings: 5 high, 31 medium, 178 low, example data"></div><span class="x">example · high, medium, low</span></div>
         <span class="go">Overview <span aria-hidden="true">→</span></span>
       </a>
       <a class="pc dev" id="finops-operator" href="/finops-operator/" style="--c:var(--a7)">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V10M12 16V6M17 16v-4M15 6.5a3 3 0 0 0-5 1.5"/></svg></span><span class="st dev">IN DEVELOPMENT · v0.1</span></div>
         <h3>FinOps Operator</h3>
         <p class="d">Cost per team, idle apart, savings you can approve.</p>
+        <div class="pc-m"><span class="v"><b>26%</b>idle, shown apart</span><div data-mini="310,318,305,322,330,326,334,341,329,338,345,352,348,355" data-kind="line" aria-label="Daily cost, example data"></div><span class="x">example · daily cost</span></div>
         <span class="go">Overview <span aria-hidden="true">→</span></span>
       </a>
       <div class="pc next"><h3>What should we build next?</h3><a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev">Suggest a problem</a></div>

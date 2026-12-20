@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/team-network/dashboard/app.css?v=1">
+<link rel="stylesheet" href="/team-network/dashboard/app.css?v=2">
 <style>
 :root {
   /* Light theme. Text colours meet WCAG AA on --bg and --surface; the bright brand
@@ -443,9 +443,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .safe-plain .ver { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
 @media (max-width: 900px) { .inshort { grid-template-columns: 1fr; } }
 </style>
-<meta name="theme-color" content="#F3EFE7">
-<link rel="stylesheet" href="/assets/canvas.css?v=2">
-<script src="/assets/site.js?v=1" defer></script>
+<meta name="theme-color" content="#E4E7EA">
+<link rel="stylesheet" href="/assets/canvas.css?v=3">
+<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/demos.js?v=1" defer></script>
 </head>
 <body>
 
@@ -506,6 +507,18 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Tailscale first</span>
       </div>
     </div>
+    <div class="hp hp-demo" data-demo="team" role="region" aria-label="Interactive example: eight teams and the state of their VPN access, example data">
+      <div class="hp-bar"><b>Team Network · access</b><span class="sp"></span><span class="hp-ex">example data</span></div>
+      <p class="hp-ns">Eight teams: four ready, one grant waiting for approval, one with missing route markers, two still waiting.</p>
+    </div>
+  </div>
+</header>
+
+<section class="intro-more" aria-label="Overview">
+  <div class="wrap has-term"><p>A platform team writes one cluster-scoped <code>TeamNetwork</code>. The operator gives that team
+        <strong>its own subnet in every zone</strong>, a security group, Karpenter nodes, a VPN route and
+        <strong>VPN access for the team's group to exactly those CIDRs</strong> — and takes it all down
+        again in reverse.</p>
     <div class="terminal reveal" role="img" aria-label="Example output of kubectl get teamnetworks: eight teams with their subnets, nodes, route mode, access state and readiness; payments waits for its proposed grant, analytics has a route that is not covered, risk is still allocating">
       <div class="term-bar"><i></i><i></i><i></i><span>kubectl — prod</span></div>
 <div class="term-body"><span class="t-prompt">$</span> <span class="t-cmd">kubectl get teamnetworks</span>
@@ -521,13 +534,6 @@ search      2         5         external    <span class="t-ok">Granted</span>   
 </div>
     </div>
   </div>
-</header>
-
-<section class="intro-more" aria-label="Overview">
-  <div class="wrap"><p>A platform team writes one cluster-scoped <code>TeamNetwork</code>. The operator gives that team
-        <strong>its own subnet in every zone</strong>, a security group, Karpenter nodes, a VPN route and
-        <strong>VPN access for the team's group to exactly those CIDRs</strong> — and takes it all down
-        again in reverse.</p></div>
 </section>
 
 <section id="in-short">

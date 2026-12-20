@@ -16,8 +16,8 @@
     ['graphite', 'Graphite', true, '#0d0f12'],
     ['console', 'Console', true, '#05070a'],
     ['paper', 'Paper', false, '#f4f1ea'],
-    ['light', 'Classic light', false, '#f3f6fb'],
-    ['dark', 'Classic dark', true, '#0b1120']
+    ['light', 'Classic light', false, '#E4E7EA'],
+    ['dark', 'Classic dark', true, '#43484E']
   ];
   function styleOf(id) { for (var i = 0; i < STYLES.length; i++) if (STYLES[i][0] === id) return STYLES[i]; return null; }
   var TICK_MS = 2000;

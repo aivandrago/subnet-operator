@@ -523,9 +523,10 @@ a.btn-demo { text-decoration: none; }
 @media (max-width: 1100px) { .next4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .next4 { grid-template-columns: 1fr; } }
 </style>
-<meta name="theme-color" content="#F3EFE7">
-<link rel="stylesheet" href="/assets/canvas.css?v=2">
-<script src="/assets/site.js?v=1" defer></script>
+<meta name="theme-color" content="#E4E7EA">
+<link rel="stylesheet" href="/assets/canvas.css?v=3">
+<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/demos.js?v=1" defer></script>
 </head>
 <body>
 
@@ -584,6 +585,20 @@ a.btn-demo { text-decoration: none; }
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>NVML, no GPU taken</span>
       </div>
     </div>
+    <div class="hp hp-demo" data-demo="gpu" role="region" aria-label="Interactive example: the gain of four GPU tuning experiments with their 95% intervals, simulated data">
+      <div class="hp-bar"><b>SKT for GPUs · experiments</b><span class="sp"></span><span class="hp-ex">example data</span></div>
+      <p class="hp-ns">Four GPU experiments on simulated numbers: two better, one with no effect yet, one worse and rolled back.</p>
+    </div>
+  </div>
+</header>
+
+<section class="intro-more" aria-label="Overview">
+  <div class="wrap has-term"><p>GPU nodes are the most expensive nodes in a cluster, and most run with every setting at its default:
+        <strong>idle allocations</strong>, power and clock defaults nobody tested, throttling the utilization graph
+        hides, GPUs <strong>starved by their host</strong>, and hardware faults that stay quiet until a node fails.
+        The GPU module of SKT Operator detects these, recommends a bounded change, tries it on
+        <strong>one canary node against control nodes with automatic rollback</strong>, and keeps it only with a
+        verdict and a 95% confidence interval.</p>
     <div class="terminal reveal" role="img" aria-label="Illustration with simulated numbers of the planned kubectl output: GPU experiments per node pool with their goal, phase, change in the goal metric and verdict; one power-limit canary is running, one clock lock was rolled back, others improved">
       <div class="term-bar"><i></i><i></i><i></i><span>kubectl — illustration, simulated numbers</span></div>
 <div class="term-body"><span class="t-prompt">$</span> <span class="t-cmd">kubectl get tuningexperiments</span>
@@ -602,15 +617,6 @@ notebooks-02/gpu2       <span class="t-bad">XID 48</span>       health gate on, 
 </div>
     </div>
   </div>
-</header>
-
-<section class="intro-more" aria-label="Overview">
-  <div class="wrap"><p>GPU nodes are the most expensive nodes in a cluster, and most run with every setting at its default:
-        <strong>idle allocations</strong>, power and clock defaults nobody tested, throttling the utilization graph
-        hides, GPUs <strong>starved by their host</strong>, and hardware faults that stay quiet until a node fails.
-        The GPU module of SKT Operator detects these, recommends a bounded change, tries it on
-        <strong>one canary node against control nodes with automatic rollback</strong>, and keeps it only with a
-        verdict and a 95% confidence interval.</p></div>
 </section>
 
 <section id="problem">

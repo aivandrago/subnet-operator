@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/alert-operator/dashboard/app.css?v=2">
+<link rel="stylesheet" href="/alert-operator/dashboard/app.css?v=3">
 <style>
 :root {
   /* Light theme. Text colours meet WCAG AA on --bg and --surface; the bright brand
@@ -533,9 +533,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .safe-plain .ver { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
 @media (max-width: 900px) { .inshort { grid-template-columns: 1fr; } }
 </style>
-<meta name="theme-color" content="#F3EFE7">
-<link rel="stylesheet" href="/assets/canvas.css?v=2">
-<script src="/assets/site.js?v=1" defer></script>
+<meta name="theme-color" content="#E4E7EA">
+<link rel="stylesheet" href="/assets/canvas.css?v=3">
+<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/demos.js?v=1" defer></script>
 </head>
 <body>
 
@@ -600,6 +601,18 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Apache-2.0</span>
       </div>
     </div>
+    <div class="hp hp-demo" data-demo="alert" role="region" aria-label="Interactive example: 24 hours of alert firings by severity, with the verdict of each rule, example data">
+      <div class="hp-bar"><b>Alert Operator · last 24 hours</b><span class="sp"></span><span class="hp-ex">example data</span></div>
+      <p class="hp-ns">Five alert rules of one team over 24 hours: one noisy and flapping, one noisy without a runbook, one that never fired.</p>
+    </div>
+  </div>
+</header>
+
+<section class="intro-more" aria-label="Overview">
+  <div class="wrap has-term"><p>Alert Operator reads what Prometheus <strong>actually loaded</strong>, joins it with your
+        <code>PrometheusRule</code> objects and grades every rule from <strong>Prometheus' own history</strong>.
+        One read-only <code>AlertRule</code> per rule says who owns it, whether it runs at all, and whether it can
+        fire, never fires, fires all the time or is always silenced — before the night it was supposed to wake someone.</p>
     <div class="terminal reveal" role="img" aria-label="Example output: kubectl get alertscopes shows two scopes with their rule and finding counts; kubectl get hsar in team-payments lists six rules with their activations and findings such as Noisy, Flapping and LoadError">
       <div class="term-bar"><i></i><i></i><i></i><span>kubectl — prod</span></div>
 <div class="term-body"><span class="t-prompt">$</span> <span class="t-cmd">kubectl get alertscopes</span>
@@ -618,13 +631,6 @@ PaymentsLedgerMismatch     0       <span class="t-bad">LoadError</span>
 </div>
     </div>
   </div>
-</header>
-
-<section class="intro-more" aria-label="Overview">
-  <div class="wrap"><p>Alert Operator reads what Prometheus <strong>actually loaded</strong>, joins it with your
-        <code>PrometheusRule</code> objects and grades every rule from <strong>Prometheus' own history</strong>.
-        One read-only <code>AlertRule</code> per rule says who owns it, whether it runs at all, and whether it can
-        fire, never fires, fires all the time or is always silenced — before the night it was supposed to wake someone.</p></div>
 </section>
 
 <section id="in-short">
