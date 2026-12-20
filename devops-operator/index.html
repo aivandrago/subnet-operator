@@ -618,12 +618,39 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         <li><b>Predictable spend.</b> Watching ten services or a thousand costs no model calls; model spend comes from real tasks and is capped by per-task and per-day budgets and a kill switch.</li>
         <li><b>A deterministic layer you can read.</b> Pollers are code set up in Settings, a query, a check, an interval, never a prompt. Every run, what it read and what it handed on are counted on the Pollers page; every model call, approval and command lands in the audit log.</li>
         <li><b>Data stays put.</b> Pollers run inside your network, next to core. Nothing reaches a model until a task needs it, and what a task reads is redacted first.</li>
+        <li><b>Your own AI model.</b> Run the cheap work on your own GPU or CPU at $0 a token, or switch on local-only mode so no prompt leaves your network. <a class="inline-link" href="#own-model">How</a></li>
         <li><b>Fewer tokens, fewer questions.</b> Less text sent to a model means less to review with your vendor and data-protection teams.</li>
       </ul>
       <div class="hp hp-demo pl-scale" data-demo="scale" role="region" aria-label="Interactive example: as the fleet grows from 10 to 1,000 services, checks by code grow while model spend follows incidents, example data">
         <div class="hp-bar"><b>Fleet size vs model spend</b><span class="sp"></span><span class="hp-ex">example data</span></div>
         <p class="hp-ns">Example: from 10 to 1,000 services, checks by code grow a hundredfold while model spend grows only with the number of incidents.</p>
       </div>
+    </div>
+
+    <div class="pl-ent" id="own-model">
+      <div class="pl-ent-h">
+        <div class="kicker b">Your own model</div>
+        <h3>Claude for the hard steps. Your own model for the rest, if you want.</h3>
+      </div>
+      <ul class="pl-points">
+        <li><b>Bring your own model.</b> Point DOP at any OpenAI-compatible server (vLLM, llama.cpp, LM Studio, TGI, LiteLLM) or Ollama. Pick per job, agent or playbook which model answers and the fallback order. Claude stays the default for hard steps.</li>
+        <li><b>Cheap work at $0 a token.</b> Learning from finished work, wording questions, knowledge review and summaries can run on your own GPU or CPU. Spend shows &ldquo;own model &middot; $0&rdquo;, or a share of the GPU hour if you set its price. Pollers never used a model anyway.</li>
+        <li><b>Local-only mode.</b> No prompt leaves your network: hosted models are never called, a job without a local model is refused before anything is sent, and tasks cannot reach hosted AI APIs through DOP&rsquo;s egress proxy. A &ldquo;Local only&rdquo; badge shows it.</li>
+        <li><b>Same guardrails.</b> An own model&rsquo;s tool calls pass the same policy check. A model that cannot call tools only gets jobs without tools.</li>
+        <li><b>Honest note.</b> Own models are weaker than Claude at planning and at long tool loops. Give them the light work.</li>
+      </ul>
+      <div class="code"><div class="code-head"><b>own model</b><span>Docker Compose or Kubernetes</span></div>
+<pre><span class="c"># Docker Compose, next to DOP's compose files: Ollama, CPU or GPU</span>
+OWN_MODEL=qwen2.5:7b-instruct docker compose -f compose.yaml -f compose.own-model.yaml --profile ollama up -d
+
+<span class="c"># with an NVIDIA GPU: vLLM instead</span>
+VLLM_API_KEY=… docker compose -f compose.yaml -f compose.own-model.yaml --profile vllm up -d
+
+<span class="c"># Kubernetes</span>
+kubectl apply -f kubernetes/own-model/ollama.yaml
+kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
+
+<span class="c"># then add the model in Settings and pick which jobs it answers</span></pre></div>
     </div>
   </div>
 </section>
@@ -648,7 +675,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         <ul>
           <li><b>Stable, v1.0.0.</b> Signed images on a public registry and an install kit for Docker Compose or Kubernetes. It runs every day on our own infrastructure and tickets.</li>
           <li><b>Free.</b> No account, no pull token, no licence key. You pay only for your own model usage.</li>
-          <li><b>Claude first.</b> A Claude subscription token or an API key; other providers may come later.</li>
+          <li><b>Claude first.</b> A Claude subscription token or an API key, plus your <a class="inline-link" href="#own-model">own model</a> for light or local-only work if you want.</li>
         </ul>
         <p class="ver"><a class="inline-link" href="#install">Install it yourself</a>. Questions: <a class="inline-link" href="mailto:hello@hypersurgery.dev?subject=devops-operator">hello@hypersurgery.dev</a>.</p>
       </div>
