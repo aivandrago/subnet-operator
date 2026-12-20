@@ -78,7 +78,7 @@ nav .wrap { position: relative; justify-content: space-between; gap: 18px; }
 .pc.hh .ic svg { stroke: none; }
 .pc h3 { font-size: 19px; line-height: 1.3; letter-spacing: -.012em; }
 .pc .st { font: 700 11px/1.3 var(--mono); letter-spacing: .04em; padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; text-align: right; }
-.pc .st.ok { color: var(--okc-d); } .pc .st.co { color: var(--warnc); } .pc .st.dev { color: var(--muted-c); } .pc .st.pi { color: var(--coral-d); }
+.pc .st.ok { color: var(--okc-d); } .pc .st.co { color: var(--warnc); } .pc .st.dev { color: var(--muted-c); } .pc .st.pi, .pc .st.er { color: var(--coral-d); }
 .pc .d { color: var(--muted-c); font-size: 15.5px; line-height: 1.5; }
 .pc .go { margin-top: auto; padding-top: 4px; font-weight: 700; font-size: 15px; color: var(--acc); }
 .pc.dev { border-style: dashed; }
@@ -118,7 +118,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 </style>
 <script src="/assets/site.js?v=2" defer></script>
-<script src="/assets/demos.js?v=1" defer></script>
+<script src="/assets/demos.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -137,8 +137,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
           <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
           <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
-          <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · in development</span></a>
-          <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · in development</span></a>
+          <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
+          <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
           <a class="all" href="#products"><b>All products</b></a>
         </div>
       </details>
@@ -220,17 +220,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
         <div class="pc-m"><span class="v"><b>4 / 8</b>teams ready</span><div data-mini="4,1,1,2" data-kind="segs" data-cls="ok,warn,bad,mute" aria-label="Teams: 4 ready, 1 proposed, 1 broken, 2 waiting, example data"></div><span class="x">example · ready, proposed, broken, waiting</span></div>
         <span class="go">Overview <span aria-hidden="true">→</span></span>
       </a>
-      <a class="pc dev" id="ward-operator" href="/ward-operator/" style="--c:var(--a8)">
-        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg></span><span class="st dev">IN DEVELOPMENT · v0.1</span></div>
+      <a class="pc" id="ward-operator" href="/ward-operator/" style="--c:var(--a8)">
+        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg></span><span class="st er">EARLY RELEASE · v0.1.0</span></div>
         <h3>Ward Operator</h3>
-        <p class="d">Kubernetes security findings ranked by real reachability.</p>
+        <p class="d">Kubernetes security findings ranked by real reachability. Observe-only.</p>
         <div class="pc-m"><span class="v"><b>5</b>ranked high, of 214</span><div data-mini="5,31,178" data-kind="segs" data-cls="bad,warn,mute" aria-label="Findings: 5 high, 31 medium, 178 low, example data"></div><span class="x">example · high, medium, low</span></div>
         <span class="go">Overview <span aria-hidden="true">→</span></span>
       </a>
-      <a class="pc dev" id="finops-operator" href="/finops-operator/" style="--c:var(--a7)">
-        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V10M12 16V6M17 16v-4M15 6.5a3 3 0 0 0-5 1.5"/></svg></span><span class="st dev">IN DEVELOPMENT · v0.1</span></div>
+      <a class="pc" id="finops-operator" href="/finops-operator/" style="--c:var(--a7)">
+        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V10M12 16V6M17 16v-4M15 6.5a3 3 0 0 0-5 1.5"/></svg></span><span class="st er">EARLY RELEASE · v0.1.0</span></div>
         <h3>FinOps Operator</h3>
-        <p class="d">Cost per team, idle apart, savings you can approve.</p>
+        <p class="d">Cost per team, idle apart, savings listed for approval. Observe-only.</p>
         <div class="pc-m"><span class="v"><b>26%</b>idle, shown apart</span><div data-mini="310,318,305,322,330,326,334,341,329,338,345,352,348,355" data-kind="line" aria-label="Daily cost, example data"></div><span class="x">example · daily cost</span></div>
         <span class="go">Overview <span aria-hidden="true">→</span></span>
       </a>

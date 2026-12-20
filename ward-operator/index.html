@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <title>Ward Operator — Kubernetes security ranked by reachability — Hypersurgery</title>
-<meta name="description" content="Ward Operator (in development, v0.1) ranks Kubernetes security findings by reachability: exposure, privileges and access to sensitive data. Read-only by default, with CIS Kubernetes Benchmark, SOC 2 and ISO 27001 evidence. Demo with illustrative data.">
+<meta name="description" content="Ward Operator (free early release v0.1.0, observe-only) ranks Kubernetes security findings by reachability: exposure, privileges and access to sensitive data. Read-only by default, with CIS Kubernetes Benchmark, SOC 2 and ISO 27001 evidence. Demo with illustrative data.">
 <link rel="canonical" href="https://hypersurgery.dev/ward-operator/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hypersurgery.dev/ward-operator/">
 <meta property="og:title" content="Ward Operator — Kubernetes security ranked by reachability — Hypersurgery">
-<meta property="og:description" content="Ward Operator (in development, v0.1) ranks Kubernetes security findings by reachability: exposure, privileges and access to sensitive data. Read-only by default, with CIS Kubernetes Benchmark, SOC 2 and ISO 27001 evidence. Demo with illustrative data.">
+<meta property="og:description" content="Ward Operator (free early release v0.1.0, observe-only) ranks Kubernetes security findings by reachability: exposure, privileges and access to sensitive data. Read-only by default, with CIS Kubernetes Benchmark, SOC 2 and ISO 27001 evidence. Demo with illustrative data.">
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/assets/nordic-product.css?v=2">
 <link rel="stylesheet" href="/assets/canvas.css?v=3">
 <script src="/assets/site.js?v=2" defer></script>
-<script src="/assets/demos.js?v=1" defer></script>
+<script src="/assets/demos.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,18 +36,19 @@
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
           <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
-          <a href="/ward-operator/" aria-current="page"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · in development</span></a>
-          <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · in development</span></a>
+          <a href="/ward-operator/" aria-current="page"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
+          <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
           <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
       <a class="wide" href="#short">How it works</a>
       <a class="wide" href="#demo">Demo</a>
+      <a class="wide" href="#install">Install</a>
       <a class="wide" href="#status">Status</a>
       <a href="#faq">FAQ</a>
     </div>
-    <span class="pill"><span class="dot dev"></span>In development · v0.1</span>
+    <span class="pill"><span class="dot alpha"></span>Early release · v0.1.0</span>
   </div>
 </nav>
 <main id="main">
@@ -59,10 +60,10 @@
       <p class="lead">Security findings ranked by how reachable they really are.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#demo">See the demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#install">Install v0.1.0</a>
         <a class="btn btn-ghost" href="#status">Where it stands</a>
-        <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=Ward%20Operator%20early%20access">Ask for early access</a>
       </div>
-      <ul class="meta facts" aria-label="Key facts"><li class="fact-st">In development · v0.1</li><li>Read-only by default</li><li>Ranked by reachability</li><li>CIS · SOC 2 · ISO 27001 evidence</li><li>Apache-2.0</li></ul>
+      <ul class="meta facts" aria-label="Key facts"><li class="fact-st">Early release · v0.1.0</li><li>Observe-only</li><li>Ranked by reachability</li><li>CIS · SOC 2 · ISO 27001 evidence</li><li>Apache-2.0</li></ul>
     </div>
     <div class="hp hp-demo" data-demo="ward" role="region" aria-label="Interactive example: security findings ranked by reachability, example data">
       <div class="hp-bar"><b>Ward Operator · findings</b><span class="sp"></span><span class="hp-ex">example data</span></div>
@@ -75,20 +76,20 @@
   <div class="wrap has-term"><p>Ward Operator ranks the security findings of a cluster by how <strong>reachable</strong> they are:
         exposure to the network, times the privileges of the workload, times its access to sensitive data. It starts
         <strong>read-only</strong>, with an observer role that can only get, list and watch, and it maps every finding
-        to the CIS Kubernetes Benchmark, SOC 2 and ISO 27001 so the evidence is ready when someone asks.</p>
+        to the CIS Kubernetes Benchmark, SOC 2 and ISO 27001 where the mapping is honest, so the evidence is ready when someone asks.</p>
     <div class="term" role="img" aria-label="Illustration: kubectl get securityfindings, the ranked list Ward Operator keeps">
       <div class="bar"><i></i><span>kubectl · example cluster</span><em>demo data</em></div>
-<pre><span class="pp">$</span> kubectl get securityfindings -A --sort-by=.status.rank
-<span class="hd">RANK  NAMESPACE  FINDING                        REACH  CIS</span>
-1     payments   privileged-behind-lb           <span class="b">0.87</span>   5.2.2
-2     ci         sa-reads-all-secrets           <span class="b">0.79</span>   5.1.2
-3     orders     db-password-in-env             <span class="b">0.58</span>   5.4.1
-4     marketing  ingress-without-netpol         <span class="b">0.56</span>   5.3.2
-5     monitoring hostpath-runtime-socket        <span class="b">0.51</span>   5.2.9
+<pre><span class="pp">$</span> kubectl get sf --sort-by=.report.rank
+<span class="hd">RANK  PRIORITY  SEVERITY  CHECK     NAMESPACE   SUBJECT     EXPOSURE</span>
+1     <span class="b">100</span>       critical  WL-001    payments    checkout    internet
+2     <span class="b">91</span>        critical  RBAC-003  ci          runner      isolated
+3     <span class="b">74</span>        high      SEC-002   orders      orders-api  isolated
+4     <span class="b">70</span>        high      NET-001   marketing   landing     internet
+5     <span class="b">66</span>        high      WL-002    monitoring  node-agent  node
 
 <span class="pp">$</span> kubectl get securityreport cluster
-<span class="hd">FINDINGS  RANKED-HIGH  CIS-PASS  MODE</span>
-214       <span class="b">5</span>            <span class="g">71%</span>       observe</pre>
+<span class="hd">NAME     SCORE  CRITICAL  HIGH  MEDIUM  LOW  TOTAL</span>
+cluster  <span class="w">58</span>     <span class="b">2</span>         <span class="b">3</span>     31      178  214</pre>
     </div>
   </div>
 </section>
@@ -111,12 +112,12 @@
       <div class="safe-plain">
         <h3>Safe by design</h3>
         <ul>
-          <li>Observe-only and read-only by default: an observer ClusterRole with get, list and watch.</li>
+          <li>Observe-only: an observer ClusterRole with get, list and watch; it writes only its own findings. Tests fail if the role grants more.</li>
           <li>Secret values are never read; only names, ages, mounts and references.</li>
           <li>No fix runs without a tier, a canary and a way back.</li>
           <li>Findings and reports are CRDs: <code>kubectl</code>, GitOps and RBAC work on them.</li>
         </ul>
-        <p class="ver">In development, v0.1. Open source under Apache-2.0 when released. Nothing here is generally available yet.</p>
+        <p class="ver">Early release v0.1.0, free, open source under Apache-2.0. Observe-only: it reports and changes nothing.</p>
       </div>
     </div>
   </div>
@@ -159,10 +160,10 @@
           <table class="dt">
             <thead><tr><th>Check</th><th>What v0.1 looks at</th><th class="r">Findings</th><th class="r">Ranked high</th><th>Evidence</th></tr></thead>
             <tbody>
-              <tr><td><b>RBAC</b></td><td>wildcards, cluster-wide secret access, bindings to default accounts</td><td class="r">38</td><td class="r">1</td><td><span class="tag">CIS 5.1 · SOC 2 CC6.1</span></td></tr>
+              <tr><td><b>RBAC</b></td><td>cluster-admin bindings, wildcards, who can read Secrets, escalation rights</td><td class="r">38</td><td class="r">1</td><td><span class="tag">CIS 5.1 · SOC 2 CC6.1</span></td></tr>
               <tr><td><b>Workloads</b></td><td>privileged, hostPath, root user, host network, capabilities</td><td class="r">97</td><td class="r">2</td><td><span class="tag">CIS 5.2 · ISO A.8.9</span></td></tr>
-              <tr><td><b>Network</b></td><td>exposed Services and Ingresses without a NetworkPolicy, expiring certificates</td><td class="r">29</td><td class="r">1</td><td><span class="tag">CIS 5.3 · SOC 2 CC6.6</span></td></tr>
-              <tr><td><b>Images</b></td><td>:latest, no digest, no signature</td><td class="r">41</td><td class="r">0</td><td><span class="tag">CIS 5.5 · ISO A.8.8</span></td></tr>
+              <tr><td><b>Network</b></td><td>pods without a NetworkPolicy, exposed Services, Ingresses without TLS, hostPort</td><td class="r">29</td><td class="r">1</td><td><span class="tag">CIS 5.3 · SOC 2 CC6.6</span></td></tr>
+              <tr><td><b>Images</b></td><td>mutable tags, no digest, signature not verified, old builds</td><td class="r">41</td><td class="r">0</td><td><span class="tag">CIS 5.5 · ISO A.8.8</span></td></tr>
               <tr><td><b>Secrets</b></td><td>secrets in env, long-lived tokens, old secrets</td><td class="r">9</td><td class="r">1</td><td><span class="tag">CIS 5.4 · SOC 2 CC6.1</span></td></tr>
             </tbody>
           </table>
@@ -188,37 +189,77 @@
   </div>
 </section>
 
-<section class="band" id="status">
+<section class="band" id="install">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Status</div>
-      <h2>In development: v0.1 observes and ranks.</h2>
-      <p>No release, no install yet. Early access goes through Hyperhands; write to us if you want to run the first build on a real cluster.</p>
+      <div class="kicker">Install · v0.1.0</div>
+      <h2>Free, open source, observe-only.</h2>
+      <p>An early release under Apache-2.0. It reads through the Kubernetes API and writes only its own findings; it changes nothing. Tested end to end on kind and envtest, not yet on a large production cluster.</p>
     </div>
-    <div class="grid3">
-      <div class="card"><div class="top"><span class="status dev">IN DEVELOPMENT · v0.1</span></div><h3>Observe and rank</h3><ul><li>Checks: RBAC, workloads, network exposure, images, secrets</li><li>Reachability score per finding</li><li>CIS, SOC 2, ISO 27001 mapping</li><li>Observer role: get, list, watch</li></ul></div>
-      <div class="card"><div class="top"><span class="status soon">LATER</span></div><h3>Policy dry-run</h3><ul><li>"What would it have blocked" over the last days</li><li>Enforce only after the dry-run is clean</li></ul></div>
-      <div class="card"><div class="top"><span class="status soon">LATER</span></div><h3>Fixes by tiers</h3><ul><li>R, W0, W1 with a canary and automatic rollback</li><li>Every fix recorded with its evidence</li></ul></div>
+    <div class="grid2">
+      <div class="term">
+        <div class="bar"><i></i><span>install · v0.1.0</span></div>
+<pre>R=https://registry.hypersurgery.dev/ward-operator/releases/download/v0.1.0
+curl -fsSLO $R/ward-operator-v0.1.0.yaml   <span class="hd"># or ward-operator-no-secrets-v0.1.0.yaml</span>
+kubectl apply --server-side -f ward-operator-v0.1.0.yaml
+kubectl get securityreport cluster
+kubectl get sf --sort-by=.report.rank
+
+<span class="hd"># or try it without installing anything</span>
+curl -fsSL -o kubectl-ward $R/kubectl-ward-linux-amd64 &amp;&amp; chmod +x kubectl-ward
+./kubectl-ward scan                <span class="hd"># your own read access</span>
+./kubectl-ward scan -f ./manifests <span class="hd"># manifests before they are applied</span>
+
+<span class="hd"># check the image signature</span>
+curl -fsSLO $R/cosign.pub
+cosign verify --key cosign.pub --insecure-ignore-tlog=true \
+  registry.hypersurgery.dev/public/ward-operator:v0.1.0</pre>
+      </div>
+      <div class="card">
+        <h3>What you get</h3>
+        <ul>
+          <li>Image, anonymous pull: <code>registry.hypersurgery.dev/public/ward-operator:v0.1.0</code>, linux/amd64 and arm64, signed with cosign, with an SPDX SBOM.</li>
+          <li>Two manifests pinned by digest. The default one lists Secrets as metadata only (Kubernetes RBAC has no metadata-only permission, so the role holds <code>list secrets</code>); <a href="https://registry.hypersurgery.dev/ward-operator/releases/download/v0.1.0/ward-operator-no-secrets-v0.1.0.yaml">ward-operator-no-secrets-v0.1.0.yaml</a> has no Secret access at all.</li>
+          <li><code>kubectl-ward</code> for Linux and macOS, amd64 and arm64: <code>scan</code> and <code>report</code> as Markdown, HTML or JSON. It installs nothing.</li>
+          <li>25 checks over RBAC, workloads, network exposure, images and secrets. Accept a finding with the annotation <code>ward.hypersurgery.dev/ignore</code>.</li>
+          <li>Nothing leaves the cluster: v0.1.0 makes no outbound connection. Release files: <a href="https://registry.hypersurgery.dev/ward-operator/releases/download/v0.1.0/cosign.pub">cosign.pub</a>, <a href="https://registry.hypersurgery.dev/ward-operator/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>.</li>
+        </ul>
+      </div>
     </div>
-    <div class="cta"><a class="btn btn-primary" href="https://hyperhands.dev">Early access via Hyperhands <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=Ward%20Operator">Follow progress</a></div>
   </div>
 </section>
 
-<section class="band wash" id="faq">
+<section class="band wash" id="status">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Status</div>
+      <h2>Early release: v0.1.0 observes and ranks.</h2>
+      <p>Free and observe-only. It is new: tested on kind and envtest, not yet on a large production cluster. Tell us what it gets wrong.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="top"><span class="status done">RELEASED · v0.1.0</span></div><h3>Observe and rank</h3><ul><li>Checks: RBAC, workloads, network exposure, images, secrets</li><li>Reachability score per finding</li><li>CIS, SOC 2, ISO 27001 mapping</li><li>Observer role: get, list, watch</li></ul></div>
+      <div class="card"><div class="top"><span class="status soon">NEXT · v0.2</span></div><h3>More context</h3><ul><li>CVE context from Trivy Operator reports when present</li><li>Registry reads, RBAC escalation paths</li><li>Metrics, a Grafana dashboard, score history</li></ul></div>
+      <div class="card"><div class="top"><span class="status soon">LATER · v0.3</span></div><h3>Fixes by tiers</h3><ul><li>Patches first, then approved in-cluster changes</li><li>R, W0, W1 with a canary and automatic rollback</li><li>Policy dry-run before anything is enforced</li></ul></div>
+    </div>
+    <div class="cta"><a class="btn btn-primary" href="#install">Install v0.1.0 <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=Ward%20Operator">Write to us</a></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
   <div class="wrap">
     <div class="section-head"><div class="kicker">Questions</div><h2>Before you ask.</h2></div>
     <div class="faq">
       <details><summary>Is it another scanner?</summary><p>No. It uses what scanners and the cluster already know and puts it in order of real danger. A long list is a starting point; the order is the product.</p></details>
-      <details><summary>Can it change my cluster?</summary><p>Not in v0.1. It runs with an observer role that can only get, list and watch. Fixes come later, through tiers and with a person approving production changes.</p></details>
-      <details><summary>Does it read my secrets?</summary><p>No. It reads metadata: which Secret exists, how old it is, where it is mounted and who can read it. Never the value.</p></details>
-      <details><summary>When can I install it?</summary><p>There is no release yet. Ask for early access through Hyperhands or write to hello@hypersurgery.dev.</p></details>
+      <details><summary>Can it change my cluster?</summary><p>Not in v0.1.0. It runs with an observer role that can only get, list and watch. Fixes come later, through tiers and with a person approving production changes.</p></details>
+      <details><summary>Does it read my secrets?</summary><p>No. It reads metadata: which Secret exists, how old it is, where it is mounted and who can read it. Never the value. If even listing Secrets is too much, install the no-secrets manifest.</p></details>
+      <details><summary>Can I install it now?</summary><p>Yes: v0.1.0 is out, free, observe-only. See <a href="#install">Install</a>, or run <code>kubectl-ward scan</code> without installing anything. It is an early release, so write to hello@hypersurgery.dev with what it gets wrong.</p></details>
     </div>
   </div>
 </section>
 </main>
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · Ward Operator · in development · 2026 · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · <a href="/articles/">Articles</a></span>
+    <span><a href="/">Hypersurgery</a> · Ward Operator · early release v0.1.0 · 2026 · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · <a href="/articles/">Articles</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>

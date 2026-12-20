@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <title>FinOps Operator — cost per team and savings you can approve — Hypersurgery</title>
-<meta name="description" content="FinOps Operator (in development, v0.1) prices every Kubernetes node by itself, from cloud labels or a bare-metal inventory, allocates cost to teams and services with idle shown apart, and lists savings with euros per month, risk and approver. Demo with illustrative data.">
+<meta name="description" content="FinOps Operator (free early release v0.1.0, observe-only) prices every Kubernetes node by itself, from cloud labels or a bare-metal inventory and PriceBook, allocates cost to teams and services with idle shown apart, and lists savings with euros per month, risk and approver. Demo with illustrative data.">
 <link rel="canonical" href="https://hypersurgery.dev/finops-operator/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hypersurgery.dev/finops-operator/">
 <meta property="og:title" content="FinOps Operator — cost per team and savings you can approve — Hypersurgery">
-<meta property="og:description" content="FinOps Operator (in development, v0.1) prices every Kubernetes node by itself, from cloud labels or a bare-metal inventory, allocates cost to teams and services with idle shown apart, and lists savings with euros per month, risk and approver. Demo with illustrative data.">
+<meta property="og:description" content="FinOps Operator (free early release v0.1.0, observe-only) prices every Kubernetes node by itself, from cloud labels or a bare-metal inventory and PriceBook, allocates cost to teams and services with idle shown apart, and lists savings with euros per month, risk and approver. Demo with illustrative data.">
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/assets/nordic-product.css?v=2">
 <link rel="stylesheet" href="/assets/canvas.css?v=3">
 <script src="/assets/site.js?v=2" defer></script>
-<script src="/assets/demos.js?v=1" defer></script>
+<script src="/assets/demos.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,18 +36,19 @@
           <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
           <a href="/devops-operator/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
-          <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · in development</span></a>
-          <a href="/finops-operator/" aria-current="page"><b>FinOps Operator</b><span>Cost per team and savings you can approve · in development</span></a>
+          <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
+          <a href="/finops-operator/" aria-current="page"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
           <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
       <a class="wide" href="#short">How it works</a>
       <a class="wide" href="#demo">Demo</a>
+      <a class="wide" href="#install">Install</a>
       <a class="wide" href="#status">Status</a>
       <a href="#faq">FAQ</a>
     </div>
-    <span class="pill"><span class="dot dev"></span>In development · v0.1</span>
+    <span class="pill"><span class="dot alpha"></span>Early release · v0.1.0</span>
   </div>
 </nav>
 <main id="main">
@@ -59,10 +60,10 @@
       <p class="lead">Cost per team, idle shown apart, savings you can approve.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#demo">See the demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#install">Install v0.1.0</a>
         <a class="btn btn-ghost" href="#status">Where it stands</a>
-        <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=FinOps%20Operator%20early%20access">Ask for early access</a>
       </div>
-      <ul class="meta facts" aria-label="Key facts"><li class="fact-st">In development · v0.1</li><li>Read-only by default</li><li>Cloud and bare metal</li><li>Idle shown apart</li><li>Apache-2.0</li></ul>
+      <ul class="meta facts" aria-label="Key facts"><li class="fact-st">Early release · v0.1.0</li><li>Observe-only</li><li>Cloud and bare metal</li><li>Idle shown apart</li><li>Apache-2.0</li></ul>
     </div>
     <div class="hp hp-demo" data-demo="finops" role="region" aria-label="Interactive example: cost per team with idle shown apart and a 30-day trend, example data">
       <div class="hp-bar"><b>FinOps Operator · this month</b><span class="sp"></span><span class="hp-ex">example data</span></div>
@@ -73,19 +74,17 @@
 
 <section class="intro-more" aria-label="Overview">
   <div class="wrap has-term"><p>FinOps Operator works out the price of every node by itself: <strong>cloud instance type, region and spot</strong> from node labels,
-        and an inventory of <strong>bare-metal hardware</strong> read without changing anything. It allocates the cost to namespaces, teams,
+        and an inventory of <strong>bare-metal hardware</strong> read without changing anything, priced by your <code>PriceBook</code>. It allocates the cost to namespaces, teams,
         services and departments, shows idle capacity separately, and lists savings with their <strong>€ per month, risk and approver</strong>.</p>
-    <div class="term" role="img" aria-label="Illustration: kubectl get costreports and kubectl get nodeprices">
+    <div class="term" role="img" aria-label="Illustration: kubectl get costreports and kubectl get pricebooks">
       <div class="bar"><i></i><span>kubectl · example cluster</span><em>demo data</em></div>
 <pre><span class="pp">$</span> kubectl get costreports
-<span class="hd">NAME        PERIOD   TEAMS  COST/MO  IDLE   SAVINGS/MO</span>
-monthly     30d      5      €9,910   <span class="w">26%</span>    <span class="g">€1,315</span>
+<span class="hd">NAME      CURRENCY   MONTHLY   IDLE      PERIOD    LAST SAMPLE</span>
+monthly   EUR        9910.00   <span class="w">2577.00</span>   9910.00   2m
 
-<span class="pp">$</span> kubectl get nodeprices
-<span class="hd">NODE           TYPE                  SOURCE      PRICE</span>
-ip-10-20-1-14  m6i.2xlarge on-demand node-labels €0.42/h
-ip-10-20-2-31  m6i.2xlarge spot      node-labels €0.15/h
-bm-rack2-05    bare-metal            <span class="w">ai-estimate</span> €310/mo</pre>
+<span class="pp">$</span> kubectl get pricebooks
+<span class="hd">NAME         CURRENCY   PRIORITY   MATCHED</span>
+bare-metal   EUR        10         <span class="g">2</span></pre>
     </div>
   </div>
 </section>
@@ -99,8 +98,8 @@ bm-rack2-05    bare-metal            <span class="w">ai-estimate</span> €310/m
     </div>
     <div class="grid2">
       <ol class="steps-plain">
-        <li><span><b>Price every node.</b> Cloud nodes from their labels: instance type, region, zone, on-demand or spot. Bare-metal nodes from a read-only inventory of CPU, memory, disks, NICs and GPUs.</span></li>
-        <li><span><b>Estimate what has no price list.</b> On request, an AI estimates a bare-metal server's class and monthly cost, with its sources and a confidence. A person accepts it into the <code>PriceBook</code>; nothing is used until then.</span></li>
+        <li><span><b>Price every node.</b> Cloud nodes from their labels and a bundled public price table: instance type, region, zone, on-demand or spot. Bare-metal nodes from a read-only inventory of CPU, memory, disks, NICs and GPUs, priced by your <code>PriceBook</code> (rent, amortisation, power, rack).</span></li>
+        <li><span><b>Estimate what has no price list.</b> <i class="opt">later</i> On request, an AI estimates a bare-metal server's class and monthly cost, with its sources and a confidence. A person accepts it into the <code>PriceBook</code>; nothing is used until then.</span></li>
         <li><span><b>Allocate.</b> Cost goes to namespace, team, service and department by the larger of requests and real usage. Idle capacity is its own line, never hidden inside a team.</span></li>
         <li><span><b>Propose savings.</b> Right-sizing, another instance type (ARM included), spot, consolidation, idle bare metal: each with € per month, a risk and who has to approve it.</span></li>
         <li><span><b>Apply by tiers.</b> <i class="opt">later</i> Approved savings run under the R, W0 and W1 tiers with a canary and a rollback.</span></li>
@@ -109,11 +108,11 @@ bm-rack2-05    bare-metal            <span class="w">ai-estimate</span> €310/m
         <h3>Safe by design</h3>
         <ul>
           <li>Read-only by default: nodes, pods, metrics and hardware inventory are read, nothing is changed.</li>
-          <li>AI estimates show their sources and confidence and wait for a person.</li>
+          <li>Savings are reported only, never applied.</li>
           <li>Every saving names its risk and its approver before anyone acts on it.</li>
           <li>Reports are CRDs: <code>kubectl</code>, GitOps and RBAC work on them.</li>
         </ul>
-        <p class="ver">In development, v0.1. Open source under Apache-2.0 when released. Nothing here is generally available yet.</p>
+        <p class="ver">Early release v0.1.0, free, open source under Apache-2.0. Observe-only: it reports and changes nothing.</p>
       </div>
     </div>
   </div>
@@ -139,7 +138,7 @@ bm-rack2-05    bare-metal            <span class="w">ai-estimate</span> €310/m
           <div class="kpi"><b id="k-total">€9,910</b><span>allocated this month</span></div>
           <div class="kpi hand"><b id="k-idle">26%</b><span>idle: paid for, not used</span></div>
           <div class="kpi pine"><b>€1,315</b><span>savings proposed per month</span></div>
-          <div class="kpi"><b>6</b><span>nodes priced, 2 by AI estimate (1 accepted)</span></div>
+          <div class="kpi"><b>6</b><span>nodes priced, 2 bare metal by PriceBook</span></div>
         </div>
         <div class="chips" role="group" aria-label="Group cost by">
           <button aria-pressed="true" data-g="team">By team</button><button aria-pressed="false" data-g="service">By service</button><button aria-pressed="false" data-g="department">By department</button>
@@ -151,7 +150,7 @@ bm-rack2-05    bare-metal            <span class="w">ai-estimate</span> €310/m
         <div class="tscroll" tabindex="0" role="region" aria-label="Nodes with their detected type and price">
           <table class="dt">
             <thead><tr><th>Node</th><th>Detected type</th><th class="r">Price</th><th>Source</th><th class="r">Use</th></tr></thead>
-            <tbody><tr><td><b>ip-10-20-1-14</b></td><td>m6i.2xlarge · eu-west-1 · on-demand</td><td class="r">€0.42/h</td><td><span class="tag">from node labels</span></td><td class="r">61%</td></tr><tr><td><b>ip-10-20-2-31</b></td><td>m6i.2xlarge · eu-west-1 · spot</td><td class="r">€0.15/h</td><td><span class="tag">from node labels</span></td><td class="r">74%</td></tr><tr><td><b>ip-10-20-3-07</b></td><td>r6g.xlarge · eu-west-1 · on-demand (ARM)</td><td class="r">€0.24/h</td><td><span class="tag">from node labels</span></td><td class="r">38%</td></tr><tr><td><b>gpu-a-01</b></td><td>g5.xlarge · eu-west-1 · on-demand</td><td class="r">€1.12/h</td><td><span class="tag">from node labels</span></td><td class="r">22%</td></tr><tr><td><b>bm-rack2-05</b></td><td>bare metal · 2×EPYC 7313, 256 GB, 4×NVMe → AI estimate €310/mo</td><td class="r">€310/mo</td><td><span class="tag ochre">AI estimate, confidence 0.7, accepted into PriceBook</span></td><td class="r">29%</td></tr><tr><td><b>bm-rack2-09</b></td><td>bare metal · 1×Xeon E-2388G, 64 GB, 2×SSD → AI estimate €95/mo</td><td class="r">€95/mo</td><td><span class="tag ochre">AI estimate, confidence 0.6, waiting for a person</span></td><td class="r">4%</td></tr></tbody>
+            <tbody><tr><td><b>ip-10-20-1-14</b></td><td>m6i.2xlarge · eu-west-1 · on-demand</td><td class="r">€0.42/h</td><td><span class="tag">from node labels</span></td><td class="r">61%</td></tr><tr><td><b>ip-10-20-2-31</b></td><td>m6i.2xlarge · eu-west-1 · spot</td><td class="r">€0.15/h</td><td><span class="tag">from node labels</span></td><td class="r">74%</td></tr><tr><td><b>ip-10-20-3-07</b></td><td>r6g.xlarge · eu-west-1 · on-demand (ARM)</td><td class="r">€0.24/h</td><td><span class="tag">from node labels</span></td><td class="r">38%</td></tr><tr><td><b>gpu-a-01</b></td><td>g5.xlarge · eu-west-1 · on-demand</td><td class="r">€1.12/h</td><td><span class="tag">from node labels</span></td><td class="r">22%</td></tr><tr><td><b>bm-rack2-05</b></td><td>bare metal · 2×EPYC 7313, 256 GB, 4×NVMe</td><td class="r">€310/mo</td><td><span class="tag ochre">PriceBook: rent + power</span></td><td class="r">29%</td></tr><tr><td><b>bm-rack2-09</b></td><td>bare metal · 1×Xeon E-2388G, 64 GB, 2×SSD</td><td class="r">€95/mo</td><td><span class="tag ochre">PriceBook: amortisation</span></td><td class="r">4%</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -183,37 +182,74 @@ bm-rack2-05    bare-metal            <span class="w">ai-estimate</span> €310/m
   </div>
 </section>
 
-<section class="band" id="status">
+<section class="band" id="install">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Status</div>
-      <h2>In development: v0.1 prices, allocates and proposes.</h2>
-      <p>No release, no install yet. Early access goes through Hyperhands; write to us if you want to run the first build on a real cluster.</p>
+      <div class="kicker">Install · v0.1.0</div>
+      <h2>Free, open source, observe-only.</h2>
+      <p>An early release under Apache-2.0. It reads the cluster and writes only its own reports; it changes nothing. Tested end to end on kind and envtest, not yet on a large production cluster.</p>
     </div>
-    <div class="grid3">
-      <div class="card"><div class="top"><span class="status dev">IN DEVELOPMENT · v0.1</span></div><h3>Price and allocate</h3><ul><li>Instance type, region and spot from node labels</li><li>Read-only bare-metal inventory</li><li>AI estimate accepted into a PriceBook</li><li>Cost by namespace, team, service, department; idle apart</li></ul></div>
-      <div class="card"><div class="top"><span class="status dev">IN DEVELOPMENT · v0.1</span></div><h3>Savings candidates</h3><ul><li>Right-sizing, instance type incl. ARM, spot</li><li>Consolidation, idle bare metal</li><li>€ per month, risk and approver for each</li></ul></div>
-      <div class="card"><div class="top"><span class="status soon">LATER</span></div><h3>Apply by tiers</h3><ul><li>R, W0, W1 with a canary and a rollback</li><li>Savings measured after the change</li></ul></div>
+    <div class="grid2">
+      <div class="term">
+        <div class="bar"><i></i><span>install · v0.1.0</span></div>
+<pre>R=https://registry.hypersurgery.dev/finops-operator/releases/download/v0.1.0
+curl -fsSLO $R/finops-operator-v0.1.0.yaml -O $R/costreport-sample.yaml
+kubectl apply --server-side -f finops-operator-v0.1.0.yaml
+kubectl apply -f costreport-sample.yaml
+kubectl get costreports
+
+<span class="hd"># check the image signatures</span>
+curl -fsSLO $R/cosign.pub
+cosign verify --key cosign.pub --insecure-ignore-tlog=true \
+  registry.hypersurgery.dev/public/finops-controller:v0.1.0
+cosign verify --key cosign.pub --insecure-ignore-tlog=true \
+  registry.hypersurgery.dev/public/finops-agent:v0.1.0</pre>
+      </div>
+      <div class="card">
+        <h3>What you get</h3>
+        <ul>
+          <li>Images, anonymous pull: <code>registry.hypersurgery.dev/public/finops-controller</code> and <code>…/finops-agent</code>, tag <code>v0.1.0</code>, linux/amd64 and arm64, signed with cosign, each with an SPDX SBOM.</li>
+          <li>Release files: the install manifest pinned by digest, <a href="https://registry.hypersurgery.dev/finops-operator/releases/download/v0.1.0/costreport-sample.yaml">costreport-sample.yaml</a>, <a href="https://registry.hypersurgery.dev/finops-operator/releases/download/v0.1.0/pricebook-sample.yaml">pricebook-sample.yaml</a>, <code>kubectl-finops</code> for Linux and macOS, <a href="https://registry.hypersurgery.dev/finops-operator/releases/download/v0.1.0/cosign.pub">cosign.pub</a> and <a href="https://registry.hypersurgery.dev/finops-operator/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>.</li>
+          <li>Reports in EUR by default: USD list prices are converted with the ECB daily reference rate. <code>--currency</code> picks another currency, <code>--fx-source=none</code> keeps it offline.</li>
+          <li>Cloud nodes are priced from their labels. Bare-metal nodes need a <code>PriceBook</code> entry; without one they show as <em>unpriced</em>.</li>
+          <li>The node agent DaemonSet is optional: it reads the host's <code>/sys</code> read-only, for the bare-metal inventory.</li>
+        </ul>
+      </div>
     </div>
-    <div class="cta"><a class="btn btn-primary" href="https://hyperhands.dev">Early access via Hyperhands <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=FinOps%20Operator">Follow progress</a></div>
   </div>
 </section>
 
-<section class="band wash" id="faq">
+<section class="band wash" id="status">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Status</div>
+      <h2>Early release: v0.1.0 prices, allocates and lists savings.</h2>
+      <p>Free and observe-only. It is new: tested on kind and envtest, not yet on a large production cluster. Tell us what it gets wrong.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="top"><span class="status done">RELEASED · v0.1.0</span></div><h3>Price and allocate</h3><ul><li>Instance type, region and spot from node labels</li><li>Read-only bare-metal inventory, priced by a PriceBook</li><li>Reports in EUR by default (ECB daily rate)</li><li>Cost by namespace, team, service, department; idle apart</li></ul></div>
+      <div class="card"><div class="top"><span class="status done">RELEASED · v0.1.0</span></div><h3>Savings candidates</h3><ul><li>Right-sizing, instance type incl. ARM, spot</li><li>Consolidation, idle bare metal</li><li>€ per month, risk and approver for each</li></ul></div>
+      <div class="card"><div class="top"><span class="status soon">LATER</span></div><h3>Next</h3><ul><li>AI estimates for unknown hardware, accepted by a person</li><li>Usage history (p95) for right-sizing</li><li>Spot and reserved price tables, a Grafana dashboard</li><li>Approved savings applied by tiers, with a canary and a rollback</li></ul></div>
+    </div>
+    <div class="cta"><a class="btn btn-primary" href="#install">Install v0.1.0 <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=FinOps%20Operator">Write to us</a></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
   <div class="wrap">
     <div class="section-head"><div class="kicker">Questions</div><h2>Before you ask.</h2></div>
     <div class="faq">
-      <details><summary>Does it need access to my cloud bill?</summary><p>Not for v0.1. It prices nodes from their labels and public price lists, and bare metal from its hardware inventory. Reconciling with the invoice can come later.</p></details>
-      <details><summary>How good is the AI estimate for bare metal?</summary><p>It is an estimate with its sources and a confidence, nothing more. A person accepts it into the PriceBook or corrects it; until then it is not used.</p></details>
+      <details><summary>Does it need access to my cloud bill?</summary><p>No, and no cloud credentials either. It prices nodes from their labels and a bundled public price table, and bare metal from your PriceBook. The only outbound call is the ECB daily rate, and <code>--fx-source=none</code> turns it off. Reconciling with the invoice can come later.</p></details>
+      <details><summary>How good will the AI estimate for bare metal be?</summary><p>It is not in v0.1.0; it is planned for v0.2. It will be an estimate with its sources and a confidence, nothing more. A person will accept it into the PriceBook or correct it; until then it is not used.</p></details>
       <details><summary>Why max of requests and usage?</summary><p>A team pays for what it reserves, even unused, and for what it really uses above its reservation. The rest of the node is idle and shown on its own line.</p></details>
-      <details><summary>When can I install it?</summary><p>There is no release yet. Ask for early access through Hyperhands or write to hello@hypersurgery.dev.</p></details>
+      <details><summary>Can I install it now?</summary><p>Yes: v0.1.0 is out, free, observe-only. See <a href="#install">Install</a>. It is an early release, so write to hello@hypersurgery.dev with what it gets wrong.</p></details>
     </div>
   </div>
 </section>
 </main>
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · FinOps Operator · in development · 2026 · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · <a href="/articles/">Articles</a></span>
+    <span><a href="/">Hypersurgery</a> · FinOps Operator · early release v0.1.0 · 2026 · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/skt-operator/">SKT Operator</a> · <a href="/devops-operator/">DOP Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · <a href="/articles/">Articles</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>

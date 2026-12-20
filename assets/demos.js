@@ -372,7 +372,7 @@
     $$(p, "[data-band]").forEach(function (b) {
       b.addEventListener("click", function () {
         var on = b.getAttribute("aria-pressed") !== "true"; $$(p, "[data-band]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", on ? "true" : "false");
-        var k = b.dataset.band; $(p, "[data-det]").innerHTML = k === "high" ? "<b>5 high</b>: the list above. Fix these first." : k === "medium" ? "<b>31 medium</b>: two of exposure, privilege and data access. Worth a sprint." : "<b>178 low</b>: real CVEs in images nobody can reach. Kept, counted, not paged.";
+        var k = b.dataset.band; $(p, "[data-det]").innerHTML = k === "high" ? "<b>5 high</b>: the list above. Fix these first." : k === "medium" ? "<b>31 medium</b>: two of exposure, privilege and data access. Worth a sprint." : "<b>178 low</b>: findings on workloads nobody can reach. Kept, counted, not paged.";
       });
     });
   };
