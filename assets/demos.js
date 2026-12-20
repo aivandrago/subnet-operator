@@ -70,22 +70,14 @@
     var NEED = [{ t: "Roll back billing v4.13.0 → v4.12.3", e: "prod-eu", why: "Error rate 4.8% since the deploy at 14:02; v4.12.3 ran clean for 9 days.", cmd: "kubectl -n billing rollout undo deploy/billing --to-revision=41", after: "error rate 0.3% after 2 min" },
       { t: "Scale api 6 → 9 replicas", e: "prod-us", why: "p95 latency 640 ms against an SLO of 400 ms; the nodes have room for 3 more.", cmd: "kubectl -n api scale deploy/api --replicas=9", after: "p95 410 ms after 4 min" },
       { t: "Renew TLS certificate shop.example", e: "edge", why: "Expires in 2 days; automatic renewal failed on a stale DNS record.", cmd: "cert renew shop.example --dns-01", after: "new certificate served, valid 90 days" }];
-    var st, sel, busy, audit;
-    function reset() { st = NEED.map(function () { return "needs"; }); sel = 0; busy = false; audit = 4180; render(); }
+    var st, sel, busy, audit, flip = [false, false, false, false];
+    function reset() { st = NEED.map(function () { return "needs"; }); sel = 0; busy = false; audit = 4180; flip = [false, false, false, false]; render(); }
     function applied() { return H24.reduce(function (a, b) { return a + b; }, 0) + st.filter(function (s) { return s === "ok"; }).length; }
     function render() {
       var open = st.filter(function (s) { return s === "needs"; }).length, ok = SRC.filter(function (s) { return s[1] === "ok"; }).length;
       var h = H24.slice(); h[23] += st.filter(function (s) { return s === "ok"; }).length;
       p.innerHTML = bar("Control panel", "one DOP Operator, an afternoon") +
-        '<div class="hp-body"><div class="hp-kpis">' +
-        '<div class="hp-k"><span class="hp-l">Needs you</span><span class="hp-kv" id="hk-need">' + open + '</span><span class="hp-kc">' + (open ? "production steps wait for a person" : "nothing waits for you") + '</span><span class="hp-st ' + (open ? "warn" : "ok") + '">' + (open ? "W1 · to decide" : "all decided") + "</span></div>" +
-        '<div class="hp-k"><span class="hp-l">Sources</span><span class="hp-kv">' + ok + "<small>/ " + SRC.length + '</small></span><span class="hp-kc">connected and reading</span><div class="hp-stack" role="group" aria-label="Sources, one segment each">' +
-        SRC.map(function (s, i) { return '<button type="button" class="hp-seg hp-grow ' + s[1] + '" data-src="' + i + '" aria-pressed="false" aria-label="' + esc(s[0]) + ": " + (s[1] === "ok" ? "ok" : s[2]) + '" data-tip="<b>' + esc(s[0]) + "</b><br>" + (s[1] === "ok" ? "ok · read 1 min ago" : esc(s[2])) + '"></button>'; }).join("") + "</div></div>" +
-        '<div class="hp-k"><span class="hp-l">Jobs running</span><span class="hp-kv">' + JOBS.length + '</span><span class="hp-kc">one agent per ticket</span><div style="display:grid;gap:4px;margin-top:6px">' +
-        JOBS.map(function (j) { return '<div class="hp-track" style="height:6px" tabindex="0" data-tip="<b>' + esc(j[0]) + "</b><br>" + esc(j[2]) + '"><span class="hp-fill hp-grow" style="width:' + j[1] + '%"></span></div>'; }).join("") + "</div></div>" +
-        '<div class="hp-k"><span class="hp-l">Applied · 24 h</span><span class="hp-kv">' + applied() + '</span><span class="hp-kc">0 rolled back · every one approved</span>' +
-        spark(h, { bars: true, w: 120, h: 30, max: 3, label: "Changes applied per hour, last 24 hours, example data", tip: function (i, v) { return "<b>" + String(i).padStart(2, "0") + ":00</b> · " + v + (v === 1 ? " change" : " changes") + " applied"; } }) + "</div>" +
-        '</div><div id="hk-src" class="hp-more" hidden></div>' +
+        '<div class="hp-body"><div class="hk-tiles">' + tiles(open, ok, h) + "</div>" +
         '<div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-bottom:6px"><span class="hp-l">Pollers · today</span><span class="hp-sub"><b style="color:var(--text-c)">1,240</b> checks by code, $0.00 · <b style="color:var(--text-c)">3</b> woke a model, $0.42</span></div>' + pollStrip(1240, 3, "0.42") + "</div>" +
         '<div><div class="hp-l" style="margin-bottom:6px">Needs you</div><ul class="hp-rows">' +
         NEED.map(function (n, i) {
@@ -94,6 +86,37 @@
         }).join("") + "</ul></div>" + detail() + "</div>" +
         '<div class="hp-foot"><span>Agents can’t press Approve. Only a person can.</span><span class="sp"></span><button type="button" class="hp-btn sm" data-reset>Reset</button><a href="/devops-operator/">Try the full Inbox →</a></div>';
       bind();
+    }
+    /* Big-number tiles, like the Dusk overview: front = the number, one line of context, a status mark and words, a sparkline;
+       back = the details. The "Details" button turns a tile over (Enter or Space); the hidden face is inert. */
+    function tile(k, lab, v, ctx, stc, stt, sp, backTitle, back) {
+      var on = flip[k];
+      return '<div class="hk-tile' + (on ? " on" : "") + '" data-k="' + k + '"><div class="hk-in">' +
+        '<div class="hk-face hk-front"' + (on ? " inert" : "") + '><span class="hk-lab">' + lab + '</span><span class="hk-v">' + v + '</span><span class="hk-c">' + ctx + "</span>" +
+        '<span class="hp-st ' + stc + '">' + stt + "</span>" + sp +
+        '<button type="button" class="hk-turn" data-turn="' + k + '" aria-expanded="false" aria-label="' + esc(lab) + ': show details">Details <span aria-hidden="true">↻</span></button></div>' +
+        '<div class="hk-face hk-back"' + (on ? "" : " inert") + ' role="group" aria-label="' + esc(lab) + ', details"><span class="hk-lab">' + backTitle + "</span>" + back +
+        '<button type="button" class="hk-turn" data-turn="' + k + '" aria-expanded="true" aria-label="' + esc(lab) + ': back to the number">Back <span aria-hidden="true">↺</span></button></div>' +
+        "</div></div>";
+    }
+    function tiles(open, ok, h) {
+      var WAIT = [0, 1, 1, 0, 1, 2, 1, 2, 3, 2, 3, open];
+      var stName = function (s) { return s === "needs" ? '<span class="hp-st warn">waits</span>' : s === "ok" ? '<span class="hp-st ok">applied</span>' : '<span class="hp-st bad">rejected</span>'; };
+      var srcBar = '<svg class="hk-spark" viewBox="0 0 120 30" preserveAspectRatio="none" role="img" aria-label="Sources: ' + ok + " ok, 1 degraded, 1 error, example data" + '">' +
+        SRC.map(function (s, i) { var w = 120 / SRC.length; return '<rect class="hp-grow-y" x="' + (i * w + 1).toFixed(1) + '" y="' + (s[1] === "ok" ? 6 : s[1] === "warn" ? 14 : 20) + '" width="' + (w - 2).toFixed(1) + '" height="' + (s[1] === "ok" ? 24 : s[1] === "warn" ? 16 : 10) + '" rx="2" fill="var(--bar-' + s[1] + ')"/>'; }).join("") + "</svg>";
+      var jobBar = '<svg class="hk-spark" viewBox="0 0 120 30" preserveAspectRatio="none" role="img" aria-label="Progress of the 4 jobs, example data">' +
+        JOBS.map(function (j, i) { return '<rect x="0" y="' + (i * 7.5 + 1) + '" width="120" height="5" rx="2.5" fill="var(--track)"/><rect class="hp-grow" x="0" y="' + (i * 7.5 + 1) + '" width="' + (j[1] * 1.2) + '" height="5" rx="2.5" fill="var(--bar-1)"/>'; }).join("") + "</svg>";
+      return tile(0, "Needs you", open, open ? "production steps wait for a person" : "nothing waits for you", open ? "warn" : "ok", open ? "W1 · to decide" : "all decided",
+          spark(WAIT, { w: 120, h: 30, min: 0, max: 3, label: "Steps waiting for a person over the afternoon, example data" }),
+          "Waiting for a person", "<ul>" + NEED.map(function (n, i) { return "<li><span>" + esc(n.t) + "</span>" + stName(st[i]) + "</li>"; }).join("") + "</ul>") +
+        tile(1, "Sources", ok + "<small>of " + SRC.length + " ok</small>", "connected and reading", "bad", "Jira error · Prometheus slow", srcBar,
+          "Sources, read by pollers", "<ul>" + SRC.filter(function (s) { return s[1] !== "ok"; }).map(function (s) { return "<li><span>" + esc(s[0]) + '</span><span class="hp-st ' + s[1] + '">' + (s[1] === "warn" ? "degraded" : "error") + "</span></li>"; }).join("") +
+          '<li><span>' + ok + ' others</span><span class="hp-st ok">ok · 1 min</span></li></ul><span class="hk-c">' + esc(SRC[8][2]) + "</span>") +
+        tile(2, "Jobs running", JOBS.length, "one agent per ticket", "info", "1 waits on you", jobBar,
+          "One agent per ticket", "<ul>" + JOBS.map(function (j) { return "<li><span>" + esc(j[0]) + "</span><span>" + j[1] + "%</span></li>"; }).join("") + "</ul>") +
+        tile(3, "Applied · 24 h", applied(), "0 rolled back · every one approved", "ok", "all verified",
+          spark(h, { bars: true, w: 120, h: 30, max: 3, label: "Changes applied per hour, last 24 hours, example data" }),
+          "The last 24 hours", "<ul><li><span>Approved by a person</span><span>" + applied() + " of " + applied() + "</span></li><li><span>Busiest hour</span><span>13:00 · 3</span></li><li><span>Rolled back</span><span>0</span></li><li><span>Verified after apply</span><span>all</span></li></ul>");
     }
     function detail() {
       var n = NEED[sel], s = st[sel];
@@ -105,11 +128,13 @@
     }
     function log(t, c) { var l = $(p, "#hk-log"); if (!l) return; var li = d.createElement("li"); if (c) li.className = c; li.innerHTML = '<span class="tm">14:' + (11 + l.children.length) + "</span><span>" + t + "</span>"; l.appendChild(li); }
     function bind() {
-      $$(p, "[data-src]").forEach(function (b) {
+      $$(p, "[data-turn]").forEach(function (b) {
         b.addEventListener("click", function () {
-          var on = b.getAttribute("aria-pressed") !== "true"; $$(p, "[data-src]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-          var m = $(p, "#hk-src"), s = SRC[+b.dataset.src]; b.setAttribute("aria-pressed", on ? "true" : "false"); m.hidden = !on;
-          m.innerHTML = "<b>" + esc(s[0]) + "</b> · " + (s[1] === "ok" ? "ok. Read by a poller in plain code, so watching it costs no model calls." : esc(s[2]) + ". Agents still work from the other sources.");
+          var k = +b.dataset.turn, t = $(p, '.hk-tile[data-k="' + k + '"]'); flip[k] = !flip[k];
+          t.classList.toggle("on", flip[k]);
+          var f = $(t, ".hk-front"), bk = $(t, ".hk-back");
+          if (flip[k]) { f.setAttribute("inert", ""); bk.removeAttribute("inert"); } else { bk.setAttribute("inert", ""); f.removeAttribute("inert"); }
+          var to = $(flip[k] ? bk : f, "[data-turn]"); if (to) to.focus({ preventScroll: true });
         });
       });
       $$(p, "[data-sel]").forEach(function (b) { b.addEventListener("click", function () { if (busy) return; sel = +b.dataset.sel; render(); var f = $(p, '[data-sel="' + sel + '"]'); if (f) f.focus(); }); });

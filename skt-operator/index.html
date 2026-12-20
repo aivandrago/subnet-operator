@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
+<meta name="color-scheme" content="dark light">
+<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t!=="light")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <title>SKT Operator — System Kernel Tuning — Hypersurgery</title>
 <meta name="description" content="SKT Operator (System Kernel Tuning), an open-source Kubernetes operator, stable v1.1.0: it finds the kernel network-stack limit each node hits, proposes the sysctl change that removes it, tries it on a canary node against control nodes and keeps it only when latency gets better, with a confidence interval.">
 <link rel="canonical" href="https://hypersurgery.dev/skt-operator/">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/skt-operator/dashboard/app.css?v=7">
+<link rel="stylesheet" href="/skt-operator/dashboard/app.css?v=8">
 <style>
 :root {
   /* Light theme. Text colours meet WCAG AA on --bg and --surface; the bright brand
@@ -511,10 +511,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 @media (max-width: 980px) { .arch-steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .arch-steps { grid-template-columns: 1fr; } .arch-scroll { padding: 10px; } }
 </style>
-<meta name="theme-color" content="#E4E7EA">
-<link rel="stylesheet" href="/assets/canvas.css?v=3">
-<script src="/assets/site.js?v=2" defer></script>
-<script src="/assets/demos.js?v=2" defer></script>
+<meta name="theme-color" content="#464B52">
+<link rel="stylesheet" href="/assets/canvas.css?v=4">
+<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/demos.js?v=3" defer></script>
 </head>
 <body>
 
@@ -1264,7 +1264,7 @@ sudo SKT_RELEASES=https://registry.hypersurgery.dev/skt-agent/releases/download 
 </script>
 <script src="/skt-operator/dashboard/kdocs.js?v=6" defer></script>
 <script src="/skt-operator/dashboard/data.js?v=6" defer></script>
-<script src="/skt-operator/dashboard/app.js?v=7" defer></script>
+<script src="/skt-operator/dashboard/app.js?v=8" defer></script>
 <script>
 // Opens the demo dashboard in a modal; #dashboard links straight to it.
 window.addEventListener('DOMContentLoaded', function () {

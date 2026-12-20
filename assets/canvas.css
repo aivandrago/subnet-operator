@@ -53,22 +53,24 @@
 }
 
 html.dark {
+  /* Dusk (the default theme since 2026-12-20): a mid grey page, one surface step for tiles and cards, warm off-white
+     ink, dusty accents; separation by that step and spacing, almost no borders. Body ink >= 7:1 on page and surface. */
   color-scheme: dark;
-  --bg-c: #43484E; --dot: #5A6067; --plate: #4A4F55; --plate-2: #464B51; --plate-edge: #3C4146; --sunk: #3C4146;
-  --panel: rgba(70, 75, 81, .95); --panel-b: #5C6269;
-  --text-c: #FBF9F4; --muted-c: #F1EDE5; --faint-c: #E3DFD6;
-  --acc: #B4C7DD; --acc-d: #C9D6E6; --acc-t: #3A4450; --acc-l: #7D8EA2; --acc-ink: #23272C;
-  --coral: #EFB6A2; --coral-d: #F3C4B3; --coral-t: #4D403E; --coral-l: #9A7468;
-  --okc: #BBD1B1; --okc-d: #C9DCC0; --okc-t: #3E4A40;
-  --warnc: #E5C78E; --warnc-t: #4A4538;
-  --a1: #B4C7DD; --a2: #A9CFCB; --a3: #C9BFE3; --a4: #E5C78E; --a5: #E7B5C7; --a6: #EFB6A2; --a7: #BBD1B1; --a8: #DCD8CF;
-  --pin: #B4C7DD; --pin-ink: #23272C;
-  --line: #545A61; --line-2: #60666D;
-  --glow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 18px 40px -28px rgba(20, 22, 26, .6);
-  --shadow-s: 0 1px 1px rgba(20, 22, 26, .18), 0 2px 6px -3px rgba(20, 22, 26, .3);
-  --shadow-m: 0 1px 1px rgba(20, 22, 26, .18), 0 18px 40px -28px rgba(20, 22, 26, .6);
-  --shadow-l: 0 2px 2px rgba(20, 22, 26, .18), 0 36px 64px -40px rgba(20, 22, 26, .7);
-  --track: #3C4146; --bar-1: #A9BED6; --bar-2: #7D8EA2; --bar-ok: #B3CBA9; --bar-warn: #E0C083; --bar-bad: #EAAB96;
+  --bg-c: #464B52; --dot: #5A6067; --plate: #4E535A; --plate-2: #4E535A; --plate-edge: #41464D; --sunk: #41464D; --raise: #52575E;
+  --panel: rgba(70, 75, 82, .94); --panel-b: #575C63;
+  --text-c: #FBF9F4; --muted-c: #F9F7F1; --faint-c: #E3DFD6;
+  --acc: #B8CAE0; --acc-d: #C9D6E6; --acc-t: #3B444F; --acc-l: #7D8EA2; --acc-ink: #23272C;
+  --coral: #F0B9A6; --coral-d: #F3C4B3; --coral-t: #4D4140; --coral-l: #9A7468;
+  --okc: #C2D6B8; --okc-d: #CFE0C6; --okc-t: #3F4A42;
+  --warnc: #E8CB92; --warnc-t: #4A463A;
+  --a1: #B8CAE0; --a2: #A9CFCB; --a3: #C9BFE3; --a4: #E8CB92; --a5: #E7B5C7; --a6: #F0B9A6; --a7: #C2D6B8; --a8: #DCD8CF;
+  --pin: #B8CAE0; --pin-ink: #23272C;
+  --line: #575C63; --line-2: #5D6269;
+  --glow: none;
+  --shadow-s: none;
+  --shadow-m: none;
+  --shadow-l: 0 24px 48px -32px rgba(20, 22, 26, .6);
+  --track: #41464D; --bar-1: #A9BED6; --bar-2: #7D8EA2; --bar-ok: #B3CBA9; --bar-warn: #E0C083; --bar-bad: #EAAB96;
   --art: #E4E7EA;
 }
 
@@ -555,3 +557,110 @@ html.js .hp:not(.in) .pl-bar { transform: scaleY(0); }
 @media (max-width: 999px) { .pl-grid, .pl-ent { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .pl-two { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html.js .hp:not(.in) .pl-bar { transform: none; } }
+
+/* ---------- Dusk shapes (html.dark, the default): like the "Dusk Overview" control panel ----------
+   Tiles and cards are one surface step above the page with no border and no shadow, radius 14; hover raises the
+   surface a little; headings 600; labels in the sans, quiet; sections apart by spacing, not by rules. */
+html.dark h1, html.dark h2 { font-weight: 600; letter-spacing: -.015em; }
+html.dark h3, html.dark h4 { font-weight: 600; }
+html.dark nav:not([aria-label="Footer"]):not(.foot-nav) { background: rgba(70, 75, 82, .94); border-bottom-color: transparent; box-shadow: 0 1px 0 rgba(20, 22, 26, .18); }
+html.dark .nav-menu .menu { background: var(--plate); border-color: transparent; box-shadow: var(--shadow-l); }
+html.dark .nav-menu .menu a:hover, html.dark .nav-menu .menu a:focus-visible { background: var(--raise); }
+html.dark .hs-theme, html.dark .nav-gh, html.dark .pill { background: var(--plate); border-color: transparent; }
+html.dark .eyebrow, html.dark .kicker { font: 500 14px/1.2 var(--sans); letter-spacing: 0; background: var(--plate); border-color: transparent; padding: 6px 12px 6px 10px; }
+html.dark .hero-meta span, html.dark .meta li { background: var(--plate) !important; border-color: transparent !important; }
+html.dark section + section, html.dark section + .band, html.dark .band + section, html.dark .hero + section:not(.intro-more) { border-top-color: transparent; }
+html.dark .card, html.dark .principle, html.dark .layer, html.dark .step, html.dark .steps5 .step, html.dark .modes .mode, html.dark .demo-strip,
+html.dark .flow-card, html.dark .safe-plain, html.dark .steps-plain li, html.dark .order > div, html.dark .fit div, html.dark .contact,
+html.dark .readnext, html.dark .stats, html.dark .kd, html.dark .faq details, html.dark .where .card, html.dark .pl-steps li, html.dark .pl-points li,
+html.dark .related, html.dark .cmp-wrap, html.dark .tbl, html.dark .table-wrap {
+  background: var(--plate) !important; border-color: transparent !important; box-shadow: none !important; border-radius: 14px;
+}
+html.dark .product.next { background: transparent !important; border: 1.5px dashed var(--line-2) !important; }
+html.dark .card:hover, html.dark .pc:hover, html.dark .titles a:hover { background: var(--raise) !important; transform: none; box-shadow: none; }
+html.dark .product .links { border-top-color: var(--line); }
+html.dark .terminal, html.dark .code, html.dark .term, html.dark .shot { border-color: transparent !important; box-shadow: none; }
+html.dark .term-bar, html.dark .code-head, html.dark .term .bar { background: var(--sunk) !important; border-bottom-color: transparent !important; }
+html.dark .status, html.dark .chip, html.dark .tag { border-color: transparent !important; font: 600 12px/1.3 var(--sans); letter-spacing: .01em; }
+html.dark .btn, html.dark .btn-ghost { background: transparent; border-color: #A3A9AF; box-shadow: none; }
+html.dark .btn:hover, html.dark .btn-ghost:hover { background: var(--plate); border-color: var(--faint-c); }
+html.dark .btn-primary { border-color: var(--acc) !important; }
+html.dark .btn-demo { background: var(--acc-t); border-color: transparent; }
+html.dark .filters a { background: var(--plate) !important; border-color: transparent !important; }
+html.dark .filters a[aria-current] { background: var(--raise) !important; }
+html.dark footer { background: transparent !important; border-top-color: var(--line); }
+html.dark .icon { background: var(--sunk); }
+html.dark .icon.a { background: var(--warnc-t); } html.dark .icon.r, html.dark .icon.hh { background: var(--coral-t); }
+html.dark .cards .card::before { box-shadow: 0 0 0 3px var(--bg-c); }
+@media (min-width: 900px) { html.dark article.body > .col { background: var(--plate); border-color: transparent; box-shadow: none; } }
+html.dark article.body pre, html.dark .docs pre, html.dark main pre:not(.term pre):not(.code pre) { border-color: transparent; }
+html.dark figure svg { border-color: transparent !important; box-shadow: none !important; }
+
+/* control panels: the panel is a surface; tiles inside sit one step down, so the step still separates them */
+html.dark .hp { border-color: transparent; box-shadow: none; border-radius: 16px; }
+html.dark .hp-bar, html.dark .hp-foot { background: transparent; border-color: var(--line); }
+html.dark .hp-ex { background: var(--sunk); border-color: transparent; font: 500 12.5px/1.2 var(--sans); }
+html.dark .hp-k, html.dark .hp-more, html.dark .hp-log li { background: var(--bg-c); border-color: transparent; }
+html.dark .hp-log li.audit { background: var(--acc-t); } html.dark .hp-log li.bad { background: var(--coral-t); }
+html.dark .hp-l { font: 500 13px/1.3 var(--sans); letter-spacing: 0; color: var(--faint-c); }
+html.dark .hp-k .hp-kv { font-weight: 500; letter-spacing: -.01em; }
+html.dark .hp-row:hover, html.dark .hp-row:focus-visible, html.dark .hp-row[aria-pressed="true"], html.dark .hp-row[aria-expanded="true"] { background: var(--bg-c); border-color: transparent; }
+html.dark .hp-btn:not([aria-pressed="true"]) { background: transparent; border-color: #A3A9AF; }
+html.dark .hp-btn.ok { background: var(--bar-ok); border-color: var(--bar-ok); color: #23272C; }
+html.dark .hp-btn.no { background: transparent; border-color: var(--coral-l); }
+html.dark .hp-tabs button[aria-pressed="true"] { background: var(--bg-c); border-color: transparent; }
+html.dark .hp-tier { font-weight: 600; }
+html.dark .pl-col:hover, html.dark .pl-col:focus-visible { background: var(--bg-c); }
+
+/* ---------- Home hero: Dusk big-number tiles that turn over (front: the number; back: the details) ---------- */
+.hk-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 700px) and (max-width: 1060px) { .hk-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hk-tile { position: relative; perspective: 1100px; min-width: 0; }
+.hk-in { display: grid; height: 100%; transition: transform .55s var(--slow); transform-style: preserve-3d; }
+.hk-face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 16px 12px; border-radius: 14px;
+  background: var(--plate-2); border: 1px solid var(--line); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+html.dark .hk-face { background: var(--bg-c); border-color: transparent; }
+.hk-back { transform: rotateY(180deg); font-size: 13.5px; line-height: 1.45; }
+.hk-tile.on .hk-in { transform: rotateY(180deg); }
+.hk-top { display: flex; align-items: baseline; gap: 8px; justify-content: space-between; }
+.hk-lab { font: 500 14px/1.3 var(--sans); color: var(--muted-c); }
+.hk-v { font: 500 44px/1.05 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--text-c); margin: 6px 0 2px; }
+.hk-v small { font-size: 18px; font-weight: 500; color: var(--muted-c); margin-left: 4px; letter-spacing: 0; }
+.hk-c { font-size: 13.5px; color: var(--muted-c); line-height: 1.4; }
+.hk-spark { display: block; width: 100%; height: 30px; margin-top: auto; padding-top: 8px; overflow: visible; box-sizing: content-box; }
+.hk-turn { align-self: flex-start; margin: 6px -6px -4px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--acc);
+  font: 600 13px/1 var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.hk-turn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hk-back ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 3px; }
+.hk-back li { display: flex; gap: 8px; justify-content: space-between; min-width: 0; }
+.hk-back li > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.hk-back li > span:last-child { white-space: nowrap; color: var(--muted-c); }
+.hk-back .hp-st { font-size: 12.5px; }
+.hk-back .hk-turn { margin-top: auto; padding-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .hk-in { transform: none !important; transition: none; }
+  .hk-face { -webkit-backface-visibility: visible; backface-visibility: visible; transition: opacity .25s ease !important; }
+  .hk-back { transform: none; opacity: 0; }
+  .hk-tile.on .hk-front { opacity: 0; } .hk-tile.on .hk-back { opacity: 1; }
+}
+@media (max-width: 760px) { .hk-v { font-size: 38px; } .hk-face { padding: 12px 13px 10px; } }
+.hp-st.info { color: var(--acc-d); } .hp-st.info::before { background: var(--bar-1); }
+.hk-spark .hp-grow { transform-box: fill-box; }
+
+/* Dusk on the product pages' own example pieces */
+html.dark .demo { background: var(--plate); border-color: transparent; box-shadow: none; border-radius: 16px; }
+html.dark .kpi, html.dark .detail, html.dark .mini div { background: var(--bg-c); border-color: transparent; }
+html.dark .kpi b { font-weight: 500; font-size: 30px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+html.dark .tscroll { border-color: transparent; background: var(--bg-c); }
+html.dark .finding { background: var(--plate); border-color: transparent; box-shadow: none; }
+html.dark .diagram { border-color: transparent; box-shadow: none; }
+html.dark .tabs button:not([aria-selected="true"]), html.dark .chips button:not([aria-pressed="true"]) { background: transparent; border-color: #A3A9AF; }
+html.dark .note { border-top-color: transparent !important; border-right-color: transparent !important; border-bottom-color: transparent !important; }
+/* body text >= 7:1: key-fact chip, table numbers and scores in the product demos */
+.meta li.fact-st, .facts .fact-st { color: var(--text-c) !important; }
+html.dark .meta li.fact-st { background: var(--acc-t) !important; }
+.dt td.num { color: var(--muted-c); }
+.dt .score { color: var(--text-c); }
+.hk-face .hp-st { white-space: normal; align-items: baseline; }
+.hk-face .hp-st::before { transform: translateY(-1px); }
+.hk-face .hp-st.warn::before { transform: translateY(-1px) rotate(45deg); }

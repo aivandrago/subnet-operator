@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
+<meta name="color-scheme" content="dark light">
+<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t!=="light")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <title>Team Network Operator — Hypersurgery</title>
 <meta name="description" content="Team Network Operator, a commercial product in development: one Kubernetes object per team gives it subnets in every zone, a security group, Karpenter nodes, a VPN route and VPN access for the team's group to exactly those CIDRs, in order and reversed on deletion.">
 <link rel="canonical" href="https://hypersurgery.dev/team-network/">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/team-network/dashboard/app.css?v=2">
+<link rel="stylesheet" href="/team-network/dashboard/app.css?v=3">
 <style>
 :root {
   /* Light theme. Text colours meet WCAG AA on --bg and --surface; the bright brand
@@ -443,10 +443,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .safe-plain .ver { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
 @media (max-width: 900px) { .inshort { grid-template-columns: 1fr; } }
 </style>
-<meta name="theme-color" content="#E4E7EA">
-<link rel="stylesheet" href="/assets/canvas.css?v=3">
-<script src="/assets/site.js?v=2" defer></script>
-<script src="/assets/demos.js?v=2" defer></script>
+<meta name="theme-color" content="#464B52">
+<link rel="stylesheet" href="/assets/canvas.css?v=4">
+<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/demos.js?v=3" defer></script>
 </head>
 <body>
 
@@ -925,7 +925,7 @@ Status:
   })();
 </script>
 <script src="/team-network/dashboard/data.js?v=1" defer></script>
-<script src="/team-network/dashboard/app.js?v=1" defer></script>
+<script src="/team-network/dashboard/app.js?v=2" defer></script>
 <script>
 // Opens the demo dashboard in a modal; #dashboard links straight to it.
 window.addEventListener('DOMContentLoaded', function () {

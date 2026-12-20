@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
+<meta name="color-scheme" content="dark light">
+<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t!=="light")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <title>DOP Operator — an AI DevOps engineer that asks before it changes anything — Hypersurgery</title>
 <meta name="description" content="DOP Operator 1.0, free: tickets from Jira, Linear, Gitea and Slack become playbook plans; one Claude agent per ticket works in an isolated worker, on your clusters, servers over SSH and databases; you approve the exact plan or command, and the operator&#39;s own code runs it. A knowledge tree of your services, self-hosted on Kubernetes or Docker.">
 <link rel="canonical" href="https://hypersurgery.dev/devops-operator/">
@@ -502,10 +502,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .hero.dop .lead { font-size: 17.5px; }
 @media (max-width: 980px) { .hero.dop .wrap { grid-template-columns: 1fr; } .feat, .feat.flip, .shots2, .where, .status-grid { grid-template-columns: 1fr; } .feat.flip > :first-child { order: 0; } }
 </style>
-<meta name="theme-color" content="#E4E7EA">
-<link rel="stylesheet" href="/assets/canvas.css?v=3">
-<script src="/assets/site.js?v=2" defer></script>
-<script src="/assets/demos.js?v=2" defer></script>
+<meta name="theme-color" content="#464B52">
+<link rel="stylesheet" href="/assets/canvas.css?v=4">
+<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/demos.js?v=3" defer></script>
 </head>
 <body>
 
@@ -695,7 +695,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
     .flow-svg .badge text { font: 700 11.5px var(--sans); fill: #fff; text-anchor: middle; dominant-baseline: central; }
     .flow-svg .badge circle { stroke: #fff; stroke-width: 2.5; }
     .flow-svg .lg { font-size: 12.5px; fill: var(--muted); }
-    .flow-hint { display: none; font-size: 12.5px; color: var(--faint); margin: 6px 4px 0; }
+    .flow-hint { display: none; font-size: 12.5px; color: var(--muted); margin: 6px 4px 0; }
     @media (max-width: 980px) { .flow-hint { display: block; } }
   </style>
   <div class="wrap">

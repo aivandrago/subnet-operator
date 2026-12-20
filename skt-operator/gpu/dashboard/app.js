@@ -9,7 +9,10 @@
 (function (global) {
   'use strict';
 
-  var THEME_KEY = 'skt-gpu-dashboard-style';
+  var THEME_KEY = 'skt-gpu-dashboard-style2';
+  // Default: the site's Dusk theme, unless the visitor chose the light one with the site's header switch.
+  function siteTheme() { var t = null; try { t = localStorage.getItem('hs-theme'); } catch (e) { /* private mode */ } return t === 'light' ? 'light' : 'dark'; }
+
   var DEFAULT_STYLE = 'light';
   // Styles: id, label, dark?, page background (for the host page around the app).
   var STYLES = [
@@ -17,7 +20,7 @@
     ['paper', 'Paper', false, '#f4f1ea'],
     ['graphite', 'Graphite', true, '#0d0f12'],
     ['console', 'Console', true, '#05070a'],
-    ['dark', 'Classic dark', true, '#43484E']
+    ['dark', 'Dusk', true, '#464B52']
   ];
   function styleOf(id) { for (var i = 0; i < STYLES.length; i++) if (STYLES[i][0] === id) return STYLES[i]; return null; }
   var TICK_MS = 2000;
@@ -169,7 +172,7 @@
     var theme = q.get('theme');
     if (!styleOf(theme)) theme = q.get('style');
     if (!styleOf(theme)) { try { theme = localStorage.getItem(THEME_KEY); } catch (e) { theme = null; } }
-    if (!styleOf(theme)) theme = DEFAULT_STYLE;
+    if (!styleOf(theme)) theme = siteTheme();
     function applyTheme(t) {
       var st = styleOf(t);
       theme = t;

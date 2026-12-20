@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alert rule inventory — demo</title>
 <meta name="description" content="Demo of Alert Operator's inventory of Prometheus alert rules: owner, loaded or not, findings and history for every rule, on made-up data.">
-<meta name="theme-color" content="#E4E7EA">
+<meta name="theme-color" content="#464B52">
 <link rel="canonical" href="https://hypersurgery.dev/alert-operator/dashboard/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hypersurgery.dev/alert-operator/dashboard/">
@@ -15,14 +15,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <!-- No web fonts and no other requests: the app uses the system fonts when it runs on its own. -->
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="app.css?v=4">
 <style>
-  html, body { margin: 0; background: #E4E7EA; }
-  body.dark { background: #43484E; }
+  html, body { margin: 0; background: #464B52; }
+  body.light { background: #E4E7EA; }
   body { padding: 16px; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
   #app { max-width: 1320px; margin: 0 auto; }
-  .back { display: block; max-width: 1320px; margin: 14px auto 0; font: 600 13px system-ui, sans-serif; color: #3D5A80; text-decoration: none; }
-  body.dark .back { color: #B4C7DD; }
+  .back { display: block; max-width: 1320px; margin: 14px auto 0; font: 600 13px system-ui, sans-serif; color: #E6ECF4; text-decoration: none; }
+  body.light .back { color: #2F4766; }
   .back:hover { text-decoration: underline; }
   @media (max-width: 640px) { body { padding: 0 0 16px; } #app .ad { border-radius: 0; border-left: 0; border-right: 0; } .back { padding: 0 16px; } }
 </style>
@@ -31,11 +31,11 @@
   <div id="app"></div>
   <a class="back" href="/alert-operator/">← Alert Operator</a>
 <script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script>
   window.AlertDashboard.mount(document.getElementById('app'), {
-    onTheme: function (t) { document.body.classList.toggle('dark', t === 'dark');
-      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#43484E' : '#E4E7EA'; }
+    onTheme: function (t) { document.body.classList.toggle('dark', t === 'dark'); document.body.classList.toggle('light', t !== 'dark');
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#464B52' : '#E4E7EA'; }
   });
 </script>
 </body>

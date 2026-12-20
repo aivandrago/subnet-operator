@@ -8,7 +8,10 @@
 (function (global) {
   'use strict';
 
-  var THEME_KEY = 'alert-dashboard-theme2';
+  var THEME_KEY = 'alert-dashboard-theme3';
+  // Default: the site's Dusk theme, unless the visitor chose the light one with the site's header switch.
+  function siteTheme() { var t = null; try { t = localStorage.getItem('hs-theme'); } catch (e) { /* private mode */ } return t === 'light' ? 'light' : 'dark'; }
+
   var SEVERITY_LABEL = { critical: 'Critical', warning: 'Warning', info: 'Info' };
 
   function esc(s) {
@@ -119,7 +122,7 @@
     // theme
     var theme = q.get('theme');
     if (theme !== 'dark' && theme !== 'light') { try { theme = localStorage.getItem(THEME_KEY); } catch (e) { theme = null; } }
-    if (theme !== 'dark' && theme !== 'light') theme = 'light';
+    if (theme !== 'dark' && theme !== 'light') theme = siteTheme();
     function applyTheme(t) {
       theme = t;
       container.setAttribute('data-ad-theme', t);

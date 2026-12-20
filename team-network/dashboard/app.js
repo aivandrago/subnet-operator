@@ -8,7 +8,10 @@
 (function (global) {
   'use strict';
 
-  var THEME_KEY = 'team-network-dashboard-theme';
+  var THEME_KEY = 'team-network-dashboard-theme2';
+  // Default: the site's Dusk theme, unless the visitor chose the light one with the site's header switch.
+  function siteTheme() { var t = null; try { t = localStorage.getItem('hs-theme'); } catch (e) { /* private mode */ } return t === 'light' ? 'light' : 'dark'; }
+
   var STEP_TYPES = ['SubnetsReady', 'IsolationReady', 'NodesReady', 'RouteReady', 'Access'];
   var STEP_SHORT = { SubnetsReady: 'SUB', IsolationReady: 'ISO', NodesReady: 'NOD', RouteReady: 'RTE', AccessGranted: 'ACC', AccessProposed: 'ACC' };
   var STATE_LABEL = { ready: 'Ready', waiting: 'Proposal waiting', problem: 'Problem', progress: 'In progress' };
@@ -160,7 +163,7 @@
     // theme
     var theme = q.get('theme');
     if (theme !== 'dark' && theme !== 'light') { try { theme = localStorage.getItem(THEME_KEY); } catch (e) { theme = null; } }
-    if (theme !== 'dark' && theme !== 'light') theme = 'light';
+    if (theme !== 'dark' && theme !== 'light') theme = siteTheme();
     function applyTheme(t) {
       theme = t;
       container.setAttribute('data-tn-theme', t);

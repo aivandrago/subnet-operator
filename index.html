@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
+<meta name="color-scheme" content="dark light">
+<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t!=="light")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <meta name="google-site-verification" content="2Z_rxXwrxGnvxQqOUcYxZepDE3kxRsMBURyFjuw9cOQ">
 <title>Hypersurgery — Kubernetes operators</title>
 <meta name="description" content="Hypersurgery makes Kubernetes operators for the parts of infrastructure nobody owns: Subnet Operator for cloud networks and Alert Operator for Prometheus alert rules, open source and read-only first; Team Network and SKT Operator; DOP Operator, an AI DevOps engineer that asks before it changes anything; and Hyperhands, solved DevOps problems delivered through it by our agents and our team.">
@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#E4E7EA">
-<link rel="stylesheet" href="/assets/canvas.css?v=3">
+<meta name="theme-color" content="#464B52">
+<link rel="stylesheet" href="/assets/canvas.css?v=4">
 <style>
 /* Home: a compact control-panel hero (example data), the products with one number each, how we build, articles, contact.
    Shared tokens, header, buttons, panels and footer come from /assets/canvas.css; the panels are drawn by /assets/demos.js. */
@@ -113,12 +113,22 @@ nav .wrap { position: relative; justify-content: space-between; gap: 18px; }
 /* Contact */
 .contact-c { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px; padding: clamp(24px, 3vw, 36px); border-radius: 16px; background: var(--plate); border: 1px solid var(--line-2); }
 .contact-c .mail { font: 650 clamp(17px, 2vw, 21px)/1.2 var(--mono); overflow-wrap: anywhere; }
+/* Dusk (default): tiles one surface step up, no borders; numbers inside sit one step down; status = a mark and words */
+html.dark .pc, html.dark .rules li, html.dark .titles a, html.dark .contact-c { border-color: transparent; box-shadow: none; }
+html.dark .pc:hover, html.dark .titles a:hover { background: var(--raise); border-color: transparent; }
+html.dark .pc.next { border: 1.5px dashed var(--line-2); background: transparent; }
+html.dark .pc-m, html.dark .pc .ic { background: var(--bg-c); border-color: transparent; }
+html.dark .pc-m .v b { font-weight: 500; font-size: 28px; }
+html.dark .pc-m .x { font: 500 12.5px/1.2 var(--sans); }
+html.dark .pc .st { border: 0; padding: 0; font: 600 13px/1.3 var(--sans); letter-spacing: 0; display: inline-flex; align-items: center; gap: 7px; text-transform: none; }
+html.dark .pc .st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+html.dark .rules .n { font: 500 13px/1 var(--sans); }
 footer { padding: 34px 0 40px; margin-top: 30px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; }
 .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 </style>
-<script src="/assets/site.js?v=2" defer></script>
-<script src="/assets/demos.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/demos.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
