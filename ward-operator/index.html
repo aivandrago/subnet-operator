@@ -21,6 +21,12 @@
 <link rel="stylesheet" href="/assets/canvas.css?v=4">
 <script src="/assets/site.js?v=3" defer></script>
 <script src="/assets/demos.js?v=3" defer></script>
+<style>
+/* No-AI badge under the hero lead */
+.noai { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 14px 0 0; max-width: 40em; font-size: 15px; line-height: 1.5; color: var(--muted-c); }
+.noai-b { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 999px; background: var(--okc-t); color: var(--okc-d); font: 700 12.5px/1.3 var(--sans); white-space: nowrap; }
+.noai-b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,6 +64,7 @@
       <div class="eyebrow">Ward Operator · Kubernetes security</div>
       <h1>The five holes that are really dangerous, <span>not two thousand CVEs.</span></h1>
       <p class="lead">Security findings ranked by how reachable they really are.</p>
+      <p class="noai"><span class="noai-b">No AI needed</span><span>Works with no AI model: deterministic checks, and a score from exposure, privileges and data sensitivity. Same cluster, same ranking, $0 per scan.</span></p>
       <div class="cta">
         <a class="btn btn-primary" href="#demo">See the demo <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#install">Install v0.1.0</a>

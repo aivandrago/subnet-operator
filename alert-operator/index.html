@@ -537,6 +537,12 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 <link rel="stylesheet" href="/assets/canvas.css?v=4">
 <script src="/assets/site.js?v=3" defer></script>
 <script src="/assets/demos.js?v=3" defer></script>
+<style>
+/* No-AI badge under the hero lead */
+.noai { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 14px 0 0; max-width: 40em; font-size: 15px; line-height: 1.5; color: var(--muted-c); }
+.noai-b { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 999px; background: var(--okc-t); color: var(--okc-d); font: 700 12.5px/1.3 var(--sans); white-space: nowrap; }
+.noai-b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+</style>
 </head>
 <body>
 
@@ -588,6 +594,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
       <div class="eyebrow v">Alert Operator · Prometheus alert rule inventory</div>
       <h1>Every alert rule, <span class="grad-v">with an owner and a verdict.</span></h1>
       <p class="lead">Every Prometheus alert rule gets an owner and a verdict.</p>
+      <p class="noai"><span class="noai-b">No AI needed</span><span>Works with no AI model: owners come from rule labels and verdicts from fixed checks on the rules and their firing history, $0 per check.</span></p>
       <div class="cta">
         <button class="btn btn-primary" type="button" data-open-demo>Open the live dashboard <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <a class="btn btn-ghost" href="#install">Install</a>
