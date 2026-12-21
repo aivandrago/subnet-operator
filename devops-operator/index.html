@@ -577,9 +577,9 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         and lets <strong>one Claude agent per ticket</strong> do the work in an isolated worker: a pull request, a plan, a written cause.
         When something must change, <strong>you approve the exact plan</strong>, and the operator's own code, not the model, applies it.</p>
     <figure class="shot hero-shot reveal">
-      <img src="img/inbox.jpg" width="1360" height="860" alt="The DOP Operator Inbox: a rail with the connected operators on the left, one approval waiting for the apply step of ticket PLAT-7 in the middle, the chat column on the right" loading="lazy">
+      <img src="img/inbox.jpg?v=20261221" width="1440" height="900" alt="The DOP Operator Inbox in the Dusk theme: five big numbers on top (needs you, model spend, pollers at $0, sources, jobs), the Needs you tab with seven one-line rows (a decision, a blocked step, the approval of PLAT-7, a server command, a reply to send, a SQL change, knowledge questions), and the chat column on the right" loading="lazy">
       <span class="tag">example data</span>
-      <figcaption>The Inbox: what needs you, the operators it reads, today's spend, and a chat beside it.</figcaption>
+      <figcaption>The Inbox: the Needs you tab, one row per thing that waits for a person, the big numbers above it, and a chat beside it.</figcaption>
     </figure>
   </div>
 </section>
@@ -607,7 +607,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         <p class="hp-ns">Example: 1,240 checks settled by code with no model call; 3 items woke a model.</p>
       </div>
     </div>
-    <p class="section-note">The Pollers page in the dashboard shows the same per poller: what it read, what code settled, what went to the model, and an estimate of the tokens saved.</p>
+    <p class="section-note">The Sources page in the dashboard shows the same per feed: what it read, what code settled, what went to the model, and an estimate of the tokens saved.</p>
 
     <div class="pl-ent" id="enterprise">
       <div class="pl-ent-h">
@@ -616,7 +616,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
       </div>
       <ul class="pl-points">
         <li><b>Predictable spend.</b> Watching ten services or a thousand costs no model calls; model spend comes from real tasks and is capped by per-task and per-day budgets and a kill switch.</li>
-        <li><b>A deterministic layer you can read.</b> Pollers are code set up in Settings, a query, a check, an interval, never a prompt. Every run, what it read and what it handed on are counted on the Pollers page; every model call, approval and command lands in the audit log.</li>
+        <li><b>A deterministic layer you can read.</b> Pollers are code set up in Settings, a query, a check, an interval, never a prompt. Every run, what it read and what it handed on are counted on the Sources page; every model call, approval and command lands in the audit log.</li>
         <li><b>The operators need no AI.</b> SKT, Subnet, Alert, Team Network, Ward and FinOps Operators are plain code, and DOP&rsquo;s pollers read them at no model cost. A model is called only when a task needs judgement, such as a fix or a chat, and it can be <a class="inline-link" href="#own-model">your own model</a> at $0 a token.</li>
         <li><b>Data stays put.</b> Pollers run inside your network, next to core. Nothing reaches a model until a task needs it, and what a task reads is redacted first.</li>
         <li><b>Your own AI model.</b> Run the cheap work on your own GPU or CPU at $0 a token, or switch on local-only mode so no prompt leaves your network. <a class="inline-link" href="#own-model">How</a></li>
@@ -857,7 +857,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
       <div>
         <span class="chip built">built</span>
         <h3>Inbox and a chat per task</h3>
-        <p>Needs you, Today and All tasks. Pick an approval or an incident and the chat beside it is about that thing:
+        <p><b>Needs you</b> comes first: one compact row per decision, approval, server command, SQL change or reply to send, each with its button. Then Overview, Decisions, Today and All tasks. Pick an approval or an incident and the chat beside it is about that thing:
           the model gets the plan, the steps and the ticket as context, and says what it looked at.</p>
         <ul>
           <li><b>Topic tags</b> on every conversation, from a fixed vocabulary: Kubernetes, CI/CD, cloud, DNS and TLS…</li>
@@ -866,7 +866,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li>Works on a phone: the chat stacks under the list at 390 px.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/chat.jpg" width="1440" height="900" loading="lazy" alt="Inbox with an approval selected and its chat on the right: a question why it waits, and the answer"><figcaption>A question about a waiting approval, answered with what was looked at.</figcaption></figure>
+      <figure class="shot"><img src="img/chat.jpg?v=20261221" width="1440" height="900" loading="lazy" alt="The Needs you tab with the approval of PLAT-7 opened, and its chat on the right: the question why it waits, and the answer that names the apply step, the planned change and the dry run"><figcaption>A question about a waiting approval, answered with what was looked at.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
@@ -881,7 +881,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li>Kinds you trust may go alone; by default none do.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/outbox.jpg" width="1280" height="1010" loading="lazy" alt="The To send block: three drafted replies for Jira tickets, one in Russian, each with Send, Regenerate and Discard"><figcaption>To send: three drafts, one of them in the requester's language.</figcaption></figure>
+      <figure class="shot"><img src="img/outbox.jpg?v=20261221" width="840" height="1014" loading="lazy" alt="Needs you: three drafted replies for Jira tickets PLAT-9 and PLAT-10 (what went wrong, a summary, and questions to the requester in Russian), each with Send, Regenerate with an instruction, and Discard"><figcaption>Replies to send: three drafts, one of them in the requester's language.</figcaption></figure>
     </div>
 
     <div class="feat reveal">
@@ -891,21 +891,21 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
         <p>Which playbooks were offered and why others were left out, every step with its tier and who approved it,
           the tokens per purpose, and the activity row by row.</p>
       </div>
-      <figure class="shot"><img src="img/task.jpg" width="835" height="680" loading="lazy" alt="Task PLAT-7: four plan steps with tiers W0, R, W0, W1, the apply step approved by platform-lead, and a token table"><figcaption>A Terraform task in dry-run: the W1 apply was approved, nothing was written.</figcaption></figure>
+      <figure class="shot"><img src="img/task.jpg?v=20261221" width="815" height="808" loading="lazy" alt="Task PLAT-7: the playbooks offered, four plan steps with tiers W0, R, W0, W1, the apply step approved by platform-lead, and the AI token table per purpose"><figcaption>A Terraform task in dry-run: the W1 apply was approved, nothing was written.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
       <div>
         <span class="chip built">built</span>
-        <h3>Pollers: code, not tokens</h3>
+        <h3>Sources and pollers: code, not tokens</h3>
         <p>Looking at Jira every minute should not cost a model call. Pollers read the trackers, comments, CI checks, DNS,
           HTTP, Alertmanager and the operators through their APIs; what they settle never reaches the model.</p>
         <ul>
-          <li>The page shows, per poller, what it read, what code settled, what went to the model, and an estimate of tokens saved.</li>
+          <li>The <b>Sources</b> page shows every feed in one place: items read per hour, poller checks at $0, the share settled by code, what was handed on, and the feeds that fail.</li>
           <li>In Kubernetes they run in pods of their own; core stays the only writer and takes over if a pod goes silent.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/pollers.jpg" width="1280" height="800" loading="lazy" alt="Settings, Pollers: charts of items settled by code against items handed to the model, tokens saved, runs and errors"><figcaption>Settled by code vs handed to the model, over 14 days.</figcaption></figure>
+      <figure class="shot"><img src="img/sources.jpg?v=20261221" width="1440" height="900" loading="lazy" alt="The Sources page: items read per hour over 24 hours by kind, tiles for items read, poller checks at $0 with no model call, 57% settled by code, items handed on, feeds healthy and failed looks, then the feeds with a Jira intake marked failing"><figcaption>Sources: 69 poller checks in 24 hours, $0, no model call.</figcaption></figure>
     </div>
 
     <div class="feat reveal">
@@ -916,21 +916,45 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <a href="/subnet-operator/">Subnet Operator</a> in its own cluster and rebuilds their dashboards from their objects.
           A settings change is shown field by field and proposed for a second person.</p>
         <ul>
-          <li><b>Fleet</b>: operators, servers and clusters on one map, joined with Alertmanager alerts.</li>
-          <li>Findings from the operators and alerts land in <b>Improve</b>, where a rule can file them as tickets.</li>
+          <li><b>Fleet</b> is one page: servers, clusters, worker pools and cloud accounts, grouped by what runs where, with the alerts joined in.</li>
+          <li>Every finding has <b>Mute</b> (with a reason), <b>Ticket</b> and <b>Fix</b>; what keeps coming back is under <b>Knowledge → Patterns</b>.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/op-skt.jpg" width="1360" height="600" loading="lazy" alt="SKT Operator's dashboard inside DOP Operator: gains from applied kernel tuning per resource, nodes watched, canary result"><figcaption>SKT Operator's dashboard, rebuilt from what DOP Operator reads.</figcaption></figure>
+      <figure class="shot"><img src="img/op-skt.jpg?v=20261221" width="1360" height="1300" loading="lazy" alt="SKT Operator's dashboard inside DOP Operator: four findings, each with Mute, Ticket and Fix; gains from applied kernel tuning per resource, 42% better on the network; nodes watched, canary p99, improved and rolled back"><figcaption>SKT Operator's dashboard, rebuilt from what DOP Operator reads, with its findings on top.</figcaption></figure>
     </div>
 
     <div class="shots2" style="margin-top:40px">
-      <figure class="shot reveal"><img src="img/fleet.jpg" width="1280" height="960" loading="lazy" alt="Fleet overview: five operators, three servers, one cluster, two alerts firing, and a sphere map of places"><figcaption>Fleet: operators, servers, clusters and alerts.</figcaption></figure>
-      <figure class="shot reveal"><img src="img/profiles.jpg" width="1360" height="660" loading="lazy" alt="Settings, Profiles: two profiles, ACME (main job) and Lab, each with its own credentials, models, agents and playbooks, both in dry-run"><figcaption>Profiles: each job with its own credentials, models and data.</figcaption></figure>
+      <figure class="shot reveal"><img src="img/fleet.jpg?v=20261221" width="1440" height="1040" loading="lazy" alt="Fleet, one page: a summary of operators, servers, clusters, worker pools and alerts, filters, then a host with its cluster, a cluster reached through a DOP Cluster Agent with its worker pool, and two servers on their own"><figcaption>Fleet: one page, grouped by what runs where.</figcaption></figure>
+      <figure class="shot reveal"><img src="img/profiles.jpg?v=20261221" width="1360" height="750" loading="lazy" alt="Settings, Profiles: two profiles, ACME (main job) and Lab, each with its own credentials, models, agents and playbooks, both in dry-run"><figcaption>Profiles: each job with its own credentials, models and data.</figcaption></figure>
     </div>
 
     <p class="section-note reveal"><b>Profiles</b> keep several jobs apart: each profile has its own credentials and
       connections, models, agents, playbooks, policy, intakes, sign-ins and data. A new one starts in dry-run with the strictest
       policy, and copying a profile never copies a secret.</p>
+
+    <div class="feat flip reveal" style="margin-top:72px">
+      <div>
+        <span class="chip built">built</span>
+        <h3>Findings you can mute, file or fix</h3>
+        <p>Security, cost and tuning findings from the operators, and the patterns dop finds in your own work, all come with the same three buttons.</p>
+        <ul>
+          <li><b>Mute</b> needs a reason; muted ones stay in a fold with who, why and until when.</li>
+          <li><b>Ticket</b> drafts an issue in the repository of the service; <b>Fix</b> opens a task that proposes the change as a pull request.</li>
+          <li><b>Knowledge → Patterns</b>: what keeps coming back and how many people's hours it takes, with a proposal for each.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="img/findings.jpg?v=20261221" width="1000" height="750" loading="lazy" alt="Inbox, Overview: two security findings from Ward Operator, a critical privileged container with Mute, Ticket and Fix, and a medium one already filed as a ticket with its pull request open"><figcaption>Security findings, ranked: the first one first.</figcaption></figure>
+    </div>
+
+    <div class="shots2" style="margin-top:40px">
+      <figure class="shot reveal"><img src="img/finops.jpg?v=20261221" width="1440" height="1010" loading="lazy" alt="FinOps Operator's dashboard inside DOP Operator: the cheapest cluster for new work, tiles for monthly cost, idle cost, coverage and top namespace, and What to do: a right-size and an idle-capacity recommendation, each with Mute, Ticket and Fix"><figcaption>FinOps: recommendations first, each with Mute, Ticket and Fix.</figcaption></figure>
+      <figure class="shot reveal"><img src="img/cloud-accounts.jpg?v=20261221" width="1440" height="1040" loading="lazy" alt="Settings, Cloud accounts: an AWS account marked read-only with a check mark after Check access (token, exchange, identity, writes denied) and a Google Cloud project not checked yet; no key is stored"><figcaption>Cloud accounts: no keys, read-only proved by Check access.</figcaption></figure>
+    </div>
+
+    <div class="shots2" style="margin-top:18px">
+      <figure class="shot reveal"><img src="img/tiles-flip.jpg?v=20261221" width="1440" height="540" loading="lazy" alt="The big numbers of the Inbox, front and back: needs you, model spend, pollers, sources and jobs; turned over, each shows its last days as a small chart and the top items, with a link to open them"><figcaption>Big numbers turn over: the back shows the last days and the top items.</figcaption></figure>
+      <figure class="shot reveal"><img src="img/patterns.jpg?v=20261221" width="1440" height="900" loading="lazy" alt="Knowledge, Patterns: tiles for proposals, filed, recurring themes and people's hours a month, a cloud of what keeps coming back (vpn issues, dns, disk full, approvals wait, certs), and the proposals below"><figcaption>Knowledge → Patterns: what keeps coming back, and what to do about it.</figcaption></figure>
+    </div>
 
     <div class="feat reveal" style="margin-top:72px">
       <div>
@@ -945,7 +969,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li><b>What a task gets</b>: a preview of the exact knowledge and tools a step would receive.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/knowledge-map.jpg" width="1360" height="900" loading="lazy" alt="Knowledge map: the company Acme at the top of a sphere, departments, teams and services below it, dependencies drawn as violet arrows"><figcaption>The knowledge tree of an example company, on a sphere.</figcaption></figure>
+      <figure class="shot"><img src="img/knowledge-map.jpg?v=20261221" width="1360" height="900" loading="lazy" alt="Knowledge, Overview: the map of an example company on a sphere, Acme at the top, the Product, Platform, Mobile and Payments branches and services such as billing, ledger and fraud below, dependencies drawn as arrows"><figcaption>The knowledge tree of an example company, on a sphere.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
@@ -960,7 +984,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li>Nothing is saved until a person presses <b>Save and confirm</b>. A cap per fact and per run, inside the daily budget.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/facts-ai.jpg" width="1360" height="1100" loading="lazy" alt="Knowledge, Fill all: four starter facts with blanks; AI suggestions with their evidence and confidence, one not found, one low confidence not filled in"><figcaption>Fill all: two suggested with evidence, one unsure, one not found.</figcaption></figure>
+      <figure class="shot"><img src="img/facts-ai.jpg?v=20261221" width="1360" height="1200" loading="lazy" alt="Knowledge, Fill all: four starter facts with blanks; AI suggestions with their evidence and confidence, one not found, one low confidence not filled in"><figcaption>Fill all: two suggested with evidence, one unsure, one not found.</figcaption></figure>
     </div>
 
     <div class="feat reveal">
@@ -975,7 +999,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li>A host whose key changed is stopped with an alert, never trusted by itself.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/ssh-approval.jpg" width="1440" height="900" loading="lazy" alt="Inbox: a W1 card to run systemctl restart nginx on web-1.example.com in staging, with Approve and run and Reject, and the chat that proposed it"><figcaption>A restart on a staging server, waiting for one click.</figcaption></figure>
+      <figure class="shot"><img src="img/ssh-approval.jpg?v=20261221" width="1440" height="900" loading="lazy" alt="Inbox, Needs you: the server command row systemctl restart nginx on web-1, tier W1, opened to show the host, the exact command and the reason, with Approve and run and Reject"><figcaption>A restart on a staging server, waiting for one click.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
@@ -989,12 +1013,12 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li>Read-only: nothing can be typed into a worker from there.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/worker-screen.jpg" width="1280" height="1000" loading="lazy" alt="Fleet, Workers: the live screen of task PLAT-7, a terraform plan streaming its output, with search, step filter and Follow"><figcaption>A Terraform plan streaming in the worker of PLAT-7.</figcaption></figure>
+      <figure class="shot"><img src="img/worker-screen.jpg?v=20261221" width="1280" height="960" loading="lazy" alt="Fleet, Workers: the live screen of task PLAT-7, a terraform plan streaming its output, with search, step filter and Follow"><figcaption>A Terraform plan streaming in the worker of PLAT-7.</figcaption></figure>
     </div>
 
     <div class="shots2" style="margin-top:40px">
-      <figure class="shot reveal"><img src="img/sql-change.jpg" width="1440" height="900" loading="lazy" alt="A SQL change card: an UPDATE on a staging Postgres database, the dry run changed two rows and was rolled back, stopped above two rows, waiting for approval"><figcaption>Databases: a SQL change with its dry run and row bound, waiting for approval.</figcaption></figure>
-      <figure class="shot reveal"><img src="img/starter-packs.jpg" width="1280" height="560" loading="lazy" alt="Starter packs: Kubernetes and Terraform on AWS, Kubernetes on GCP, GitHub and GitHub Actions, self-hosted Gitea or GitLab, and a company knowledge starter"><figcaption>Starter packs: you see every item before anything is made.</figcaption></figure>
+      <figure class="shot reveal"><img src="img/sql-change.jpg?v=20261221" width="1440" height="790" loading="lazy" alt="A SQL change card: an UPDATE on a staging Postgres database, the dry run changed two rows and was rolled back, stopped above two rows, waiting for approval"><figcaption>Databases: a SQL change with its dry run and row bound, waiting for approval.</figcaption></figure>
+      <figure class="shot reveal"><img src="img/starter-packs.jpg?v=20261221" width="1280" height="670" loading="lazy" alt="Starter packs: Kubernetes and Terraform on AWS, Kubernetes on GCP, GitHub and GitHub Actions, self-hosted Gitea or GitLab, Linux servers over SSH, a company knowledge starter, and Postgres or MySQL operations"><figcaption>Starter packs: you see every item before anything is made.</figcaption></figure>
     </div>
   </div>
 </section>
