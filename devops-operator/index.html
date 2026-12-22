@@ -1083,7 +1083,8 @@ docker compose logs core | grep -A1 sign-in     <span class="c"># the one-time s
         <h3>What you get</h3>
         <ul>
           <li>The kit: <a class="inline-link" href="https://hypersurgery.dev/devops-operator/install/dop-kit-1.0.0.tar.gz">dop-kit-1.0.0.tar.gz</a> and its <a class="inline-link" href="https://hypersurgery.dev/devops-operator/install/dop-kit-1.0.0.tar.gz.sha256">SHA-256</a>: compose files, Kubernetes manifests, examples and docs.</li>
-          <li>Images, anonymous pull: <code>registry.hypersurgery.dev/public/devops-operator</code>, <code>…-toolbox</code>, <code>…-db-runner</code>.</li>
+          <li>Images, anonymous pull: <code>registry.hypersurgery.dev/public/dop</code>, <code>…/dop-toolbox</code>, <code>…/dop-db-runner</code> (the 1.0.0 kit names them by their earlier names, the same digests).</li>
+          <li>The terminal app, one command <code>dop</code> for macOS and Linux: <code>curl -fsSL https://registry.hypersurgery.dev/dop/install.sh | sh</code>, then <code>dop login https://&lt;your dop&gt;</code>.</li>
           <li>Public key: <a class="inline-link" href="/keys/devops-operator.pub">/keys/devops-operator.pub</a> (also <code>cosign.pub</code> in the kit).</li>
           <li>Docker with compose, or Kubernetes (<code>kubectl apply -k kubernetes/</code>, tested on k3s). amd64.</li>
           <li>A Claude subscription token or an Anthropic API key, Bedrock or Vertex.</li>

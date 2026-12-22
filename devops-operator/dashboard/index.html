@@ -2093,7 +2093,7 @@ function specOf(yText,r){const o=parseY(yText);
   if(o.metadata&&o.metadata.name&&o.metadata.name!==r.name&&!CF.isNew)throw new Error(`name is ${r.name}; rename by creating a new resource`);
   if(!o.spec||typeof o.spec!=="object")throw new Error("spec: missing");return o.spec;}
 
-/* ---------- validation: same rules as devops-operator validate ---------- */
+/* ---------- validation: same rules as dop admin validate ---------- */
 const DUR=/^\d+(s|m|h)$/;
 function validate(r,d){const E=[];const e=(p,m)=>E.push([p,m]);const req=(k)=>{if(d[k]===undefined||d[k]===""||d[k]===null)e(k,"required");};
   const tools=names("ToolServer"),creds=DB.res.filter(x=>x.kind==="Credential"&&(x.ws===ws)).map(x=>x.name),agents=names("Agent"),models=(live(R("ModelConfig/shared/claude"))||{doc:{models:ENUM.model}}).doc.models||ENUM.model;
@@ -2217,7 +2217,7 @@ window.paneCfg=function(id){
   b+=CF.tab==="Form"?(CF.yErr?`<p class="cfg-val bad">The YAML does not parse (${esc(CF.yErr)}). Fix it in the YAML tab.</p>`:form(r,errs))
     :`<label class="small" for="cf-yaml">The same document as YAML. Edits here and in the form are one draft.</label><textarea id="cf-yaml" class="cfg-y" spellcheck="false" data-cfy>${esc(CF.yText)}</textarea>`;
   b+=errs.length?`<div class="cfg-val bad" role="alert"><b>${errs.length} problem${errs.length>1?"s":""}: it cannot be saved</b><ul>${errs.map(([p,m])=>`<li><span class="mono">${esc(p)}</span>: ${esc(m)}</li>`).join("")}</ul></div>`
-    :`<div class="cfg-val ok">✓ Valid: the same checks as <span class="mono">devops-operator validate</span>, including references.</div>`;
+    :`<div class="cfg-val ok">✓ Valid: the same checks as <span class="mono">dop admin validate</span>, including references.</div>`;
   if(changed&&!CF.yErr){const dh=CF.isNew?"":diff(base,cur);
     b+=`<div class="psec"><p class="lbl">What changes for agents</p>${im.I.length?`<ul class="cfg-imp">${im.I.map(([t,w])=>`<li class="${w?"w1":""}">${esc(t)}${w?" · W1":""}</li>`).join("")}</ul>`:`<p class="small">Nothing an agent can do changes.</p>`}</div>`;
     if(dh)b+=`<div class="psec"><p class="lbl">Diff against v${l.v}</p><div class="cfg-diff">${dh}</div></div>`;
