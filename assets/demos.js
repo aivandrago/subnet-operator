@@ -84,7 +84,7 @@
           var s = st[i], tag = s === "needs" ? '<span class="hp-tier W1">W1</span>' : s === "ok" ? '<span class="hp-st ok">applied</span>' : '<span class="hp-st bad">rejected</span>';
           return '<li><button type="button" class="hp-row" style="grid-template-columns:minmax(0,1fr) auto" data-sel="' + i + '" aria-expanded="' + (i === sel) + '"><span class="n">' + esc(n.t) + ' <span class="hp-sub">· ' + n.e + "</span></span>" + tag + "</button></li>";
         }).join("") + "</ul></div>" + detail() + "</div>" +
-        '<div class="hp-foot"><span>Agents can’t press Approve. Only a person can.</span><span class="sp"></span><button type="button" class="hp-btn sm" data-reset>Reset</button><a href="/devops-operator/">Try the full Inbox →</a></div>';
+        '<div class="hp-foot"><span>Agents can’t press Approve. Only a person can.</span><span class="sp"></span><button type="button" class="hp-btn sm" data-reset>Reset</button><a href="/dop/">Try the full Inbox →</a></div>';
       bind();
     }
     /* Big-number tiles, like the Dusk overview: front = the number, one line of context, a status mark and words, a sparkline;

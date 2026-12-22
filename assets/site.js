@@ -9,7 +9,7 @@
   var d = document, de = d.documentElement;
   var path = location.pathname.replace(/index\.html$/, "");
   var NAMES = {
-    "/devops-operator/": "DOP Operator", "/devops-operator/install/": "DOP Operator · Install", "/skt-operator/": "SKT Operator",
+    "/dop/": "DOP Operator", "/dop/install/": "DOP Operator · Install", "/skt-operator/": "SKT Operator",
     "/skt-operator/gpu/": "SKT Operator for GPUs", "/subnet-operator/": "Subnet Operator", "/alert-operator/": "Alert Operator",
     "/team-network/": "Team Network", "/ward-operator/": "Ward Operator", "/finops-operator/": "FinOps Operator",
     "/articles/": "Articles", "/docs/": "Install Subnet Operator", "/article/": "Subnet Operator article"
