@@ -506,6 +506,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 <link rel="stylesheet" href="/assets/canvas.css?v=4">
 <script src="/assets/site.js?v=3" defer></script>
 <script src="/assets/demos.js?v=3" defer></script>
+<style>
+/* this page: long commands wrap inside their box instead of running past its edge */
+.code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
 </head>
 <body>
 
@@ -608,8 +612,9 @@ claude --version</pre></div>
 <pre>git clone https://github.com/aivandrago/devops-operator.git ~/dop
 cd ~/dop
 npm ci &amp;&amp; npm run build
-echo "alias dop='node $HOME/dop/packages/cli/dist/main.js'" &gt;&gt; ~/.zshrc   <span class="c"># bash: ~/.bashrc</span>
-source ~/.zshrc                                                            <span class="c"># bash: source ~/.bashrc</span></pre></div>
+<span class="c"># zsh (the macOS default); for bash, use ~/.bashrc in both lines</span>
+echo "alias dop='node $HOME/dop/packages/cli/dist/main.js'" &gt;&gt; ~/.zshrc
+source ~/.zshrc</pre></div>
       <div class="card reveal">
         <h3>Notes</h3>
         <ul>
@@ -711,7 +716,7 @@ docker compose run -T --rm core admin doctor</pre></div>
       </div>
       <div class="code reveal"><div class="code-head"><b>first-task.sh</b><span>dry-run</span></div>
 <pre>docker compose exec core dop task new TEST-1 "Check what is visible in the cluster"
-<span class="c"># it shows in the Inbox; dop reads and plans, and changes nothing</span></pre></div>
+<span class="c"># it shows in the Inbox: dop reads and plans, and changes nothing</span></pre></div>
     </div>
   </div>
 </section>
@@ -734,8 +739,10 @@ docker compose run -T --rm core admin doctor</pre></div>
       </div>
       <div class="code reveal"><div class="code-head"><b>stop.sh</b><span>all three compose files</span></div>
 <pre>cd ~/dop
-docker compose -f compose.yaml -f compose.override.yaml -f compose.discover.yaml down      <span class="c"># stop</span>
-docker compose -f compose.yaml -f compose.override.yaml -f compose.discover.yaml down -v   <span class="c"># remove everything, data too</span></pre></div>
+<span class="c"># stop</span>
+docker compose -f compose.yaml -f compose.override.yaml -f compose.discover.yaml down
+<span class="c"># remove everything, data too</span>
+docker compose -f compose.yaml -f compose.override.yaml -f compose.discover.yaml down -v</pre></div>
     </div>
   </div>
 </section>
