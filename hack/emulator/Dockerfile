@@ -3,7 +3,7 @@
 # AWS publishes no image, only Linux packages; this is the Dockerfile its user guide gives
 # (getting-started-docker), pinned: the base image by digest, the package by version and sha256.
 # Bump EMULATOR_VERSION and EMULATOR_RPM_SHA256 together, in the Makefile as well.
-FROM public.ecr.aws/amazonlinux/amazonlinux:2023.12.20261112.0-minimal@sha256:158a9044f9dc0777f098b76c8b54346f6ed4560b9a6a416dec7a5ba3bc483af4
+FROM public.ecr.aws/amazonlinux/amazonlinux:2023.12.20261219.0-minimal@sha256:115cd96018a95d1e173735e9f947986b0fe2bd6015e4e3f6e9dea9130f303c65
 
 ARG EMULATOR_VERSION
 ARG EMULATOR_RPM_SHA256
