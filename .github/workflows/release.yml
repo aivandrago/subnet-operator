@@ -29,7 +29,7 @@ jobs:
     outputs:
       digest: ${{ steps.build.outputs.digest }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
 
@@ -45,7 +45,7 @@ jobs:
             echo "image=ghcr.io/${{ github.repository_owner }}/subnet-operator"
           } >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           cache: true
@@ -63,9 +63,9 @@ jobs:
           done
           ls -l dist/
 
-      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         if: github.event.inputs.dry_run != 'true'
         with:
           registry: ghcr.io
@@ -75,7 +75,7 @@ jobs:
       # buildx produces the SBOM and the provenance attestation itself, so they describe what
       # was actually built rather than what a second tool later thought it saw.
       - id: build
-        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: Dockerfile.release
@@ -92,7 +92,7 @@ jobs:
             org.opencontainers.image.version=${{ steps.meta.outputs.tag }}
             org.opencontainers.image.licenses=Apache-2.0
 
-      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         if: github.event.inputs.dry_run != 'true'
       - name: Sign the image
         if: github.event.inputs.dry_run != 'true'
@@ -135,7 +135,7 @@ jobs:
       packages: write     # push to ghcr.io
       id-token: write     # cosign keyless: the workflow's own OIDC identity signs
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
 
@@ -154,7 +154,7 @@ jobs:
       # The Makefile's helm target pins the version and checks the download against its
       # published checksum, so the release packages with the same Helm the chart is linted with.
       # It asks go env for the platform, hence Go.
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           cache: false
@@ -199,7 +199,7 @@ jobs:
 
       # Helm and cosign keep separate credential stores: helm registry login for the push,
       # the Docker config that login-action writes for cosign.
-      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         if: github.event.inputs.dry_run != 'true'
         with:
           registry: ghcr.io
@@ -225,7 +225,7 @@ jobs:
           [ -n "$digest" ] || { echo "::error::no digest in helm push output"; exit 1; }
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
 
-      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         if: github.event.inputs.dry_run != 'true'
       - name: Sign the chart
         if: github.event.inputs.dry_run != 'true'
@@ -290,7 +290,7 @@ jobs:
       packages: write     # push to ghcr.io
       id-token: write     # cosign keyless: the workflow's own OIDC identity signs
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
           # Every tag, to find the release this bundle upgrades from.
@@ -321,12 +321,12 @@ jobs:
             echo "bundle=ghcr.io/${{ github.repository_owner }}/subnet-operator-bundle"
           } >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           cache: false
 
-      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         if: github.event.inputs.dry_run != 'true'
         with:
           registry: ghcr.io
@@ -385,7 +385,7 @@ jobs:
           case "$digest" in sha256:*) ;; *) echo "::error::no digest for $IMG"; exit 1 ;; esac
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
 
-      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         if: github.event.inputs.dry_run != 'true'
       - name: Sign the bundle image
         if: github.event.inputs.dry_run != 'true'
