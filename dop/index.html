@@ -1046,7 +1046,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
         <ul>
           <li><code>docker compose up</code>; the port is on 127.0.0.1 only.</li>
           <li>Workers as hardened containers; only a Docker proxy holds the socket and creates nothing else.</li>
-          <li>Try it without Claude: a scripted model and example resources, all in dry-run.</li>
+          <li>Claude through your subscription (<code>claude setup-token</code>) or an API key; every install starts in dry-run.</li>
           <li>macOS: secrets from the Keychain through a small bridge.</li>
         </ul>
       </div>
@@ -1057,39 +1057,37 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
 <section id="install" class="alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="kicker b">Install · v1.0.0 · free</div>
-      <h2>Download, check, run. No account needed.</h2>
-      <p>Three images signed with our key on a public registry, pinned by digest in an install kit. No pull token and no
-        licence key. A new install starts in dry-run: it plans and reads, and writes nothing outside.</p>
+      <div class="kicker b">Install · v1.4.0 · free</div>
+      <h2>One binary and Claude. No account needed.</h2>
+      <p>The <code>dop</code> binary pulls our signed images from a public registry: nothing to build, no pull token
+        and no licence key. A new install starts in dry-run: Claude plans and reads, and nothing outside changes.</p>
     </div>
     <div class="code-grid">
-      <div class="code reveal"><div class="code-head"><b>install.sh</b><span>Docker Compose</span></div>
-<pre><span class="c"># the kit and its checksum</span>
-curl -fsSLO https://hypersurgery.dev/dop/install/dop-kit-1.0.0.tar.gz
-curl -fsSLO https://hypersurgery.dev/dop/install/dop-kit-1.0.0.tar.gz.sha256
-sha256sum -c dop-kit-1.0.0.tar.gz.sha256
-tar xzf dop-kit-1.0.0.tar.gz &amp;&amp; cd dop-kit-1.0.0
+      <div class="code reveal"><div class="code-head"><b>quick start</b><span>macOS · Linux · Docker</span></div>
+<pre><span class="c"># the dop binary, checked against SHA256SUMS</span>
+curl -fsSL https://registry.hypersurgery.dev/dop/install.sh | sh
 
-<span class="c"># every image, checked against our public key</span>
-curl -fsSL https://hypersurgery.dev/keys/dop.pub | cmp - cosign.pub
-for ref in $(grep -rhoE 'registry\.hypersurgery\.dev/[a-z0-9./-]+@sha256:[0-9a-f]{64}' compose*.yaml kubernetes | sort -u); do
-  cosign verify --key cosign.pub --insecure-ignore-tlog=true "$ref" &gt;/dev/null &amp;&amp; echo "ok $ref"
-done
+<span class="c"># Claude, through your subscription</span>
+claude setup-token
+export CLAUDE_CODE_OAUTH_TOKEN=&lt;the token&gt;
 
-<span class="c"># start it (Kubernetes: docs/install.md in the kit)</span>
-docker compose up -d
-docker compose logs core | grep -A1 sign-in     <span class="c"># the one-time sign-in token</span></pre></div>
+<span class="c"># start it on this machine, with the sign-ins you already have</span>
+dop local up --discover --solo-owner alice
+dop local admin api user add alice --roles platform-lead   <span class="c"># a code for your authenticator</span>
+
+<span class="c"># sign in at http://127.0.0.1:8770, then a first ticket, in dry-run</span>
+dop local run task new TEST-1 "Check what is visible in the cluster"</pre></div>
       <div class="card reveal">
         <h3>What you get</h3>
         <ul>
-          <li>The kit: <a class="inline-link" href="https://hypersurgery.dev/dop/install/dop-kit-1.0.0.tar.gz">dop-kit-1.0.0.tar.gz</a> and its <a class="inline-link" href="https://hypersurgery.dev/dop/install/dop-kit-1.0.0.tar.gz.sha256">SHA-256</a>: compose files, Kubernetes manifests, examples and docs.</li>
+          <li>For a server or Kubernetes, the kit: <a class="inline-link" href="https://hypersurgery.dev/dop/install/dop-kit-1.0.0.tar.gz">dop-kit-1.0.0.tar.gz</a> and its <a class="inline-link" href="https://hypersurgery.dev/dop/install/dop-kit-1.0.0.tar.gz.sha256">SHA-256</a>: compose files, Kubernetes manifests, examples and docs.</li>
           <li>Images, anonymous pull: <code>registry.hypersurgery.dev/public/dop</code>, <code>…/dop-toolbox</code>, <code>…/dop-db-runner</code> (the 1.0.0 kit names them by their earlier names, the same digests).</li>
-          <li>The terminal app, one command <code>dop</code> for macOS and Linux: <code>curl -fsSL https://registry.hypersurgery.dev/dop/install.sh | sh</code>, then <code>dop login https://&lt;your dop&gt;</code>.</li>
+          <li>The same <code>dop</code> is the terminal app of a remote dop: <code>dop login https://&lt;your dop&gt;</code>.</li>
           <li>Public key: <a class="inline-link" href="/keys/dop.pub">/keys/dop.pub</a> (also <code>cosign.pub</code> in the kit).</li>
           <li>Docker with compose, or Kubernetes (<code>kubectl apply -k kubernetes/</code>, tested on k3s). amd64.</li>
           <li>A Claude subscription token or an Anthropic API key, Bedrock or Vertex.</li>
         </ul>
-        <p><a class="inline-link" href="/dop/laptop/">Run it on your laptop from source, with the access you already have →</a></p>
+        <p><a class="inline-link" href="/dop/laptop/">Step by step on your laptop, with the access you already have →</a></p>
       </div>
     </div>
   </div>
@@ -1134,7 +1132,7 @@ docker compose logs core | grep -A1 sign-in     <span class="c"># the one-time s
       <h2>Short answers.</h2>
     </div>
     <div class="faq reveal">
-      <details><summary>Can I install it today?</summary><p>Yes. v1.0.0 is a stable release and free: download the kit, check its checksum and the image signatures, then <code>docker compose up -d</code> or <code>kubectl apply -k kubernetes/</code>. See <a class="inline-link" href="#install">Install</a>. No account and no licence key.</p></details>
+      <details><summary>Can I install it today?</summary><p>Yes. v1.4.0 is a stable release and free: install the <code>dop</code> binary, give it your Claude token and run <code>dop local up</code>; for a server, the kit with <code>docker compose up -d</code> or <code>kubectl apply -k kubernetes/</code>. See <a class="inline-link" href="#install">Install</a>. No account and no licence key.</p></details>
       <details><summary>Does the model ever change production by itself?</summary><p>No. Production and access-granting steps are W1: a person approves the exact plan, and core applies that plan with fixed commands. The model is not called on apply.</p></details>
       <details><summary>Which model does it use?</summary><p>Claude, through a Claude subscription token or an API key. A small model sorts Slack chatter, larger ones triage, plan and work. A daily budget per model, and a page with the tokens spent.</p></details>
       <details><summary>What if a ticket text tries to talk the agent into something?</summary><p>Ticket and chat text is treated as data. Tiers are enforced outside the model, a playbook the model names but code did not offer never runs, and tools that are not declared are never offered.</p></details>
