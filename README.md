@@ -3,6 +3,7 @@
 [![CI](https://github.com/aivandrago/subnet-operator/actions/workflows/ci.yml/badge.svg)](https://github.com/aivandrago/subnet-operator/actions/workflows/ci.yml)
 [![Security](https://github.com/aivandrago/subnet-operator/actions/workflows/security.yml/badge.svg)](https://github.com/aivandrago/subnet-operator/actions/workflows/security.yml)
 [![CodeQL](https://github.com/aivandrago/subnet-operator/actions/workflows/codeql.yml/badge.svg)](https://github.com/aivandrago/subnet-operator/actions/workflows/codeql.yml)
+[![gitleaks](https://github.com/aivandrago/subnet-operator/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/aivandrago/subnet-operator/actions/workflows/gitleaks.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fhypersurgery.dev%2Fbadges%2Fcoverage.json)](https://github.com/aivandrago/subnet-operator/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/aivandrago/subnet-operator/badge)](https://scorecard.dev/viewer/?uri=github.com/aivandrago/subnet-operator)
 [![Go](https://img.shields.io/github/go-mod/go-version/aivandrago/subnet-operator)](go.mod)

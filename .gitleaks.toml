@@ -1,0 +1,16 @@
+# gitleaks configuration: the default rules, minus test fixtures.
+# Tests and test data hold fake tokens and keys on purpose (they check that the code redacts
+# or rejects them). Real secrets never belong in this repository; GitHub secret scanning with
+# push protection still covers every path.
+title = "gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures with fake credentials"
+paths = [
+  '''(^|/)test/''',
+  '''(^|/)testdata/''',
+  '''_test\.go$''',
+]
