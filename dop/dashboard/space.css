@@ -1,0 +1,70 @@
+/* dop · Nordic night sky (style 10: ink, fjord, birch, pine, lingonberry). The full sky behind the sign-in; a faint
+   layer of the same sky behind every page, under solid panels. Motion: two slow CSS animations (opacity, transform)
+   in steps: one new frame every 1-3 s instead of 60 a second, so an idle page costs next to no CPU (smooth easing kept a
+   software-rendered browser at ~50 %, steps ~3 %). Paused in a hidden tab, none with prefers-reduced-motion.
+   Settings → Appearance: html[data-bg=plain] turns it all off. */
+@font-face{font-family:"Manrope";src:url(fonts/manrope.woff2) format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
+
+.sky{display:none}
+:root[data-bg=space] .sky{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;
+  --star:#2D4B66;--s1:.20;--s2:.30;--aur:.20;--orbit:rgba(45,75,102,.10);
+  background:linear-gradient(180deg,#E9EEF0 0,#EEF0EE 240px,var(--bg) 520px)}
+:root[data-bg=space][data-theme=dark] .sky{--star:#E8EDEF;--s1:.42;--s2:.62;--aur:.34;--orbit:rgba(238,232,222,.09);
+  background:linear-gradient(180deg,#0D1217 0,#10161C 300px,var(--bg) 620px)}
+:root[data-bg=space] body{background:var(--bg)}
+
+.sky>div{position:absolute}
+/* the stars are a mask over a colour: fjord dots by day, birch-white by night; they thin out further down the page */
+.sky-stars{inset:0 0 auto;height:520px;background:var(--star);
+  -webkit-mask:var(--stars1) 0 0/900px 700px repeat,linear-gradient(#000 30%,transparent);-webkit-mask-composite:source-in;
+  mask:var(--stars1) 0 0/900px 700px repeat,linear-gradient(#000 30%,transparent);mask-composite:intersect;opacity:var(--s1)}
+.sky-stars.s2{-webkit-mask-image:var(--stars2),linear-gradient(#000 30%,transparent);mask-image:var(--stars2),linear-gradient(#000 30%,transparent);
+  opacity:var(--s2);animation:sky-twinkle 11s steps(3) infinite alternate}
+/* the aurora: three soft low-saturation clouds (pine, fjord, a breath of lingonberry), drifting over minutes */
+.sky-aurora{left:-25%;right:-25%;top:-4vh;height:44vh;opacity:var(--aur);will-change:transform;
+  background:radial-gradient(38% 52% at 28% 62%,rgba(70,102,79,.55),transparent 70%),
+    radial-gradient(34% 46% at 54% 44%,rgba(74,118,150,.50),transparent 70%),
+    radial-gradient(26% 38% at 76% 58%,rgba(168,52,63,.24),transparent 70%);
+  transform:translate3d(-5%,0,0) rotate(-5deg);animation:sky-drift 180s steps(72) infinite alternate}
+.sky-orbit{top:-34vh;right:-18vw;width:72vw;height:62vh;border:1px solid var(--orbit);border-radius:50%;transform:rotate(-12deg)}
+.sky-planet{display:none}
+@keyframes sky-drift{to{transform:translate3d(5%,3%,0) rotate(-2deg)}}
+@keyframes sky-twinkle{from{opacity:calc(var(--s2) * .45)}}
+.sky-paused .sky *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.sky *{animation:none!important}}
+
+/* the sign-in: the whole sky, a birch planet's horizon and its orbit, the card in paper */
+:root[data-bg=space]:has(.login) .sky{--star:#F6F3EE;--s1:.55;--s2:.85;--aur:.75;--orbit:rgba(238,232,222,.22);
+  background:radial-gradient(120% 70% at 50% 100%,#3A5A76 0,transparent 60%),linear-gradient(180deg,#151C24 0,#1E2730 45%,#2D4B66 100%)}
+:root[data-bg=space]:has(.login) .sky-stars{height:100%;-webkit-mask-image:var(--stars1),linear-gradient(#000 55%,transparent 85%);mask-image:var(--stars1),linear-gradient(#000 55%,transparent 85%)}
+:root[data-bg=space]:has(.login) .sky-stars.s2{-webkit-mask-image:var(--stars2),linear-gradient(#000 55%,transparent 85%);mask-image:var(--stars2),linear-gradient(#000 55%,transparent 85%)}
+:root[data-bg=space]:has(.login) .sky-aurora{top:6vh;height:48vh}
+:root[data-bg=space]:has(.login) .sky-planet{display:block;left:50%;top:calc(100% - 17vh);width:260vmax;height:260vmax;margin-left:-130vmax;border-radius:50%;
+  background:radial-gradient(closest-side,#B8AD9C 90%,#D8CFC1 98%,#EEE8DE);box-shadow:0 0 0 1px rgba(238,232,222,.55),0 -6px 40px rgba(232,237,239,.28)}
+:root[data-bg=space]:has(.login) .sky-orbit{top:auto;right:auto;left:50%;bottom:6vh;width:150vmax;height:34vh;margin-left:-75vmax;transform:rotate(-4deg)}
+
+:root[data-bg=space] .login{position:relative;margin:14vh auto 0;max-width:420px;padding:30px 30px 24px;border-radius:16px;
+  background:#FFFDF9;color:#1E2730;border:1px solid rgba(238,232,222,.9);box-shadow:0 1px 2px rgba(10,16,22,.2),0 24px 60px rgba(8,12,18,.35);
+  --ink:#1E2730;--mute:#525C68;--line:#E2DBCF;--panel:#FFFDF9;--sunk:#EFEAE2;--pri:#2D4B66;--prit:#fff;--prih:#24405A;--focus:#2D4B66;--badt:#8C2732;color-scheme:light}
+.login .lmark{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:700 15px/1 Manrope,var(--sans);letter-spacing:.01em;color:var(--ink)}
+.login .lmark small{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-left:auto}
+.login .lmark i{width:26px;height:26px;border-radius:8px;background:#1E2730;position:relative;flex:none}
+.login .lmark i::before{content:"";position:absolute;inset:7px;border:2px solid #F6F3EE;border-radius:50%;border-right-color:transparent;transform:rotate(-45deg)}
+.login .lmark i::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#C9505A;right:5px;top:5px}
+.login h1{font:700 26px/1.15 Manrope,var(--sans);letter-spacing:-.02em;margin:0 0 6px}
+.login .ltag{color:var(--mute);margin:0 0 18px}
+.login .row{flex-wrap:wrap}
+.login input{min-width:0;flex:1 1 160px}
+@media (max-width:480px){:root[data-bg=space] .login{margin:9vh 14px 0;padding:24px 20px 20px}}
+
+/* the shell: headings in Manrope; the bar stays solid enough to read over the sky */
+.brand,h1{font-family:var(--sans)}
+:root[data-bg=space] .top{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+
+/* Settings → Appearance */
+.apr{display:grid;gap:8px;margin:2px 0 10px}
+.apr-opt{display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.apr-opt input{width:auto;flex:none;margin:0;accent-color:var(--pri)}
+
+/* the white count on the ochre "needs you" badge: 5:1 (WCAG AA) */
+:root:not([data-theme=dark]) a>.n{background:var(--you)}
