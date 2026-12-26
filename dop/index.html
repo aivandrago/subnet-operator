@@ -884,7 +884,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
       <div class="arch-scroll">
       <svg class="arch-svg" viewBox="0 0 1160 640" role="img" aria-labelledby="arch-title arch-desc" xmlns="http://www.w3.org/2000/svg">
         <title id="arch-title">DOP Operator architecture</title>
-        <desc id="arch-desc">Tickets, chat, alerts and the operators' objects come in on the left. Pollers and a receiver, plain code at no model cost, read them and push what they read to dop core. dop core is one process: the dashboard, API and MCP server; a coordinator and one task agent per ticket; the policy engine that gives every command a tier; approvals and the outbox; the credential broker and the egress proxy. Its state sits in the same process: KurwaDB, an embedded store written in Rust, with hybrid search, budget counters, a hash-chained audit and a TTL cache, written beside SQLite. Claude, or your own model, is called only for judgement. Allowed steps run in one short-lived worker per ticket and change your clouds, git hosts, servers and databases.</desc>
+        <desc id="arch-desc">Tickets, chat, alerts and the operators' objects come in on the left. Pollers and a receiver, plain code at no model cost, read them and push what they read to dop core. dop core is one process: the dashboard, API and MCP server; a coordinator and one task agent per ticket; the policy engine that gives every command a tier; approvals and the outbox; the credential broker and the egress proxy. Its state sits in the same process: KurwaDB, an embedded store written in Rust, with hybrid search that filters first, a vector index with 8-bit rescoring, an in-process embedding model, fail-closed budget counters, a hash-chained audit and a TTL cache, written beside SQLite. Claude, or your own model, is called only for judgement. Allowed steps run in one short-lived worker per ticket and change your clouds, git hosts, servers and databases.</desc>
         <defs>
           <marker id="arch-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ar-h"/></marker>
         </defs>
@@ -942,10 +942,11 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
         <text x="494" y="434" class="m">State, inside the process</text>
         <rect x="494" y="446" width="226" height="148" rx="10" class="bx kw"/>
         <text x="508" y="470" class="t">KurwaDB</text><text x="508" y="489" class="s">embedded · Rust · N-API</text>
-        <text x="508" y="514" class="s">· hybrid search: BM25 + int8</text>
-        <text x="508" y="532" class="s">  vectors + in-process model</text>
-        <text x="508" y="552" class="s">· fail-closed budget counters</text>
-        <text x="508" y="572" class="s">· hash-chained audit · TTL cache</text>
+        <text x="508" y="512" class="s">· hybrid search, filter first</text>
+        <text x="508" y="530" class="s">· vector index, 8-bit rescoring</text>
+        <text x="508" y="548" class="s">· in-process embedding model</text>
+        <text x="508" y="566" class="s">· fail-closed budget counters</text>
+        <text x="508" y="584" class="s">· hash-chained audit · TTL cache</text>
         <rect x="748" y="446" width="100" height="148" rx="10" class="bx"/>
         <text x="798" y="490" class="t" text-anchor="middle">SQLite</text>
         <text x="798" y="514" class="s" text-anchor="middle">written</text>
@@ -1024,6 +1025,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           At a hundred times the data its vector search is the fastest of the five that keep recall@10 at 0.95 or more (Qdrant is 2× faster at recall 0.70), and its filtered search is the fastest outright.
           It still loses some rows there: hybrid search is 2.4× slower than Qdrant's and full text 1.2× slower. It holds everything in memory, 348 MB at that size (reading from a memory-mapped file is not built yet).
           And it opens more slowly than SQLite: 11 ms against 7 ms at dop's size.</p>
+        <p class="muted-s">The full report, with every engine's settings, the scripts and the raw results: <a class="inline-link" href="https://github.com/aivandrago/kurwadb/blob/main/docs/BENCHMARKS-compare.md">KurwaDB comparative benchmarks</a>.</p>
       </div>
     </div>
   </div>
