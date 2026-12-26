@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t!=="light")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
+<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <title>Install — Subnet Operator</title>
 <meta name="description" content="Install the subnet operator into an EKS cluster with Helm from the hypersurgery chart repository: IAM, chart, first NetworkScope, change events, dashboard and the Google Sheet mirror.">
 <link rel="canonical" href="https://hypersurgery.dev/docs/">
@@ -129,9 +129,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .nav-menu .menu .all { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 10px; border-radius: 0 0 8px 8px; }
 @media (max-width: 640px) { .nav-menu .menu { position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); min-width: 0; } }
 </style>
-<meta name="theme-color" content="#464B52">
-<link rel="stylesheet" href="/assets/canvas.css?v=4">
-<script src="/assets/site.js?v=3" defer></script>
+<meta name="theme-color" content="#B7C3C5">
+<link rel="stylesheet" href="/assets/canvas.css?v=5">
+<script src="/assets/site.js?v=4" defer></script>
 </head>
 <body>
 
@@ -151,7 +151,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <a href="/dop/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
           <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
-          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Enterprise AI DevOps in your infrastructure · white-label</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -282,10 +282,9 @@ helm install subnet-operator oci://ghcr.io/aivandrago/charts/subnet-operator \
         <p>Installing through OLM instead (OpenShift, or any cluster with the Operator Lifecycle
           Manager)? From 1.0 every release also publishes a signed bundle image,
           <code>ghcr.io/aivandrago/subnet-operator-bundle</code>, and attaches the bundle to the GitHub
-          release; a listing on OperatorHub.io follows once it has been accepted there. The
+          release; it is also listed on <a href="https://operatorhub.io/operator/subnet-operator">OperatorHub.io</a>. The
           <a href="https://github.com/aivandrago/subnet-operator/blob/main/docs/olm.md">OLM guide</a>
           covers installing the bundle and how it differs from the chart.</p>
-        <!-- RELEASE: once the OperatorHub.io pull request is merged, replace "follows once it has been accepted there" with the install instructions (docs/release.md, After publishing). -->
       </div>
     </div>
 

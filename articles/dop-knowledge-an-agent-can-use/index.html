@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t!=="light")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
+<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <title>Knowledge an agent can use: the knowledge tree, starter facts and AI suggestions with evidence — Hypersurgery</title>
 <meta name="description" content="How DOP Operator keeps what a team knows on a company, department, team and service tree, imports docs from repositories, gives each step a small cited context, and lets AI suggest facts only with evidence and never confirm them.">
 <link rel="canonical" href="https://hypersurgery.dev/articles/dop-knowledge-an-agent-can-use/">
@@ -24,9 +24,9 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/articles/articles.css?v=4">
-<meta name="theme-color" content="#464B52">
-<link rel="stylesheet" href="/assets/canvas.css?v=4">
-<script src="/assets/site.js?v=3" defer></script>
+<meta name="theme-color" content="#B7C3C5">
+<link rel="stylesheet" href="/assets/canvas.css?v=5">
+<script src="/assets/site.js?v=4" defer></script>
 </head>
 <body>
 <nav>
@@ -192,7 +192,7 @@ The on-call rotation lives in [to fill: where].</code></pre>
 
 <p>The reason it never confirms is simple. A fact is something every future task will be told. If the model's guess about who approves production changes were confirmed automatically, the next agent would repeat it with the authority of a confirmed fact. A person reading a suggestion with its evidence next to it takes a few seconds. That is the right price.</p>
 
-<figure class="shot"><img class="th-d" src="/dop/img/s-remember-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="A chat: remember: billing database backups run at 01:30 CET; the answer Remembered on billing with the fact number, confirmed as yours, Undo"><img class="th-l" src="/dop/img/s-remember-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="A chat: remember: billing database backups run at 01:30 CET; the answer Remembered on billing with the fact number, confirmed as yours, Undo, light theme"><figcaption><b>remember: in the chat</b> on example data. The fact lands on the billing node, confirmed under the person’s name, with Undo.</figcaption></figure>
+<figure class="shot"><img class="th-d" src="/dop/img/s-remember-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="A chat: remember: billing database backups run at 01:30 CET; the answer Remembered on billing with the fact number, confirmed as yours, Undo"><img class="th-l" src="/dop/img/s-remember-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="A chat: remember: billing database backups run at 01:30 CET; the answer Remembered on billing with the fact number, confirmed as yours, Undo, Haze theme"><figcaption><b>remember: in the chat</b> on example data. The fact lands on the billing node, confirmed under the person’s name, with Undo.</figcaption></figure>
 
 <h2>Old facts are checked, not trusted forever</h2>
 
@@ -208,11 +208,11 @@ The on-call rotation lives in [to fill: where].</code></pre>
 
 <p>The Knowledge page opens on a map of the tree: the company at the top of a sphere, departments, teams and services in bands below, repositories and environments as small satellites. Services are drawn larger the more they know; a hollow node knows nothing yet; an orange dot counts facts waiting for review. You can colour it by how much tasks used each node in the last 7 or 30 days, or by the age of its docs. It is the fastest way we found to answer "where is our knowledge thin?".</p>
 
-<figure class="shot"><img class="th-d" src="/dop/img/s-knowledge-map-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, Overview: the map of the example company Acme with its teams and services, their environments, and dependencies as arrows"><img class="th-l" src="/dop/img/s-knowledge-map-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, Overview: the map of the example company Acme with its teams and services, their environments, and dependencies as arrows, light theme"><figcaption><b>The Knowledge map</b> on example data: the tree as a sphere, services sized by what they know.</figcaption></figure>
+<figure class="shot"><img class="th-d" src="/dop/img/s-knowledge-map-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Knowledge, Overview: the map of the example company Acme with its teams and services, their environments, and dependencies as arrows"><img class="th-l" src="/dop/img/s-knowledge-map-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Knowledge, Overview: the map of the example company Acme with its teams and services, their environments, and dependencies as arrows, Haze theme"><figcaption><b>The Knowledge map</b> on example data: the tree as a sphere, services sized by what they know.</figcaption></figure>
 
 <p>A click on a node opens its page. The long column of earlier versions is now four tabs: <strong>Facts</strong>, <strong>Findings</strong>, <strong>Tasks</strong> and <strong>Docs</strong>, each with its count, and a dot where a fact waits for review or a finding is open. A server or a cluster opens on a fifth tab first, <strong>Status</strong>: its live state, read from the same APIs dop already uses.</p>
 
-<figure class="shot"><img class="th-d" src="/dop/img/s-knowledge-node-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, the billing service: tabs Facts, Findings, Tasks and Docs; confirmed facts by section, two proposed facts waiting for review"><img class="th-l" src="/dop/img/s-knowledge-node-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, the billing service: tabs Facts, Findings, Tasks and Docs; confirmed facts by section, two proposed facts waiting for review, light theme"><figcaption><b>A node page:</b> Facts, Findings, Tasks and Docs as tabs; proposed facts wait for a person.</figcaption></figure>
+<figure class="shot"><img class="th-d" src="/dop/img/s-knowledge-node-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Knowledge, the billing service: tabs Facts, Findings, Tasks and Docs; confirmed facts by section, two proposed facts waiting for review"><img class="th-l" src="/dop/img/s-knowledge-node-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Knowledge, the billing service: tabs Facts, Findings, Tasks and Docs; confirmed facts by section, two proposed facts waiting for review, Haze theme"><figcaption><b>A node page:</b> Facts, Findings, Tasks and Docs as tabs; proposed facts wait for a person.</figcaption></figure>
 
 <h2>Taking it with you</h2>
 

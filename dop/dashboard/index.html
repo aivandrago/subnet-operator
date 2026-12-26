@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="haze">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,6 +50,33 @@
   --blk-teal:#A3CFCB; --blk-teal-t:#C8E3E0; --blk-indigo:#BFC3EC; --blk-indigo-t:#D6D9F5; --blk-green:#B3CBA9; --blk-green-t:#CADDC1;
   --sh:0 1px 2px rgba(0,0,0,.12); color-scheme:dark;
 }
+/* Haze (the default since 2026-12-26, owner): the Hyperhands site's light theme. Foggy blue-grey surfaces, deep
+   petrol ink, one dark teal accent for links and focus, amber for the main button; flat panels with 1 px lines, no
+   gradients, no glow. Golos Text (self-hosted, OFL). Body ink 7.7:1 or more on every surface, all text AA. */
+@font-face{font-family:"Golos Text";src:url(fonts/golos-text.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+:root[data-theme=haze]{
+  --bg:#B7C3C5; --panel:#C8D2D3; --sunk:#ADBABD; --hov:#BFCACC; --ink:#13272E; --ink2:#1F343B; --mute:#2C4148; --faint:#33484F; --line:#9FB0B3; --line2:#A9B7BA;
+  --cardline:var(--line);
+  --pri:#0E4A53; --prit:#F2F6F6; --prih:#0A3A41; --focus:#0E4A53; --sel:#A5BEC2; --pri-tint:#B9C8CA; --pri-tint2:#A9BCBF;
+  --go:#F0C78C; --goh:#E8B96F; --on-go:#13272E;
+  --run:#1A4F59; --runt:#0A3A41; --runbg:#B3C9CC; --you:#5C3D0C; --yout:#4A3008; --youbg:#E3CC9E; --ok:#244D22; --okt:#1C3F1A; --okbg:#B9CDB4;
+  --bad:#7D2817; --badt:#6A1F11; --badbg:#D7C0B8; --wt:#3A4E55; --wtbg:#ADBABD;
+  --histbg:#B5C6C9; --histline:#8FA6AB;
+  --track:#A9B7BA; --tipbg:#13272E; --tipt:#EEF4F4;
+  --sh:none;
+  --o-do:#474D88; --o-sk:#7E3A4B; --o-sn:#285A6C; --o-al:#684F10; --o-am:#763F23; --o-ot:#45576A; --o-fo:#3A664A; --o-wd:#613F7B; --o-kw:#455C14;
+  --glow:transparent;
+  --blk-amber:#6E4A06; --blk-amber-t:#4A3008; --blk-rose:#8A2E1C; --blk-rose-t:#6A1F11; --blk-slate:#4B5F65; --blk-slate-t:#2C4148;
+  --blk-teal:#1F5C66; --blk-teal-t:#0E4A53; --blk-indigo:#3E4A86; --blk-indigo-t:#2E3870; --blk-green:#2E5B2B; --blk-green-t:#1C3F1A;
+  --wg1:#BFCACC; --sv-critical:#7D2817; --sv-high:#9E4620; --sv-medium:#7A5208; --sv-low:#4B5F65; --sv-info:#6F868C; --sv-none:var(--line);
+  --fo-compute:#31608D; --fo-storage:#5A4A96; --fo-network:#236B5E; --fo-idle:#9A4522;
+  --sans:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; color-scheme:light;
+}
+:root[data-theme=haze] .btn.pri,:root[data-theme=haze] a.btn.pri{background:var(--go);color:var(--on-go);border-color:var(--go)}
+:root[data-theme=haze] .btn.pri:hover{background:var(--goh);border-color:var(--goh)}
+/* html: one step above space.css's day rule (:root:not([data-theme=dark]) a>.n) */
+html:root[data-theme=haze] a>.n,html:root[data-theme=haze] .psw-o .n,html:root[data-theme=haze] .kmap .fmap-l .kq{background:var(--go);color:var(--on-go)}
+:root[data-theme=haze] .top{background:var(--bg);backdrop-filter:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -3075,10 +3102,11 @@ function replanButton(task, step) {
 
 // ---------------------------------------------------------------- theme
 /**
- * The theme a choice stands for (owner 2026-12-20): dusk for everyone who chose nothing; day or dusk when chosen; "system"
- * follows the computer.
+ * The theme a choice stands for (owner 2026-12-26): haze for everyone who chose nothing; haze, dusk or day when chosen;
+ * "system" follows the computer (haze by day, dusk by night).
  */
-const themeFor = (v) => (v === 'light' || v === 'dark' ? v : v === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : 'dark');
+const THEME_IDS = ['haze', 'dark', 'light', 'system'];
+const themeFor = (v) => (v === 'haze' || v === 'light' || v === 'dark' ? v : v === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'haze') : 'haze');
 const theme = themeFor(localStorage.getItem('dop-theme'));
 document.documentElement.dataset.theme = theme;
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (localStorage.getItem('dop-theme') === 'system') document.documentElement.dataset.theme = themeFor('system'); });
@@ -3532,14 +3560,14 @@ function switcher() {
 }
 /**
  * The person (top right, last): a small circle with the initial. It opens the name, one muted line with the modes that
- * apply (solo owner, anyone approves), the theme as a 3-way switch (Dusk, Day, System), Appearance… (a small sheet with
+ * apply (solo owner, anyone approves), the theme as a 4-way switch (Haze, Dusk, Day, System), Appearance… (a small sheet with
  * the background, the chat and the Canvas), Devices and Sign out. Keyboard: Enter/Space/ArrowDown open, arrows move
  * (Left/Right too, in the theme switch), Enter/Space pick, Esc closes back to the button; a click outside closes. The
  * open state survives a re-render (umw).
  */
 const umw = { open: false, active: 0 };
-const THEMES = [['dark', 'Dusk', 'a mid grey with quiet tiles: no glare, no black (the default)'], ['light', 'Day', 'a cool soft grey, one slate-blue accent'], ['system', 'System', 'day or dusk with your computer']];
-const themeNow = () => (['light', 'dark', 'system'].includes(localStorage.getItem('dop-theme')) ? localStorage.getItem('dop-theme') : 'dark');
+const THEMES = [['haze', 'Haze', 'foggy blue-grey, deep ink, an amber main button (the default)'], ['dark', 'Dusk', 'a mid grey with quiet tiles: no glare, no black'], ['light', 'Day', 'a cool soft grey, one slate-blue accent'], ['system', 'System', 'haze or dusk with your computer']];
+const themeNow = () => (THEME_IDS.includes(localStorage.getItem('dop-theme')) ? localStorage.getItem('dop-theme') : 'haze');
 /** Sets the theme (kept for the person: dopPrefs sends dop-theme to the server) and marks every switch on the page. */
 function setTheme(v) {
   localStorage.setItem('dop-theme', v);
@@ -3815,7 +3843,7 @@ function shell(content) {
       // the live dot without a word: the word stays for screen readers and tests (#livetxt)
       h('div', { class: 'live', title: evOpen ? 'live' : 'offline' }, h('span', { class: `dot ${evOpen ? 'on' : ''}`, id: 'livedot', 'aria-hidden': 'true' }), h('span', { id: 'livetxt', class: 'sr' }, evOpen ? 'live' : 'offline')),
       me ? prodBell() : null,
-      // the theme is in the person's menu (Dusk, Day, System): one button less in the bar (owner 2026-12-22)
+      // the theme is in the person's menu (Haze, Dusk, Day, System): one button less in the bar (owner 2026-12-22)
       killButton(),
       userMenu()),
     h('main', {}, killed ? h('div', { class: 'kill', role: 'status', 'data-killed': '' }, h('span', {}, `Kill switch is on: ${killed.reason}. No command runs and no credential is minted in this workspace.`), killOffButton()) : null,
@@ -13394,7 +13422,7 @@ const SETTINGS = [
   ] },
   { id: 'workspace', label: 'Workspace', intro: 'Your profiles (the one you are in first, with its settings) and how dop looks for you.', items: [
     { id: 'profiles', old: 'profiles', label: 'Profiles', note: 'this one and its settings first; every other; export and import', kw: 'this profile workspace title default model policy export import copy archive template switch' },
-    { id: 'appearance', old: 'appearance', label: 'Appearance', note: 'theme, background, chat, Canvas: in your menu', kw: 'theme dusk day dark light system background space chat canvas look', sheet: true },
+    { id: 'appearance', old: 'appearance', label: 'Appearance', note: 'theme, background, chat, Canvas: in your menu', kw: 'theme haze dusk day dark light system background space chat canvas look', sheet: true },
   ] },
 ];
 /** Where a page sits: by its old tab id ('tokens'), by "group/item", or nothing (the Settings start). */

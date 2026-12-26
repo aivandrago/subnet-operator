@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t!=="light")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
+<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <title>SKT Operator — System Kernel Tuning — Hypersurgery</title>
 <meta name="description" content="SKT Operator (System Kernel Tuning), an open-source Kubernetes operator, stable v1.1.0: it finds the kernel network-stack limit each node hits, proposes the sysctl change that removes it, tries it on a canary node against control nodes and keeps it only when latency gets better, with a confidence interval.">
 <link rel="canonical" href="https://hypersurgery.dev/skt-operator/">
@@ -511,9 +511,9 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 @media (max-width: 980px) { .arch-steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .arch-steps { grid-template-columns: 1fr; } .arch-scroll { padding: 10px; } }
 </style>
-<meta name="theme-color" content="#464B52">
-<link rel="stylesheet" href="/assets/canvas.css?v=4">
-<script src="/assets/site.js?v=3" defer></script>
+<meta name="theme-color" content="#B7C3C5">
+<link rel="stylesheet" href="/assets/canvas.css?v=5">
+<script src="/assets/site.js?v=4" defer></script>
 <script src="/assets/demos.js?v=3" defer></script>
 <style>
 /* No-AI badge under the hero lead */
@@ -544,7 +544,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
           <a href="/dop/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
           <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
-          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Enterprise AI DevOps in your infrastructure · white-label</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>

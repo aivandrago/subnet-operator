@@ -2,37 +2,42 @@
    Loaded after a page's own styles: it redefines the colour tokens the pages already use and restyles the shared
    components (header, menu, buttons, cards, status labels, code, tables, FAQ, footer), and it carries the small
    control-panel pieces (.hp-*) the interactive examples are drawn with (see /assets/demos.js).
-   Day: cool soft grey, slate-blue accent, no pure white areas, no pure black text; body text >= 7:1.
-   Night (html.dark, follows the system or the header switch): a mid "dusk" grey with warm off-white ink, body >= 7:1.
+   Haze (the default since 2026-12-26): foggy blue-grey, deep petrol ink, teal accent, amber main button; body text >= 7:1.
+   Night (html.dark, the header switch): a mid "dusk" grey with warm off-white ink, body >= 7:1.
    Motion: small and only where it explains something (bars grow once when seen, hover lift, tooltips fade);
-   prefers-reduced-motion turns it off. Type: the system UI font and the system monospace, no web fonts. */
+   prefers-reduced-motion turns it off. Type: Golos Text (self-hosted, SIL OFL, /assets/fonts/golos-text.woff2) and the system
+   monospace. */
+@font-face { font-family: "Golos Text"; src: url(/assets/fonts/golos-text.woff2) format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
 
 :root {
+  /* Haze (the default theme since 2026-12-26, owner; the Hyperhands site's light theme): foggy blue-grey surfaces,
+     deep petrol ink, a dark teal accent, amber for the main button, flat panels with 1 px lines, no glow. */
   color-scheme: light;
-  --bg-c: #E4E7EA; --dot: #C9CED5; --plate: #EDEFF1; --plate-2: #E8EBEE; --plate-edge: #C9CED5; --sunk: #DCE0E4;
-  --panel: rgba(232, 235, 238, .94); --panel-b: #C9CED5;
-  --text-c: #252B33; --muted-c: #3E4653; --faint-c: #535C69;
-  --acc: #3D5A80; --acc-d: #344E70; --acc-t: #D6DEE9; --acc-l: #9DB0C8; --acc-ink: #EEF2F7;
-  --coral: #953A2D; --coral-d: #8A3428; --coral-t: #EBDAD6; --coral-l: #C9A49D;
-  --okc: #3C6650; --okc-d: #345A46; --okc-t: #D8E3DB;
-  --warnc: #7E5300; --warnc-t: #EDE3CF;
-  --a1: #3D5A80; --a2: #2F6461; --a3: #594C82; --a4: #7E5300; --a5: #87405B; --a6: #953A2D; --a7: #3C6650; --a8: #4F5B67;
-  --pin: #3D5A80; --pin-ink: #EEF2F7;
-  --glow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 18px 40px -28px rgba(38, 48, 61, .38);
-  --track: #D5D9DE; --bar-1: #3D5A80; --bar-2: #8FA3BD; --bar-ok: #4F7A63; --bar-warn: #A9792A; --bar-bad: #A5503F;
+  --bg-c: #B7C3C5; --dot: #A9B7BA; --plate: #C8D2D3; --plate-2: #BFCACC; --plate-edge: #9FB0B3; --sunk: #ADBABD;
+  --panel: #B7C3C5; --panel-b: #9FB0B3;
+  --text-c: #13272E; --muted-c: #2C4148; --faint-c: #33484F;
+  --acc: #0E4A53; --acc-d: #0A3A41; --acc-t: #A5BEC2; --acc-l: #6F868C; --acc-ink: #F2F6F6;
+  --coral: #7D2817; --coral-d: #6A1F11; --coral-t: #D7C0B8; --coral-l: #A87A70;
+  --okc: #244D22; --okc-d: #1C3F1A; --okc-t: #B9CDB4;
+  --warnc: #5C3D0C; --warnc-t: #E3CC9E;
+  --a1: #0E4A53; --a2: #1F5A57; --a3: #3E3270; --a4: #5C3D0C; --a5: #6E2F48; --a6: #7D2817; --a7: #244D22; --a8: #33484F;
+  --pin: #0E4A53; --pin-ink: #F2F6F6;
+  --go: #F0C78C; --go-h: #E8B96F; --on-go: #13272E;
+  --glow: none;
+  --track: #A9B7BA; --bar-1: #0E4A53; --bar-2: #6F868C; --bar-ok: #2E5B2B; --bar-warn: #A8741F; --bar-bad: #8A2E1C;
 
   /* The Nordic names the pages already use, mapped onto the palette */
   --oat: var(--bg-c); --paper: var(--plate); --birch: var(--plate-2); --sky: var(--acc-t);
-  --line: #D5D9DE; --line-2: #C9CED5;
+  --line: #A9B7BA; --line-2: #9FB0B3;
   --ink-n: var(--text-c); --mute: var(--muted-c); --faint-n: var(--faint-c);
   --fjord: var(--acc); --fjord-d: var(--acc-d); --fjord-t: var(--acc-t); --fjord-l: var(--acc-l);
   --hand: var(--coral); --hand-d: var(--coral-d); --hand-t: var(--coral-t); --hand-l: var(--coral-l);
   --pine: var(--okc); --pine-d: var(--okc-d); --pine-t: var(--okc-t);
   --ochre: var(--warnc); --ochre-t: var(--warnc-t);
-  --shadow-s: 0 1px 1px rgba(38, 48, 61, .05), 0 2px 6px -3px rgba(38, 48, 61, .12);
-  --shadow-m: 0 1px 1px rgba(38, 48, 61, .05), 0 18px 40px -28px rgba(38, 48, 61, .38);
-  --shadow-l: 0 2px 2px rgba(38, 48, 61, .04), 0 36px 64px -40px rgba(38, 48, 61, .45);
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow-s: none;
+  --shadow-m: none;
+  --shadow-l: none;
+  --sans: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --disp: var(--sans);
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --slow: cubic-bezier(.25, .8, .25, 1);
@@ -46,14 +51,14 @@
   --teal-b: var(--acc-l); --blue-b: var(--acc-l); --violet-b: var(--coral-l);
   --ink: var(--plate); --ink-2: var(--plate-2); --ink-text: var(--text-c); --ink-faint: var(--faint-c);
   --shadow-sm: var(--shadow-s); --shadow: var(--shadow-s); --shadow-lg: var(--shadow-l);
-  --radius: 14px;
+  --radius: 10px;
   --paper-2: var(--plate-2); --paper-3: var(--plate-2); --ink-soft: var(--muted-c); --hair: var(--line); --red-dark: var(--coral-d);
   --serif: var(--sans); --narrow: var(--sans);
-  --art: #EDEFF1;
+  --art: #C8D2D3;
 }
 
 html.dark {
-  /* Dusk (the default theme since 2026-12-20): a mid grey page, one surface step for tiles and cards, warm off-white
+  /* Dusk (the default from 2026-12-20 to 2026-12-26, now the dark choice): a mid grey page, one surface step for tiles and cards, warm off-white
      ink, dusty accents; separation by that step and spacing, almost no borders. Body ink >= 7:1 on page and surface. */
   color-scheme: dark;
   --bg-c: #464B52; --dot: #5A6067; --plate: #4E535A; --plate-2: #4E535A; --plate-edge: #41464D; --sunk: #41464D; --raise: #52575E;
@@ -664,3 +669,15 @@ html.dark .meta li.fact-st { background: var(--acc-t) !important; }
 .hk-face .hp-st { white-space: normal; align-items: baseline; }
 .hk-face .hp-st::before { transform: translateY(-1px); }
 .hk-face .hp-st.warn::before { transform: translateY(-1px) rotate(45deg); }
+
+/* ---------- Haze: the main button in amber, flat header (not in Dusk) ---------- */
+html:not(.dark) .btn-primary, html:not(.dark) .nav-links .nav-cta { background: var(--go) !important; border-color: var(--go) !important; color: var(--on-go) !important; box-shadow: none; }
+html:not(.dark) .btn-primary:hover, html:not(.dark) .nav-links .nav-cta:hover { background: var(--go-h) !important; border-color: var(--go-h) !important; filter: none; }
+html:not(.dark) nav:not([aria-label="Footer"]):not(.foot-nav), html:not(.dark) .nav-menu .menu { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:not(.dark) .nav-menu .menu { background: var(--plate); }
+/* touch targets: 44 px for the header, the menu and the footer links; demo buttons on touch screens */
+nav .brand, .nav-menu > summary, .nav-links > a { display: inline-flex; align-items: center; min-height: 44px; }
+.hs-theme { width: 44px; height: 44px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (pointer: coarse) { .hp button, .hp-btn, .flip-btn { min-height: 44px; } }
+@media (max-width: 440px) { .nav-links { gap: 10px; } nav .wrap { padding-left: 14px; padding-right: 14px; } }

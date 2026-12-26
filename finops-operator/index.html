@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t!=="light")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
+<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <title>FinOps Operator — cost per team and savings you can approve — Hypersurgery</title>
 <meta name="description" content="FinOps Operator (free early release v0.1.0, observe-only) prices every Kubernetes node by itself, from cloud labels or a bare-metal inventory and PriceBook, allocates cost to teams and services with idle shown apart, and lists savings with euros per month, risk and approver. Demo with illustrative data.">
 <link rel="canonical" href="https://hypersurgery.dev/finops-operator/">
@@ -16,10 +16,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#464B52">
+<meta name="theme-color" content="#B7C3C5">
 <link rel="stylesheet" href="/assets/nordic-product.css?v=2">
-<link rel="stylesheet" href="/assets/canvas.css?v=4">
-<script src="/assets/site.js?v=3" defer></script>
+<link rel="stylesheet" href="/assets/canvas.css?v=5">
+<script src="/assets/site.js?v=4" defer></script>
 <script src="/assets/demos.js?v=3" defer></script>
 <style>
 /* No-AI badge under the hero lead */
@@ -44,7 +44,7 @@
           <a href="/dop/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
           <a href="/finops-operator/" aria-current="page"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
-          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Enterprise AI DevOps in your infrastructure · white-label</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -182,7 +182,7 @@ bare-metal   EUR        10         <span class="g">2</span></pre>
       <h2>From a number on a report to a change someone approved.</h2>
     </div>
     <div class="grid3">
-      <div class="card"><h3>Hyperhands Cost Cutter</h3><p>The savings list is what the <a href="https://hyperhands.dev">Hyperhands</a> Cost Cutter agent works from: it prepares each change and its rollback, and your approver signs it off.</p></div>
+      <div class="card"><h3>Changes through DOP</h3><p>The savings list feeds <a href="/dop/">DOP Operator</a>: an agent there prepares each change and its rollback, and your approver signs it off. Across many clusters, <a href="https://hyperhands.dev">Hyperhands Enterprise</a> adds the company-wide view, in your infrastructure.</p></div>
       <div class="card"><h3>DOP Operator tiers</h3><p>Approved savings run through <a href="/dop/">DOP Operator</a>: W0 outside production first, W1 waits for a person, a canary before the whole pool.</p></div>
       <div class="card"><h3>SKT Operator next to it</h3><p>Right-sizing and kernel tuning meet: <a href="/skt-operator/">SKT Operator</a> shows where a node is limited, FinOps Operator shows what that node costs.</p></div>
     </div>

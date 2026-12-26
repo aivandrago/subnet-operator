@@ -1,6 +1,6 @@
 /* Hypersurgery: the small shared script of every page.
    - light/dark switch in the header (remembered in localStorage "hs-theme"; the first paint is set by a line in <head>:
-     Dusk, the dark theme, is the default for everyone; the light theme only when the visitor chose it here)
+     Haze, the light theme, is the default for everyone (2026-12-26); Dusk, the dark one, when the visitor chose it here)
    - a breadcrumb next to the brand
    - the Products menu closes on an outside click or Escape
    The pages work without it. */
@@ -18,10 +18,10 @@
     de.classList.toggle("dark", t === "dark");
     try { localStorage.setItem("hs-theme", t); } catch (e) {}
     [].forEach.call(d.querySelectorAll(".hs-theme"), function (b) { b.setAttribute("aria-pressed", t === "dark" ? "true" : "false"); });
-    var m = d.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#464B52" : "#E4E7EA";
+    var m = d.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#464B52" : "#B7C3C5";
   }
   function init() {
-    var tc = d.querySelector('meta[name="theme-color"]'); if (tc) tc.content = de.classList.contains("dark") ? "#464B52" : "#E4E7EA";
+    var tc = d.querySelector('meta[name="theme-color"]'); if (tc) tc.content = de.classList.contains("dark") ? "#464B52" : "#B7C3C5";
     var links = d.querySelector("nav .nav-links");
     if (links && !d.querySelector(".hs-theme")) {
       var b = d.createElement("button");

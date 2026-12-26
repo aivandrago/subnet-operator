@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t!=="light")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
+<script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <title>DOP Operator — an AI DevOps engineer that asks before it changes anything — Hypersurgery</title>
 <meta name="description" content="DOP Operator 1.0, free: tickets from Jira, Linear, Gitea and Slack become playbook plans; one Claude agent per ticket works in an isolated worker, on your clusters, servers over SSH and databases; you approve the exact plan or command, and the operator&#39;s own code runs it. A knowledge tree of your services, self-hosted on Kubernetes or Docker.">
 <link rel="canonical" href="https://hypersurgery.dev/dop/">
@@ -546,15 +546,15 @@ html.dark .arch-svg { color-scheme: dark; }
 .kw-wrap { overflow-x: auto; }
 .kw-honest { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
 @media (max-width: 900px) { .kw-block { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
-/* screenshots per theme: the Dusk shot under the default theme, the light one under the light theme */
+/* screenshots per theme: the Dusk shot under Dusk, the Haze one under Haze (the default) */
 .shot img.th-l { display: none; }
 html:not(.dark) .shot img.th-d { display: none; }
 html:not(.dark) .shot img.th-l { display: block; }
 .shot.shot-phone { max-width: 360px; justify-self: center; margin-inline: auto; }
 </style>
-<meta name="theme-color" content="#464B52">
-<link rel="stylesheet" href="/assets/canvas.css?v=4">
-<script src="/assets/site.js?v=3" defer></script>
+<meta name="theme-color" content="#B7C3C5">
+<link rel="stylesheet" href="/assets/canvas.css?v=5">
+<script src="/assets/site.js?v=4" defer></script>
 <script src="/assets/demos.js?v=3" defer></script>
 </head>
 <body>
@@ -579,7 +579,7 @@ html:not(.dark) .shot img.th-l { display: block; }
           <a href="/dop/" aria-current="page"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
           <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
-          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Enterprise AI DevOps in your infrastructure · white-label</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -627,7 +627,7 @@ html:not(.dark) .shot img.th-l { display: block; }
         and lets <strong>one Claude agent per ticket</strong> do the work in an isolated worker: a pull request, a plan, a written cause.
         When something must change, <strong>you approve the exact plan</strong>, and the operator's own code, not the model, applies it.</p>
     <figure class="shot hero-shot reveal">
-      <img class="th-d" src="img/s-inbox-d.webp?v=20261226" width="1440" height="900" alt="The DOP Operator Inbox in the Dusk theme: big numbers on top (needs you, model spend, pollers at $0, sources, jobs), the tabs Needs you, Jobs and Findings, one row per thing that waits for a person, and the chat column on the right" loading="lazy"><img class="th-l" src="img/s-inbox-l.webp?v=20261226" width="1440" height="900" alt="The DOP Operator Inbox in the light theme" loading="lazy">
+      <img class="th-d" src="img/s-inbox-d.webp?v=20261226" width="1440" height="900" alt="The DOP Operator Inbox in the Dusk theme: big numbers on top (needs you, model spend, pollers at $0, sources, jobs), the tabs Needs you, Jobs and Findings, one row per thing that waits for a person, and the chat column on the right" loading="lazy"><img class="th-l" src="img/s-inbox-l.webp?v=20261226h" width="1440" height="900" alt="The DOP Operator Inbox in the Haze theme" loading="lazy">
       <span class="tag">example data</span>
       <figcaption>The Inbox: Needs you, Jobs and Findings, the big numbers above, and a chat beside it.</figcaption>
     </figure>
@@ -1073,7 +1073,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li>Works on a phone: the chat stacks under the list at 390 px.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-inbox-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The Inbox, Needs you tab, in the Dusk theme: big numbers on top, rows for approvals of PLAT-41 and PLAT-38, decisions, a blocked step and replies to send, and the chat column on the right"><img class="th-l" src="img/s-inbox-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The Inbox, Needs you tab, in the light theme"><figcaption>Needs you: one row per thing that waits for a person.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-inbox-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The Inbox, Needs you tab, in the Dusk theme: big numbers on top, rows for approvals of PLAT-41 and PLAT-38, decisions, a blocked step and replies to send, and the chat column on the right"><img class="th-l" src="img/s-inbox-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The Inbox, Needs you tab, in the Haze theme"><figcaption>Needs you: one row per thing that waits for a person.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
@@ -1087,12 +1087,12 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li><b>Facts from your answers</b>: what lasts (who owns it, a change window, who approves) is kept as knowledge on the task's service, with Undo.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-suggest-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Jobs, PLAT-44 in Clarifying: dop asked three questions; Suggest answers drafted two of them with their sources and confidence and left one open"><img class="th-l" src="img/s-suggest-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The same job in the light theme"><figcaption>Suggest answers: two drafted with their sources, one left open.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-suggest-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Jobs, PLAT-44 in Clarifying: dop asked three questions; Suggest answers drafted two of them with their sources and confidence and left one open"><img class="th-l" src="img/s-suggest-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The same job in the Haze theme"><figcaption>Suggest answers: two drafted with their sources, one left open.</figcaption></figure>
     </div>
 
     <div class="shots2" style="margin-top:28px">
-      <figure class="shot reveal"><img class="th-d" src="img/s-timeline-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Jobs, Timeline: a bar per job over the last 24 hours, coloured by state"><img class="th-l" src="img/s-timeline-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Jobs, Timeline, light theme"><figcaption>Jobs → Timeline: what ran when, and where it waited.</figcaption></figure>
-      <figure class="shot reveal"><img class="th-d" src="img/s-task-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Task PLAT-41: the playbook, four plan steps with their tiers, the W1 apply waiting for approval, the estimate and the spend"><img class="th-l" src="img/s-task-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Task PLAT-41, light theme"><figcaption>A task: the plan, a tier per step, the cost.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-timeline-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Jobs, Timeline: a bar per job over the last 24 hours, coloured by state"><img class="th-l" src="img/s-timeline-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Jobs, Timeline, Haze theme"><figcaption>Jobs → Timeline: what ran when, and where it waited.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-task-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Task PLAT-41: the playbook, four plan steps with their tiers, the W1 apply waiting for approval, the estimate and the spend"><img class="th-l" src="img/s-task-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Task PLAT-41, Haze theme"><figcaption>A task: the plan, a tier per step, the cost.</figcaption></figure>
     </div>
 
     <div class="feat reveal" style="margin-top:72px">
@@ -1107,7 +1107,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li><b>Discuss</b> opens the chat beside it, about that finding.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-findings-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Inbox, Findings, Proposals: approvals wait, disk full on CI runners, bucket access requests and a latency alert, each with its proposal and Mute, Ticket and Fix"><img class="th-l" src="img/s-findings-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Inbox, Findings, light theme"><figcaption>Inbox → Findings: proposals first, each with Mute, Ticket and Fix.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-findings-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Inbox, Findings, Proposals: approvals wait, disk full on CI runners, bucket access requests and a latency alert, each with its proposal and Mute, Ticket and Fix"><img class="th-l" src="img/s-findings-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Inbox, Findings, Haze theme"><figcaption>Inbox → Findings: proposals first, each with Mute, Ticket and Fix.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
@@ -1122,12 +1122,12 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li>A secret is never kept as a fact, and an API token or an agent never stores one this way.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-remember-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="A chat: remember: billing database backups run at 01:30 CET; the answer Remembered on billing with the fact number, confirmed as yours, Undo"><img class="th-l" src="img/s-remember-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The chat with a remembered fact, light theme"><figcaption>Remembered on billing: one fact, confirmed as yours, with Undo.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-remember-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="A chat: remember: billing database backups run at 01:30 CET; the answer Remembered on billing with the fact number, confirmed as yours, Undo"><img class="th-l" src="img/s-remember-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The chat with a remembered fact, Haze theme"><figcaption>Remembered on billing: one fact, confirmed as yours, with Undo.</figcaption></figure>
     </div>
 
     <div class="shots2" style="margin-top:28px">
-      <figure class="shot reveal"><img class="th-d" src="img/s-issue-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The New issue form drafted from a chat, for acme/infra, with the assignee picker open on four people from Gitea"><img class="th-l" src="img/s-issue-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The New issue form, light theme"><figcaption>＋ Issue: the assignee is picked from Gitea's list.</figcaption></figure>
-      <figure class="shot reveal shot-phone"><img class="th-d" src="img/s-job-phone-d.webp?v=20261226" width="390" height="844" loading="lazy" alt="A job on a phone: PLAT-44, dop asked three questions, Answer in the chat"><img class="th-l" src="img/s-job-phone-l.webp?v=20261226" width="390" height="844" loading="lazy" alt="A job on a phone, light theme"><figcaption>A job on a phone.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-issue-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The New issue form drafted from a chat, for acme/infra, with the assignee picker open on four people from Gitea"><img class="th-l" src="img/s-issue-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The New issue form, Haze theme"><figcaption>＋ Issue: the assignee is picked from Gitea's list.</figcaption></figure>
+      <figure class="shot reveal shot-phone"><img class="th-d" src="img/s-job-phone-d.webp?v=20261226" width="390" height="844" loading="lazy" alt="A job on a phone: PLAT-44, dop asked three questions, Answer in the chat"><img class="th-l" src="img/s-job-phone-l.webp?v=20261226h" width="390" height="844" loading="lazy" alt="A job on a phone, Haze theme"><figcaption>A job on a phone.</figcaption></figure>
     </div>
 
     <div class="feat reveal" style="margin-top:72px">
@@ -1145,12 +1145,12 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li><b>Export and import</b> as JSON or Markdown, a branch or the whole tree, with a plan before anything is stored and one Undo.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-knowledge-map-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, Overview: the map of the example company Acme with its teams and services billing, gateway, invoices, shop and search, their environments, and dependencies as arrows"><img class="th-l" src="img/s-knowledge-map-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge map, light theme"><figcaption>The knowledge tree of an example company, as a map.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-knowledge-map-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Knowledge, Overview: the map of the example company Acme with its teams and services billing, gateway, invoices, shop and search, their environments, and dependencies as arrows"><img class="th-l" src="img/s-knowledge-map-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Knowledge map, Haze theme"><figcaption>The knowledge tree of an example company, as a map.</figcaption></figure>
     </div>
 
     <div class="shots2" style="margin-top:28px">
-      <figure class="shot reveal"><img class="th-d" src="img/s-knowledge-node-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, the billing service: tabs Facts, Findings, Tasks and Docs; confirmed facts by section, two proposed facts waiting for review, Confirm all and Add a source"><img class="th-l" src="img/s-knowledge-node-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The billing node page, light theme"><figcaption>A service's page: Facts · Findings · Tasks · Docs.</figcaption></figure>
-      <figure class="shot reveal"><img class="th-d" src="img/s-host-status-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, the host web-1, Status tab: its state, alerts, disk, when dop last read it, access and source, then its kernel tuning report from skt-agent"><img class="th-l" src="img/s-host-status-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The host web-1, Status tab, light theme"><figcaption>A host's Status tab, from what its agent reports.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-knowledge-node-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Knowledge, the billing service: tabs Facts, Findings, Tasks and Docs; confirmed facts by section, two proposed facts waiting for review, Confirm all and Add a source"><img class="th-l" src="img/s-knowledge-node-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The billing node page, Haze theme"><figcaption>A service's page: Facts · Findings · Tasks · Docs.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-host-status-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, the host web-1, Status tab: its state, alerts, disk, when dop last read it, access and source, then its kernel tuning report from skt-agent"><img class="th-l" src="img/s-host-status-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The host web-1, Status tab, Haze theme"><figcaption>A host's Status tab, from what its agent reports.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal" style="margin-top:72px">
@@ -1165,12 +1165,12 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li>Every finding has <b>Mute</b> (with a reason), <b>Ticket</b> and <b>Fix</b>.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-operators-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Operators: a tile per operator (dop core, KurwaDB, SKT, Subnet, Alert, FinOps, Ward) with its state and Dashboard and Settings buttons"><img class="th-l" src="img/s-operators-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Operators, light theme"><figcaption>Settings → Infrastructure → Operators: one tile per operator.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-operators-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Operators: a tile per operator (dop core, KurwaDB, SKT, Subnet, Alert, FinOps, Ward) with its state and Dashboard and Settings buttons"><img class="th-l" src="img/s-operators-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Operators, Haze theme"><figcaption>Settings → Infrastructure → Operators: one tile per operator.</figcaption></figure>
     </div>
 
     <div class="shots2" style="margin-top:28px">
-      <figure class="shot reveal"><img class="th-d" src="img/s-servers-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Servers and clusters: a cluster eks-staging and four servers web-1, web-2, db-1 and build-runner-3 with their access, when dop last saw them and their open findings"><img class="th-l" src="img/s-servers-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Servers and clusters, light theme"><figcaption>Settings → Infrastructure → Servers &amp; clusters: a name opens its status.</figcaption></figure>
-      <figure class="shot reveal"><img class="th-d" src="img/s-sources-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Sources: items read per hour over 24 hours, poller checks at $0 with no model call, the share settled by code, and every feed with its state"><img class="th-l" src="img/s-sources-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Sources, light theme"><figcaption>Sources: poller checks at $0, no model call.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-servers-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Servers and clusters: a cluster eks-staging and four servers web-1, web-2, db-1 and build-runner-3 with their access, when dop last saw them and their open findings"><img class="th-l" src="img/s-servers-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Servers and clusters, Haze theme"><figcaption>Settings → Infrastructure → Servers &amp; clusters: a name opens its status.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-sources-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Sources: items read per hour over 24 hours, poller checks at $0 with no model call, the share settled by code, and every feed with its state"><img class="th-l" src="img/s-sources-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Sources, Haze theme"><figcaption>Sources: poller checks at $0, no model call.</figcaption></figure>
     </div>
 
     <div class="feat reveal" style="margin-top:72px">
@@ -1180,7 +1180,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
         <p>KurwaDB has its own page: calls and latency per kind, KurwaDB against SQLite on the same reads and writes, memory, disk per part,
           the chains and their last verify, side-by-side reads and which parts KurwaDB answers. <a class="inline-link" href="#kurwadb">What KurwaDB is</a>.</p>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-kurwadb-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The KurwaDB page in DOP Operator: state healthy, calls per second, p50 and p99 per kind, KurwaDB against SQLite, memory and disk, the audit chain verified"><img class="th-l" src="img/s-kurwadb-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The KurwaDB page, light theme"><figcaption>KurwaDB inside dop: healthy, side-by-side reads with no difference.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-kurwadb-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The KurwaDB page in DOP Operator: state healthy, calls per second, p50 and p99 per kind, KurwaDB against SQLite, memory and disk, the audit chain verified"><img class="th-l" src="img/s-kurwadb-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The KurwaDB page, Haze theme"><figcaption>KurwaDB inside dop: healthy, side-by-side reads with no difference.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
@@ -1195,7 +1195,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li>SQL changes get a dry run and a row bound first; workers stream every command, read-only, in Settings → Infrastructure → Workers.</li>
         </ul>
       </div>
-      <figure class="shot shot-phone"><img class="th-d" src="img/s-inbox-phone-d.webp?v=20261226" width="390" height="844" loading="lazy" alt="The Inbox on a phone: Needs you with its approvals, each with Approve and Reject"><img class="th-l" src="img/s-inbox-phone-l.webp?v=20261226" width="390" height="844" loading="lazy" alt="The Inbox on a phone, light theme"><figcaption>On a phone: Needs you, with Approve and Reject on each row.</figcaption></figure>
+      <figure class="shot shot-phone"><img class="th-d" src="img/s-inbox-phone-d.webp?v=20261226" width="390" height="844" loading="lazy" alt="The Inbox on a phone: Needs you with its approvals, each with Approve and Reject"><img class="th-l" src="img/s-inbox-phone-l.webp?v=20261226h" width="390" height="844" loading="lazy" alt="The Inbox on a phone, Haze theme"><figcaption>On a phone: Needs you, with Approve and Reject on each row.</figcaption></figure>
     </div>
 
     <p class="section-note reveal"><b>Profiles</b> keep several jobs apart: each profile has its own credentials and
