@@ -267,7 +267,7 @@
 
   // ------------------------------------------------------------------ chrome: crumbs, rail, tray, minimap, tools
   function crumbs() {
-    const pages = [['inbox', 'Inbox', inboxCount], ['sources', 'Sources'], ['fleet', 'Fleet'], ['knowledge', 'Knowledge', knowledgeCount], ['settings', 'Settings']];
+    const pages = [['inbox', 'Inbox', inboxCount], ['sources', 'Sources'], ['knowledge', 'Knowledge', knowledgeCount], ['settings', 'Settings']];
     const menu = h('details', { class: 'cv-pages', 'data-cv-pages': '' }, h('summary', { 'aria-label': 'Pages' }, 'Pages'),
       h('nav', { 'aria-label': 'Pages' }, pages.map(([v, label, n]) => h('a', { href: `#${v}`, 'data-cv-page': v }, label, n ? h('span', { class: 'n' }, String(n)) : null))));
     return h('div', { class: 'cv-float cv-crumbs', role: 'banner' },
@@ -703,8 +703,11 @@
       .catch((e) => { if (box.isConnected) box.replaceChildren(h('p', { class: 'muted' }, e.message)); });
   }
   function inspector(id, m, d) {
-    const back = h('button', { type: 'button', class: 'btn back', 'data-cv-back': '', onclick: () => { S.sel = null; redraw(); S.el.querySelector('.cv-stage')?.focus(); } }, '← Back');
-    const head = (title, sub) => [h('div', { class: 'ih' }, back), h('h2', { tabindex: '-1' }, title), sub ? h('p', { class: 'muted' }, sub) : null];
+    // the card is in the rail's (the sheet's) place: "Needs you › Service" goes back to it, as Esc does (no "← Back", owner 2026-12-23)
+    const back = () => { S.sel = null; redraw(); S.el.querySelector('.cv-stage')?.focus(); };
+    const what = id === 'core' ? 'dop core' : m.buildings.some((x) => x.id === id) ? 'Service' : m.districts.some((x) => x.id === id) ? 'Team'
+      : m.areas.some((x) => x.id === id) ? (m.areas.find((x) => x.id === id).kind === 'pool' ? 'Worker pool' : 'Cluster') : m.pipes.some((x) => x.id === id) ? 'Source' : null;
+    const head = (title, sub) => [panelCrumb(['Needs you', back, { 'data-cv-back': '', title: 'Back to what needs you (Esc)' }], what), h('h2', { tabindex: '-1' }, title), sub ? h('p', { class: 'muted' }, sub) : null];
     const b = m.buildings.find((x) => x.id === id);
     if (b) {
       const dist = m.districts.find((x) => x.id === b.district);
@@ -725,14 +728,14 @@
     const a = m.areas.find((q) => q.id === id);
     if (a) return [head(a.label, `${a.kind === 'pool' ? 'Worker pool' : a.kind === 'known' ? 'Learned by the knowledge' : 'Cluster'} · ${STATE_TEXT[a.state]}${a.note ? ` · ${a.note}` : ''}`),
       h('ul', { class: 'plain' }, a.nodes.map((n) => h('li', {}, h('span', { class: `dotc ${n.state}`, 'aria-hidden': 'true' }), n.name, h('span', { class: 'muted' }, ` · ${STATE_TEXT[n.state]}`)))), a.more ? h('p', { class: 'muted' }, `and ${a.more} more`) : null,
-      h('div', { class: 'row' }, h('a', { class: 'btn', href: a.kind === 'pool' ? '#fleet/workers' : a.kind === 'known' ? '#knowledge' : `#fleet/cluster/${enc(a.id.slice('cluster:'.length))}` }, a.kind === 'pool' ? 'Open Fleet → Workers' : a.kind === 'known' ? 'Open Knowledge' : 'Open the cluster page'))];
+      h('div', { class: 'row' }, h('a', { class: 'btn', href: a.kind === 'pool' ? '#settings/infrastructure/workers' : a.kind === 'known' ? '#knowledge' : `#knowledge/node/cluster/${enc(a.id.slice('cluster:'.length))}?tab=status` }, a.kind === 'pool' ? 'Open Settings → Workers' : a.kind === 'known' ? 'Open Knowledge' : 'Open the cluster page'))];
     const p = m.pipes.find((q) => q.id === id);
     if (p) return [head(p.name, `${p.kind === 'Source' ? 'Operator source' : p.kind} · ${p.type} · ${p.state}`), h('p', {}, p.tone === 'ok' ? 'Data flows in.' : p.tone === 'crit' ? 'Its last look failed: open Sources for the reason.' : p.tone === 'warn' ? 'On, but nothing was heard lately.' : 'Switched off.'),
       h('div', { class: 'row' }, h('a', { class: 'btn', href: '#sources' }, 'Open Sources'))];
     if (id === 'core') return [head('dop core', `${many(m.pipes.length, 'source')} flow in · ${many(d.fl.workers.length, 'job')} running${d.fl.wip ? ` of ${d.fl.wip} at a time` : ''}`),
       m.pins.filter((q) => q.target === 'core').length ? [h('h3', {}, 'Needs you, no service known'), m.pins.filter((q) => q.target === 'core').map(needRow)] : null,
       m.cursors.filter((c) => c.target === 'core').length ? [h('h3', {}, 'At work, no service known'), m.cursors.filter((c) => c.target === 'core').map(agentRow)] : null,
-      h('div', { class: 'row' }, h('a', { class: 'btn', href: '#fleet/workers' }, 'Fleet → Workers'), h('a', { class: 'btn', href: '#inbox' }, 'Inbox'))];
+      h('div', { class: 'row' }, h('a', { class: 'btn', href: '#settings/infrastructure/workers' }, 'Settings → Workers'), h('a', { class: 'btn', href: '#inbox' }, 'Inbox'))];
     return [head('Not on the map any more'), h('p', { class: 'muted' }, 'It was removed or renamed.')];
   }
 

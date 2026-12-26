@@ -28,6 +28,28 @@
     t.textContent = 'Demo: made-up data, nothing is changed or sent.'; t.classList.add('show');
     setTimeout(function () { t.classList.remove('show'); }, 3500);
   }
+  // answers the recording cannot hold: a Gitea of its own, and the small model's drafts (all made-up)
+  var people = [['maria.lopez', 'Maria Lopez'], ['sam.okafor', 'Sam Okafor'], ['li.wei', 'Li Wei'], ['jonas.berg', 'Jonas Berg']];
+  var made = {
+    '/api/chat/issue/options': function () { return { tier: 'W0', default: 'gitea:acme/infra', blocked: null, targets: [
+      { id: 'gitea:acme/infra', label: 'acme/infra', provider: 'gitea', pattern: false, intake: 'gitea-platform', dopLabel: 'dop', assignee: true },
+      { id: 'jira:PLAT', label: 'Jira · PLAT', provider: 'jira', pattern: false, intake: 'platform-jira', dopLabel: 'dop', assignee: false }] }; },
+    '/api/chat/issue/labels': function () { return { labels: ['bug', 'ci', 'disk', 'infra', 'ops'] }; },
+    '/api/chat/issue/assignees': function () { return { assignees: people.map(function (p) { return { login: p[0], fullName: p[1] }; }) }; }
+  };
+  function later(body) { return new Promise(function (r) { setTimeout(function () { r(reply(200, body)); }, 900); }); }
+  function draft() {
+    return { once: 'demo-issue-' + Date.now(), source: 'model', title: 'Nightly docker prune on build runners',
+      body: 'build-runner-3 filled its 200 GB disk again (PLAT-33). Docker images fill it in about 10 days.\n\n- Add a systemd timer that runs `docker system prune -af --filter until=72h` at 02:00 CET\n- Alert at 80% disk on every build runner\n\nFrom the chat of 2 min ago.' };
+  }
+  function suggest(key) {
+    var a = [
+      { index: 0, status: 'proposed', confidence: 'high', sources: [{ ref: 'F12', label: 'fact: the data team works from eu-central-1' }], why: 'The data team works from eu-central-1; the partner reads a daily export only.' },
+      { index: 1, status: 'proposed', confidence: 'medium', sources: [{ ref: 'acme/infra', label: 'acme/infra: modules/s3/lifecycle.tf' }], why: 'The other analytics buckets keep exports 90 days.' },
+      { index: 2, status: 'open', why: 'no fact or file names the cost centre' }];
+    return { id: 'demo-sg-' + key, costUsd: 0.0031, model: 'claude-haiku-4-5', ms: 2400, answers: a,
+      draft: '1. eu-central-1: the data team works from there; the partner can read the daily export cross-region.\n2. 90 days, as the other analytics buckets.\n3. [open: your answer]' };
+  }
   var real = window.fetch.bind(window);
   window.fetch = function (input, init) {
     var u = new URL(typeof input === 'string' ? input : input.url, location.href);
@@ -36,8 +58,12 @@
     if (method === 'GET') {
       var hit = find(path, u.search);
       if (hit) return Promise.resolve(reply(hit.status, move(hit.body)));
+      if (made[path]) return Promise.resolve(reply(200, made[path](u)));
       return Promise.resolve(reply(404, { error: 'Not in the demo' }));
     }
+    var m = /^\/api\/tasks\/([^/]+)\/answer\/suggest$/.exec(path);
+    if (m) return later(suggest(decodeURIComponent(m[1])));
+    if (path === '/api/chat/issue/draft') return later(draft());
     tell();
     return Promise.resolve(reply(200, { ok: true, demo: true }));
   };

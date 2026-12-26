@@ -188,7 +188,9 @@
     const q = new URLSearchParams(r.q.replace(/^\?/, ''));
     const x = q.get('x') || '';
     return { sel: arg.startsWith('tree/') ? arg.slice(5) : '', x: /^(all|0|[1-9])$/.test(x) ? x : '', open: new Set(split(q.get('open'))), shut: new Set(split(q.get('shut'))),
-      find: q.get('find') || '', only: q.get('only') === '1', show: q.get('show') === 'map' ? 'map' : 'tree', add: q.get('add') === '1' };
+      find: q.get('find') || '', only: q.get('only') === '1', show: q.get('show') === 'map' ? 'map' : 'tree', add: q.get('add') === '1',
+      // the tab of the node beside the tree and a section of its facts (index.html knodeWant reads them)
+      tab: q.get('tab') || '', sec: q.get('sec') || '' };
   }
   function hrefOf(st) {
     const q = new URLSearchParams();
@@ -199,6 +201,8 @@
     if (st.only) q.set('only', '1');
     if (st.show === 'map') q.set('show', 'map');
     if (st.add) q.set('add', '1');
+    if (st.tab) q.set('tab', st.tab);
+    if (st.sec) q.set('sec', st.sec);
     const qs = q.toString();
     return `#knowledge/tree${st.sel ? `/${encodeURIComponent(st.sel)}` : ''}${qs ? `?${qs}` : ''}`;
   }
@@ -468,7 +472,8 @@
     // "Add a fact" only when asked for (+ Fact on the row or beside "Ask about this")
     S.addBox.hidden = !S.st.add;
     if (S.st.add) S.root.dataset.add = ''; else delete S.root.dataset.add;
-    if (S.paneKey === id && !force) return;
+    // the same node: only its tab or section may have changed (a tab click, Back, Forward)
+    if (S.paneKey === id && !force) { knodeSync(); return; }
     const was = S.paneKey;
     S.paneKey = id;
     const seq = ++S.paneSeq;
@@ -487,6 +492,8 @@
     if (!S.byId.has(id)) return;
     const st = S.st;
     const again = st.sel === id && st.add === !!o.add;
+    // another node opens on Facts
+    if (st.sel !== id) { st.tab = ''; st.sec = ''; }
     st.sel = id; st.add = !!o.add;
     const opened = reveal(id);
     S.drawn = ''; // the rows lit in place: the next visit of an address draws again
@@ -531,7 +538,7 @@
   }
   function draw() {
     if (S.st.show === 'map') { if (S.map) drawMap(); drawRowsHidden(); } else drawRows();
-    S.drawn = `${S.sig}|${hrefOf(S.st)}`;
+    S.drawn = `${S.sig}|${hrefOf({ ...S.st, tab: '', sec: '' })}`;
   }
   // in Map view the rows are not on screen; the counts in the bar still follow
   function drawRowsHidden() {
@@ -675,7 +682,10 @@
     // a node asked for from elsewhere (a link, "+ Fact", the page drawn anew): its folds open, once
     if (st.sel && S.byId.has(st.sel) && (!mounted || !prev || prev.sel !== st.sel) && reveal(st.sel)) write(false);
     build();
-    const key = `${S.sig}|${hrefOf(S.st)}`;
+    // the tab of the pane is no change of the tree
+    const bare = (x) => hrefOf({ ...x, tab: '', sec: '' });
+    const tabOnly = mounted && !!prev && bare(prev) === bare(st) && (prev.tab !== st.tab || prev.sec !== st.sec);
+    const key = `${S.sig}|${bare(S.st)}`;
     if (!mounted || key !== S.drawn || showWas !== st.show) draw();
     if (!mounted) {
       S.h2 = h('h2', { 'data-tone': 'slate', 'data-blk': 'tree' }, 'The tree');
@@ -691,7 +701,7 @@
     S.lastHash = location.hash;
     drawPane(changed || (!live && !moved));
     // drawn in place: nav puts back the scroll of an entry come back to (shell() tells it on a full draw)
-    if (mounted) nav.drawn();
+    if (mounted) { const y = scrollY; nav.drawn(); if (tabOnly && !nav.restoring()) window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
     if (!mounted) {
       requestAnimationFrame(() => {
         if (st.sel && !nav.restoring()) { const r = rowOf(st.sel); if (r) r.scrollIntoView({ block: 'nearest' }); }

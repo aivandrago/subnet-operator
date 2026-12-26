@@ -501,6 +501,55 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .hero.dop h1 { font-size: clamp(34px, 3.9vw, 48px); }
 .hero.dop .lead { font-size: 17.5px; }
 @media (max-width: 980px) { .hero.dop .wrap { grid-template-columns: 1fr; } .feat, .feat.flip, .shots2, .where, .status-grid { grid-template-columns: 1fr; } .feat.flip > :first-child { order: 0; } }
+/* Architecture diagram and the KurwaDB block (2026-12-26): drawn in the page's own colours, light and Dusk */
+.arch { margin: 8px 0 0; }
+.arch-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 16px; background: var(--arch-bg); padding: 10px; }
+.arch-svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--sans); --arch-bg: transparent; }
+:root { --arch-bg: #EEE8DE; --arch-box: #ffffff; --arch-line: rgba(30,39,48,.18); --arch-t: #1E2730; --arch-s: #4D5762; --arch-acc: #2D4B66; --arch-acc-t: #E3EAF1; --arch-core: #F6F3EE; --arch-hu: #A8343F; --arch-hu-t: #F6E4E5; --arch-ok: #46664F; --arch-ok-t: #E4ECE5; --arch-no: #C9CDD2; }
+html.dark { --arch-bg: #41464D; --arch-box: #4E535A; --arch-line: #646A72; --arch-t: #FBF9F4; --arch-s: #E3DFD6; --arch-acc: #B8CAE0; --arch-acc-t: #3B444F; --arch-core: #464B52; --arch-hu: #F0B9A6; --arch-hu-t: #4D4140; --arch-ok: #C2D6B8; --arch-ok-t: #3F4A42; --arch-no: #5D6269; }
+.arch-svg { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+html.dark .arch-svg { color-scheme: dark; }
+.arch-svg .bx { fill: var(--arch-box); stroke: var(--arch-line); stroke-width: 1.2; }
+.arch-svg .bx.acc { stroke: var(--arch-acc); stroke-width: 1.6; }
+.arch-svg .bx.kw { stroke: var(--arch-ok); stroke-width: 1.8; fill: var(--arch-ok-t); }
+.arch-svg .bx.hu { stroke: var(--arch-hu); stroke-width: 1.4; }
+.arch-svg .core { fill: var(--arch-core); stroke: var(--arch-acc); stroke-width: 2; }
+.arch-svg .store { fill: none; stroke: var(--arch-ok); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.arch-svg .lb { font: 700 12px/1 var(--mono); letter-spacing: .08em; fill: var(--arch-s); }
+.arch-svg .tt { font-weight: 800; font-size: 19px; fill: var(--arch-t); }
+.arch-svg .t { font-weight: 700; font-size: 16px; fill: var(--arch-t); }
+.arch-svg .m { font-weight: 650; font-size: 14.5px; fill: var(--arch-t); }
+.arch-svg .s { font-size: 13px; fill: var(--arch-s); }
+.arch-svg .cs { font: 700 12px/1 var(--mono); fill: var(--arch-t); }
+.arch-svg .cs.hu { fill: var(--arch-hu); }
+.arch-svg .chip0 { fill: var(--arch-ok-t); stroke: var(--arch-ok); }
+.arch-svg .tr { fill: var(--arch-acc-t); stroke: var(--arch-line); }
+.arch-svg .tr.hu { fill: var(--arch-hu-t); stroke: var(--arch-hu); }
+.arch-svg .tr.no { fill: var(--arch-no); }
+.arch-svg .ar { fill: none; stroke: var(--arch-s); stroke-width: 1.6; }
+.arch-svg .ar.dash { stroke-dasharray: 5 4; }
+.arch-svg .ar-h { fill: var(--arch-s); }
+.arch figcaption { margin-top: 12px; color: var(--muted); font-size: 14.5px; }
+.kw-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 36px; margin-top: 48px; align-items: start; }
+.kw-block h3 { margin: 10px 0 10px; }
+.kw-block ul { padding-left: 20px; margin: 12px 0 0; }
+.kw-block li { margin: 0 0 8px; }
+.kw-num { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 18px; }
+.kw-num h4 { margin: 0 0 6px; font-size: 17px; }
+.kw-num .muted-s { color: var(--muted); font-size: 13.5px; margin: 6px 0 10px; }
+.kw-tbl { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.kw-tbl th, .kw-tbl td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.kw-tbl th:first-child, .kw-tbl td:first-child { text-align: left; white-space: normal; }
+.kw-tbl th { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.kw-tbl tr.us td { font-weight: 800; color: var(--text); }
+.kw-wrap { overflow-x: auto; }
+.kw-honest { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+@media (max-width: 900px) { .kw-block { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+/* screenshots per theme: the Dusk shot under the default theme, the light one under the light theme */
+.shot img.th-l { display: none; }
+html:not(.dark) .shot img.th-d { display: none; }
+html:not(.dark) .shot img.th-l { display: block; }
+.shot.shot-phone { max-width: 360px; justify-self: center; margin-inline: auto; }
 </style>
 <meta name="theme-color" content="#464B52">
 <link rel="stylesheet" href="/assets/canvas.css?v=4">
@@ -577,9 +626,9 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         and lets <strong>one Claude agent per ticket</strong> do the work in an isolated worker: a pull request, a plan, a written cause.
         When something must change, <strong>you approve the exact plan</strong>, and the operator's own code, not the model, applies it.</p>
     <figure class="shot hero-shot reveal">
-      <img src="img/inbox.jpg?v=20261221" width="1440" height="900" alt="The DOP Operator Inbox in the Dusk theme: five big numbers on top (needs you, model spend, pollers at $0, sources, jobs), the Needs you tab with seven one-line rows (a decision, a blocked step, the approval of PLAT-7, a server command, a reply to send, a SQL change, knowledge questions), and the chat column on the right" loading="lazy">
+      <img class="th-d" src="img/s-inbox-d.webp?v=20261226" width="1440" height="900" alt="The DOP Operator Inbox in the Dusk theme: big numbers on top (needs you, model spend, pollers at $0, sources, jobs), the tabs Needs you, Jobs and Findings, one row per thing that waits for a person, and the chat column on the right" loading="lazy"><img class="th-l" src="img/s-inbox-l.webp?v=20261226" width="1440" height="900" alt="The DOP Operator Inbox in the light theme" loading="lazy">
       <span class="tag">example data</span>
-      <figcaption>The Inbox: the Needs you tab, one row per thing that waits for a person, the big numbers above it, and a chat beside it.</figcaption>
+      <figcaption>The Inbox: Needs you, Jobs and Findings, the big numbers above, and a chat beside it.</figcaption>
     </figure>
   </div>
 </section>
@@ -823,6 +872,147 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
   </div>
 </section>
 
+<section id="architecture" aria-labelledby="h-arch">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker b">Architecture</div>
+      <h2 id="h-arch">One core, plain-code pollers, an agent per ticket, and memory inside the process.</h2>
+      <p>Everything runs on your machines: a laptop with Docker or a Kubernetes cluster. The model is the only part that can live outside, and you choose it.</p>
+    </div>
+    <figure class="arch reveal">
+      <div class="arch-scroll">
+      <svg class="arch-svg" viewBox="0 0 1160 640" role="img" aria-labelledby="arch-title arch-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="arch-title">DOP Operator architecture</title>
+        <desc id="arch-desc">Tickets, chat, alerts and the operators' objects come in on the left. Pollers and a receiver, plain code at no model cost, read them and push what they read to dop core. dop core is one process: the dashboard, API and MCP server; a coordinator and one task agent per ticket; the policy engine that gives every command a tier; approvals and the outbox; the credential broker and the egress proxy. Its state sits in the same process: KurwaDB, an embedded store written in Rust, with hybrid search, budget counters, a hash-chained audit and a TTL cache, written beside SQLite. Claude, or your own model, is called only for judgement. Allowed steps run in one short-lived worker per ticket and change your clouds, git hosts, servers and databases.</desc>
+        <defs>
+          <marker id="arch-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ar-h"/></marker>
+        </defs>
+        <!-- in -->
+        <text x="20" y="96" class="lb">COMES IN</text>
+        <g class="in">
+          <rect x="20" y="110" width="210" height="74" rx="12" class="bx"/>
+          <text x="36" y="138" class="t">Tickets</text><text x="36" y="160" class="s">Jira · Linear · Gitea issues</text>
+          <rect x="20" y="196" width="210" height="74" rx="12" class="bx"/>
+          <text x="36" y="224" class="t">Chat</text><text x="36" y="246" class="s">Slack asks · the dashboard</text>
+          <rect x="20" y="282" width="210" height="96" rx="12" class="bx"/>
+          <text x="36" y="310" class="t">Alerts and operators</text><text x="36" y="332" class="s">Alertmanager, Ward, FinOps,</text><text x="36" y="352" class="s">SKT, Subnet, Alert Operator</text>
+          <rect x="20" y="390" width="210" height="74" rx="12" class="bx"/>
+          <text x="36" y="418" class="t">People</text><text x="36" y="440" class="s">dashboard · terminal · MCP</text>
+        </g>
+        <!-- pollers -->
+        <rect x="262" y="150" width="168" height="200" rx="14" class="bx acc"/>
+        <text x="278" y="180" class="t">Pollers</text><text x="278" y="200" class="t">+ receiver</text>
+        <text x="278" y="230" class="s">plain code, Node or Go</text>
+        <text x="278" y="252" class="s">no model, no tokens</text>
+        <text x="278" y="274" class="s">dedupe, watch CI, DNS,</text>
+        <text x="278" y="296" class="s">HTTP, a waiting task</text>
+        <rect x="278" y="312" width="64" height="24" rx="7" class="chip0"/><text x="310" y="328" class="cs" text-anchor="middle">$0</text>
+        <path d="M232 147 L258 200" class="ar" marker-end="url(#arch-a)"/>
+        <path d="M232 233 L258 240" class="ar" marker-end="url(#arch-a)"/>
+        <path d="M232 330 L258 300" class="ar" marker-end="url(#arch-a)"/>
+        <path d="M232 427 C 330 427, 380 427, 456 427" class="ar" marker-end="url(#arch-a)"/>
+        <path d="M432 250 L456 250" class="ar" marker-end="url(#arch-a)"/>
+        <!-- model -->
+        <rect x="560" y="14" width="300" height="62" rx="12" class="bx"/>
+        <text x="576" y="40" class="t">Claude, or your own model</text>
+        <text x="576" y="62" class="s">only where judgement is needed</text>
+        <path d="M710 78 L710 106" class="ar dash" marker-end="url(#arch-a)" marker-start="url(#arch-a)"/>
+        <!-- core -->
+        <rect x="458" y="108" width="424" height="516" rx="18" class="core"/>
+        <text x="478" y="138" class="tt">dop core</text><text x="566" y="138" class="s">one process, the only writer of its state</text>
+        <rect x="478" y="152" width="384" height="40" rx="10" class="bx"/>
+        <text x="494" y="177" class="m">Dashboard · API · MCP server</text>
+        <rect x="478" y="202" width="384" height="58" rx="10" class="bx"/>
+        <text x="494" y="226" class="m">Coordinator → one task agent per ticket</text>
+        <text x="494" y="247" class="s">sub-agents (Claude Agent SDK), only their service's knowledge</text>
+        <rect x="478" y="270" width="186" height="76" rx="10" class="bx"/>
+        <text x="494" y="294" class="m">Policy engine</text>
+        <g class="tiers"><rect x="494" y="306" width="30" height="24" rx="6" class="tr"/><text x="509" y="323" text-anchor="middle" class="cs">R</text>
+          <rect x="530" y="306" width="38" height="24" rx="6" class="tr"/><text x="549" y="323" text-anchor="middle" class="cs">W0</text>
+          <rect x="574" y="306" width="38" height="24" rx="6" class="tr hu"/><text x="593" y="323" text-anchor="middle" class="cs hu">W1</text>
+          <rect x="618" y="306" width="30" height="24" rx="6" class="tr no"/><text x="633" y="323" text-anchor="middle" class="cs">X</text></g>
+        <rect x="676" y="270" width="186" height="76" rx="10" class="bx"/>
+        <text x="692" y="294" class="m">Approvals · outbox</text>
+        <text x="692" y="315" class="s">a person signs W1</text><text x="692" y="334" class="s">and presses Send</text>
+        <rect x="478" y="356" width="384" height="40" rx="10" class="bx"/>
+        <text x="494" y="381" class="m">Credential broker · egress proxy · audit</text>
+        <!-- store -->
+        <rect x="478" y="408" width="384" height="200" rx="12" class="store"/>
+        <text x="494" y="434" class="m">State, inside the process</text>
+        <rect x="494" y="446" width="226" height="148" rx="10" class="bx kw"/>
+        <text x="508" y="470" class="t">KurwaDB</text><text x="508" y="489" class="s">embedded · Rust · N-API</text>
+        <text x="508" y="514" class="s">· hybrid search: BM25 + int8</text>
+        <text x="508" y="532" class="s">  vectors + in-process model</text>
+        <text x="508" y="552" class="s">· fail-closed budget counters</text>
+        <text x="508" y="572" class="s">· hash-chained audit · TTL cache</text>
+        <rect x="748" y="446" width="100" height="148" rx="10" class="bx"/>
+        <text x="798" y="490" class="t" text-anchor="middle">SQLite</text>
+        <text x="798" y="514" class="s" text-anchor="middle">written</text>
+        <text x="798" y="532" class="s" text-anchor="middle">first,</text>
+        <text x="798" y="550" class="s" text-anchor="middle">compared</text>
+        <text x="798" y="568" class="s" text-anchor="middle">side by side</text>
+        <path d="M746 520 L724 520" class="ar" marker-end="url(#arch-a)" marker-start="url(#arch-a)"/>
+        <!-- out -->
+        <text x="912" y="96" class="lb">CHANGES, ONLY AS ALLOWED</text>
+        <rect x="912" y="150" width="228" height="128" rx="14" class="bx acc"/>
+        <text x="928" y="180" class="t">Workers</text>
+        <text x="928" y="204" class="s">one per ticket, short-lived</text>
+        <text x="928" y="226" class="s">no root, read-only filesystem</text>
+        <text x="928" y="248" class="s">credentials for one step</text>
+        <path d="M884 230 L908 230" class="ar" marker-end="url(#arch-a)"/>
+        <rect x="912" y="312" width="228" height="150" rx="14" class="bx"/>
+        <text x="928" y="342" class="t">Your systems</text>
+        <text x="928" y="366" class="s">clouds · Kubernetes</text>
+        <text x="928" y="388" class="s">git hosts: a pull request</text>
+        <text x="928" y="410" class="s">servers over SSH</text>
+        <text x="928" y="432" class="s">databases: a bounded SQL change</text>
+        <path d="M1026 280 L1026 308" class="ar" marker-end="url(#arch-a)"/>
+        <rect x="912" y="490" width="228" height="74" rx="14" class="bx hu"/>
+        <text x="928" y="520" class="t">Replies</text>
+        <text x="928" y="542" class="s">to tickets and Slack, after Send</text>
+        <path d="M884 527 L908 527" class="ar" marker-end="url(#arch-a)"/>
+      </svg>
+      </div>
+      <figcaption>The model can ask for anything; the policy engine (code) and a person decide what runs. The store and SQLite live in core's own volume.</figcaption>
+    </figure>
+
+    <div class="kw-block reveal" id="kurwadb">
+      <div class="kw-text">
+        <span class="chip built">built</span>
+        <h3>Memory inside the process: KurwaDB</h3>
+        <p>Before every model call dop looks up what it knows: the facts of the service, the docs, past tasks. That search,
+          the budget check and the audit write now happen in <a class="inline-link" href="https://github.com/aivandrago/kurwadb">KurwaDB</a>,
+          an embedded store written in Rust that runs inside dop's own process through N-API: no server, no port, no extra pod.
+          It is open source under Apache-2.0.</p>
+        <ul>
+          <li><b>Hybrid search</b>: BM25 full text and 8-bit vectors fused by rank, with a small embedding model that runs in the same process, so a query needs no network call.</li>
+          <li><b>Budget counters that fail closed</b>: the spend of a task and of the day change in one durable write or not at all, an add over a limit is refused, and an error is never taken for “ok”.</li>
+          <li><b>A hash-chained audit</b>: each row carries the hash of the one before it, and the whole chain can be verified at any time.</li>
+          <li><b>A TTL cache</b> for answers that may be reused, such as review drafts.</li>
+          <li><b>Moved over with care.</b> SQLite is still written first and KurwaDB beside it. A part's reads move to KurwaDB only after a stretch of side-by-side reads with no difference, and any difference or error sends that part back to SQLite. Knowledge, spend and audit are served by KurwaDB today; tasks, sessions and the rest follow part by part.</li>
+        </ul>
+      </div>
+      <div class="kw-num">
+        <h4>Measured on dop's own workload</h4>
+        <p class="muted-s">2026-12-26: about a thousand facts and document chunks, the same vectors and the same 362 queries for every engine, top 10, median of 5 runs on a 6-vCPU server. p50, lower is better.</p>
+        <div class="kw-wrap"><table class="kw-tbl">
+          <thead><tr><th>engine</th><th>vector</th><th>hybrid</th><th>full text</th><th>durable write</th><th>recall@10</th></tr></thead>
+          <tbody>
+            <tr class="us"><td>KurwaDB, embedded</td><td>210 µs</td><td>371 µs</td><td>42 µs</td><td>155 µs</td><td>0.990</td></tr>
+            <tr><td>sqlite-vec + FTS5</td><td>1.06 ms</td><td>2.10 ms</td><td>753 µs</td><td>1.33 ms</td><td>1.000</td></tr>
+            <tr><td>Qdrant server, gRPC</td><td>957 µs</td><td>1.28 ms</td><td>987 µs</td><td>1.02 ms</td><td>1.000</td></tr>
+            <tr><td>Chroma, persistent</td><td>1.06 ms</td><td>—</td><td>—</td><td>9.64 ms</td><td>0.989</td></tr>
+            <tr><td>LanceDB, embedded</td><td>2.62 ms</td><td>4.70 ms</td><td>1.56 ms</td><td>3.09 ms*</td><td>1.000</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted-s">Each engine in its default local mode. * LanceDB made no fsync. sqlite-vec in WAL mode writes in 202 µs.</p>
+        <p class="kw-honest"><b>The honest part.</b> 8-bit vectors cost recall: 0.97–0.99 where an exact scan gives 1.000. SQLite opens 1.7× faster.
+          At ten times this data KurwaDB ties Qdrant on vector search but loses filtered and hybrid search to Qdrant and sqlite-vec; at a hundred times it loses most comparisons, because it has no vector index yet. Filter-first search and a vector index are being built now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="safety">
   <div class="wrap">
     <div class="section-head reveal">
@@ -832,12 +1022,12 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
     </div>
     <div class="principles">
       <div class="principle reveal"><div class="icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><h4>A tier on every step and command</h4><p><code>R</code> read runs, <code>W0</code> reversible runs by policy, <code>W1</code> production or access waits for a person, <code>X</code> is never offered. Injected ticket text cannot raise a tier.</p></div></div>
-      <div class="principle reveal"><div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><path d="M11 12h2"/></svg></div><div><h4>Four eyes</h4><p>Changes to policies, credentials, agents' tools, profiles and cluster settings are proposals a second person approves, never the author. Working alone? Solo owner mode lets the one person approve their own change with a typed confirmation, recorded as self-approved.</p></div></div>
+      <div class="principle reveal"><div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><path d="M11 12h2"/></svg></div><div><h4>Four eyes</h4><p>Changes to policies, credentials, agents' tools, profiles and cluster settings are proposals a second person approves, never the author. Working alone? Solo owner mode gives the one person an explicit <b>Approve my own change</b> button, and the audit records it as a self-approval.</p></div></div>
       <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div><div><h4>Only core applies</h4><p>An apply step runs fixed commands in the task's worker, started by core. The model is not called and the agent is never granted <code>terraform apply</code>.</p></div></div>
       <div class="principle reveal"><div class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><h4>Credentials per step</h4><p>Root secrets stay in the OS keychain or an encrypted store. A step gets short-lived credentials through the worker's exec stream, never in a pod spec, revoked after.</p></div></div>
       <div class="principle reveal"><div class="icon r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 15l4 4M21 15l-4 4"/></svg></div><div><h4>Redaction everywhere</h4><p>Every secret value it handed out is stripped from output before it reaches the model, the dashboard, a ticket or Slack.</p></div></div>
-      <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h4>An audit you can verify</h4><p>Every call, approval, refusal and message in a hash-chained log. One kill switch stops every agent and revokes every credential.</p></div></div>
-      <div class="principle reveal"><div class="icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><div><h4>Servers and databases under the same rules</h4><p>On SSH hosts a command is argv, never a shell; reads run, changes wait, destructive ones are refused, and host keys are pinned after a person compares the fingerprint. A SQL change gets a dry run and a row bound first, a person approves the exact statement, and the database client runs in a short-lived container or pod of its own.</p></div></div>
+      <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h4>An audit you can verify</h4><p>Every call, approval, refusal and message in a hash-chained log, kept in the embedded store and in SQLite and verified row by row. One kill switch stops every agent and revokes every credential.</p></div></div>
+      <div class="principle reveal"><div class="icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><div><h4>Servers and databases under the same rules</h4><p>On SSH hosts a command is argv, never a shell; reads run, changes wait, destructive ones are refused, host keys are pinned after a person compares the fingerprint, and a production command is approved with one button that names the host. A SQL change gets a dry run and a row bound first, a person approves the exact statement, and the database client runs in a short-lived container or pod of its own.</p></div></div>
       <div class="principle reveal"><div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><div><h4>AI suggests, people confirm</h4><p>What agents learn about your services waits for review. An AI suggestion for a fact shows where it came from and how sure it is; it is never saved, or confirmed, by itself.</p></div></div>
     </div>
     <p class="section-note reveal">Workers run without root, with a read-only filesystem and no capabilities. In Kubernetes they live in a
@@ -850,176 +1040,149 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
     <div class="section-head reveal">
       <div class="kicker b">Screens</div>
       <h2>What you work with every day.</h2>
-      <p>Screenshots of the current dashboard, taken from its browser tests with example data (ACME, PLAT-7, example.com).</p>
+      <p>Screenshots of the current dashboard on made-up data (the company Acme, tickets PLAT-29 to PLAT-46). The same pages run in the <a class="inline-link" href="/dop/dashboard/">live demo</a>; nothing there is saved or sent.</p>
     </div>
 
     <div class="feat reveal">
       <div>
         <span class="chip built">built</span>
-        <h3>Inbox and a chat per task</h3>
-        <p><b>Needs you</b> comes first: one compact row per decision, approval, server command, SQL change or reply to send, each with its button. Then Overview, Decisions, Today and All tasks. Pick an approval or an incident and the chat beside it is about that thing:
-          the model gets the plan, the steps and the ticket as context, and says what it looked at.</p>
+        <h3>One Inbox, three tabs, a chat beside it</h3>
+        <p><b>Needs you</b> is one compact row per decision, approval, server command, SQL change or reply to send, each with its button.
+          <b>Jobs</b> is everything dop works on, as a list or a <b>Timeline</b>. <b>Findings</b> holds what the operators and dop found.
+          Pick a row and the chat on the right is about that thing: the model gets the plan, the steps and the ticket, and says what it looked at.</p>
         <ul>
-          <li><b>Topic tags</b> on every conversation, from a fixed vocabulary: Kubernetes, CI/CD, cloud, DNS and TLS…</li>
-          <li><b>+ Issue</b>: a conversation becomes a Jira, Linear or Gitea issue, drafted from the chat; you edit it and press Create.</li>
           <li><b>Kill switch</b> on the same page, per profile.</li>
           <li>Works on a phone: the chat stacks under the list at 390 px.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/chat.jpg?v=20261221" width="1440" height="900" loading="lazy" alt="The Needs you tab with the approval of PLAT-7 opened, and its chat on the right: the question why it waits, and the answer that names the apply step, the planned change and the dry run"><figcaption>A question about a waiting approval, answered with what was looked at.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-inbox-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The Inbox, Needs you tab, in the Dusk theme: big numbers on top, rows for approvals of PLAT-41 and PLAT-38, decisions, a blocked step and replies to send, and the chat column on the right"><img class="th-l" src="img/s-inbox-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The Inbox, Needs you tab, in the light theme"><figcaption>Needs you: one row per thing that waits for a person.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
       <div>
         <span class="chip built">built</span>
-        <h3>Replies that sound like a person, sent by you</h3>
-        <p>Every message to a ticket or a Slack thread is a draft first: questions to the requester, the cause of a block,
-          the summary. Written from the facts in the ticket's language, without step ids or jargon.</p>
+        <h3>Jobs on a timeline, and answers drafted for you</h3>
+        <p>The <b>Timeline</b> shows every job of the last day, week or month as a bar: when it started, where it waited, when it ended.
+          When dop needs to ask the requester something, the questions sit in the job's chat.</p>
         <ul>
-          <li><b>Send</b>, <b>Regenerate</b> with an instruction (“shorter”), or <b>Discard</b>; earlier versions are kept.</li>
-          <li>The audit keeps the model's text next to the text that was sent.</li>
-          <li>Kinds you trust may go alone; by default none do.</li>
+          <li><b>Suggest answers</b>: dop drafts an answer to each question from what it can read (facts, settings, the repositories) and names where it found it. Unknown ones stay open for you. You edit, then send.</li>
+          <li><b>Facts from your answers</b>: what lasts (who owns it, a change window, who approves) is kept as knowledge on the task's service, with Undo.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/outbox.jpg?v=20261221" width="840" height="1014" loading="lazy" alt="Needs you: three drafted replies for Jira tickets PLAT-9 and PLAT-10 (what went wrong, a summary, and questions to the requester in Russian), each with Send, Regenerate with an instruction, and Discard"><figcaption>Replies to send: three drafts, one of them in the requester's language.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-suggest-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Jobs, PLAT-44 in Clarifying: dop asked three questions; Suggest answers drafted two of them with their sources and confidence and left one open"><img class="th-l" src="img/s-suggest-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The same job in the light theme"><figcaption>Suggest answers: two drafted with their sources, one left open.</figcaption></figure>
     </div>
 
-    <div class="feat reveal">
-      <div>
-        <span class="chip built">built</span>
-        <h3>A task: the plan, the tiers, the cost</h3>
-        <p>Which playbooks were offered and why others were left out, every step with its tier and who approved it,
-          the tokens per purpose, and the activity row by row.</p>
-      </div>
-      <figure class="shot"><img src="img/task.jpg?v=20261221" width="815" height="808" loading="lazy" alt="Task PLAT-7: the playbooks offered, four plan steps with tiers W0, R, W0, W1, the apply step approved by platform-lead, and the AI token table per purpose"><figcaption>A Terraform task in dry-run: the W1 apply was approved, nothing was written.</figcaption></figure>
+    <div class="shots2" style="margin-top:28px">
+      <figure class="shot reveal"><img class="th-d" src="img/s-timeline-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Jobs, Timeline: a bar per job over the last 24 hours, coloured by state"><img class="th-l" src="img/s-timeline-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Jobs, Timeline, light theme"><figcaption>Jobs → Timeline: what ran when, and where it waited.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-task-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Task PLAT-41: the playbook, four plan steps with their tiers, the W1 apply waiting for approval, the estimate and the spend"><img class="th-l" src="img/s-task-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Task PLAT-41, light theme"><figcaption>A task: the plan, a tier per step, the cost.</figcaption></figure>
     </div>
 
-    <div class="feat flip reveal">
-      <div>
-        <span class="chip built">built</span>
-        <h3>Sources and pollers: code, not tokens</h3>
-        <p>Looking at Jira every minute should not cost a model call. Pollers read the trackers, comments, CI checks, DNS,
-          HTTP, Alertmanager and the operators through their APIs; what they settle never reaches the model.</p>
-        <ul>
-          <li>The <b>Sources</b> page shows every feed in one place: items read per hour, poller checks at $0, the share settled by code, what was handed on, and the feeds that fail.</li>
-          <li>In Kubernetes they run in pods of their own; core stays the only writer and takes over if a pod goes silent.</li>
-        </ul>
-      </div>
-      <figure class="shot"><img src="img/sources.jpg?v=20261221" width="1440" height="900" loading="lazy" alt="The Sources page: items read per hour over 24 hours by kind, tiles for items read, poller checks at $0 with no model call, 57% settled by code, items handed on, feeds healthy and failed looks, then the feeds with a Jira intake marked failing"><figcaption>Sources: 69 poller checks in 24 hours, $0, no model call.</figcaption></figure>
-    </div>
-
-    <div class="feat reveal">
-      <div>
-        <span class="chip built">built</span>
-        <h3>Your operators inside it</h3>
-        <p>DOP Operator reads <a href="/skt-operator/">SKT</a>, <a href="/alert-operator/">Alert</a> and
-          <a href="/subnet-operator/">Subnet Operator</a> in its own cluster and rebuilds their dashboards from their objects.
-          A settings change is shown field by field and proposed for a second person.</p>
-        <ul>
-          <li><b>Fleet</b> is one page: servers, clusters, worker pools and cloud accounts, grouped by what runs where, with the alerts joined in.</li>
-          <li>Every finding has <b>Mute</b> (with a reason), <b>Ticket</b> and <b>Fix</b>; what keeps coming back is under <b>Knowledge → Patterns</b>.</li>
-        </ul>
-      </div>
-      <figure class="shot"><img src="img/op-skt.jpg?v=20261221" width="1360" height="1300" loading="lazy" alt="SKT Operator's dashboard inside DOP Operator: four findings, each with Mute, Ticket and Fix; gains from applied kernel tuning per resource, 42% better on the network; nodes watched, canary p99, improved and rolled back"><figcaption>SKT Operator's dashboard, rebuilt from what DOP Operator reads, with its findings on top.</figcaption></figure>
-    </div>
-
-    <div class="shots2" style="margin-top:40px">
-      <figure class="shot reveal"><img src="img/fleet.jpg?v=20261221" width="1440" height="1040" loading="lazy" alt="Fleet, one page: a summary of operators, servers, clusters, worker pools and alerts, filters, then a host with its cluster, a cluster reached through a DOP Cluster Agent with its worker pool, and two servers on their own"><figcaption>Fleet: one page, grouped by what runs where.</figcaption></figure>
-      <figure class="shot reveal"><img src="img/profiles.jpg?v=20261221" width="1360" height="750" loading="lazy" alt="Settings, Profiles: two profiles, ACME (main job) and Lab, each with its own credentials, models, agents and playbooks, both in dry-run"><figcaption>Profiles: each job with its own credentials, models and data.</figcaption></figure>
-    </div>
-
-    <p class="section-note reveal"><b>Profiles</b> keep several jobs apart: each profile has its own credentials and
-      connections, models, agents, playbooks, policy, intakes, sign-ins and data. A new one starts in dry-run with the strictest
-      policy, and copying a profile never copies a secret.</p>
-
-    <div class="feat flip reveal" style="margin-top:72px">
+    <div class="feat reveal" style="margin-top:72px">
       <div>
         <span class="chip built">built</span>
         <h3>Findings you can mute, file or fix</h3>
-        <p>Security, cost and tuning findings from the operators, and the patterns dop finds in your own work, all come with the same three buttons.</p>
+        <p>Security, cost and tuning findings from the operators, and the patterns dop finds in your own work, in one Inbox tab with sub-tabs:
+          <b>Proposals</b>, <b>Filed</b>, <b>Resolved alerts</b> and <b>Recipes and tags</b>. <b>By problem</b> groups the same issue across hosts.</p>
         <ul>
           <li><b>Mute</b> needs a reason; muted ones stay in a fold with who, why and until when.</li>
           <li><b>Ticket</b> drafts an issue in the repository of the service; <b>Fix</b> opens a task that proposes the change as a pull request.</li>
-          <li><b>Knowledge → Patterns</b>: what keeps coming back and how many people's hours it takes, with a proposal for each.</li>
+          <li><b>Discuss</b> opens the chat beside it, about that finding.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/findings.jpg?v=20261221" width="1000" height="750" loading="lazy" alt="Inbox, Overview: two security findings from Ward Operator, a critical privileged container with Mute, Ticket and Fix, and a medium one already filed as a ticket with its pull request open"><figcaption>Security findings, ranked: the first one first.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-findings-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Inbox, Findings, Proposals: approvals wait, disk full on CI runners, bucket access requests and a latency alert, each with its proposal and Mute, Ticket and Fix"><img class="th-l" src="img/s-findings-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Inbox, Findings, light theme"><figcaption>Inbox → Findings: proposals first, each with Mute, Ticket and Fix.</figcaption></figure>
     </div>
 
-    <div class="shots2" style="margin-top:40px">
-      <figure class="shot reveal"><img src="img/finops.jpg?v=20261221" width="1440" height="1010" loading="lazy" alt="FinOps Operator's dashboard inside DOP Operator: the cheapest cluster for new work, tiles for monthly cost, idle cost, coverage and top namespace, and What to do: a right-size and an idle-capacity recommendation, each with Mute, Ticket and Fix"><figcaption>FinOps: recommendations first, each with Mute, Ticket and Fix.</figcaption></figure>
-      <figure class="shot reveal"><img src="img/cloud-accounts.jpg?v=20261221" width="1440" height="1040" loading="lazy" alt="Settings, Cloud accounts: an AWS account marked read-only with a check mark after Check access (token, exchange, identity, writes denied) and a Google Cloud project not checked yet; no key is stored"><figcaption>Cloud accounts: no keys, read-only proved by Check access.</figcaption></figure>
+    <div class="feat flip reveal">
+      <div>
+        <span class="chip built">built</span>
+        <h3>A chat that remembers, and files issues</h3>
+        <p>Write <code>remember: …</code> in any chat, or press <b>＋ Remember</b> under your own message, and dop keeps it as one fact,
+          confirmed as yours, on the service, host or team the text names. The chat says where it went, with Undo and Move.</p>
+        <ul>
+          <li><b>＋ Issue</b>: a conversation becomes a Gitea, Jira or Linear issue, drafted from the chat. Labels and the assignee are picked from what Gitea lists for the repository; <b>Create</b> or <b>Create — dop takes it</b>.</li>
+          <li><b>Topic tags</b> on every conversation, from a fixed vocabulary: Kubernetes, CI/CD, cloud, DNS and TLS…</li>
+          <li>A secret is never kept as a fact, and an API token or an agent never stores one this way.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img class="th-d" src="img/s-remember-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="A chat: remember: billing database backups run at 01:30 CET; the answer Remembered on billing with the fact number, confirmed as yours, Undo"><img class="th-l" src="img/s-remember-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The chat with a remembered fact, light theme"><figcaption>Remembered on billing: one fact, confirmed as yours, with Undo.</figcaption></figure>
     </div>
 
-    <div class="shots2" style="margin-top:18px">
-      <figure class="shot reveal"><img src="img/tiles-flip.jpg?v=20261221" width="1440" height="540" loading="lazy" alt="The big numbers of the Inbox, front and back: needs you, model spend, pollers, sources and jobs; turned over, each shows its last days as a small chart and the top items, with a link to open them"><figcaption>Big numbers turn over: the back shows the last days and the top items.</figcaption></figure>
-      <figure class="shot reveal"><img src="img/patterns.jpg?v=20261221" width="1440" height="900" loading="lazy" alt="Knowledge, Patterns: tiles for proposals, filed, recurring themes and people's hours a month, a cloud of what keeps coming back (vpn issues, dns, disk full, approvals wait, certs), and the proposals below"><figcaption>Knowledge → Patterns: what keeps coming back, and what to do about it.</figcaption></figure>
+    <div class="shots2" style="margin-top:28px">
+      <figure class="shot reveal"><img class="th-d" src="img/s-issue-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The New issue form drafted from a chat, for acme/infra, with the assignee picker open on four people from Gitea"><img class="th-l" src="img/s-issue-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The New issue form, light theme"><figcaption>＋ Issue: the assignee is picked from Gitea's list.</figcaption></figure>
+      <figure class="shot reveal shot-phone"><img class="th-d" src="img/s-job-phone-d.webp?v=20261226" width="390" height="844" loading="lazy" alt="A job on a phone: PLAT-44, dop asked three questions, Answer in the chat"><img class="th-l" src="img/s-job-phone-l.webp?v=20261226" width="390" height="844" loading="lazy" alt="A job on a phone, light theme"><figcaption>A job on a phone.</figcaption></figure>
     </div>
 
     <div class="feat reveal" style="margin-top:72px">
       <div>
         <span class="chip built">built</span>
         <h3>A knowledge tree, and a map of it</h3>
-        <p>Company, departments, teams, services, then their repositories and environments, filled from the
-          <code>docs/</code> folders of your repositories and from facts people add. Each step of a task gets only the
+        <p>Company, departments, teams, services, then their repositories, environments, hosts and clusters, filled from the
+          <code>docs/</code> folders of your repositories, from sources you add and from facts people confirm. Each step of a task gets only the
           knowledge and the tools of its service, so the context stays small and apart.</p>
         <ul>
-          <li><b>Map</b>: the tree on a sphere, dependencies as arrows, coloured by level, by use in tasks or by the age of the docs.</li>
-          <li><b>Templates</b> for a small company, a product company or an agency, with starter facts that have blanks to fill.</li>
-          <li><b>What a task gets</b>: a preview of the exact knowledge and tools a step would receive.</li>
+          <li><b>Map</b>: the tree as a 3D map, dependencies as arrows, coloured by level, by use in tasks or by the age of the docs.</li>
+          <li><b>A node's page</b> in tabs: <b>Facts</b>, <b>Findings</b>, <b>Tasks</b> and <b>Docs</b>; hosts and clusters add <b>Status</b>, read from their servers and agents.</li>
+          <li><b>Sources</b>: a doc link, a repository file or an uploaded note, read again every day; a changed statement comes back as a correction to review.</li>
+          <li><b>Recheck instead of asking</b>: before asking about an old fact, dop looks in the docs, the sources and the cluster, and only asks what it could not confirm.</li>
+          <li><b>Export and import</b> as JSON or Markdown, a branch or the whole tree, with a plan before anything is stored and one Undo.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/knowledge-map.jpg?v=20261221" width="1360" height="900" loading="lazy" alt="Knowledge, Overview: the map of an example company on a sphere, Acme at the top, the Product, Platform, Mobile and Payments branches and services such as billing, ledger and fraud below, dependencies drawn as arrows"><figcaption>The knowledge tree of an example company, on a sphere.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-knowledge-map-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, Overview: the map of the example company Acme with its teams and services billing, gateway, invoices, shop and search, their environments, and dependencies as arrows"><img class="th-l" src="img/s-knowledge-map-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge map, light theme"><figcaption>The knowledge tree of an example company, as a map.</figcaption></figure>
+    </div>
+
+    <div class="shots2" style="margin-top:28px">
+      <figure class="shot reveal"><img class="th-d" src="img/s-knowledge-node-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, the billing service: tabs Facts, Findings, Tasks and Docs; confirmed facts by section, two proposed facts waiting for review, Confirm all and Add a source"><img class="th-l" src="img/s-knowledge-node-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The billing node page, light theme"><figcaption>A service's page: Facts · Findings · Tasks · Docs.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-host-status-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, the host web-1, Status tab: its state, alerts, disk, when dop last read it, access and source, then its kernel tuning report from skt-agent"><img class="th-l" src="img/s-host-status-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The host web-1, Status tab, light theme"><figcaption>A host's Status tab, from what its agent reports.</figcaption></figure>
+    </div>
+
+    <div class="feat flip reveal" style="margin-top:72px">
+      <div>
+        <span class="chip built">built</span>
+        <h3>Your operators inside it</h3>
+        <p>DOP Operator reads <a href="/skt-operator/">SKT</a>, <a href="/alert-operator/">Alert</a>, <a href="/subnet-operator/">Subnet</a>,
+          <a href="/ward-operator/">Ward</a> and <a href="/finops-operator/">FinOps Operator</a> and rebuilds their dashboards from their objects.
+          A settings change is shown field by field and proposed for approval.</p>
+        <ul>
+          <li><b>Settings → Infrastructure</b>: Operators, Servers &amp; clusters, Workers and Cloud accounts in one place, with Health and the pollers.</li>
+          <li>Every finding has <b>Mute</b> (with a reason), <b>Ticket</b> and <b>Fix</b>.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img class="th-d" src="img/s-operators-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Operators: a tile per operator (dop core, KurwaDB, SKT, Subnet, Alert, FinOps, Ward) with its state and Dashboard and Settings buttons"><img class="th-l" src="img/s-operators-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Operators, light theme"><figcaption>Settings → Infrastructure → Operators: one tile per operator.</figcaption></figure>
+    </div>
+
+    <div class="shots2" style="margin-top:28px">
+      <figure class="shot reveal"><img class="th-d" src="img/s-servers-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Servers and clusters: a cluster eks-staging and four servers web-1, web-2, db-1 and build-runner-3 with their access, when dop last saw them and their open findings"><img class="th-l" src="img/s-servers-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Servers and clusters, light theme"><figcaption>Settings → Infrastructure → Servers &amp; clusters: a name opens its status.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-sources-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Sources: items read per hour over 24 hours, poller checks at $0 with no model call, the share settled by code, and every feed with its state"><img class="th-l" src="img/s-sources-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Sources, light theme"><figcaption>Sources: poller checks at $0, no model call.</figcaption></figure>
+    </div>
+
+    <div class="feat reveal" style="margin-top:72px">
+      <div>
+        <span class="chip built">built</span>
+        <h3>The embedded store, measured in the product</h3>
+        <p>KurwaDB has its own page: calls and latency per kind, KurwaDB against SQLite on the same reads and writes, memory, disk per part,
+          the chains and their last verify, side-by-side reads and which parts KurwaDB answers. <a class="inline-link" href="#kurwadb">What KurwaDB is</a>.</p>
+      </div>
+      <figure class="shot"><img class="th-d" src="img/s-kurwadb-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The KurwaDB page in DOP Operator: state healthy, calls per second, p50 and p99 per kind, KurwaDB against SQLite, memory and disk, the audit chain verified"><img class="th-l" src="img/s-kurwadb-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The KurwaDB page, light theme"><figcaption>KurwaDB inside dop: healthy, side-by-side reads with no difference.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
       <div>
         <span class="chip built">built</span>
-        <h3>Starter facts, filled with evidence</h3>
-        <p>A starter fact is a sentence with blanks: who approves production, where incidents are reported, how a
-          service is deployed. Fill them in place, or all at once with <b>Fill all</b>.</p>
+        <h3>Approvals without ceremony, never without a person</h3>
+        <p>A W1 step, a server command or a SQL change waits for a person, with the exact command, the host and the reason in view.</p>
         <ul>
-          <li><b>Suggest with AI</b> proposes a value only from what dop can read: its settings, the docs and a few files of the service's repositories.</li>
-          <li>Each value names its evidence and a confidence; a low one is never filled in, and with no evidence the blank stays empty.</li>
-          <li>Nothing is saved until a person presses <b>Save and confirm</b>. A cap per fact and per run, inside the daily budget.</li>
+          <li><b>Production server commands</b>: one red button that names the host, <b>Run on db-1 (production)</b>; the audit records the host it confirmed.</li>
+          <li><b>Solo owner</b>: working alone, your own change has an explicit <b>Approve my own change</b> button, and the audit records a self-approval.</li>
+          <li>A browser signed in with your one-time code stays signed in for 30 days after its last use; tokens and agents never approve.</li>
+          <li>SQL changes get a dry run and a row bound first; workers stream every command, read-only, in Settings → Infrastructure → Workers.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="img/facts-ai.jpg?v=20261221" width="1360" height="1200" loading="lazy" alt="Knowledge, Fill all: four starter facts with blanks; AI suggestions with their evidence and confidence, one not found, one low confidence not filled in"><figcaption>Fill all: two suggested with evidence, one unsure, one not found.</figcaption></figure>
+      <figure class="shot shot-phone"><img class="th-d" src="img/s-inbox-phone-d.webp?v=20261226" width="390" height="844" loading="lazy" alt="The Inbox on a phone: Needs you with its approvals, each with Approve and Reject"><img class="th-l" src="img/s-inbox-phone-l.webp?v=20261226" width="390" height="844" loading="lazy" alt="The Inbox on a phone, light theme"><figcaption>On a phone: Needs you, with Approve and Reject on each row.</figcaption></figure>
     </div>
 
-    <div class="feat reveal">
-      <div>
-        <span class="chip built">built</span>
-        <h3>Servers over SSH, approved from the chat</h3>
-        <p>Plain Linux servers are tools too. Ask in the chat why a site answers 502: the agent reads the service state,
-          and a change comes back as a card with the exact command, the host and the reason.</p>
-        <ul>
-          <li>Read-only commands run at once, reloads may go by policy, changes wait for <b>Approve and run</b>, and some are never allowed.</li>
-          <li>dop makes the key pair; the private key stays in its encrypted store and the agent never sees it.</li>
-          <li>A host whose key changed is stopped with an alert, never trusted by itself.</li>
-        </ul>
-      </div>
-      <figure class="shot"><img src="img/ssh-approval.jpg?v=20261221" width="1440" height="900" loading="lazy" alt="Inbox, Needs you: the server command row systemctl restart nginx on web-1, tier W1, opened to show the host, the exact command and the reason, with Approve and run and Reject"><figcaption>A restart on a staging server, waiting for one click.</figcaption></figure>
-    </div>
-
-    <div class="feat flip reveal">
-      <div>
-        <span class="chip built">built</span>
-        <h3>Worker screens</h3>
-        <p>Watch what an agent does in its worker, live or afterwards: every command with its output (redacted), exit code
-          and duration, tool calls, file writes and pull requests, step by step.</p>
-        <ul>
-          <li><b>Fleet → Workers</b> lists the running workers and the history; each opens its screen.</li>
-          <li>Read-only: nothing can be typed into a worker from there.</li>
-        </ul>
-      </div>
-      <figure class="shot"><img src="img/worker-screen.jpg?v=20261221" width="1280" height="960" loading="lazy" alt="Fleet, Workers: the live screen of task PLAT-7, a terraform plan streaming its output, with search, step filter and Follow"><figcaption>A Terraform plan streaming in the worker of PLAT-7.</figcaption></figure>
-    </div>
-
-    <div class="shots2" style="margin-top:40px">
-      <figure class="shot reveal"><img src="img/sql-change.jpg?v=20261221" width="1440" height="790" loading="lazy" alt="A SQL change card: an UPDATE on a staging Postgres database, the dry run changed two rows and was rolled back, stopped above two rows, waiting for approval"><figcaption>Databases: a SQL change with its dry run and row bound, waiting for approval.</figcaption></figure>
-      <figure class="shot reveal"><img src="img/starter-packs.jpg?v=20261221" width="1280" height="670" loading="lazy" alt="Starter packs: Kubernetes and Terraform on AWS, Kubernetes on GCP, GitHub and GitHub Actions, self-hosted Gitea or GitLab, Linux servers over SSH, a company knowledge starter, and Postgres or MySQL operations"><figcaption>Starter packs: you see every item before anything is made.</figcaption></figure>
-    </div>
+    <p class="section-note reveal"><b>Profiles</b> keep several jobs apart: each profile has its own credentials and
+      connections, models, agents, playbooks, policy, intakes, sign-ins and data. A new one starts in dry-run with the strictest
+      policy, and copying a profile never copies a secret.</p>
   </div>
 </section>
 

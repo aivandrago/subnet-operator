@@ -374,5 +374,15 @@ dialog.aadlg .pf{font-size:11px;margin-left:6px}
       h('a', { class: 'qinbox', href: '#knowledge/review' }, `Knowledge: auto-applied ${many(k.n, 'recommendation')}${k.corrected ? `, ${k.corrected} corrected by the second opinion` : ''} →`), ' ', undo);
   }
 
-  window.dopAuto = { slot, settingsView, inboxLine, disagreeLine, discuss, recheckBtn, checkedLine, arbiterBadge, arbiterBtn, arbiterAll, arbiter: () => cache.ar, ready: () => load(false), forget: () => { cache.at = 0; }, reset: () => { cache.at = 0; cache.rv = null; cache.sv = null; } };
+  /** Accept all from anywhere (the Inbox line): the fresh list to confirm, in place; nothing applied before the confirm. */
+  async function acceptAll(btn) {
+    if (btn) btn.disabled = true;
+    try {
+      const fresh = await api('GET', '/api/knowledge/quick/recommended');
+      cache.rv = fresh;
+      if (!fresh.total) { toast('Nothing is recommended now: answer them one by one'); return; }
+      preview(fresh);
+    } catch (e) { toast(e.message); } finally { if (btn) btn.disabled = false; }
+  }
+  window.dopAuto = { slot, acceptAll, settingsView, inboxLine, disagreeLine, discuss, recheckBtn, checkedLine, arbiterBadge, arbiterBtn, arbiterAll, arbiter: () => cache.ar, ready: () => load(false), forget: () => { cache.at = 0; }, reset: () => { cache.at = 0; cache.rv = null; cache.sv = null; } };
 })();
