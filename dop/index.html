@@ -535,6 +535,7 @@ html.dark .arch-svg { color-scheme: dark; }
 .kw-block ul { padding-left: 20px; margin: 12px 0 0; }
 .kw-block li { margin: 0 0 8px; }
 .kw-num { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 18px; }
+.kw-num .kw-h4b { margin-top: 26px; }
 .kw-num h4 { margin: 0 0 6px; font-size: 17px; }
 .kw-num .muted-s { color: var(--muted); font-size: 13.5px; margin: 6px 0 10px; }
 .kw-tbl { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -985,7 +986,8 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           an embedded store written in Rust that runs inside dop's own process through N-API: no server, no port, no extra pod.
           It is open source under Apache-2.0.</p>
         <ul>
-          <li><b>Hybrid search</b>: BM25 full text and 8-bit vectors fused by rank, with a small embedding model that runs in the same process, so a query needs no network call.</li>
+          <li><b>Hybrid search</b>: BM25 full text and 8-bit vectors fused by rank, with a small embedding model that runs in the same process, so a query needs no network call. A filter narrows the rows through the field index before anything is scored.</li>
+          <li><b>A vector index that checks itself</b>: from 5 000 vectors a short binary code picks the candidates and the 8-bit vectors rescore them. One search in 256 is also answered in full to measure recall, and the index widens its search if recall@10 drops below 0.95. An HNSW graph is there on request.</li>
           <li><b>Budget counters that fail closed</b>: the spend of a task and of the day change in one durable write or not at all, an add over a limit is refused, and an error is never taken for “ok”.</li>
           <li><b>A hash-chained audit</b>: each row carries the hash of the one before it, and the whole chain can be verified at any time.</li>
           <li><b>A TTL cache</b> for answers that may be reused, such as review drafts.</li>
@@ -994,11 +996,11 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
       </div>
       <div class="kw-num">
         <h4>Measured on dop's own workload</h4>
-        <p class="muted-s">2026-12-26: about a thousand facts and document chunks, the same vectors and the same 362 queries for every engine, top 10, median of 5 runs on a 6-vCPU server. p50, lower is better.</p>
+        <p class="muted-s">2026-12-26: about a thousand facts and document chunks, the same vectors and the same 362 queries for every engine, top 10, median of 5 runs on a 6-vCPU server. p50, lower is better. The KurwaDB row is from after its search work the same day (filter first, top-N fusion, the vector index).</p>
         <div class="kw-wrap"><table class="kw-tbl">
           <thead><tr><th>engine</th><th>vector</th><th>hybrid</th><th>full text</th><th>durable write</th><th>recall@10</th></tr></thead>
           <tbody>
-            <tr class="us"><td>KurwaDB, embedded</td><td>210 µs</td><td>371 µs</td><td>42 µs</td><td>155 µs</td><td>0.990</td></tr>
+            <tr class="us"><td>KurwaDB, embedded</td><td>91 µs</td><td>296 µs</td><td>29 µs</td><td>155 µs</td><td>0.990</td></tr>
             <tr><td>sqlite-vec + FTS5</td><td>1.06 ms</td><td>2.10 ms</td><td>753 µs</td><td>1.33 ms</td><td>1.000</td></tr>
             <tr><td>Qdrant server, gRPC</td><td>957 µs</td><td>1.28 ms</td><td>987 µs</td><td>1.02 ms</td><td>1.000</td></tr>
             <tr><td>Chroma, persistent</td><td>1.06 ms</td><td>—</td><td>—</td><td>9.64 ms</td><td>0.989</td></tr>
@@ -1006,8 +1008,22 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           </tbody>
         </table></div>
         <p class="muted-s">Each engine in its default local mode. * LanceDB made no fsync. sqlite-vec in WAL mode writes in 202 µs.</p>
-        <p class="kw-honest"><b>The honest part.</b> 8-bit vectors cost recall: 0.97–0.99 where an exact scan gives 1.000. SQLite opens 1.7× faster.
-          At ten times this data KurwaDB ties Qdrant on vector search but loses filtered and hybrid search to Qdrant and sqlite-vec; at a hundred times it loses most comparisons, because it has no vector index yet. Filter-first search and a vector index are being built now.</p>
+        <h4 class="kw-h4b">At a hundred times the data</h4>
+        <p class="muted-s">106 000 items in the same shape, synthetic, on a laptop; each engine tuned as its docs advise. p50, with recall@10 for vectors.</p>
+        <div class="kw-wrap"><table class="kw-tbl">
+          <thead><tr><th>engine</th><th>vector</th><th>filtered</th><th>full text</th><th>hybrid</th></tr></thead>
+          <tbody>
+            <tr class="us"><td>KurwaDB, embedded</td><td>788 µs · 0.985</td><td>38 µs</td><td>461 µs</td><td>1.42 ms</td></tr>
+            <tr><td>Qdrant server, gRPC</td><td>392 µs · 0.70</td><td>313 µs</td><td>380 µs</td><td>588 µs</td></tr>
+            <tr><td>sqlite-vec + FTS5</td><td>24 ms · 1.000</td><td>229 µs</td><td>19 ms</td><td>45 ms</td></tr>
+            <tr><td>LanceDB, IVF_PQ</td><td>1.83 ms · 0.61</td><td>1.41 ms</td><td>973 µs</td><td>1.53 ms</td></tr>
+            <tr><td>Chroma, HNSW</td><td>2.75 ms · 0.84</td><td>48.9 ms</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+        <p class="kw-honest"><b>The honest part.</b> 8-bit vectors cost a little recall: 0.97–0.99 where an exact scan gives 1.000.
+          At a hundred times the data its vector search is the fastest of the five that keep recall@10 at 0.95 or more (Qdrant is 2× faster at recall 0.70), and its filtered search is the fastest outright.
+          It still loses some rows there: hybrid search is 2.4× slower than Qdrant's and full text 1.2× slower. It holds everything in memory, 348 MB at that size (reading from a memory-mapped file is not built yet).
+          And it opens more slowly than SQLite: 11 ms against 7 ms at dop's size.</p>
       </div>
     </div>
   </div>
