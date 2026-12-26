@@ -16,13 +16,14 @@
 <meta property="og:description" content="How SKT Operator tunes sysctls per node as experiments: a canary against a control group, a paired bootstrap confidence interval, a 2% p99 noise threshold, and a rollback when a symptom appears that is new on the changed node. Also on plain machines without Kubernetes.">
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-26">
 <meta property="article:section" content="SKT Operator">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Kernel tuning with proof: canary, control and a rollback on new symptoms">
 <meta name="twitter:description" content="How SKT Operator tunes sysctls per node as experiments: a canary against a control group, a paired bootstrap confidence interval, a 2% p99 noise threshold, and a rollback when a symptom appears that is new on the changed node. Also on plain machines without Kubernetes.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/articles/articles.css?v=3">
+<link rel="stylesheet" href="/articles/articles.css?v=4">
 <meta name="theme-color" content="#464B52">
 <link rel="stylesheet" href="/assets/canvas.css?v=4">
 <script src="/assets/site.js?v=3" defer></script>
@@ -42,7 +43,7 @@
           <a href="/dop/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
           <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
-          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Enterprise AI DevOps in your infrastructure · white-label</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -56,12 +57,12 @@
     <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag ">SKT Operator</span></div>
     <h1>Kernel tuning with proof: canary, control and a rollback on new symptoms</h1>
     <p class="dek">Kernel tuning gains are often a few percent, which is exactly the size of noise. SKT treats every change as an experiment with a control group and a verdict, and takes it back when the node shows something new.</p>
-    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span>8 min read</span></div>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span class="upd">Updated 26 December 2026</span><span>9 min read</span></div>
   </div>
 </header>
 <article class="body">
   <div class="col">
-<div class="note info"><b>Status</b><a href="/skt-operator/">SKT Operator</a> is early code. The node agent, the applier with snapshot and restore, and the controller with canary, verdict and rollback are built and tested in a lab and in envtest. It has not run a production pilot yet. No performance figures in this article come from a customer.</div>
+<div class="note info"><b>Status · updated 26 December 2026</b><a href="/skt-operator/">SKT Operator</a> is stable and open source (Apache 2.0): v1.0.0 on 18 December, v1.1.0 on 20 December, signed public images, no account needed. The Kubernetes operator and the plain-machine agent are stable; the GPU module is experimental. It has not run a customer pilot yet, and no figure in this article comes from a customer. New in this update: how a change is judged on a single machine (we got it wrong the first time) and Scout, a build that can only read.</div>
 
 <p>Every few years someone publishes a list of "Linux kernel settings for high-performance servers". Raise <code>somaxconn</code>, raise <code>netdev_max_backlog</code>, switch to BBR, double the conntrack table. Some of it is good advice for some machines. Applied blindly to a whole fleet, it is folklore: nobody knows which line helped, which did nothing, and which made one pool slightly worse in a way nobody measured.</p>
 
@@ -172,13 +173,31 @@
 <pre><code>$ skt-agent top          # views: machine, parameters, events, charts
   a  apply a suggestion     r  restore one     R  restore all     D  kill switch</code></pre>
 
-<p>The parameters view has a <code>GAIN</code> column: how much weaker the bottleneck became during the last trial, against up to five minutes before. It is deliberately not "the server is N% faster". It says what happened to the bottleneck, and the guards underneath say what happened to latency and errors. We run the agent this way on a few of our own servers. For a fair before and after on one machine, the documentation suggests switching a change on and off several times at the same hours rather than trusting one comparison.</p>
+<h2>One machine, no control group: how we judged gains wrong, and what replaced it</h2>
+
+<p>The first version of the plain-machine agent showed a <code>GAIN</code> column: the mean strength of the symptom in the five minutes before a change, against its mean during the trial. It looked sensible and it was wrong. A trial starts when a symptom is there, which is often the top of a short peak: a backup, a load test. The peak ends by itself during the hour of the trial, so the symptom falls close to zero and the "gain" comes out close to +100%, whatever the setting did. On one of our own servers every kept change showed +97% to +99%. A run-against-run comparison from the monitoring showed that one of them, <code>read_ahead_kb</code> from 128 to 256, had made the backup read slower: 11.8 to 21.2 seconds of disk time per GB.</p>
+
+<p>Version 1.1.0 replaces it with a method that takes load into account:</p>
+
+<ul>
+  <li><strong>A symptom per unit of work.</strong> Retransmits per 1 000 segments sent, listen drops per 1 000 connection attempts, milliseconds waited per MB written, and so on, read from the host's own counters on every pass. A backup that reads more data is no longer "worse", and a peak that ends is no longer "better".</li>
+  <li><strong>New and old value in turns.</strong> The agent switches between the two in ABBA blocks, so both see the same kind of load, and computes a confidence interval over the blocks.</li>
+  <li><strong>Four verdicts:</strong> better, worse, no effect, not enough data. No bare percentage. Results of the old method are marked unverified, and <code>skt-agent verify</code> judges a value held from before again with the new method.</li>
+</ul>
+
+<p>We would rather publish this than quietly change a column. A tuning tool that shows +99% on every change is the folklore list again, with a chart.</p>
+
+<h2>Scout: a build that can only read</h2>
+
+<p>The first question about any agent that writes to the kernel is whether it can be trusted on a machine at all. Scout (<code>skt-scout</code>) is a separate build of the agent with no write code compiled in, checked by a script in CI. It ranks the narrowest places of a machine and writes an offline HTML report. It is the step before the agent: look first, and decide later whether anything should change.</p>
 
 <h2>What it does not do yet</h2>
 
 <ul>
   <li>NIC rings, interrupt affinity and RPS are designed but not built; until then they are recommendations only.</li>
-  <li>No production pilot has run. The lab scenarios plant each symptom on demand and include a run with the fix to show the parameter is the cause, but a lab is not your traffic.</li>
+  <li>No customer pilot has run. The lab scenarios plant each symptom on demand and include a run with the fix to show the parameter is the cause, and we run the agent on our own servers, but neither is your traffic.</li>
+  <li>An experiment on Kubernetes needs at least two nodes, a canary and a control; a single-node pool stays inconclusive.</li>
+  <li>Images are for amd64 only; the plain-machine agent and Scout are also built for arm64.</li>
   <li>Pod-level sysctls through the webhook apply only to rolled-out values, not to canaries, because a pod's node is unknown at admission.</li>
 </ul>
 

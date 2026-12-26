@@ -16,13 +16,14 @@
 <meta property="og:description" content="The SKT GPU module lowers power limits and locks clocks with a canary, a control group and a health gate. Results so far are from emulated GPUs: an emulated L4 at 65 W instead of 72 W used 7.9% less energy per unit for 1.8% less throughput.">
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-26">
 <meta property="article:section" content="SKT Operator">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Tuning GPUs without breaking them: power limits, clock locks and a health gate">
 <meta name="twitter:description" content="The SKT GPU module lowers power limits and locks clocks with a canary, a control group and a health gate. Results so far are from emulated GPUs: an emulated L4 at 65 W instead of 72 W used 7.9% less energy per unit for 1.8% less throughput.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/articles/articles.css?v=3">
+<link rel="stylesheet" href="/articles/articles.css?v=4">
 <meta name="theme-color" content="#464B52">
 <link rel="stylesheet" href="/assets/canvas.css?v=4">
 <script src="/assets/site.js?v=3" defer></script>
@@ -42,7 +43,7 @@
           <a href="/dop/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
           <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
-          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Enterprise AI DevOps in your infrastructure · white-label</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -56,12 +57,12 @@
     <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag ">SKT Operator</span></div>
     <h1>Tuning GPUs without breaking them: power limits, clock locks and a health gate</h1>
     <p class="dek">Lower the power limit, lose a little throughput, save more energy: on memory-bound inference that trade is often good. The hard part is proving it per cluster and backing out when a GPU complains.</p>
-    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span>8 min read</span></div>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span class="upd">Updated 26 December 2026</span><span>8 min read</span></div>
   </div>
 </header>
 <article class="body">
   <div class="col">
-<div class="note"><b>Emulation results</b>Every number in this article comes from <strong>emulated GPUs</strong>: fake NVML devices driven by a workload model, in our test suite. No real GPU has run the tuning part yet. The first real-GPU run, on one rented L4 or A10, is the next step, and we will publish what it shows, including where the model was wrong.</div>
+<div class="note"><b>Emulation results · checked 26 December 2026</b>Every number in this article comes from <strong>emulated GPUs</strong>: fake NVML devices driven by a workload model, in our test suite. That is still true today. The GPU module ships with SKT Operator 1.0.0 and 1.1.0 (the image <code>skt-gpu-agent</code>), marked experimental: use it to observe, do not rely on its tuning in production. No real GPU has run the tuning part yet. The first real-GPU run, on one rented L4 or A10 for a few hours, is the next step, and we will publish what it shows, including where the model was wrong.</div>
 
 <p>GPU nodes are the most expensive nodes most clusters have, and they are usually run with every setting at its default and nobody measuring what that costs. Two things in particular are left alone:</p>
 
@@ -196,7 +197,7 @@
   <li>how the energy counter behaves across a driver reload, and what XID lines look like from a real kernel log inside a container.</li>
 </ul>
 
-<p>Then we adjust the workload model, the detector thresholds and this article. If you run memory-bound inference on L4, A10, A100 or H100 nodes and would like to see the experiment on your own pool, in observe mode first, write to us.</p>
+<p>Then we adjust the workload model, the detector thresholds and this article. Until that run, this page will not get a number that sounds like a measurement. If you run memory-bound inference on L4, A10, A100 or H100 nodes and would like to see the experiment on your own pool, in observe mode first, write to us.</p>
 
 <div class="related">
   <h2>Related</h2>

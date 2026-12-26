@@ -16,13 +16,14 @@
 <meta property="og:description" content="How DOP Operator keeps what a team knows on a company, department, team and service tree, imports docs from repositories, gives each step a small cited context, and lets AI suggest facts only with evidence and never confirm them.">
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-26">
 <meta property="article:section" content="DOP Operator">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Knowledge an agent can use: the knowledge tree, starter facts and AI suggestions with evidence">
 <meta name="twitter:description" content="How DOP Operator keeps what a team knows on a company, department, team and service tree, imports docs from repositories, gives each step a small cited context, and lets AI suggest facts only with evidence and never confirm them.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/articles/articles.css?v=3">
+<link rel="stylesheet" href="/articles/articles.css?v=4">
 <meta name="theme-color" content="#464B52">
 <link rel="stylesheet" href="/assets/canvas.css?v=4">
 <script src="/assets/site.js?v=3" defer></script>
@@ -42,7 +43,7 @@
           <a href="/dop/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
           <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
-          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Enterprise AI DevOps in your infrastructure · white-label</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -56,12 +57,12 @@
     <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag dop">DOP Operator</span></div>
     <h1>Knowledge an agent can use: the knowledge tree, starter facts and AI suggestions with evidence</h1>
     <p class="dek">An agent that knows nothing about your team guesses. One that is handed everything drowns. DOP gives each step a small, cited slice of a tree that people own.</p>
-    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span>7 min read</span></div>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span class="upd">Updated 26 December 2026</span><span>9 min read</span></div>
   </div>
 </header>
 <article class="body">
   <div class="col">
-<div class="note info"><b>Status</b>The knowledge tree, docs import, starter facts and Suggest with AI are built in <a href="/dop/">DOP Operator</a> (alpha, not released). Vector search is not built yet; search today is full-text.</div>
+<div class="note info"><b>Status · updated 26 December 2026</b>Everything below is built in <a href="/dop/">DOP Operator</a>, which is stable (v1.4.0) and free. Since the first version of this article: vector search through the KurwaDB store, facts kept from the chat and from answers, a recheck of old facts against their sources, export and import, and a node page in tabs. The newest of these are on main and on our own install, and ship with the release after 1.4.0.</div>
 
 <p>Ask a new colleague to fix a failing deploy on their first day and they will ask questions before they touch anything. Where does Terraform run? Who approves production changes? Is there a change window? Which channel do I post in? A good colleague asks because the answers are not in the code.</p>
 
@@ -137,7 +138,7 @@ spec:
 <ol>
   <li>the task's own scratchpad facts;</li>
   <li>the always-given facts of the service, then of the team, department and company above it;</li>
-  <li>the best full-text hits for the ticket and the step: 20 from the service's subtree, 3 from the units above, 3 from each service it depends on, one hop only.</li>
+  <li>the best search hits for the ticket and the step: 20 from the service's subtree, 3 from the units above, 3 from each service it depends on, one hop only.</li>
 </ol>
 
 <p>That list is filled greedily into a budget, 2 000 tokens by default. What does not fit is counted as dropped. If an always-given fact does not fit, the call is marked <em>over budget</em>, which is a signal to a person that the facts above the service have grown too long.</p>
@@ -146,11 +147,15 @@ spec:
 
 <p>Every call records what it was given: tokens for the instructions, the ticket, the knowledge, the tools and the history, what was cited, and which tools it kept and lost. In one browser test of ours (a made-up billing ticket, a Terraform playbook, the default budget, nine facts and chunks), triage was given 770 tokens in total, of which 213 were knowledge. The page <em>What a task gets</em> shows the same breakdown before a call is made, so you can see what an agent will know without spending anything.</p>
 
+<h3>Search: words, and now meaning too</h3>
+
+<p>With plain SQLite, the hits are full-text (BM25): a fact is found when it shares words with the ticket. With the KurwaDB store switched on (<code>DOP_STORE=kurwa</code>) and a small static embedding model next to it, search is hybrid: the same full-text ranking fused with vector similarity, so "the deploy needs Atlantis" is found for a ticket that says "terraform apply fails". The model runs inside the process, a few microseconds a text, with no API call and nothing sent anywhere. The same similarity also tells the review queue that two differently worded facts say the same thing. On dop's real data, about a thousand facts and chunks, a hybrid search takes about 0.3 ms; the numbers and their setup are in KurwaDB's <a href="https://github.com/aivandrago/kurwadb/blob/main/docs/BENCHMARKS-compare.md">benchmark report</a>.</p>
+
 <h2>Where the knowledge comes from</h2>
 
 <h3>People</h3>
 
-<p>A person's fact counts at once: added on the Knowledge page, with a one-line <strong>Quick add</strong> on any tab, or by writing <code>remember: …</code> in the chat. A fact is a short sentence in plain language ("Terraform runs only through Atlantis", "production changes only Saturday 02:00–05:00") with its node, its source, an optional expiry, an "always give it" switch, a read count and its full history.</p>
+<p>A person's fact counts at once: added on the Knowledge page, with a one-line <strong>Quick add</strong> on any tab, or by writing <code>remember: …</code> in the chat (or saying it to the Claude app, if dop is connected there). The chat puts it on the node the text names, or on what the conversation is about, and asks when it cannot tell. Answers people give to dop's questions on a task become facts too, unless they were only about that task; the chat says "Saved as knowledge: 2 facts", with Undo. A fact is a short sentence in plain language ("Terraform runs only through Atlantis", "production changes only Saturday 02:00–05:00") with its node, its source, an optional expiry, an "always give it" switch, a read count and its full history.</p>
 
 <h3>Documentation in your repositories</h3>
 
@@ -187,16 +192,39 @@ The on-call rotation lives in [to fill: where].</code></pre>
 
 <p>The reason it never confirms is simple. A fact is something every future task will be told. If the model's guess about who approves production changes were confirmed automatically, the next agent would repeat it with the authority of a confirmed fact. A person reading a suggestion with its evidence next to it takes a few seconds. That is the right price.</p>
 
-<h2>Seeing it: the map</h2>
+<figure class="shot"><img class="th-d" src="/dop/img/s-remember-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="A chat: remember: billing database backups run at 01:30 CET; the answer Remembered on billing with the fact number, confirmed as yours, Undo"><img class="th-l" src="/dop/img/s-remember-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="A chat: remember: billing database backups run at 01:30 CET; the answer Remembered on billing with the fact number, confirmed as yours, Undo, light theme"><figcaption><b>remember: in the chat</b> on example data. The fact lands on the billing node, confirmed under the person’s name, with Undo.</figcaption></figure>
+
+<h2>Old facts are checked, not trusted forever</h2>
+
+<p>A confirmed fact that nobody changed for 90 days counts as stale. dop does not just flag it. It looks at what it can read without asking anyone: the node's imported docs, the sources the fact came from as they read today, and, in a cluster, the Deployments of the service's namespaces. Then one cheap call (the small model, at most $0.05 a run and 30 facts a day, inside the learning budget) answers <em>same</em>, <em>different</em> or <em>unknown</em> for up to six facts, each with the exact quote from the evidence. Code keeps a verdict only when that quote really is in the evidence.</p>
+
+<ul>
+  <li><strong>Same:</strong> the fact gets a stamp, "checked on this date, by this source", and is fresh for another 90 days.</li>
+  <li><strong>Different:</strong> a correction is proposed, with what the source says. A person confirms it, and only then does it replace the old fact.</li>
+  <li><strong>Unknown:</strong> nothing changes, and the fact goes back to the people who own it.</li>
+</ul>
+
+<h2>Seeing it: the map, and a page per node</h2>
 
 <p>The Knowledge page opens on a map of the tree: the company at the top of a sphere, departments, teams and services in bands below, repositories and environments as small satellites. Services are drawn larger the more they know; a hollow node knows nothing yet; an orange dot counts facts waiting for review. You can colour it by how much tasks used each node in the last 7 or 30 days, or by the age of its docs. It is the fastest way we found to answer "where is our knowledge thin?".</p>
 
+<figure class="shot"><img class="th-d" src="/dop/img/s-knowledge-map-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, Overview: the map of the example company Acme with its teams and services, their environments, and dependencies as arrows"><img class="th-l" src="/dop/img/s-knowledge-map-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, Overview: the map of the example company Acme with its teams and services, their environments, and dependencies as arrows, light theme"><figcaption><b>The Knowledge map</b> on example data: the tree as a sphere, services sized by what they know.</figcaption></figure>
+
+<p>A click on a node opens its page. The long column of earlier versions is now four tabs: <strong>Facts</strong>, <strong>Findings</strong>, <strong>Tasks</strong> and <strong>Docs</strong>, each with its count, and a dot where a fact waits for review or a finding is open. A server or a cluster opens on a fifth tab first, <strong>Status</strong>: its live state, read from the same APIs dop already uses.</p>
+
+<figure class="shot"><img class="th-d" src="/dop/img/s-knowledge-node-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, the billing service: tabs Facts, Findings, Tasks and Docs; confirmed facts by section, two proposed facts waiting for review"><img class="th-l" src="/dop/img/s-knowledge-node-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, the billing service: tabs Facts, Findings, Tasks and Docs; confirmed facts by section, two proposed facts waiting for review, light theme"><figcaption><b>A node page:</b> Facts, Findings, Tasks and Docs as tabs; proposed facts wait for a person.</figcaption></figure>
+
+<h2>Taking it with you</h2>
+
+<p>The knowledge of a profile, or one branch of its tree, can leave dop as one file and come back, into the same profile or another one: Knowledge → Export / Import, or <code>dop knowledge export</code> and <code>import</code> in a terminal. JSON keeps everything, with who wrote and confirmed each fact and when; a Markdown folder is for people who want to edit facts in their own editor. A file can be encrypted with age. It is knowledge only: no settings, no connections, no secrets, and task scratchpads stay with their tasks. Moving a whole profile, with its tree of teams and services, is the separate profile export.</p>
+
 <h2>What is not built yet</h2>
 
+<p>The three items this list had in the first version (vector search, a review of old facts, export and import) are built and described above. What is left:</p>
+
 <ul>
-  <li>Vector search. Today it is SQLite full-text search (BM25); the interface is ready for embeddings, none ship yet.</li>
-  <li>A periodic review of facts nobody reads.</li>
-  <li>Export and import of knowledge, and copying the tree into a new profile.</li>
+  <li>Narrowing an agent's tools by the tier of the step it is on. Today a call above the step's tier is refused by the policy gate when it is made; the tool is still offered.</li>
+  <li>Ranking by use. Search does not yet learn from which facts helped finished tasks; that is designed in KurwaDB, not built.</li>
 </ul>
 
 <div class="related">

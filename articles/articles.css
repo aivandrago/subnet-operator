@@ -134,3 +134,11 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   nav .wrap { gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
+
+/* screenshots in articles (2026-12): a dark and a light shot, shown by the theme */
+figure.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-sm); background: var(--surface); }
+figure.shot img.th-l { display: none; }
+html:not(.dark) figure.shot img.th-d { display: none; }
+html:not(.dark) figure.shot img.th-l { display: block; }
+figure.shot img.one { display: block; }
+.meta .upd { color: var(--text); }

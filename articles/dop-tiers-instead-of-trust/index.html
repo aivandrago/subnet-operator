@@ -16,13 +16,14 @@
 <meta property="og:description" content="R, W0, W1 and never: how DOP Operator gives every command a tier before it runs, with four eyes in production, approval cards in the chat, argv-only SSH, SQL dry runs and Terraform applied by core from the exact approved plan.">
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-26">
 <meta property="article:section" content="DOP Operator">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Tiers instead of trust: how DOP decides what an AI agent may run">
 <meta name="twitter:description" content="R, W0, W1 and never: how DOP Operator gives every command a tier before it runs, with four eyes in production, approval cards in the chat, argv-only SSH, SQL dry runs and Terraform applied by core from the exact approved plan.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/articles/articles.css?v=3">
+<link rel="stylesheet" href="/articles/articles.css?v=4">
 <meta name="theme-color" content="#464B52">
 <link rel="stylesheet" href="/assets/canvas.css?v=4">
 <script src="/assets/site.js?v=3" defer></script>
@@ -42,7 +43,7 @@
           <a href="/dop/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
           <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
-          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Enterprise AI DevOps in your infrastructure · white-label</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -56,12 +57,12 @@
     <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag dop">DOP Operator</span></div>
     <h1>Tiers instead of trust: how DOP decides what an AI agent may run</h1>
     <p class="dek">An agent should not be trusted to be careful. It should be unable to be careless. Here is the permission model of DOP Operator, from the tier table to the approval card.</p>
-    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span>7 min read</span></div>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span class="upd">Updated 26 December 2026</span><span>9 min read</span></div>
   </div>
 </header>
 <article class="body">
   <div class="col">
-<div class="note info"><b>Status</b><a href="/dop/">DOP Operator</a> is in alpha. It runs every day on our own infrastructure and tickets, in a dry-run and a sandbox profile. No version is released yet. Everything described below is built unless it says otherwise.</div>
+<div class="note info"><b>Status · updated 26 December 2026</b><a href="/dop/">DOP Operator</a> is stable and free: v1.0 was released on 18 December, v1.4.0 is current. It runs every day on our own infrastructure and tickets. Everything described below is built. New in this update: the Claude app as a voice and chat front end under the same tiers, and the read-only server check. Both are on main and on our own install, and ship with the release after 1.4.0.</div>
 
 <p>When people first hear "an AI agent that works your DevOps queue", the reasonable reaction is a flinch. A language model with <code>kubectl</code> and production credentials sounds like an incident report waiting to be written.</p>
 
@@ -138,6 +139,8 @@
 
 <p>The chat itself only reads. Any call above tier R from the chat agent is refused, whatever its tools would allow. If, while answering a question, it concludes a deployment should be restarted, it may <em>propose</em> the restart; that makes a task that waits for approval with the person who asked as its requester. The chat never makes the change.</p>
 
+<figure class="shot"><img class="th-d" src="/dop/img/s-task-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Task PLAT-41: the playbook, four plan steps with their tiers, the W1 apply waiting for approval, the estimate and the spend"><img class="th-l" src="/dop/img/s-task-l.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Task PLAT-41: the playbook, four plan steps with their tiers, the W1 apply waiting for approval, the estimate and the spend, light theme"><figcaption><b>A task on example data.</b> Every step shows its tier; the W1 apply waits for a person, with the plan it will run.</figcaption></figure>
+
 <h2>Shell over SSH: argv, not a shell</h2>
 
 <p>Linux servers are where the "agent with root" fear is most concrete, so the SSH tool is the narrowest. Agents get one tool, <code>ssh_run {host, argv, why}</code>. Core connects with a key from DOP's encrypted store; the agent never sees it.</p>
@@ -148,6 +151,7 @@
   <li><strong>Anything unmatched is W1.</strong> A command the rules do not recognise is treated as a change, not as a read.</li>
   <li><strong>Production hosts raise the bar:</strong> W0 becomes W1, and W1 needs four eyes. <code>sudo -n</code> is allowed only where the host lists it.</li>
   <li><strong>Host keys are pinned</strong> after a person compares the fingerprint core scanned. A changed key stops the host with a critical alert and is never accepted on its own.</li>
+  <li><strong>The server check runs only what the policy already allows.</strong> A host's page has <em>Run check</em>: <code>uptime</code>, <code>free -m</code>, <code>df -hT</code>, <code>df -i</code> and <code>docker system df</code>, but only the ones a permission rule of the policy runs at once on that host. Nothing is asked, nothing else runs, each command is audited as a read by the person who pressed the button, and an API token cannot press it.</li>
 </ul>
 
 <p>The key pair DOP generates for this comes with an <code>authorized_keys</code> line that already carries a <code>from="…"</code> restriction and no forwarding, so the server side is as narrow as the client side.</p>
@@ -183,6 +187,22 @@
 
 <p>The plan step records the plan file's sha256 and the commit of the checkout. The approval card shows that hash, and the approval records it. Right before apply, core hashes the file again and reads the commit. A different hash, a missing file or another commit refuses the step. The Inbox then offers <strong>Plan again</strong>, which runs the plan step anew and asks for a <em>new</em> approval; an old approval never carries over. An apply that started and never finished is not run again by itself; a person looks first.</p>
 
+<h2>Voice and the Claude app: the same tiers, one more rule</h2>
+
+<p>Since December, dop can be added to the Claude app (web, desktop, phone, voice mode too) as a custom connector. Nobody copies a token for it: the person signs in on dop's own page with their name and a one-time code, and picks one of three levels. <strong>Read</strong> sees tasks, approvals that wait, findings, health and knowledge, and changes nothing. <strong>Read and write</strong> adds comments, proposed plans and new tasks, which dop then plans under the policy like any ticket. <strong>Control</strong> lets the app act as that person when they say so.</p>
+
+<p>Control does not add a tier, and it does not go around one. What it adds is a second phase. Every change is prepared first and read back: "Approve step apply (W1) of task 28, in staging. Say yes to confirm 4821." Only a yes within two minutes, from the same person, makes it happen; the confirmation works once. The approval then goes through the same policy check as a click in the dashboard, with the same four-eyes rule. And some things never happen by voice at all:</p>
+
+<ul>
+  <li>finishing a production step (the answer is a link to the card in dop);</li>
+  <li>approving one's own W1 change, unless solo owner mode is on;</li>
+  <li>SSH command cards and SQL changes;</li>
+  <li>turning the kill switch <em>off</em>, or changing any setting (turning it <em>on</em> works at once, without a confirmation);</li>
+  <li>reading a secret.</li>
+</ul>
+
+<p>Access lasts an hour and renews while it is used. A connection ends after 30 days without use and after 90 days at most. Every call is in the audit as "name via claude", every action as a control step, and Settings lists each connector with Revoke. Static MCP tokens, which predate the connector, keep working and never get control.</p>
+
 <h2>The parts around the tiers</h2>
 
 <ul>
@@ -204,7 +224,7 @@
     <li><a href="/dop/">DOP Operator</a>: the product page, with the screens</li>
     <li><a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a></li>
     <li><a href="/articles/dop-from-ticket-to-change/">From ticket to change: one incident through DOP</a></li>
-    <li><a href="/articles/hyperhands-service-as-a-software/">Service-as-a-Software: why Hyperhands sells solved DevOps problems</a></li>
+    <li><a href="/articles/hyperhands-service-as-a-software/">Hyperhands Enterprise: AI DevOps in your own infrastructure, under your brand</a></li>
   </ul>
 </div>
   </div>

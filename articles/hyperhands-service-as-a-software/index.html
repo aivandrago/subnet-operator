@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t!=="light")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
-<title>Service-as-a-Software: why Hyperhands sells solved DevOps problems — Hypersurgery</title>
-<meta name="description" content="Pick an outcome such as CI kept green or alerts triaged. Our agents do the work through DOP Operator, free and in your own infrastructure; our team supervises them. Your keys stay with you and production waits for your approval.">
+<title>Hyperhands Enterprise: AI DevOps in your own infrastructure, under your brand — Hypersurgery</title>
+<meta name="description" content="The open core (DOP Operator, the operators, KurwaDB) is free for one team and one cluster. Hyperhands Enterprise adds one control plane across clusters, SSO, high availability, air-gapped installs, compliance export and white-label, all installed in your own infrastructure.">
 <link rel="canonical" href="https://hypersurgery.dev/articles/hyperhands-service-as-a-software/">
 <meta name="author" content="Ivan Drago">
 <meta property="og:site_name" content="hypersurgery">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hypersurgery.dev/articles/hyperhands-service-as-a-software/">
-<meta property="og:title" content="Service-as-a-Software: why Hyperhands sells solved DevOps problems">
-<meta property="og:description" content="Pick an outcome such as CI kept green or alerts triaged. Our agents do the work through DOP Operator, free and in your own infrastructure; our team supervises them. Your keys stay with you and production waits for your approval.">
+<meta property="og:title" content="Hyperhands Enterprise: AI DevOps in your own infrastructure, under your brand">
+<meta property="og:description" content="The open core (DOP Operator, the operators, KurwaDB) is free for one team and one cluster. Hyperhands Enterprise adds one control plane across clusters, SSO, high availability, air-gapped installs, compliance export and white-label, all installed in your own infrastructure.">
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-26">
 <meta property="article:section" content="Hyperhands">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Service-as-a-Software: why Hyperhands sells solved DevOps problems">
-<meta name="twitter:description" content="Pick an outcome such as CI kept green or alerts triaged. Our agents do the work through DOP Operator, free and in your own infrastructure; our team supervises them. Your keys stay with you and production waits for your approval.">
+<meta name="twitter:title" content="Hyperhands Enterprise: AI DevOps in your own infrastructure, under your brand">
+<meta name="twitter:description" content="The open core (DOP Operator, the operators, KurwaDB) is free for one team and one cluster. Hyperhands Enterprise adds one control plane across clusters, SSO, high availability, air-gapped installs, compliance export and white-label, all installed in your own infrastructure.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4B66'/%3E%3Cpath d='M7.5 9.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23F6F3EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15.5' y='20.6' width='7.5' height='3.2' rx='1.6' fill='%23E7B9B3'/%3E%3Cpath d='M22.4 20.6h5.6c-.3 2-1.9 3.2-4.1 3.2h-1.5z' fill='%23F6F3EE'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/articles/articles.css?v=3">
+<link rel="stylesheet" href="/articles/articles.css?v=4">
 <meta name="theme-color" content="#464B52">
 <link rel="stylesheet" href="/assets/canvas.css?v=4">
 <script src="/assets/site.js?v=3" defer></script>
@@ -42,7 +43,7 @@
           <a href="/dop/"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
           <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
-          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Solved DevOps problems, as a service · pilot</span></a>
+          <a href="https://hyperhands.dev"><b><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</b><span>Enterprise AI DevOps in your infrastructure · white-label</span></a>
           <a class="all" href="/#products"><b>All products</b></a>
         </div>
       </details>
@@ -54,136 +55,97 @@
 <header class="art-head">
   <div class="col">
     <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag hh">Hyperhands</span></div>
-    <h1>Service-as-a-Software: why Hyperhands sells solved DevOps problems</h1>
-    <p class="dek">Not a tool you have to run, not hours of someone you have to manage: an outcome. Our agents do the work through the free operator at your side, our team answers for it, and you keep the keys and the last word on production.</p>
-    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span>6 min read</span></div>
+    <h1>Hyperhands Enterprise: AI DevOps in your own infrastructure, under your brand</h1>
+    <p class="dek">The core is free and open: DOP Operator, the operators, KurwaDB. Enterprise is what a company needs to run it across every cluster and team, inside its own perimeter, and, if it wants, under its own name.</p>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span class="upd">Updated 26 December 2026 (rewritten)</span><span>7 min read</span></div>
   </div>
 </header>
 <article class="body">
   <div class="col">
-<div class="note info"><b>Status</b>Hyperhands is in a pilot. The operator it works through, <a href="/dop/">DOP Operator</a>, is free and stable. The link between them is specified and being built on both sides; where this article describes something not yet live, it says so. Prices are on request while the pilot runs.</div>
+<div class="note info"><b>Status · 26 December 2026</b>The free core runs today: <a href="/dop/">DOP Operator</a> (stable, v1.4.0), the operators and the embedded KurwaDB store. Hyperhands Enterprise, the control plane described below, is being built in phases with the first design-partner companies; it is not a download yet. Prices are not public. Where something is not built, this article says so.</div>
 
-<p>Most small and mid-sized companies do not want more DevOps software. They have enough dashboards. What they want is for the red pipeline to be green again before the release, for the 3 a.m. alert to have been looked at by someone, for the cloud bill to stop growing by itself. They want the problem solved.</p>
+<p>The first version of this article described Hyperhands as Service-as-a-Software: a company bought a solved problem, such as CI kept green, and our team worked its queue through the free DOP Operator at its side. Talking to larger companies changed the shape of the offer. They did not ask us to do the work. They asked for three other things: that it all runs inside their perimeter, that it covers every cluster and team at once, and that some of them can hand it to their own people, or to their own clients, as their product. So that is what Hyperhands is now. Our engineers are still available, as hours on top, when a company invites them.</p>
 
-<p>Software-as-a-Service gives you a tool and leaves the work with you. An agency or a freelancer takes the work but usually asks for admin keys and leaves the knowledge in their own heads. Hyperhands tries a third arrangement, which we call <strong>Service-as-a-Software</strong>: <strong>you buy a solved problem; our agents do the work through an operator that runs in your own infrastructure, and our own team supervises them and answers for the outcome.</strong></p>
+<h2>Free, and staying free</h2>
 
-<h2>What you buy: outcomes, not tools or hours</h2>
+<p>The open core is meant to be the full product for one team and one cluster, in production, with no time limit:</p>
 
-<p>The unit is a solution, a concrete outcome. Each one is built on agent roles and playbooks that DOP Operator already ships, so we are not promising work the agents have never done:</p>
 <ul>
-  <li><strong>CI kept green</strong>: every red pipeline gets a root cause and the smallest fix as a pull request.</li>
-  <li><strong>Dependency and security updates</strong>: outdated and vulnerable dependencies and base images bumped by pull requests.</li>
-  <li><strong>Alerts triaged, first response</strong>: impact, likely cause and the safest next step for every alert; incident timelines and post-incident drafts.</li>
-  <li><strong>Kubernetes kept healthy</strong>, and <strong>Kubernetes version upgrade</strong> as a one-off project.</li>
-  <li><strong>Cloud cost cut</strong>: a monthly review where each saving is a separate reviewed change with the amount, the risk and how to undo it.</li>
-  <li><strong>Infrastructure requests desk</strong>, <strong>databases looked after</strong>, <strong>servers and certificates</strong>.</li>
+  <li><strong>DOP Operator</strong>: one profile, one cluster, every base feature. The Inbox, knowledge, agents, approvals, audit, voice and MCP for your own DOP, and your own model key.</li>
+  <li><strong>The operators</strong>: Ward (security), FinOps (cost), Alert (alert rules), SKT (kernel tuning) and Subnet (cloud networks). Plain code, no model.</li>
+  <li><strong>KurwaDB</strong>, the embedded store, under Apache 2.0.</li>
+  <li><strong>Scout</strong>, the read-only bottleneck scan.</li>
 </ul>
-<p>Ongoing solutions are a monthly service; projects end with a delivered result. You start with the one that hurts most.</p>
 
-<h2>Who does the work</h2>
+<p>One line is drawn for every edition, the paid ones included: <strong>the safety of DOP is never a paid feature.</strong> The W0 and W1 tiers, approvals, the audit chain and Stop everything are the same everywhere. No licence check is ever added to DOP, the operators, KurwaDB or Scout. A free install does not get a weaker policy engine to make the paid one look better.</p>
 
-<p>Agents are good at the reading part of operations: which pod crashes since when, what changed in the last deploy, what the failing test actually says. They draft a fix, a plan, a timeline. They are not something a sensible company should let loose on production alone, and we do not.</p>
+<h2>What Enterprise adds</h2>
+
+<p>Enterprise is software the company installs and runs, next to the DOPs it already has. What it adds is what a single DOP cannot give a large organisation:</p>
+
 <ul>
-  <li><strong>Our agents</strong> do the routine: triage, evidence, drafts, pull requests, reports.</li>
-  <li><strong>Our team</strong> supervises them: reviews what the agents found and proposed, talks with you, proposes plans, and owns the outcome of the solution you bought.</li>
-  <li><strong>You</strong> keep the keys and the final word on production.</li>
+  <li><strong>One control plane</strong> across many clusters and teams: fleet, findings and tasks company-wide. Approvals still open in each team's own DOP, with that team's people.</li>
+  <li><strong>White-label</strong>: product name, logo, colours, domain, sign-in page, help links and e-mails from the company's own address.</li>
+  <li><strong>Identity</strong>: SSO with SAML 2.0 or OIDC, SCIM for joiners and leavers, roles over the company, department, team and service tree that DOP's knowledge already uses.</li>
+  <li><strong>High availability</strong>: several DOP replicas and the <a href="https://kurwadb.dev">KurwaDB</a> cluster mode (Raft, three replicas, mutual TLS, encrypted backups to S3-compatible storage). The cluster mode is built and measured; DOP already writes to it on our own install.</li>
+  <li><strong>Air-gapped installs</strong>: an offline bundle with images, the Helm chart, SBOMs and signatures; updates carried in and applied on the company's schedule; long-term support versions.</li>
+  <li><strong>Audit and compliance</strong>: export to a SIEM (syslog, CEF, OpenTelemetry logs or a webhook), long retention and legal hold, reports that map controls to evidence for SOC 2, ISO 27001 and data-protection law.</li>
+  <li><strong>An organisation model gateway</strong>: budgets and chargeback per team, own or local models.</li>
+  <li><strong>Policies as code</strong> for the whole organisation, and a <strong>private catalogue</strong> of operators and playbooks signed with the company's key.</li>
+  <li><strong>Support</strong> with an SLA, help with the install, and hours of our engineers.</li>
 </ul>
-<p>There is no marketplace behind this and no anonymous freelancers. The people are our own operators.</p>
 
-<h2>Your side: DOP Operator, free</h2>
+<h2>How it is wired: everything on your side</h2>
 
-<p><a href="/dop/">DOP Operator</a> runs in your cluster or on a server you own. It holds your credentials in its encrypted store, lends them to one step of one task for minutes, and puts every command through a permission model in code: read, reversible write, production write (W1), never. W1 steps wait for a person on your side. We describe that model in <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a>.</p>
+<figure class="shot"><img class="one" src="img/hh-how.png" width="1280" height="1141" loading="lazy" alt="Diagram from hyperhands.dev: inside your infrastructure, the Hyperhands Enterprise control plane above three clusters, prod-eu, prod-us and an air-gapped plant, each running DOP and operators, connected outbound and signed; beside it your identity and SIEM, your models, and Hyperhands supplying only signed release bundles, a licence file and people when invited"><figcaption><b>The shape of an install</b>, from hyperhands.dev (Haze theme, made-up names). DOP and the operators run in each cluster, the control plane next to them; every link opens outbound.</figcaption></figure>
 
-<p>DOP is free and stays free, with or without Hyperhands. Hyperhands does not loosen any of its rules. It adds a team that works your queue through it.</p>
+<p>DOP Operator and the operators run in each cluster, as they do in the free edition. The control plane runs next to them, installed by the company with a Helm chart or from the offline bundle. Each DOP links to it with a one-time code: outbound only, scoped, revocable. A free DOP that already runs keeps its data when it joins.</p>
 
-<h2>Linking: explicit, scoped, revocable</h2>
+<p>What Hyperhands, the company, gets from such an install is a short list, and that is the point:</p>
 
-<p>Nothing connects by itself. To start the service you create a one-time link code in the Hyperhands app (it works once, for 30 minutes), paste it into DOP under Settings → Connections → Hyperhands service, and choose what we may see:</p>
 <ul>
-  <li><strong>health</strong> (always on: without it there is no service),</li>
-  <li><strong>tasks</strong>, the queue we work on,</li>
-  <li><strong>findings</strong> from scans and alerts,</li>
-  <li><strong>approvals</strong> that wait for you, so we can remind you and keep time,</li>
-  <li><strong>messages</strong> between you and our team.</li>
+  <li>Nothing by default: no telemetry, no phone-home, no remote access.</li>
+  <li>A support bundle, only when the company chooses to send one, after reading it.</li>
+  <li>The licence file is checked offline, inside the company's network. An expired licence never stops running work or locks anyone out of their data; export always works.</li>
+  <li>Our engineers join a workspace only when invited, and leave when removed.</li>
 </ul>
-<p>Credentials, secrets, tokens, logs and file contents are never sent. DOP redacts first; if something that looks like a key still arrives, our side drops it.</p>
 
-<figure>
-<svg viewBox="0 0 640 380" role="img" aria-labelledby="hh2-t hh2-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
-  <title id="hh2-t">How the work flows in Hyperhands</title>
-  <desc id="hh2-d">Your systems and DOP Operator stay in your infrastructure with the keys. DOP calls out to Hyperhands with signed reports of what you chose to share; Hyperhands sends back signed messages and proposals, which go through your own tiers and approvals.</desc>
-  <rect x="16" y="16" width="330" height="348" rx="16" fill="#E8EDEF" stroke="#4F6E8A" stroke-dasharray="6 6"/>
-  <text x="34" y="46" font-size="15" font-weight="700" fill="#2D4B66" letter-spacing="1">YOUR INFRASTRUCTURE</text>
-  <g font-size="16" fill="#1E2730">
-    <rect x="36" y="64" width="290" height="62" rx="12" fill="#fff" stroke="rgba(30, 39, 48,.16)"/>
-    <text x="52" y="91" font-weight="700">Your systems</text>
-    <text x="52" y="113" font-size="14" fill="#4D5762">clusters, CI, cloud, databases</text>
-    <rect x="36" y="142" width="290" height="104" rx="12" fill="#fff" stroke="#4F6E8A" stroke-width="1.5"/>
-    <text x="52" y="169" font-weight="700">DOP Operator (free)</text>
-    <text x="52" y="191" font-size="14" fill="#4D5762">keys, tiers, audit, your approvals</text>
-    <text x="52" y="213" font-size="14" fill="#7E5A17">W1 production steps: you decide</text>
-    <text x="52" y="235" font-size="14" fill="#4D5762">disconnect any time</text>
-  </g>
-  <line x1="181" y1="126" x2="181" y2="142" stroke="#2D4B66" stroke-width="2.5"/>
-  <text x="34" y="344" font-size="14" fill="#2D4B66">no inbound ports opened</text>
-  <rect x="424" y="16" width="200" height="348" rx="16" fill="#F6E5E2" stroke="#A8343F" stroke-dasharray="6 6"/>
-  <text x="440" y="46" font-size="15" font-weight="700" fill="#8C2732" letter-spacing="1">HYPERHANDS</text>
-  <g font-size="16" fill="#1E2730">
-    <rect x="440" y="64" width="168" height="62" rx="12" fill="#fff" stroke="rgba(30, 39, 48,.16)"/>
-    <text x="456" y="91" font-weight="700">Our agents</text>
-    <text x="456" y="113" font-size="14" fill="#4D5762">triage, fix, draft</text>
-    <rect x="440" y="142" width="168" height="62" rx="12" fill="#fff" stroke="rgba(30, 39, 48,.16)"/>
-    <text x="456" y="169" font-weight="700">Our team</text>
-    <text x="456" y="191" font-size="14" fill="#4D5762">review, plan, answer</text>
-    <rect x="440" y="220" width="168" height="62" rx="12" fill="#fff" stroke="rgba(30, 39, 48,.16)"/>
-    <text x="456" y="247" font-weight="700">Seat, 24 h</text>
-    <text x="456" y="269" font-size="14" fill="#4D5762">renewed while active</text>
-  </g>
-  <path d="M326 172 C 370 172, 380 160, 438 160" fill="none" stroke="#2D4B66" stroke-width="2.5"/>
-  <polygon points="438,160 426,154 427,166" fill="#2D4B66"/>
-  <path d="M438 186 C 380 186, 370 206, 330 206" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="6 6"/>
-  <polygon points="330,206 342,200 341,212" fill="#6366f1"/>
-  <text x="346" y="150" font-size="13" fill="#2D4B66">signed reports</text>
-  <text x="346" y="230" font-size="13" fill="#4338ca">proposals</text>
-  <line x1="330" y1="300" x2="420" y2="300" stroke="#A8343F" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
-  <text x="340" y="324" font-size="13" fill="#8C2732">keys: never</text>
-</svg>
-<figcaption><b>How the work flows.</b> DOP opens every connection. It reports only what you chose to share; we send messages and proposals back. Keys never cross.</figcaption>
-</figure>
+<p>Releases are signed, and the install verifies them against a key the company pinned. Prompts go from DOP to the company's own model provider, gateway or local model. They never pass through us.</p>
 
-<h2>We propose, your DOP decides</h2>
+<h2>White-label: one install, your name on it</h2>
 
-<p>The link carries two kinds of traffic, both signed. Your DOP reports health, tasks, findings, approvals and messages within your scopes, each call signed with a key that DOP created at link time and that never leaves it, with a time window and a nonce against replay. Our side sends messages, proposed tasks and proposed plans, each signed with our key, which your DOP pins when you link.</p>
+<figure class="shot"><img class="one" src="img/hh-brand.png" width="1280" height="1087" loading="lazy" alt="The DOP Inbox under a made-up brand Acme Ops on ops.acme.example: Needs you with approvals, a decision, a blocked certificate and a Slack ask, the chat column, and the brand settings below"><figcaption><b>The same Inbox under a made-up brand</b>, from hyperhands.dev. White-label is part of Enterprise and Partner.</figcaption></figure>
 
-<p>A proposed task enters your DOP like any other ticket: it is triaged, gets its tiers, and every production step waits for your approval, exactly as if a colleague had filed it. Nothing in the link lets us run anything in your systems directly. If our side were compromised, the attacker would still be able to do only what we can do: ask.</p>
+<p>The screens a team uses every day carry the company's product name, logo, colours and domain, and the e-mails come from its address. For a platform team this means the tool its developers see is "Acme Ops", not ours. For an integrator or a managed service provider it means more, which is the next section.</p>
 
-<h2>Access that expires by itself</h2>
+<h2>Partners: sell it under your own name</h2>
 
-<p>Our access to your DOP is a seat certificate that lives 24 hours. It is renewed only while your service is active. If you stop the service or it is not paid, the seat simply expires and the link shows as paused; there is no account of ours left behind to remember to delete. If you want us out at once, disconnect in DOP or in the app: DOP forgets the link key and every later call fails.</p>
+<p>Integrators, consultancies and managed service providers can take the full Enterprise feature set with resale rights. Each of their customers gets an isolated tenant with its own approvals and its own audit, and sees the partner's brand. The partner gets a console across its customers. The commercial model is being agreed with the first partners.</p>
 
-<h2>Talking with our team</h2>
+<h2>Where our own team fits</h2>
 
-<p>You talk with our team in the Hyperhands app, signed in with a passkey. The chat is end-to-end encrypted in the browser: the server stores ciphertext only. Messages you write from inside DOP travel over the link and are readable by our team and agents, because they have to work with them; the app says which is which.</p>
+<p>Service-as-a-Software did not disappear; it became an option. A company on any edition can invite our engineers into a workspace for a fixed number of hours: to set up the first playbooks, to work a backlog, to help on an incident. They work through the company's DOP like any colleague, under its policy. Anything they propose is triaged and tiered there, and production steps wait for the company's own approvers. Nothing in Hyperhands lets us run a command in a customer's systems directly.</p>
 
 <h2>What we are honest about</h2>
+
 <ul>
-  <li><strong>Prices are not public yet.</strong> We agree on the solution and the terms with each pilot company first.</li>
-  <li><strong>The link is new.</strong> The protocol is specified and versioned; the DOP side and our console are being built now. The pilot starts with it.</li>
-  <li><strong>Not every company fits.</strong> If you have a platform team of ten, run DOP yourselves; you may not need us. If your infrastructure cannot run a container next to it, this is not for you yet.</li>
-  <li><strong>What we report about your systems is metadata, but it is yours.</strong> Titles, states and summaries are readable by our team by design. Choose the scopes accordingly.</li>
+  <li><strong>Enterprise is not shipped yet.</strong> The free core is in production on our own infrastructure every day; the control plane, SSO, the air-gapped bundle and white-label for DOP are being built in phases, with design partners first.</li>
+  <li><strong>Compliance reports are not a certification.</strong> They map controls to evidence from your install. Hyperhands itself is not SOC 2 or ISO 27001 certified today.</li>
+  <li><strong>Prices are not public.</strong> We agree terms with each company. The site says "Talk to us" because that is the truth, not a sales trick.</li>
+  <li><strong>Not every company needs it.</strong> A team with one cluster and one profile has the whole product in the free edition. Enterprise starts to matter with many clusters, many teams, an identity provider and an auditor.</li>
 </ul>
 
-<div class="note">This article replaces an earlier one about a marketplace of DevOps engineers behind DOP agents. We changed the model: instead of brokering engineers, we take responsibility for the outcome ourselves.</div>
+<div class="note">This article replaces two earlier ones: a marketplace of DevOps engineers behind DOP agents, and then Service-as-a-Software, where we sold solved problems worked by our own team. Both are superseded by the model above; the address of this page stayed the same.</div>
 
-<h2>Join the pilot</h2>
+<h2>Talk to us</h2>
 
-<p>If your on-call is one tired person, your pipelines are red more often than green, or your cloud bill grows on its own, tell us which problem hurts most at <a href="https://hyperhands.dev">hyperhands.dev</a>. We pick the solution with you, you install DOP for free, and our team gets to work.</p>
+<p>If you run more than one cluster, have an identity provider and an auditor, or want to offer AI DevOps to your own clients under your name, request a demo at <a href="https://hyperhands.dev">hyperhands.dev</a>. If one cluster is enough, <a href="/dop/install/">install DOP Operator</a>: it is free, and it stays yours.</p>
 
 <div class="related">
   <h2>Related</h2>
   <ul>
-    <li><a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a>: the solutions, linking and security</li>
-    <li><a href="/dop/">DOP Operator</a>, the free operator Hyperhands works through</li>
+    <li><a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a>: editions, white-label and partners</li>
+    <li><a href="/dop/">DOP Operator</a>, the free core every edition is built on</li>
     <li><a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust: how DOP decides what an AI agent may run</a></li>
     <li><a href="/articles/dop-from-ticket-to-change/">From ticket to change: one incident through DOP</a></li>
   </ul>
