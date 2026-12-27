@@ -7,12 +7,12 @@
 <script>(function(d){var t;try{t=localStorage.getItem("hs-theme")}catch(e){}if(t==="dark")d.classList.add("dark");d.classList.add("js")})(document.documentElement)</script>
 <meta name="google-site-verification" content="2Z_rxXwrxGnvxQqOUcYxZepDE3kxRsMBURyFjuw9cOQ">
 <title>Hypersurgery — Kubernetes operators</title>
-<meta name="description" content="Hypersurgery makes Kubernetes operators for the parts of infrastructure nobody owns: Subnet Operator for cloud networks and Alert Operator for Prometheus alert rules, open source and read-only first; Team Network and SKT Operator; DOP Operator, an AI DevOps engineer that asks before it changes anything; and Hyperhands, solved DevOps problems delivered through it by our agents and our team.">
+<meta name="description" content="Hypersurgery makes Kubernetes operators for the parts of infrastructure nobody owns: Subnet Operator for cloud networks and Alert Operator for Prometheus alert rules, open source and read-only first; SKT Operator; DOP Operator, an AI DevOps engineer that asks before it changes anything; and Hyperhands, solved DevOps problems delivered through it by our agents and our team.">
 <link rel="canonical" href="https://hypersurgery.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hypersurgery.dev/">
 <meta property="og:title" content="Hypersurgery — Kubernetes operators">
-<meta property="og:description" content="Hypersurgery makes Kubernetes operators for the parts of infrastructure nobody owns: Subnet Operator for cloud networks and Alert Operator for Prometheus alert rules, open source and read-only first; Team Network and SKT Operator; DOP Operator, an AI DevOps engineer that asks before it changes anything; and Hyperhands, solved DevOps problems delivered through it by our agents and our team.">
+<meta property="og:description" content="Hypersurgery makes Kubernetes operators for the parts of infrastructure nobody owns: Subnet Operator for cloud networks and Alert Operator for Prometheus alert rules, open source and read-only first; SKT Operator; DOP Operator, an AI DevOps engineer that asks before it changes anything; and Hyperhands, solved DevOps problems delivered through it by our agents and our team.">
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
@@ -134,7 +134,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 </style>
 <script src="/assets/site.js?v=4" defer></script>
-<script src="/assets/demos.js?v=3" defer></script>
+<script src="/assets/demos.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -152,7 +152,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
           <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
           <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
-          <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
           <a href="/finops-operator/"><b>FinOps Operator</b><span>Cost per team and savings you can approve · free, early release</span></a>
           <a class="all" href="#products"><b>All products</b></a>
@@ -193,7 +192,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 <section class="band" id="products" aria-labelledby="h-prod">
   <div class="wrap">
     <div class="head"><div><div class="eyebrow">Products</div><h2 id="h-prod">One operator per problem nobody owns.</h2></div><p class="lede">Each one plugs into your own cluster. Pick one; they also work together. The numbers on the cards are examples.</p></div>
-    <p class="noai-home" id="no-ai"><span class="noai-b">No AI needed</span><span><b>The operators run without AI.</b> SKT, Subnet, Alert, Team Network, Ward and FinOps are plain, auditable code in your cluster: no model, no API key, no per-call cost. AI is used only by <a href="/dop/">DOP</a>, the AI DevOps engineer, and it calls a model only when a task needs judgement, such as a fix or a chat; it can be your own model at $0 a token.</span></p>
+    <p class="noai-home" id="no-ai"><span class="noai-b">No AI needed</span><span><b>The operators run without AI.</b> SKT, Subnet, Alert, Ward and FinOps are plain, auditable code in your cluster: no model, no API key, no per-call cost. AI is used only by <a href="/dop/">DOP</a>, the AI DevOps engineer, and it calls a model only when a task needs judgement, such as a fix or a chat; it can be your own model at $0 a token.</span></p>
     <div class="prods">
       <a class="pc" id="devops-operator" href="/dop/" style="--c:var(--a1)">
         <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H5zM9 20h6M12 16v4M8.5 9l2 2-2 2M13 13h3"/></svg></span><span class="st ok">STABLE · v1.6.0 · FREE</span></div>
@@ -228,13 +227,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
         <h3>Alert Operator</h3>
         <p class="d">An owner and a verdict for every Prometheus alert rule.</p>
         <div class="pc-m"><span class="v"><b>12</b>noisy rules of 55</span><div data-mini="9,14,11,16,12,18,13,10,15,17,12,14" data-kind="bars" aria-label="Alert firings per day, example data"></div><span class="x">example · firings per day</span></div>
-        <span class="go">Overview <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="pc" id="team-network" href="/team-network/" style="--c:var(--a4)">
-        <div class="ph"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a3 3 0 1 0 0 .1M16 8a3 3 0 1 0 0 .1M3 19c.5-3 2.5-5 5-5s4.5 2 5 5M11 19c.5-3 2.5-5 5-5s4.5 2 5 5"/></svg></span><span class="st co">COMMERCIAL · EARLY ACCESS</span></div>
-        <h3>Team Network Operator</h3>
-        <p class="d">One object per team: subnets, nodes and VPN access.</p>
-        <div class="pc-m"><span class="v"><b>4 / 8</b>teams ready</span><div data-mini="4,1,1,2" data-kind="segs" data-cls="ok,warn,bad,mute" aria-label="Teams: 4 ready, 1 proposed, 1 broken, 2 waiting, example data"></div><span class="x">example · ready, proposed, broken, waiting</span></div>
         <span class="go">Overview <span aria-hidden="true">→</span></span>
       </a>
       <a class="pc" id="ward-operator" href="/ward-operator/" style="--c:var(--a8)">
@@ -296,7 +288,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 <footer>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Hypersurgery home"><span class="brand-p" aria-hidden="true">&gt;</span>hypersurgery</a>
-    <nav class="foot-nav" aria-label="Footer"><a href="/dop/">DOP Operator</a><a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><use href="#hh"/></svg>Hyperhands</a><a href="/skt-operator/">SKT Operator</a><a href="/subnet-operator/">Subnet Operator</a><a href="/alert-operator/">Alert Operator</a><a href="/team-network/">Team Network</a><a href="/ward-operator/">Ward Operator</a><a href="/finops-operator/">FinOps Operator</a><a href="/docs/">Install</a><a href="/articles/">Articles</a><a href="https://charts.hypersurgery.dev">Charts</a><a href="https://github.com/aivandrago">GitHub</a></nav>
+    <nav class="foot-nav" aria-label="Footer"><a href="/dop/">DOP Operator</a><a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><use href="#hh"/></svg>Hyperhands</a><a href="/skt-operator/">SKT Operator</a><a href="/subnet-operator/">Subnet Operator</a><a href="/alert-operator/">Alert Operator</a><a href="/ward-operator/">Ward Operator</a><a href="/finops-operator/">FinOps Operator</a><a href="/docs/">Install</a><a href="/articles/">Articles</a><a href="https://charts.hypersurgery.dev">Charts</a><a href="https://github.com/aivandrago">GitHub</a></nav>
     <span>Hypersurgery · 2026 · Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>

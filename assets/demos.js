@@ -343,35 +343,6 @@
     draw();
   };
 
-  /* ================= Team Network: teams and their VPN access ================= */
-  DEMOS.team = function (p) {
-    var T = [["analytics", "mute", "WaitingForRoute", "2 subnets · 2 nodes · route not covered yet"], ["checkout", "bad", "MarkersMissing", "2 subnets · 4 nodes · route markers missing"], ["data", "ok", "Granted", "2 subnets · 8 nodes · connector"],
-      ["identity", "ok", "Granted", "2 subnets · 2 nodes"], ["ml", "ok", "InPolicy", "3 subnets · tag-only nodes"], ["payments", "warn", "Proposed", "2 subnets · 3 nodes · grant waits for approval"], ["risk", "mute", "Waiting", "1 of 2 subnets · allocating"], ["search", "ok", "Granted", "2 subnets · 5 nodes"]];
-    var W = 520, H = 300, cx = W / 2, cy = H / 2, rx = 200, ry = 112;
-    var col = { ok: "var(--bar-ok)", warn: "var(--bar-warn)", bad: "var(--bar-bad)", mute: "var(--bar-2)" };
-    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Eight teams around the VPN, each line coloured by its access state, example data">';
-    T.forEach(function (t, i) {
-      var a = -Math.PI / 2 + i * 2 * Math.PI / T.length, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
-      t.x = x; t.y = y;
-      s += '<line class="hp-draw" style="--len:260" pathLength="260" x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + col[t[1]] + '" stroke-width="' + (t[1] === "ok" ? 3 : 2.5) + '"' + (t[1] === "ok" ? "" : ' stroke-dasharray="' + (t[1] === "bad" ? "2 5" : "7 5") + '"') + "/>";
-    });
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="34" fill="var(--acc)"/><text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" style="fill:var(--acc-ink);font:700 13px var(--sans)">VPN</text>';
-    T.forEach(function (t, i) {
-      var tip = "<b>" + t[0] + "</b> · " + t[2] + "<br>" + t[3];
-      s += '<g class="hp-node" data-t="' + i + '" tabindex="0" role="button" aria-label="' + t[0] + ": " + t[2] + '" data-tip="' + esc(tip) + '" style="cursor:pointer"><rect x="' + (t.x - 46).toFixed(1) + '" y="' + (t.y - 15).toFixed(1) + '" width="92" height="30" rx="15" fill="var(--plate-2)" stroke="' + col[t[1]] + '" stroke-width="2"/>' +
-        '<text x="' + t.x.toFixed(1) + '" y="' + (t.y + 4.5).toFixed(1) + '" text-anchor="middle" style="fill:var(--text-c);font:600 12.5px var(--sans)">' + t[0] + "</text></g>";
-    });
-    s += "</svg>";
-    p.innerHTML = bar("Team Network · access", "8 teams") + '<div class="hp-body"><div style="display:flex;gap:10px 18px;flex-wrap:wrap;align-items:baseline"><span class="hp-kv" style="font:560 30px/1 var(--sans)">4<small style="font-size:15px;color:var(--muted-c)"> / 8 ready</small></span><span class="hp-st warn">1 grant waits for approval</span><span class="hp-st bad">1 broken</span></div>' +
-      '<div class="hp-chart">' + s + "</div>" +
-      '<div class="hp-legend"><span><i class="ok"></i>granted (solid)</span><span><i class="warn"></i>proposed</span><span><i class="bad"></i>markers missing</span><span><i class="mute"></i>waiting</span></div>' +
-      '<div class="hp-more" data-det>Hover or choose a team to see its state.</div></div>';
-    $$(p, "[data-t]").forEach(function (g) {
-      var go = function () { var t = T[+g.dataset.t]; $(p, "[data-det]").innerHTML = "<b>" + t[0] + "</b> · <code>" + t[2] + "</code> · " + t[3] + "." + (t[1] === "warn" ? " A person approves the grant; nothing is opened before." : ""); };
-      g.addEventListener("click", go); g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-    });
-  };
-
   /* ================= Ward Operator: findings ranked by reachability ================= */
   DEMOS.ward = function (p) {
     var F = [["privileged-behind-lb", "payments", .87, [.95, .96, .95], "A privileged pod is reachable from the internet through a load balancer.", "Drop privileged; add a NetworkPolicy in front of it."],

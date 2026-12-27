@@ -326,7 +326,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .nav-menu .menu .all { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 10px; border-radius: 0 0 8px 8px; }
 @media (max-width: 640px) { .nav-menu .menu { position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); min-width: 0; } }
 
-/* ---- Team Network page ---- */
+/* ---- Demo panel ---- */
 .demo-backdrop .tn { max-width: 1320px; margin: 0 auto; box-shadow: 0 40px 90px -30px rgba(30, 39, 48, 0.55); }
 .eyebrow.b, .kicker.b { color: var(--blue); }
 .pill .dot.concept { background: var(--blue-b); }
@@ -555,7 +555,7 @@ html:not(.dark) .shot img.th-l { display: block; }
 <meta name="theme-color" content="#B7C3C5">
 <link rel="stylesheet" href="/assets/canvas.css?v=5">
 <script src="/assets/site.js?v=4" defer></script>
-<script src="/assets/demos.js?v=3" defer></script>
+<script src="/assets/demos.js?v=4" defer></script>
 </head>
 <body>
 
@@ -574,7 +574,6 @@ html:not(.dark) .shot img.th-l { display: block; }
         <div class="menu">
           <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
           <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
-          <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
           <a href="/dop/" aria-current="page"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
@@ -667,7 +666,7 @@ html:not(.dark) .shot img.th-l { display: block; }
       <ul class="pl-points">
         <li><b>Predictable spend.</b> Watching ten services or a thousand costs no model calls; model spend comes from real tasks and is capped by per-task and per-day budgets and a kill switch.</li>
         <li><b>A deterministic layer you can read.</b> Pollers are code set up in Settings, a query, a check, an interval, never a prompt. Every run, what it read and what it handed on are counted on the Sources page; every model call, approval and command lands in the audit log.</li>
-        <li><b>The operators need no AI.</b> SKT, Subnet, Alert, Team Network, Ward and FinOps Operators are plain code, and DOP&rsquo;s pollers read them at no model cost. A model is called only when a task needs judgement, such as a fix or a chat, and it can be <a class="inline-link" href="#own-model">your own model</a> at $0 a token.</li>
+        <li><b>The operators need no AI.</b> SKT, Subnet, Alert, Ward and FinOps Operators are plain code, and DOP&rsquo;s pollers read them at no model cost. A model is called only when a task needs judgement, such as a fix or a chat, and it can be <a class="inline-link" href="#own-model">your own model</a> at $0 a token.</li>
         <li><b>Data stays put.</b> Pollers run inside your network, next to core. Nothing reaches a model until a task needs it, and what a task reads is redacted first.</li>
         <li><b>Your own AI model.</b> Run the cheap work on your own GPU or CPU at $0 a token, or switch on local-only mode so no prompt leaves your network. <a class="inline-link" href="#own-model">How</a></li>
         <li><b>Fewer tokens, fewer questions.</b> Less text sent to a model means less to review with your vendor and data-protection teams.</li>

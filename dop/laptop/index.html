@@ -326,7 +326,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .nav-menu .menu .all { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 10px; border-radius: 0 0 8px 8px; }
 @media (max-width: 640px) { .nav-menu .menu { position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); min-width: 0; } }
 
-/* ---- Team Network page ---- */
+/* ---- Demo panel ---- */
 .demo-backdrop .tn { max-width: 1320px; margin: 0 auto; box-shadow: 0 40px 90px -30px rgba(30, 39, 48, 0.55); }
 .eyebrow.b, .kicker.b { color: var(--blue); }
 .pill .dot.concept { background: var(--blue-b); }
@@ -505,7 +505,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 <meta name="theme-color" content="#B7C3C5">
 <link rel="stylesheet" href="/assets/canvas.css?v=5">
 <script src="/assets/site.js?v=4" defer></script>
-<script src="/assets/demos.js?v=3" defer></script>
+<script src="/assets/demos.js?v=4" defer></script>
 <style>
 /* this page: long commands wrap inside their box instead of running past its edge */
 .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -528,7 +528,6 @@ footer a:hover { color: var(--text); text-decoration: underline; }
         <div class="menu">
           <a href="/subnet-operator/"><b>Subnet Operator</b><span>Cloud network inventory · stable</span></a>
           <a href="/alert-operator/"><b>Alert Operator</b><span>Prometheus alert rule inventory · stable</span></a>
-          <a href="/team-network/"><b>Team Network</b><span>Team subnets, nodes and VPN access · commercial</span></a>
           <a href="/skt-operator/"><b>SKT Operator</b><span>System Kernel Tuning for nodes and GPUs · stable</span></a>
           <a href="/dop/" aria-current="page"><b>DOP Operator</b><span>An AI DevOps engineer for your ticket queue · free, stable</span></a>
           <a href="/ward-operator/"><b>Ward Operator</b><span>Kubernetes security, ranked by reachability · free, early release</span></a>
