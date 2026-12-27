@@ -16,7 +16,7 @@
 <meta property="og:description" content="The open core (DOP Operator, the operators, KurwaDB) is free for one team and one cluster. Hyperhands Enterprise adds one control plane across clusters, SSO, high availability, air-gapped installs, compliance export and white-label, all installed in your own infrastructure.">
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta property="article:published_time" content="2026-12-18">
-<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-27">
 <meta property="article:section" content="Hyperhands">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Hyperhands Enterprise: AI DevOps in your own infrastructure, under your brand">
@@ -56,7 +56,7 @@
     <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag hh">Hyperhands</span></div>
     <h1>Hyperhands Enterprise: AI DevOps in your own infrastructure, under your brand</h1>
     <p class="dek">The core is free and open: DOP Operator, the operators, KurwaDB. Enterprise is what a company needs to run it across every cluster and team, inside its own perimeter, and, if it wants, under its own name.</p>
-    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span class="upd">Updated 26 December 2026 (rewritten)</span><span>7 min read</span></div>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span class="upd">Updated 27 December 2026</span><span>7 min read</span></div>
   </div>
 </header>
 <article class="body">
@@ -86,7 +86,7 @@
   <li><strong>One control plane</strong> across many clusters and teams: fleet, findings and tasks company-wide. Approvals still open in each team's own DOP, with that team's people.</li>
   <li><strong>White-label</strong>: product name, logo, colours, domain, sign-in page, help links and e-mails from the company's own address.</li>
   <li><strong>Identity</strong>: SSO with SAML 2.0 or OIDC, SCIM for joiners and leavers, roles over the company, department, team and service tree that DOP's knowledge already uses.</li>
-  <li><strong>High availability</strong>: several DOP replicas and the <a href="https://kurwadb.dev">KurwaDB</a> cluster mode (Raft, three replicas, mutual TLS, encrypted backups to S3-compatible storage). The cluster mode is built and measured; DOP already writes to it on our own install.</li>
+  <li><strong>High availability</strong>: several DOP replicas and the <a href="https://kurwadb.dev">KurwaDB</a> cluster mode (Raft, three replicas, mutual TLS, encrypted backups to S3-compatible storage). The cluster mode is built and measured; since 27 December 2026 it holds the record of DOP's state on our own install, and SQLite is switched off there.</li>
   <li><strong>Air-gapped installs</strong>: an offline bundle with images, the Helm chart, SBOMs and signatures; updates carried in and applied on the company's schedule; long-term support versions.</li>
   <li><strong>Audit and compliance</strong>: export to a SIEM (syslog, CEF, OpenTelemetry logs or a webhook), long retention and legal hold, reports that map controls to evidence for SOC 2, ISO 27001 and data-protection law.</li>
   <li><strong>An organisation model gateway</strong>: budgets and chargeback per team, own or local models.</li>

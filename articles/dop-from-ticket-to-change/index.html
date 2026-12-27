@@ -16,7 +16,7 @@
 <meta property="og:description" content="An illustrated walk through DOP Operator: an alert becomes a finding in the Inbox, the agent reads, a change waits on an approval card, the second approver is reached by voice, core runs the change, and the follow-up work becomes an issue from the chat.">
 <meta property="og:image" content="https://hypersurgery.dev/assets/hypersurgery-mark-512.png">
 <meta property="article:published_time" content="2026-12-18">
-<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-27">
 <meta property="article:section" content="DOP Operator">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="From ticket to change: one incident through DOP">
@@ -56,7 +56,7 @@
     <div class="crumbs"><a href="/articles/">Articles</a> · <span class="tag dop">DOP Operator</span></div>
     <h1>From ticket to change: one incident through DOP</h1>
     <p class="dek">One made-up night, start to finish: the alert, the Inbox, the chat, the card with the exact command, and the issue that keeps it from happening again.</p>
-    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span class="upd">Updated 26 December 2026</span><span>8 min read</span></div>
+    <div class="meta"><span>Ivan Drago</span><time datetime="2026-12-18">18 December 2026</time><span class="upd">Updated 27 December 2026</span><span>8 min read</span></div>
   </div>
 </header>
 <article class="body">
@@ -174,7 +174,7 @@ container checkout: shop/checkout:2.8.0 → shop/checkout:2.7.3</code></pre>
 
 <h2>Where the record lives</h2>
 
-<p>dop's state, the audit chain included, is moving from SQLite to <a href="https://kurwadb.dev">KurwaDB</a>, our memory engine for AI agents. On our own install every write now also goes to a KurwaDB cluster of three replicas, and the two stores are compared on reads. Reads move over part by part once a week passes without a difference; then SQLite is retired. For the night above, nothing changes: the same chain, the same hashes, verified the same way.</p>
+<p>dop's state, the audit chain included, lives in <a href="https://kurwadb.dev">KurwaDB</a>, our memory engine for AI agents. On our own install, since 27 December 2026, it is the only store, in record mode: the record is a KurwaDB cluster of three replicas (Raft, mutual TLS, client tokens). SQLite is switched off and never opened; its files are kept only as a rollback point, and <code>dop admin store export-sqlite</code> is the way back. Age-encrypted backups go to a separate backup host every hour, and record mode refuses to start without a recent backup mark. When we killed the cluster's leader in the middle of a write, a new one was elected in about 1.1 s, and nothing was lost or written twice. For the night above, nothing changes: the same chain, the same hashes, verified the same way.</p>
 
 <h2>What we would like to be better</h2>
 

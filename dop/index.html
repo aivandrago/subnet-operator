@@ -883,7 +883,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
       <div class="arch-scroll">
       <svg class="arch-svg" viewBox="0 0 1160 640" role="img" aria-labelledby="arch-title arch-desc" xmlns="http://www.w3.org/2000/svg">
         <title id="arch-title">DOP Operator architecture</title>
-        <desc id="arch-desc">Tickets, chat, alerts and the operators' objects come in on the left. Pollers and a receiver, plain code at no model cost, read them and push what they read to dop core. dop core is one process: the dashboard, API and MCP server; a coordinator and one task agent per ticket; the policy engine that gives every command a tier; approvals and the outbox; the credential broker and the egress proxy. Its state sits in the same process: KurwaDB, an embedded store written in Rust, with hybrid search that filters first, a vector index with 8-bit rescoring, an in-process embedding model, fail-closed budget counters, a hash-chained audit and a TTL cache, written beside SQLite. Claude, or your own model, is called only for judgement. Allowed steps run in one short-lived worker per ticket and change your clouds, git hosts, servers and databases.</desc>
+        <desc id="arch-desc">Tickets, chat, alerts and the operators' objects come in on the left. Pollers and a receiver, plain code at no model cost, read them and push what they read to dop core. dop core is one process: the dashboard, API and MCP server; a coordinator and one task agent per ticket; the policy engine that gives every command a tier; approvals and the outbox; the credential broker and the egress proxy. Its state sits in the same process: KurwaDB, an embedded store written in Rust, with hybrid search that filters first, a vector index with 8-bit rescoring, an in-process embedding model, fail-closed budget counters, a hash-chained audit and a TTL cache. The record of that state is a KurwaDB cluster of three replicas (Raft, mutual TLS); SQLite is switched off. Claude, or your own model, is called only for judgement. Allowed steps run in one short-lived worker per ticket and change your clouds, git hosts, servers and databases.</desc>
         <defs>
           <marker id="arch-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ar-h"/></marker>
         </defs>
@@ -947,11 +947,11 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
         <text x="508" y="566" class="s">· fail-closed budget counters</text>
         <text x="508" y="584" class="s">· hash-chained audit · TTL cache</text>
         <rect x="748" y="446" width="100" height="148" rx="10" class="bx"/>
-        <text x="798" y="490" class="t" text-anchor="middle">SQLite</text>
-        <text x="798" y="514" class="s" text-anchor="middle">written</text>
-        <text x="798" y="532" class="s" text-anchor="middle">first,</text>
-        <text x="798" y="550" class="s" text-anchor="middle">compared</text>
-        <text x="798" y="568" class="s" text-anchor="middle">side by side</text>
+        <text x="798" y="490" class="t" text-anchor="middle">Cluster</text>
+        <text x="798" y="514" class="s" text-anchor="middle">the record</text>
+        <text x="798" y="532" class="s" text-anchor="middle">3 replicas</text>
+        <text x="798" y="550" class="s" text-anchor="middle">Raft</text>
+        <text x="798" y="568" class="s" text-anchor="middle">mutual TLS</text>
         <path d="M746 520 L724 520" class="ar" marker-end="url(#arch-a)" marker-start="url(#arch-a)"/>
         <!-- out -->
         <text x="912" y="96" class="lb">CHANGES, ONLY AS ALLOWED</text>
@@ -974,7 +974,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
         <path d="M884 527 L908 527" class="ar" marker-end="url(#arch-a)"/>
       </svg>
       </div>
-      <figcaption>The model can ask for anything; the policy engine (code) and a person decide what runs. The store and SQLite live in core's own volume.</figcaption>
+      <figcaption>The model can ask for anything; the policy engine (code) and a person decide what runs. The store's record is a KurwaDB cluster of three replicas; SQLite is off.</figcaption>
     </figure>
 
     <div class="kw-block reveal" id="kurwadb">
@@ -991,7 +991,8 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <li><b>Budget counters that fail closed</b>: the spend of a task and of the day change in one durable write or not at all, an add over a limit is refused, and an error is never taken for “ok”.</li>
           <li><b>A hash-chained audit</b>: each row carries the hash of the one before it, and the whole chain can be verified at any time.</li>
           <li><b>A TTL cache</b> for answers that may be reused, such as review drafts.</li>
-          <li><b>Moved over with care.</b> SQLite is still written first and KurwaDB beside it. A part's reads move to KurwaDB only after a stretch of side-by-side reads with no difference, and any difference or error sends that part back to SQLite. Knowledge, spend and audit are served by KurwaDB today; tasks, sessions and the rest follow part by part.</li>
+          <li><b>The only store, in record mode.</b> Since 27 December 2026 dop runs on KurwaDB alone. The record is a KurwaDB cluster of three replicas (Raft, mutual TLS, client tokens); SQLite is never opened, and its files are kept only as a rollback point (<code>dop admin store export-sqlite</code> is the way back). Age-encrypted backups go to a separate backup host every hour, and record mode refuses to start without a recent backup mark. The cutover took 2 min 41 s of downtime.</li>
+          <li><b>Faster than SQLite, and nothing lost on failover.</b> After the first load a page needs no round trip to the cluster. Page p50 on the record store against SQLite: inbox 0.69 ms vs 1.57 ms, knowledge 0.92 vs 11.2, fleet 0.56 vs 2.46, tasks 0.51 vs 3.33. With the leader killed in the middle of a write, a new one was elected in about 1.1 s, and nothing was lost or doubled.</li>
         </ul>
       </div>
       <div class="kw-num">
@@ -1043,7 +1044,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
       <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div><div><h4>Only core applies</h4><p>An apply step runs fixed commands in the task's worker, started by core. The model is not called and the agent is never granted <code>terraform apply</code>.</p></div></div>
       <div class="principle reveal"><div class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><h4>Credentials per step</h4><p>Root secrets stay in the OS keychain or an encrypted store. A step gets short-lived credentials through the worker's exec stream, never in a pod spec, revoked after.</p></div></div>
       <div class="principle reveal"><div class="icon r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 15l4 4M21 15l-4 4"/></svg></div><div><h4>Redaction everywhere</h4><p>Every secret value it handed out is stripped from output before it reaches the model, the dashboard, a ticket or Slack.</p></div></div>
-      <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h4>An audit you can verify</h4><p>Every call, approval, refusal and message in a hash-chained log, kept in the embedded store and in SQLite and verified row by row. One kill switch stops every agent and revokes every credential.</p></div></div>
+      <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h4>An audit you can verify</h4><p>Every call, approval, refusal and message in a hash-chained log, kept in KurwaDB, recorded in its three-replica cluster, and verified row by row. One kill switch stops every agent and revokes every credential.</p></div></div>
       <div class="principle reveal"><div class="icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><div><h4>Servers and databases under the same rules</h4><p>On SSH hosts a command is argv, never a shell; reads run, changes wait, destructive ones are refused, host keys are pinned after a person compares the fingerprint, and a production command is approved with one button that names the host. A SQL change gets a dry run and a row bound first, a person approves the exact statement, and the database client runs in a short-lived container or pod of its own.</p></div></div>
       <div class="principle reveal"><div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><div><h4>AI suggests, people confirm</h4><p>What agents learn about your services waits for review. An AI suggestion for a fact shows where it came from and how sure it is; it is never saved, or confirmed, by itself.</p></div></div>
     </div>
@@ -1176,10 +1177,10 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
       <div>
         <span class="chip built">built</span>
         <h3>The embedded store, measured in the product</h3>
-        <p>KurwaDB has its own page: calls and latency per kind, KurwaDB against SQLite on the same reads and writes, memory, disk per part,
-          the chains and their last verify, side-by-side reads and which parts KurwaDB answers. <a class="inline-link" href="#kurwadb">What KurwaDB is</a>.</p>
+        <p>KurwaDB has its own page: calls and latency per kind, memory, disk per part, and the chains and their last verify.
+          The screenshot is from the move, when the page also compared KurwaDB with SQLite on the same reads and writes; SQLite is off since 27 December 2026. <a class="inline-link" href="#kurwadb">What KurwaDB is</a>.</p>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-kurwadb-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The KurwaDB page in DOP Operator: state healthy, calls per second, p50 and p99 per kind, KurwaDB against SQLite, memory and disk, the audit chain verified"><img class="th-l" src="img/s-kurwadb-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The KurwaDB page, Haze theme"><figcaption>KurwaDB inside dop: healthy, side-by-side reads with no difference.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-kurwadb-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The KurwaDB page in DOP Operator: state healthy, calls per second, p50 and p99 per kind, KurwaDB against SQLite, memory and disk, the audit chain verified"><img class="th-l" src="img/s-kurwadb-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The KurwaDB page, Haze theme"><figcaption>KurwaDB inside dop during the move: healthy, side-by-side reads with SQLite with no difference.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
