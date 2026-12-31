@@ -588,7 +588,7 @@ html:not(.dark) .shot img.th-l { display: block; }
       <a class="wide" href="#install">Install</a>
       <a class="wide" href="#hyperhands">Hyperhands</a>
           </div>
-    <span class="pill hide-sm"><span class="dot"></span>Stable · v1.7.0 · free</span>
+    <span class="pill hide-sm"><span class="dot"></span>Stable · v1.9.0 · free</span>
   </div>
 </nav>
 
@@ -597,7 +597,7 @@ html:not(.dark) .shot img.th-l { display: block; }
   <div class="grid-bg"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow b">DOP Operator · v1.7.0 · free</div>
+      <div class="eyebrow b">DOP Operator · v1.9.0 · free</div>
       <h1>Your DevOps queue, worked by agents. <span class="grad-b">You approve the exact plan.</span></h1>
       <p class="lead">Agents work your DevOps tickets; you approve the exact plan.</p>
       <div class="cta">
@@ -607,7 +607,7 @@ html:not(.dark) .shot img.th-l { display: block; }
         <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=dop">Talk to us</a>
       </div>
       <div class="hero-meta facts">
-        <span class="fact-st">Stable · v1.7.0 · free</span>
+        <span class="fact-st">Stable · v1.9.0 · free</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Dry-run by default</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>No model on apply</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Self-hosted: Kubernetes or Docker</span>
@@ -723,7 +723,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
       <div class="safe-plain">
         <h3>Where it stands</h3>
         <ul>
-          <li><b>Stable, v1.7.0.</b> Signed images on a public registry and an install kit for Docker Compose or Kubernetes. It runs every day on our own infrastructure and tickets.</li>
+          <li><b>Stable, v1.9.0.</b> Signed images on a public registry and an install kit for Docker Compose or Kubernetes. It runs every day on our own infrastructure and tickets.</li>
           <li><b>Free.</b> No account, no pull token, no licence key. You pay only for your own model usage.</li>
           <li><b>Claude first.</b> A Claude subscription token or an API key, plus your <a class="inline-link" href="#own-model">own model</a> for light or local-only work if you want.</li>
         </ul>
@@ -1238,7 +1238,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
 <section id="install" class="alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="kicker b">Install · v1.7.0 · free</div>
+      <div class="kicker b">Install · v1.9.0 · free</div>
       <h2>One binary and Claude. No account needed.</h2>
       <p>The <code>dop</code> binary pulls our signed images from a public registry: nothing to build, no pull token
         and no licence key. A new install starts in dry-run: Claude plans and reads, and nothing outside changes.</p>
@@ -1247,6 +1247,8 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
       <div class="code reveal"><div class="code-head"><b>quick start</b><span>macOS · Linux · Docker</span></div>
 <pre><span class="c"># the dop binary, checked against SHA256SUMS</span>
 curl -fsSL https://registry.hypersurgery.dev/dop/install.sh | sh
+<span class="c"># or the full dop (Node.js 22.13+), for dop local up --native, no checkout, no build</span>
+curl -fsSL https://registry.hypersurgery.dev/dop/install.sh | sh -s -- --full
 
 <span class="c"># Claude, through your subscription</span>
 claude setup-token
@@ -1314,7 +1316,7 @@ dop local run task new TEST-1 "Check what is visible in the cluster"</pre></div>
       <h2>Short answers.</h2>
     </div>
     <div class="faq reveal">
-      <details><summary>Can I install it today?</summary><p>Yes. v1.7.0 is a stable release and free: install the <code>dop</code> binary, give it your Claude token and run <code>dop local up</code>; for a server, the kit with <code>docker compose up -d</code> or <code>kubectl apply -k kubernetes/</code>. See <a class="inline-link" href="#install">Install</a>. No account and no licence key.</p></details>
+      <details><summary>Can I install it today?</summary><p>Yes. v1.9.0 is a stable release and free: install the <code>dop</code> binary, give it your Claude token and run <code>dop local up</code>; for a server, the kit with <code>docker compose up -d</code> or <code>kubectl apply -k kubernetes/</code>. See <a class="inline-link" href="#install">Install</a>. No account and no licence key.</p></details>
       <details><summary>Does the model ever change production by itself?</summary><p>No. Production and access-granting steps are W1: a person approves the exact plan, and core applies that plan with fixed commands. The model is not called on apply.</p></details>
       <details><summary>Which model does it use?</summary><p>Claude, through a Claude subscription token or an API key. A small model sorts Slack chatter, larger ones triage, plan and work. A daily budget per model, and a page with the tokens spent.</p></details>
       <details><summary>What if a ticket text tries to talk the agent into something?</summary><p>Ticket and chat text is treated as data. Tiers are enforced outside the model, a playbook the model names but code did not offer never runs, and tools that are not declared are never offered.</p></details>
@@ -1331,7 +1333,7 @@ dop local run task new TEST-1 "Check what is visible in the cluster"</pre></div>
 
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · DOP Operator · v1.7.0 · free · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · Articles: <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a> · <a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a> · <a href="/articles/dop-from-ticket-to-change/">From ticket to change</a> · <a href="/articles/hyperhands-service-as-a-software/">Hyperhands</a></span>
+    <span><a href="/">Hypersurgery</a> · DOP Operator · v1.9.0 · free · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · Articles: <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a> · <a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a> · <a href="/articles/dop-from-ticket-to-change/">From ticket to change</a> · <a href="/articles/hyperhands-service-as-a-software/">Hyperhands</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>

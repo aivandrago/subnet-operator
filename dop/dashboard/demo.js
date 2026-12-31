@@ -44,8 +44,8 @@
   }
   function suggest(key) {
     var a = [
-      { index: 0, status: 'proposed', confidence: 'high', sources: [{ ref: 'F12', label: 'fact: the data team works from eu-central-1' }], why: 'The data team works from eu-central-1; the partner reads a daily export only.' },
-      { index: 1, status: 'proposed', confidence: 'medium', sources: [{ ref: 'acme/infra', label: 'acme/infra: modules/s3/lifecycle.tf' }], why: 'The other analytics buckets keep exports 90 days.' },
+      { index: 0, status: 'proposed', answer: 'eu-central-1', confidence: 'high', sources: [{ ref: 'F12', label: 'fact: the data team works from eu-central-1' }], why: 'The data team works from eu-central-1; the partner reads a daily export only.' },
+      { index: 1, status: 'proposed', answer: '90 days, as the other analytics buckets', confidence: 'medium', sources: [{ ref: 'acme/infra', label: 'acme/infra: modules/s3/lifecycle.tf' }], why: 'The other analytics buckets keep exports 90 days.' },
       { index: 2, status: 'open', why: 'no fact or file names the cost centre' }];
     return { id: 'demo-sg-' + key, costUsd: 0.0031, model: 'claude-haiku-4-5', ms: 2400, answers: a,
       draft: '1. eu-central-1: the data team works from there; the partner can read the daily export cross-region.\n2. 90 days, as the other analytics buckets.\n3. [open: your answer]' };
@@ -55,10 +55,13 @@
     var u = new URL(typeof input === 'string' ? input : input.url, location.href);
     var at = u.pathname.indexOf('/api/'); if (at < 0 || u.origin !== location.origin) return real(input, init);
     var path = u.pathname.slice(at), method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+    // the look stays in this browser (a visitor's theme), as with a core that keeps no preferences
+    if (path === '/api/me/prefs') return Promise.resolve(reply(404, { error: 'kept in this browser' }));
     if (method === 'GET') {
       var hit = find(path, u.search);
       if (hit) return Promise.resolve(reply(hit.status, move(hit.body)));
       if (made[path]) return Promise.resolve(reply(200, made[path](u)));
+      (window.__DOP_DEMO_MISS = window.__DOP_DEMO_MISS || []).push(path + u.search);
       return Promise.resolve(reply(404, { error: 'Not in the demo' }));
     }
     var m = /^\/api\/tasks\/([^/]+)\/answer\/suggest$/.exec(path);

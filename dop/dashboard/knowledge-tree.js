@@ -1,12 +1,16 @@
 // dop · Knowledge → Tree (SPEC §5.6, owner 2026-12-22): the knowledge tree as a real tree. Company → department → team →
 // service → environment, repository, cloud account (and the hosts, clusters and runners the learn step found), with
-// connector lines, chevrons, an icon per kind, small counters (facts · learned · to review · gaps), a health dot, and
-// the node's own page beside it on a wide screen (the very page of #knowledge/node/…, drawn in a pane). Keyboard:
-// ↑ ↓ move, ← → fold and open, Enter opens the page, / searches. A search opens the ancestors of its matches and dims
+// connector lines, chevrons, an icon per kind, small counters (facts · learned · to review · gaps), a health dot. The
+// tree takes the whole width; a selected node opens its own page (the very page of #knowledge/node/…) in a drawer
+// from the right, as the chat drawer slides in (owner 2026-12-27): on a wide screen the page makes room for it, on a
+// narrower one it lies over the tree, on a phone it covers the screen. × or Esc closes it (a step of its own, so Back
+// opens it again), ⤢ opens the node's page on its own, its left edge sets its width (kept in the browser). Keyboard:
+// ↑ ↓ move, ← → fold and open, Enter opens the page, Esc closes the drawer, / searches. A search opens the ancestors of its matches and dims
 // the rest. A Map shows the same tree as a horizontal tidy tree (plain SVG) with pan and zoom. What is selected, what
 // is open, the search and Tree/Map are in the address; a click, a bulk fold and Tree/Map are steps of their own, keys
 // and single folds change the address in place (as the review desk's j/k). The scroll of the tree is kept with the
 // history entry by nav (data-nav-scroll), so Back and Forward find the tree as it was.
+// Above the tree: the Overview's numbers, the same row of the same size (knowledgeTiles; owner 2026-12-30, 12-31).
 // A big tree (past 80 nodes) folds every node with more than 12 below it until it is opened (as #213 did).
 // Uses the page's helpers (h, ico, api, shell, route, knowledgeTabs, factForm, knodeBody, …), read when it runs.
 (() => {
@@ -33,9 +37,12 @@
   const css = `
 /* the block around the tree scrolls sideways for other pages; here it would stop the tree from staying in view */
 .blk>.blkb:has(>.kt-split){overflow:visible}
-.kt-split{display:grid;grid-template-columns:var(--ktw,480px) 12px minmax(0,1fr);align-items:start;margin:4px 0 0}
-.kt-split[data-show=map]{grid-template-columns:minmax(0,var(--ktmw,1.55fr)) 12px minmax(380px,1fr)}
-.kt-left{position:sticky;top:62px;height:calc(100vh - 78px);min-height:420px;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:12px;background:var(--panel);min-width:0;overflow:hidden}
+.kt-split{--ktdw:min(600px,max(440px,46vw));margin:4px 0 0}
+/* the drawer open on a wide screen: the page makes room for it (main's padding, set by push()); narrower, it lies over */
+main:has(.kt-split){transition:padding-right .18s}
+main:has(.kt-split[data-push]){padding-right:var(--ktpush,28px)}
+/* as tall as the screen leaves room for: scrolled to the end of the page, the whole tree is in view */
+.kt-left{position:sticky;top:62px;height:calc(100dvh - var(--toph,52px) - 110px);min-height:420px;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:12px;background:var(--panel);min-width:0;overflow:hidden}
 .kt-tools{display:flex;flex-direction:column;gap:7px;padding:10px 10px 9px;border-bottom:1px solid var(--line2);background:var(--panel)}
 .kt-find{display:flex;gap:8px;align-items:center}
 .kt-find input[type=search]{flex:1;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);color:var(--ink)}
@@ -92,10 +99,19 @@
 .kt-deps a{color:var(--ink2);text-decoration:underline;text-decoration-color:var(--kt-line)}
 .kt-deps a:hover{color:var(--ink)}
 .kt-none{padding:14px;color:var(--ink2)}
-.kt-rz{align-self:stretch;cursor:col-resize;position:relative;outline:none;touch-action:none}
-.kt-rz::before{content:"";position:sticky;top:50vh;display:block;margin:0 auto;width:4px;height:44px;border-radius:2px;background:var(--line)}
+/* the drawer: the chat drawer's place, width, edge, shadow and slide (app.css .sidechat.drawer) */
+.kt-pane{position:fixed;top:var(--toph,52px);right:0;bottom:0;width:min(var(--ktdw),100vw);box-sizing:border-box;margin:0;z-index:6;display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.12);visibility:hidden;transform:translateX(105%);transition:transform .18s,visibility .18s}
+/* visible at once when it opens (a field in it can take the focus right away), hidden only once it slid out */
+.kt-pane.open{visibility:visible;transform:none;transition:transform .18s,visibility 0s}
+.kt-pane.still{transition:none}
+.kt-dh{display:flex;align-items:center;gap:6px;padding:10px 14px 8px 18px;border-bottom:1px solid var(--line2)}
+.kt-dh .lbl{margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kt-dh .btn{display:inline-grid;place-items:center;min-width:30px;padding:2px 9px;text-decoration:none}
+.kt-db{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 16px 24px 18px}
+.kt-pane [data-knode-open]{display:none} /* ⤢ in the drawer's head opens the page on its own */
+.kt-rz{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;outline:none;touch-action:none;z-index:1}
+.kt-rz::before{content:"";position:absolute;left:3px;top:calc(50% - 22px);width:4px;height:44px;border-radius:2px;background:transparent}
 .kt-rz:hover::before,.kt-rz:focus-visible::before,.kt-rz.drag::before{background:var(--focus)}
-.kt-pane{min-width:0}
 .kt-pane .kt-add{border:1px solid var(--line2);border-radius:12px;background:var(--panel);padding:10px 12px;margin:0 0 14px}
 .kt-pane .kt-add .kquick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.kt-pane .kt-add [data-fact-text]{flex:1 1 260px;min-width:0}
 .kt-pane .kt-add>p{margin:6px 0 0}
@@ -129,18 +145,17 @@
 .kt-mapctl button:focus-visible{outline:2px solid var(--focus)}
 .kt-showseg{margin-left:auto}
 @media (max-width:760px){
-  .kt-split,.kt-split[data-show=map]{display:flex;flex-direction:column}
+  .kt-pane{top:0;width:100vw;border-left:0;z-index:7}
   .kt-left{position:static;height:auto;min-height:0;border-radius:10px;overflow:visible}
   .kt-tools{border-radius:10px 10px 0 0}
   .kt-scroll{overflow:visible;padding-bottom:8px}
   .kt-rows{min-width:0}
   .kt-line{white-space:normal;flex-wrap:wrap;row-gap:2px;padding:6px 0}
   .kt-act{display:none}.kt-row[aria-selected=true] .kt-act{display:inline-flex}
-  .kt-rz,.kt-pane,.kt-showseg,.kt-find kbd{display:none}
-  .kt-split[data-add] .kt-pane{display:block;order:-1}.kt-split[data-add] .kt-pane .knode,.kt-split[data-add] .kt-pane .kt-wait{display:none}
+  .kt-rz,.kt-showseg,.kt-find kbd{display:none}
   .kt-pane .kt-add .kquick>*{width:100%}
 }
-@media (prefers-reduced-motion:reduce){.kt-depw,.kt-chev svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.kt-depw,.kt-chev svg,.kt-pane,.kt-pane.open,main:has(.kt-split){transition:none}}
 `;
   document.head.append(Object.assign(document.createElement('style'), { textContent: css }));
 
@@ -189,7 +204,7 @@
     const x = q.get('x') || '';
     return { sel: arg.startsWith('tree/') ? arg.slice(5) : '', x: /^(all|0|[1-9])$/.test(x) ? x : '', open: new Set(split(q.get('open'))), shut: new Set(split(q.get('shut'))),
       find: q.get('find') || '', only: q.get('only') === '1', show: q.get('show') === 'map' ? 'map' : 'tree', add: q.get('add') === '1',
-      // the tab of the node beside the tree and a section of its facts (index.html knodeWant reads them)
+      // the tab of the node beside the tree and a section of its facts (knowledge.js knodeWant reads them)
       tab: q.get('tab') || '', sec: q.get('sec') || '' };
   }
   function hrefOf(st) {
@@ -250,7 +265,9 @@
   }
 
   // ---------------------------------------------------------------- rows
-  const shownId = () => (S.st.sel && S.byId.has(S.st.sel) ? S.st.sel : (S.roots[0] || {}).id);
+  // the node in the drawer ('' when it is closed), and the row the keys start from (the last one selected, else the first)
+  const selId = () => (S.st.sel && S.byId.has(S.st.sel) ? S.st.sel : '');
+  const curId = () => selId() || (S.cur && S.byId.has(S.cur) ? S.cur : (S.roots[0] || {}).id);
   function marked(text) {
     const q = S.st.find.trim();
     const i = q ? text.toLowerCase().indexOf(q.toLowerCase()) : -1;
@@ -286,12 +303,12 @@
     return h('div', { class: 'kt-depw' }, h('div', { class: 'kt-deps', 'data-tree-deps': n.id }, h('span', {},
       out.length ? ['depends on → ', list(out)] : null, out.length && inn.length ? ' · ' : null, inn.length ? ['needed by ← ', list(inn)] : null)));
   }
-  function row(n, d, guides, last, sel, dim) {
+  function row(n, d, guides, last, sel, cur, dim) {
     const ks = kidsOf(n.id);
     const open = ks.length ? isOpen(n) : false;
     const label = KIND_LABEL[n.kind] || n.kind;
     return h('div', { class: 'kt-row', role: 'treeitem', 'data-node': n.id, 'data-kind': n.kind, 'aria-level': String(d + 1), 'aria-expanded': ks.length ? String(open) : null,
-      'aria-selected': String(sel), tabindex: sel ? '0' : '-1', ...(dim ? { 'data-dim': '' } : {}), ...(S.match.has(n.id) ? { 'data-hit': '' } : {}) },
+      'aria-selected': String(sel), tabindex: cur ? '0' : '-1', ...(dim ? { 'data-dim': '' } : {}), ...(S.match.has(n.id) ? { 'data-hit': '' } : {}) },
       d ? h('span', { class: 'kt-g', 'aria-hidden': 'true' }, guides.map((g) => h('i', { class: g ? 'v' : '' })), h('i', { class: last ? 'end' : 'tee' })) : null,
       ks.length ? h('button', { type: 'button', class: 'kt-chev', tabindex: '-1', 'aria-label': `${open ? 'Fold' : 'Open'} ${n.title}`, 'data-tree-toggle': n.id, ...(S.big && ks.length > WIDE ? { 'data-tree-fold': n.id } : {}) }, ico(CHEV, 14))
         : h('span', { class: 'kt-chev none', 'aria-hidden': 'true' }),
@@ -327,9 +344,10 @@
     const t0 = performance.now();
     const q = !!S.st.find.trim();
     S.flat = visible();
-    const sel = shownId();
+    const sel = selId();
+    const cur = curId();
     const had = document.activeElement && S.rows.contains(document.activeElement) ? document.activeElement.closest('[data-node]')?.dataset.node : null;
-    S.rows.replaceChildren(...(S.flat.length ? S.flat.map((x) => row(x.n, x.d, x.guides, x.last, x.n.id === sel, q && !S.match.has(x.n.id) && !S.qanc.has(x.n.id)))
+    S.rows.replaceChildren(...(S.flat.length ? S.flat.map((x) => row(x.n, x.d, x.guides, x.last, x.n.id === sel, x.n.id === cur, q && !S.match.has(x.n.id) && !S.qanc.has(x.n.id)))
       : [h('p', { class: 'kt-none', 'data-tree-nomatch': '' }, 'No node matches.')]));
     if (had) focusRow(had, false);
     S.drawMs = Math.round(performance.now() - t0);
@@ -372,7 +390,7 @@
     const box = S.map.box;
     const pos = mapLayout();
     const q = !!S.st.find.trim();
-    const sel = shownId();
+    const sel = selId();
     let d = '';
     for (const p of pos.values()) for (const c of p.kids) { const k = pos.get(c.id); const mx = (p.x + k.x) / 2; d += `M${p.x + 6},${p.y}C${mx},${p.y} ${mx},${k.y} ${k.x - 6},${k.y}`; }
     const g = sv('g', { 'data-map-g': '' }, sv('path', { class: 'lk', d }));
@@ -400,9 +418,16 @@
     const sp = pos.get(sel);
     if (sp && S.map.follow) { S.map.follow = false; centreOn(sp); }
   }
+  /** The width of the Map not under the drawer (it lies over the Map below 1101 px; above, the page made room). */
+  function mapW() {
+    const box = S.map.box;
+    const W = box.clientWidth || 800;
+    if (!S.root || !S.root.hasAttribute('data-open')) return W;
+    return Math.max(160, Math.min(W, innerWidth - S.pane.offsetWidth - box.getBoundingClientRect().left));
+  }
   function fitMap() {
     const box = S.map.box;
-    const W = box.clientWidth || 800, H = box.clientHeight || 600;
+    const W = mapW(), H = box.clientHeight || 600;
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     for (const p of S.map.pos.values()) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x + 200); y0 = Math.min(y0, p.y - 14); y1 = Math.max(y1, p.y); }
     if (!Number.isFinite(x0)) { S.mz = { k: 1, x: 20, y: 20 }; return applyZoom(); }
@@ -413,7 +438,7 @@
   }
   function centreOn(p) {
     const box = S.map.box;
-    const W = box.clientWidth || 800, H = box.clientHeight || 600;
+    const W = mapW(), H = box.clientHeight || 600;
     const sx = p.x * S.mz.k + S.mz.x, sy = p.y * S.mz.k + S.mz.y;
     if (sx < 30 || sx > W - 160 || sy < 30 || sy > H - 30) { S.mz.x = W / 3 - p.x * S.mz.k; S.mz.y = H / 2 - p.y * S.mz.k; applyZoom(); }
   }
@@ -456,14 +481,26 @@
     });
     box.addEventListener('dblclick', (e) => { const g = e.target.closest('[data-map-node]'); const n = g && S.byId.get(g.dataset.mapNode); if (n && kidsOf(n.id).length) toggle(n); });
     box.addEventListener('keydown', keys);
+    // the drawer opening or closing changes the Map's width: the drawing stays where it is (it hangs from the left),
+    // and only a selected node that would end up out of sight is brought back into view
+    let rzT = 0;
+    new ResizeObserver(() => {
+      cancelAnimationFrame(rzT);
+      rzT = requestAnimationFrame(() => { if (!S.map.g || S.st.show !== 'map' || !box.isConnected) return; const p = S.map.pos.get(selId()); if (p) centreOn(p); });
+    }).observe(box);
     return box;
   }
 
   // ---------------------------------------------------------------- the node beside the tree
   function drawPane(force) {
-    const id = shownId();
-    const n = S.byId.get(id);
-    if (!n) { S.pane.replaceChildren(h('p', { class: 'kt-wait' }, 'Pick a node on the tree.')); S.paneKey = ''; return; }
+    const id = selId();
+    const n = id && S.byId.get(id);
+    if (!n) { showDrawer(false); S.paneKey = ''; S.addBox.hidden = true; delete S.root.dataset.add; return; }
+    S.dkind.textContent = cap(KIND_LABEL[n.kind] || n.kind);
+    S.dkind.title = n.title;
+    S.dopen.href = knodeHref(n);
+    S.dopen.setAttribute('aria-label', `Open the page of ${n.title} on its own`);
+    showDrawer(true);
     const addKey = `${id}|${S.st.add}`;
     if (S.addKey !== addKey) {
       S.addKey = addKey;
@@ -477,7 +514,10 @@
     const was = S.paneKey;
     S.paneKey = id;
     const seq = ++S.paneSeq;
-    if (was !== id) S.paneBody.replaceChildren(h('p', { class: 'kt-wait', 'data-kt-loading': '' }, `Loading ${n.title}…`));
+    // the node shown before the drawer closed keeps its page while it is read again
+    if (was !== id && S.paneShown !== id) S.paneBody.replaceChildren(h('p', { class: 'kt-wait', 'data-kt-loading': '' }, `Loading ${n.title}…`));
+    if (was !== id) S.db.scrollTop = 0;
+    S.paneShown = id;
     const m = /^#knowledge\/node\/([a-z]+)\/(.+)$/.exec(knodeHref(n));
     knodeBody(m[1], decodeURIComponent(m[2]), { pane: true, onAdd: () => select(id, { add: true, focus: false }) }).then((r) => {
       if (seq !== S.paneSeq || r.same) return;
@@ -485,6 +525,41 @@
     }).catch((e) => { if (seq === S.paneSeq && e.message !== 'sign in') S.paneBody.replaceChildren(h('div', { class: 'kill' }, e.message)); });
   }
   const phone = () => matchMedia(PHONE).matches;
+  /** The drawer in or out; a page drawn anew (Back to the tree, a reload) finds it open without the slide. */
+  function showDrawer(on) {
+    const was = S.pane.classList.contains('open');
+    if (on !== was) S.pane.classList.toggle('still', !S.root.isConnected);
+    S.pane.classList.toggle('open', on);
+    S.pane.inert = !on;
+    if (on) S.root.dataset.open = ''; else delete S.root.dataset.open;
+    push();
+  }
+  /**
+   * Room for the open drawer on a wide screen (past 1100 px, as the knowledge chat): main's right padding grows just
+   * enough that nothing of the page lies under it; narrower, the drawer lies over the tree.
+   */
+  function push() {
+    if (!S.root) return;
+    const main = S.root.closest('main');
+    const on = !!main && S.root.hasAttribute('data-open') && innerWidth > 1100;
+    if (!on) { delete S.root.dataset.push; return; }
+    const base = parseFloat(getComputedStyle(main).paddingLeft) || 28;
+    const pad = Math.max(base, Math.round(main.getBoundingClientRect().right - (innerWidth - S.pane.offsetWidth) + 20));
+    main.style.setProperty('--ktpush', `${pad}px`);
+    S.root.dataset.push = '';
+  }
+  addEventListener('resize', () => { if (S.root && S.root.isConnected) push(); });
+  /** × or Esc: the drawer closes (a step of its own: Back opens it again), the tree has the whole width, the row keeps the focus. */
+  function close() {
+    const id = selId();
+    if (!id) return;
+    Object.assign(S.st, { sel: '', add: false, tab: '', sec: '' });
+    S.drawn = '';
+    write(true);
+    if (S.st.show === 'map' && S.map) { if (S.map.g) litMap(''); } else lit('');
+    drawPane();
+    focusRow(id, false);
+  }
 
   // ---------------------------------------------------------------- what a person does
   /** Selects a node: the address (a new entry when `push`), the row lit and in view, the pane shows it (later when moved by keys). */
@@ -495,6 +570,7 @@
     // another node opens on Facts
     if (st.sel !== id) { st.tab = ''; st.sec = ''; }
     st.sel = id; st.add = !!o.add;
+    S.cur = id;
     const opened = reveal(id);
     S.drawn = ''; // the rows lit in place: the next visit of an address draws again
     write(o.push && !again);
@@ -548,7 +624,8 @@
   }
   function keys(e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    const cur = shownId();
+    if (e.key === 'Escape' && selId() && !e.target.closest('input, textarea, select')) { e.preventDefault(); close(); return; }
+    const cur = curId();
     const i = S.flat.findIndex((x) => x.n.id === cur);
     const at = S.flat[i];
     const go = (j) => { const x = S.flat[Math.max(0, Math.min(S.flat.length - 1, j))]; if (x) select(x.n.id, { soon: true }); };
@@ -575,8 +652,7 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; // a new tab: the link as it is
     if (a && a.hasAttribute('data-node-add-fact')) { e.preventDefault(); select(id, { push: true, add: true, focus: false }); return; }
     if (a && a.hasAttribute('data-dep')) { e.preventDefault(); select(a.dataset.dep, { push: true }); return; }
-    // a phone has no pane: the node's page, Back comes back here
-    if (phone()) { if (!a) location.hash = knodeHref(n); return; }
+    // a phone too: the drawer covers the screen, × or Back comes back to the tree
     e.preventDefault();
     select(id, { push: true });
   }
@@ -594,7 +670,7 @@
       S.find = h('input', { type: 'search', placeholder: 'Search the tree', 'aria-label': 'Search the tree', 'data-tree-find': '', autocomplete: 'off' });
       S.find.addEventListener('input', () => { clearTimeout(fT); fT = setTimeout(() => { S.st.find = S.find.value.trim(); search(); for (const id of S.qanc) S.st.shut.delete(id); write(false); draw(); }, 120); });
       S.find.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { if (S.find.value) { S.find.value = ''; S.find.dispatchEvent(new Event('input')); } else focusRow(shownId()); e.preventDefault(); }
+        if (e.key === 'Escape') { if (S.find.value) { S.find.value = ''; S.find.dispatchEvent(new Event('input')); } else focusRow(curId()); e.preventDefault(); }
         if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); clearTimeout(fT); S.st.find = S.find.value.trim(); search(); draw(); const first = S.flat.find((x) => S.match.has(x.n.id)) || S.flat[0]; if (first) select(first.n.id, { push: e.key === 'Enter' }); }
       });
       S.only = h('input', { type: 'checkbox', 'data-tree-only': '' });
@@ -612,12 +688,21 @@
           h('span', {}, 'Level'), lv, S.showSeg),
         h('div', { class: 'kt-bar' }, S.sum));
       S.left = h('div', { class: 'kt-left' }, tools, S.scroll);
-      const rz = h('div', { class: 'kt-rz', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'Width of the tree', tabindex: '0', 'data-tree-resize': '' });
+      const rz = h('div', { class: 'kt-rz', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'Width of the drawer', tabindex: '0', 'data-tree-resize': '' });
       S.rz = rz;
-      S.addBox = h('div', { class: 'kt-add', 'data-fact-box': '' });
+      S.addBox = h('div', { class: 'kt-add', 'data-fact-box': '', hidden: '' });
       S.paneBody = h('div', { 'data-kt-node': '' });
-      S.pane = h('div', { class: 'kt-pane', 'data-tree-pane': '', role: 'region', 'aria-label': 'The selected node' }, S.addBox, S.paneBody);
-      S.root = h('div', { class: 'kt-split', 'data-ktree': '' }, S.left, rz, S.pane);
+      // the drawer's head as the chat drawer's: what it is, ⤢ (the page on its own) and × (close)
+      S.dkind = h('p', { class: 'lbl', 'data-tree-drawer-kind': '' });
+      S.dopen = h('a', { class: 'btn', 'data-tree-drawer-open': '', title: 'Open the page on its own, with its sphere' }, '⤢');
+      const shut = h('button', { type: 'button', class: 'btn', 'data-tree-drawer-close': '', title: 'Close (Esc)', 'aria-label': 'Close the node', onclick: () => close() }, '×');
+      S.db = h('div', { class: 'kt-db' }, S.addBox, S.paneBody);
+      S.pane = h('aside', { class: 'kt-pane', 'data-tree-pane': '', 'aria-label': 'The selected node', inert: '' }, rz, h('div', { class: 'kt-dh' }, S.dkind, S.dopen, shut), S.db);
+      S.pane.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || e.defaultPrevented || (e.target.closest && e.target.closest('input, textarea, select, dialog'))) return;
+        e.preventDefault(); e.stopPropagation(); close();
+      });
+      S.root = h('div', { class: 'kt-split', 'data-ktree': '' }, S.left, S.pane);
       resizer(rz);
       buildMap();
     }
@@ -631,40 +716,58 @@
     if (inMap && S.scroll.firstChild !== S.map.box) { S.scroll.replaceChildren(S.map.box); S.scroll.style.padding = '0'; S.scroll.style.display = 'flex'; }
     if (!inMap && S.scroll.firstChild !== S.rows) { S.scroll.replaceChildren(S.rows); S.scroll.style.padding = ''; S.scroll.style.display = ''; }
   }
+  /** The drawer's left edge sets its width (kept in the browser); ← → by 24 px from the keyboard. */
   function resizer(rz) {
-    const KEY = 'dop-ktree-w';
-    const set = (w) => { const v = Math.max(300, Math.min(Math.round(w), Math.max(320, (S.root.clientWidth || 1200) - 380))); S.root.style.setProperty('--ktw', `${v}px`); rz.setAttribute('aria-valuenow', String(v)); return v; };
+    const KEY = 'dop-ktree-dw';
+    const set = (w) => { const v = Math.max(360, Math.min(Math.round(w), Math.max(380, innerWidth - 320))); S.root.style.setProperty('--ktdw', `${v}px`); rz.setAttribute('aria-valuenow', String(v)); push(); return v; };
     const saved = Number(localStorage.getItem(KEY));
-    if (saved) requestAnimationFrame(() => set(saved));
+    if (saved) set(saved);
     let d = null;
-    rz.addEventListener('pointerdown', (e) => { if (S.st.show === 'map') return; d = { x: e.clientX, w: S.left.getBoundingClientRect().width }; rz.setPointerCapture(e.pointerId); rz.classList.add('drag'); e.preventDefault(); });
-    rz.addEventListener('pointermove', (e) => { if (d) set(d.w + e.clientX - d.x); });
-    const end = () => { if (!d) return; d = null; rz.classList.remove('drag'); try { localStorage.setItem(KEY, String(Math.round(S.left.getBoundingClientRect().width))); } catch { /* private mode */ } };
+    rz.addEventListener('pointerdown', (e) => { d = { x: e.clientX, w: S.pane.offsetWidth }; rz.setPointerCapture(e.pointerId); rz.classList.add('drag'); S.pane.classList.add('still'); e.preventDefault(); });
+    rz.addEventListener('pointermove', (e) => { if (d) set(d.w - (e.clientX - d.x)); });
+    const end = () => { if (!d) return; d = null; rz.classList.remove('drag'); try { localStorage.setItem(KEY, String(S.pane.offsetWidth)); } catch { /* private mode */ } };
     rz.addEventListener('pointerup', end); rz.addEventListener('pointercancel', end);
     rz.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      const v = set(S.left.getBoundingClientRect().width + (e.key === 'ArrowRight' ? 24 : -24));
+      const v = set(S.pane.offsetWidth + (e.key === 'ArrowLeft' ? 24 : -24));
       try { localStorage.setItem(KEY, String(v)); } catch { /* private mode */ }
       e.preventDefault();
     });
   }
+  // Esc closes the drawer wherever the focus is on the page (it is not modal); not while typing, not over a dialog or
+  // the chat drawer (that closes first), not when something on the page took the key already
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.defaultPrevented || !S.root || !S.root.isConnected || !selId()) return;
+    const t = e.target;
+    if (t.closest && t.closest('input, textarea, select, .dd, dialog, [role=dialog], .sidechat, [contenteditable]')) return;
+    if (document.querySelector('.sidechat.drawer.open, dialog[open]')) return;
+    e.preventDefault(); close();
+  });
   // "/" anywhere on the Tree: the search
   addEventListener('keydown', (e) => {
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || !S.root || !S.root.isConnected) return;
     const t = e.target;
-    if (t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
+    if (t.closest && t.closest('input, textarea, select, .dd, [contenteditable]')) return;
     e.preventDefault();
     S.find.focus(); S.find.select();
   });
 
   /** Knowledge → Tree. Drawn once; later visits of the same page (Back, Forward, live news, an action) change it in place. */
   async function view(tab) {
-    const [v, gaps] = await Promise.all([api('GET', '/api/knowledge'), api('GET', '/api/knowledge/gaps').catch(() => null), loadKnowledgeCount()]);
+    // the stats row of the Overview (the same tiles and the same reads, owner 2026-12-30); its gaps are the tree's too
+    const [v, ks] = await Promise.all([api('GET', '/api/knowledge'), knowledgeStatsData()]);
+    const gaps = ks.gaps;
     // the address as it is now (keys, folds and the search change it in place while the data loads)
     const st = readState();
     if (!v.nodes.length) {
       S.root = null; S.sig = '';
-      return shell([knowledgeTabs(tab || 'tree', v.proposed.length),
+      // no tree yet: the start templates are the Tree tab's; the Overview says so in one line (owner 2026-12-29: the
+      // same words were on both tabs)
+      if (tab === 'map') {
+        return shell([knowledgeTabs('map', v.proposed.length),
+          h('p', { class: 'card', style: 'margin-top:14px', 'data-tree-none': '' }, 'No tree yet → ', h('a', { href: '#knowledge/tree', 'data-tree-start': '' }, 'start one in Tree'), '.')]);
+      }
+      return shell([knowledgeTabs('tree', v.proposed.length),
         h('h2', { 'data-tone': 'slate', 'data-blk': 'tree' }, 'The tree'),
         h('div', { class: 'zero', 'data-tree-empty': '' }, h('h3', {}, 'No tree yet'),
           h('p', {}, 'Start from a template: the company, its teams and services with their repositories, and starter facts to fill in. Or add OrgUnit and Service resources one by one; their docs are imported on their own.'),
@@ -682,17 +785,26 @@
     // a node asked for from elsewhere (a link, "+ Fact", the page drawn anew): its folds open, once
     if (st.sel && S.byId.has(st.sel) && (!mounted || !prev || prev.sel !== st.sel) && reveal(st.sel)) write(false);
     build();
+    // the drawer in or out before the tree is drawn: the Map is fitted to the width it will have beside it
+    showDrawer(!!selId());
     // the tab of the pane is no change of the tree
     const bare = (x) => hrefOf({ ...x, tab: '', sec: '' });
     const tabOnly = mounted && !!prev && bare(prev) === bare(st) && (prev.tab !== st.tab || prev.sec !== st.sec);
     const key = `${S.sig}|${bare(S.st)}`;
     if (!mounted || key !== S.drawn || showWas !== st.show) draw();
+    // the Overview's numbers in one low row above the tree; drawn anew in place only when they changed
+    const ksig = JSON.stringify([knowledgeCount, ks.per, ks.gaps && [ks.gaps.open, ks.gaps.total], ks.imp && ks.imp.cloud && ks.imp.cloud.map((t) => [t.key, t.count]),
+      ks.learned && [(ks.learned.recent || []).length, (ks.learned.review || []).length], v.nodes.filter((n) => n.kind === 'service').map((n) => [n.id, n.total.confirmed])]);
+    if (mounted && S.stats && S.stats.isConnected && ksig !== S.ksig) { const next = knowledgeStats(v, ks); S.stats.replaceWith(next); S.stats = next; }
+    S.ksig = ksig;
     if (!mounted) {
       S.h2 = h('h2', { 'data-tone': 'slate', 'data-blk': 'tree' }, 'The tree');
-      shell([knowledgeTabs('tree', v.proposed.length),
-        h('p', { class: 'sub kt-intro' }, `What the team knows, on a tree: company → department → team → service → repository, environment, cloud account. Every fact and every document chunk sits on one node. A step of a task gets the facts and docs of its service, the always-given facts above it and the best hits of the services it depends on, up to ${v.budget} tokens (`, h('a', { href: '#settings/finance/spend' }, 'the budget'), ').'),
-        S.h2, S.root,
-        v.scratch.length ? h('p', { class: 'muted' }, `Task scratchpads: ${v.scratch.map((s) => s.node.slice(5)).join(', ')}`) : null]);
+      S.stats = knowledgeStats(v, ks);
+      shell([knowledgeTabs('tree', v.proposed.length), S.stats,
+        // the budget is a live setting: a chip that opens where it is set (owner 2026-12-30); what the tree is, is in Help → Knowledge
+        h('div', { class: 'row kt-intro', 'data-kt-head': '' }, h('a', { class: 'pill', href: '#settings/finance/spend', 'data-kt-budget': String(v.budget), title: 'What a task step gets from the tree at most; set in Spend & budget' }, `Budget ${v.budget} tokens`)),
+        // a task's scratchpad is on its own page (Context, "its scratchpad"), not listed here (owner 2026-12-30)
+        S.h2, S.root]);
       drawRowsSum();
     }
     // the node again after an action on the page (the same address drawn again, not by itself) or when the tree changed;
@@ -705,7 +817,8 @@
     if (!mounted) {
       requestAnimationFrame(() => {
         if (st.sel && !nav.restoring()) { const r = rowOf(st.sel); if (r) r.scrollIntoView({ block: 'nearest' }); }
-        if (S.st.show === 'map' && S.map && S.map.g) { fitMap(); const p = S.map.pos.get(shownId()); if (p && st.sel) centreOn(p); }
+        push();
+        if (S.st.show === 'map' && S.map && S.map.g) { fitMap(); const p = S.map.pos.get(selId()); if (p) centreOn(p); }
       });
     }
   }

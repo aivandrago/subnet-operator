@@ -8,12 +8,15 @@
   'use strict';
   const GROUP = [['accept', 'To accept'], ['merge', 'Merges'], ['conflict', 'Conflicts: the winner'], ['reject', 'To drop'], ['archive', 'To archive'], ['correction', 'Second opinion: corrections']];
   const SCOPE = [['facts', 'Learned facts', 'accept or drop a learned fact, node or link'], ['duplicates', 'Duplicates and merges', 'merge two that say the same, or keep both'],
-    ['conflicts', 'Conflicts', 'which of two disagreeing facts is current; also anything that touches a fact a person wrote or confirmed'], ['archive', 'Archive suggestions', 'what the vacuum would archive (stale learned facts, links whose end is gone)']];
+    ['conflicts', 'Conflicts', 'which of two disagreeing facts is current; also anything that touches a fact a person wrote or confirmed'], ['archive', 'Archive suggestions', 'what the vacuum would archive (stale learned facts, links whose end is gone)'],
+    ['scored', 'Facts by dop\'s score', 'a proposed fact the knowledge worker scored at or above the line below (who said it, independent sources, read-only checks); with this on, a fact is added only with a score. A fact that grants a right, sets a rule or is always-on is never added by itself']];
   const VERDICT = { agree: ['ok', 'Agrees'], doubt: ['you', 'Doubts'], disagree: ['bad', 'Disagrees'] };
   const MODE = { batch: 'Accept all', auto: 'Auto-applied', correction: 'Correction', hand: 'Answer' };
   const cache = { at: 0, rv: null, sv: null, ar: null };
   /** The batches a person opened stay open when the strip is drawn again. */
   const opened = new Set();
+  /** The "Last batches" fold too: a live redraw (an audit event, the poll while the stream is down) keeps it open. */
+  let histOpen = false;
   const css = `
 .aa{margin:0 0 18px}
 .aa .aabar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -78,7 +81,7 @@ dialog.aadlg .pf{font-size:11px;margin-left:6px}
   }
   const again = () => { cache.at = 0; refresh(); };
   /** The page's act (button busy, toast, redraw), with what was loaded here forgotten first. */
-  const doing = (btn, fn, msg) => act(btn, async () => { const r = await fn(); cache.at = 0; if (typeof quickS !== 'undefined') quickS = null; return r; }, msg);
+  const doing = (btn, fn, msg) => act(btn, async () => { const r = await fn(); cache.at = 0; return r; }, msg);
 
   // ---------------------------------------------------------------- the arbiter (a third opinion): its verdict, Ask the arbiter
   const ARB_MIN = 0.75;
@@ -273,8 +276,7 @@ dialog.aadlg .pf{font-size:11px;margin-left:6px}
         const b = await api('POST', '/api/knowledge/quick/accept-all', { items: rv.entries.filter((e) => on.has(e.id)).map((e) => ({ id: e.id, stamp: e.stamp })) });
         d.close();
         cache.at = 0;
-        if (typeof quickS !== 'undefined') quickS = null; // the quick answers start again from what waits now
-        toast(`Applied ${many(b.decisions.length, 'recommendation')}${b.skipped.length ? `, ${b.skipped.length} skipped (changed since)` : ''}`, async () => { await api('POST', '/api/knowledge/quick/undo', { batch: b.id }).catch((e) => toast(e.message)); cache.at = 0; if (typeof quickS !== 'undefined') quickS = null; refresh(); });
+        toast(`Applied ${many(b.decisions.length, 'recommendation')}${b.skipped.length ? `, ${b.skipped.length} skipped (changed since)` : ''}`, async () => { await api('POST', '/api/knowledge/quick/undo', { batch: b.id }).catch((e) => toast(e.message)); cache.at = 0; refresh(); });
         refresh();
       } catch (e) { go.disabled = false; toast(e.message); }
     });
@@ -305,10 +307,10 @@ dialog.aadlg .pf{font-size:11px;margin-left:6px}
     const p = rv.policy;
     const pol = p.on
       ? h('span', { class: 'muted', 'data-auto-pending': rv.pending ? rv.pending.n : 0 }, `Auto-apply is on (set by ${p.by}): `, rv.pending && rv.pending.n ? `${many(rv.pending.n, 'recommendation')} ${rv.pending.n === 1 ? 'waits' : 'wait'}, the next at ${hhmm(rv.pending.next)} — skip one to keep it from being applied. ` : 'nothing waits. ', rv.killed ? 'Stopped by the kill switch. ' : '', h('a', { href: '#settings/ai/knowledge' }, 'Settings'))
-      : h('span', { class: 'muted', 'data-auto-pending': 'off' }, 'Auto-apply: off · ', h('a', { href: '#settings/ai/knowledge', 'data-auto-settings': '' }, 'Settings → Knowledge'));
+      : h('span', { class: 'muted', 'data-auto-pending': 'off' }, 'Auto-apply: off · ', h('a', { href: '#settings/ai/knowledge', 'data-auto-settings': '' }, 'Settings → AI → Knowledge settings'));
     const recent = rv.batches.filter((b) => b.open > 0 || b.mode !== 'correction').slice(0, 4);
     if (!btn && !recent.length && !p.on) return null;
-    return h('div', {}, h('div', { class: 'aabar' }, btn, pol), recent.length ? h('details', { class: 'aahist', 'data-batches-fold': String(recent.length) }, h('summary', {}, `Last batches (${recent.length}) `, h('span', { class: 'so-arr', 'aria-hidden': 'true' }, '▸')), recent.map(batchRow)) : null);
+    return h('div', {}, h('div', { class: 'aabar' }, btn, pol), recent.length ? h('details', { class: 'aahist', 'data-batches-fold': String(recent.length), ...(histOpen ? { open: true } : {}), ontoggle: (e) => { histOpen = e.currentTarget.open; } }, h('summary', {}, `Last batches (${recent.length}) `, h('span', { class: 'so-arr', 'aria-hidden': 'true' }, '▸')), recent.map(batchRow)) : null);
   }
 
   /** The strip at the top of Knowledge → To review: drawn from what was loaded last, then again when it comes. */
@@ -331,9 +333,16 @@ dialog.aadlg .pf{font-size:11px;margin-left:6px}
     const box = (name, on, label, small) => { const i = h('input', { type: 'checkbox', name, 'data-pol': name, ...(on ? { checked: true } : {}) }); return [i, h('label', { for: null }, i, h('span', {}, label, small ? h('small', {}, small) : null))]; };
     const [on, onL] = box('on', p.on, 'Auto-apply dop’s recommendation', `After the delay below, a recommendation of the kinds you tick is applied as your answer (your standing decision), unless a person answered or skipped it first. Off by default.`);
     const scopes = SCOPE.map(([k, label, small]) => box(`scope-${k}`, p.scopes[k], label, small));
-    const sel = (name, cur, opts) => h('select', { name, 'data-pol': name }, opts.map(([v, l]) => h('option', { value: String(v), ...(String(v) === String(cur) ? { selected: true } : {}) }, l)));
-    const conf = sel('minConfidence', p.minConfidence === null ? 'none' : p.minConfidence, [['none', 'any (no minimum)'], [0.6, '60%'], [0.7, '70%'], [0.8, '80%'], [0.9, '90%'], [0.95, '95%']]);
-    const delay = sel('delayMinutes', p.delayMinutes, [[15, '15 min'], [30, '30 min'], [60, '1 hour'], [120, '2 hours'], [240, '4 hours'], [1440, '1 day']]);
+    // the auto mode (owner 2026-12-29): the same switch as in the knowledge group of Inbox → Needs you
+    const [rec, recL] = box('recommended', !!p.recommended, 'Auto-accept recommended knowledge', `At once, no delay: every learned fact, node or link dop recommends (at least ${Math.round(((rv.recommendedMin) || 0.8) * 100)}% sure, no possible duplicate, nothing a person wrote, no second opinion against it) is accepted as your answer. The rest still wait for you. Each batch is under Inbox → Needs you → Answered automatically with Undo; the kill switch and the Policy's dry-run stop it.`);
+    const sel = (name, cur, opts, label) => h('select', { name, 'data-pol': name, 'aria-label': label }, opts.map(([v, l]) => h('option', { value: String(v), ...(String(v) === String(cur) ? { selected: true } : {}) }, l)));
+    const perDay = sel('perDay', p.perDay || 50, [[10, '10'], [25, '25'], [50, '50'], [100, '100'], [200, '200'], [500, '500']], 'At most this many a day');
+    const conf = sel('minConfidence', p.minConfidence === null ? 'none' : p.minConfidence, [['none', 'any (no minimum)'], [0.6, '60%'], [0.7, '70%'], [0.8, '80%'], [0.9, '90%'], [0.95, '95%']], 'At least this sure');
+    const line = sel('scoreMin', p.scoreMin ?? 0.5, [[0.5, '50 (default)'], [0.6, '60'], [0.7, '70'], [0.8, '80'], [0.9, '90']], 'Score line');
+    // auto-discard (SPEC §5.22.8): on by default, beside the score line it mirrors
+    const [disc, discL] = box('discard', p.discard !== false, 'Auto-discard what is not knowledge', 'A waiting learned fact is dropped by itself when it repeats an accepted fact on the same node, a live read contradicts it, its score is below the line here and dop\'s review says drop too, or it is a one-off event (a pull request merged, an item marked done). Each one is under To review → Discarded automatically with Bring back for 7 days. What a person wrote and a permission kind are never dropped.');
+    const below = sel('discardBelow', p.discardBelow ?? 0.2, [[0.1, '10'], [0.15, '15'], [0.2, '20 (default)'], [0.25, '25'], [0.3, '30']], 'Low-score line');
+    const delay = sel('delayMinutes', p.delayMinutes, [[15, '15 min'], [30, '30 min'], [60, '1 hour'], [120, '2 hours'], [240, '4 hours'], [1440, '1 day']], 'Wait before applying');
     const [second, secondL] = box('second', p.second, 'Second opinion: check decisions nightly and after each batch', 'Another look with an adversarial prompt (and the model below, if set) at the decisions of the last 7 days, people’s too: agrees, doubts or disagrees, with the evidence. Within its own daily budget (Spend: second-opinion).');
     const [arbAfter, arbAfterL] = box('arbiterAfter', !!p.arbiterAfter, 'Ask the arbiter after each second-opinion run', 'A third opinion on each new disagreement, within the same daily budget. It never applies anything itself: what 2 of 3 agree on goes into Accept all recommended.');
     const [correct, correctL] = box('correct', p.correct, 'Let the second opinion correct auto-applied decisions', `Only a decision the policy applied, only when it disagrees at least ${Math.round(((cache.sv && cache.sv.state.correctMin) || 0.8) * 100)}% surely; undo, then its answer; with Undo and a line in the Inbox. A person’s decision is never changed: it gets a card.`);
@@ -343,7 +352,7 @@ dialog.aadlg .pf{font-size:11px;margin-left:6px}
     const sync = () => { correct.disabled = !second.checked; if (!second.checked) correct.checked = false; };
     second.addEventListener('change', sync); sync();
     save.addEventListener('click', () => doing(save, async () => {
-      const body = { on: on.checked, scopes: Object.fromEntries(SCOPE.map(([k], i) => [k, scopes[i][0].checked])), minConfidence: conf.value === 'none' ? null : Number(conf.value), delayMinutes: Number(delay.value),
+      const body = { recommended: rec.checked, perDay: Number(perDay.value), on: on.checked, scopes: Object.fromEntries(SCOPE.map(([k], i) => [k, scopes[i][0].checked])), minConfidence: conf.value === 'none' ? null : Number(conf.value), delayMinutes: Number(delay.value), scoreMin: Number(line.value), discard: disc.checked, discardBelow: Number(below.value),
         second: second.checked, correct: correct.checked, arbiterAfter: arbAfter.checked, secondModel: model.value.trim(), secondUsdPerDay: Number(budget.value) };
       await api('POST', '/api/knowledge/quick/policy', body);
       const kp = save.closest('[data-knowledge-policy]');
@@ -352,11 +361,15 @@ dialog.aadlg .pf{font-size:11px;margin-left:6px}
     shell([settingsTabs('knowledge'),
       h('h2', { 'data-tone': 'green' }, 'Knowledge: dop’s recommendations'),
       h('div', { class: 'kpol', 'data-knowledge-policy': '' },
-        h('p', { class: 'sub' }, 'On Knowledge → To review, “Accept all recommended” applies every recommendation you see in one batch. The policy here does it by itself. Nothing is ever deleted: only accept, drop, merge, keep one, keep both and archive, and each batch or item can be undone for 7 days. Only a person sets this; agents and API tokens never do.'),
         h('p', { class: 'muted small', 'data-pol-state': p.on ? 'on' : 'off' }, p.by ? `${p.on ? 'On' : 'Off'} · set by ${p.by} ${ago(p.at)}` : 'Off (never set)'),
+        h('fieldset', { 'data-pol-rec': p.recommended ? 'on' : 'off' }, h('legend', {}, 'Auto-accept recommended'), recL,
+          h('div', { class: 'grid' }, h('span', {}, 'At most this many a day'), perDay)),
         onL,
         h('fieldset', {}, h('legend', {}, 'What it may apply'), scopes.map((s) => s[1]),
-          h('div', { class: 'grid' }, h('span', {}, 'At least this sure'), conf, h('span', {}, 'Wait before applying'), delay)),
+          h('div', { class: 'grid' }, h('span', {}, 'At least this sure'), conf, h('span', {}, 'Score line (facts by dop\'s score)'), line, h('span', {}, 'Wait before applying'), delay)),
+        h('fieldset', { 'data-pol-discard': p.discard !== false ? 'on' : 'off' }, h('legend', {}, 'Auto-discard'), discL,
+          h('div', { class: 'grid' }, h('span', {}, 'Low-score line'), below)),
+        await workerBox(),
         h('fieldset', {}, h('legend', {}, 'Second opinion'), secondL, correctL, arbAfterL,
           h('div', { class: 'grid' }, h('span', {}, 'Model'), model, h('span', {}, 'Budget a day (USD)'), budget)),
         h('div', { class: 'row' }, save, h('a', { href: '#knowledge/review' }, 'To review →'))), sites]);
@@ -365,13 +378,26 @@ dialog.aadlg .pf{font-size:11px;margin-left:6px}
     if (kp) kp.addEventListener('change', () => kp.setAttribute('data-unsaved', ''));
   }
 
+  /** The knowledge worker (SPEC §5.22.8): where it runs, its heartbeat, the queue, and its stop switch (a person's). */
+  async function workerBox() {
+    const w = await api('GET', '/api/knowledge/worker').catch(() => null);
+    if (!w) return null;
+    const on = !!w.settings.on;
+    const sw = h('input', { type: 'checkbox', 'data-worker-on': on ? 'on' : 'off', ...(on ? { checked: true } : {}) });
+    sw.addEventListener('change', (e) => { e.stopPropagation(); doing(sw, () => api('POST', '/api/knowledge/quick/worker', { on: sw.checked }), sw.checked ? 'The knowledge worker scores again' : 'The knowledge worker is stopped: new items wait under To review'); });
+    const where = w.mode === 'external' ? (w.pod ? `its own process ${w.pod.name}, last heartbeat ${ago(w.pod.beat)}` : (w.note || 'its own process, silent')) : w.mode === 'off' ? 'off in this install (DOP_KNOWLEDGE_WORKER=off)' : 'inside dop (a few items a minute)';
+    return h('fieldset', { 'data-worker': w.mode, 'data-worker-silent': w.silent ? 'yes' : 'no' }, h('legend', {}, 'Knowledge worker'),
+      h('label', {}, sw, h('span', {}, 'Score new knowledge items', h('small', {}, 'Read-only looks, no model: who said it, independent sources, conflicts, the code host, the live build, dop\'s settings. The score and its grounds show on each item under To review.'))),
+      h('p', { class: 'muted small', 'data-worker-status': '' }, `Runs ${where} · ${w.queue} to score · ${w.today} of ${w.perDay} today${w.paused ? ` · paused: ${w.paused}` : ''}`));
+  }
+
   /** The Inbox line: what the policy applied in the last day, with one Undo. */
   function inboxLine(k) {
     if (!k || (!k.n && !k.corrected)) return null;
     const undo = h('button', { class: 'btn', 'data-inbox-auto-undo': '' }, 'Undo');
     undo.addEventListener('click', () => doing(undo, () => api('POST', '/api/knowledge/quick/undo', { batches: k.batches }), 'Undone: they wait under To review again'));
     return h('div', { class: 'card it', 'data-inbox-auto': k.n },
-      h('a', { class: 'qinbox', href: '#knowledge/review' }, `Knowledge: auto-applied ${many(k.n, 'recommendation')}${k.corrected ? `, ${k.corrected} corrected by the second opinion` : ''} →`), ' ', undo);
+      h('a', { class: 'qinbox', href: '#knowledge/review' }, `Knowledge: ${k.recommended && k.recommended === k.n ? `auto-accepted ${k.n} recommended` : `auto-applied ${many(k.n, 'recommendation')}`}${k.corrected ? `, ${k.corrected} corrected by the second opinion` : ''} →`), ' ', undo);
   }
 
   /** Accept all from anywhere (the Inbox line): the fresh list to confirm, in place; nothing applied before the confirm. */
