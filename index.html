@@ -46,7 +46,11 @@ nav .wrap { position: relative; justify-content: space-between; gap: 18px; }
 .nav-menu .menu { position: absolute; right: -60px; top: calc(100% + 18px); width: 340px; display: grid; gap: 2px; z-index: 60; }
 .nav-menu .menu a { display: grid; gap: 2px; padding: 10px 12px; }
 .nav-menu .menu span { font-size: 13px; font-weight: 500; }
-@media (max-width: 640px) { .nav-menu .menu { position: fixed; left: 8px; right: 8px; width: auto; } }
+/* Phones: the menu hangs under the header bar. Its top is set here, because the desktop top above (100% + 18px) would
+   count from the bottom of the screen for a fixed box and open the menu below it. */
+@media (max-width: 640px) { .nav-menu .menu { position: fixed; left: 8px; right: 8px; width: auto; top: calc(62px + env(safe-area-inset-top, 0px)); max-height: calc(100vh - 78px); max-height: calc(100dvh - 78px); overflow-y: auto; overscroll-behavior: contain; } }
+/* Narrow phones (360 px): the header row is wider than the screen and pushes the theme switch off the edge; keep the mark, drop the word. */
+@media (max-width: 380px) { nav .brand { font-size: 0; } nav .brand .brand-p { margin-right: 0; } }
 
 /* Hero: words on the left, the control panel on the right */
 .hero { padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 64px); }

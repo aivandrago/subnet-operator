@@ -465,6 +465,9 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .noai { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 14px 0 0; max-width: 40em; font-size: 15px; line-height: 1.5; color: var(--muted-c); }
 .noai-b { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 999px; background: var(--okc-t); color: var(--okc-d); font: 700 12.5px/1.3 var(--sans); white-space: nowrap; }
 .noai-b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+/* Phones up to 400 px: the header row is wider than the screen and pushes the GitHub button off the edge; keep the mark, drop the word. */
+.nav-gh { flex: none; }
+@media (max-width: 400px) { nav .brand { font-size: 0; gap: 0; } nav .brand .brand-p { margin-right: 0; } }
 </style>
 </head>
 <body>
