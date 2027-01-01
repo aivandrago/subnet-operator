@@ -47,7 +47,7 @@ const foldPreview = (title, at) => (title ? `${String(title).split('\n')[0].slic
  * The order of Needs you (owner 2026-12-29, «Approve поднимать выше, чем Answer»): core's needs-order.ts, read from
  * /api/inbox (needOrder); this copy is only for an older core. Approve, Answer, the rest, Knowledge.
  */
-const NEED_ORDER = { groups: ['approve', 'answer', 'other', 'knowledge'], of: { approvals: 'approve', config: 'approve', ssh: 'approve', sql: 'approve', issues: 'approve', profiles: 'approve', clicreds: 'approve',
+const NEED_ORDER = { groups: ['approve', 'answer', 'other', 'knowledge'], of: { approvals: 'approve', config: 'approve', ssh: 'approve', sql: 'approve', issues: 'approve', profiles: 'approve', clicreds: 'approve', claude: 'approve',
   'failures:fix-ready': 'approve', 'failures:same-cause': 'approve', 'failures:draft-fix': 'approve', decisions: 'answer', questions: 'answer', clarify: 'answer', playbook: 'answer', 'failures:needs-playbook': 'answer', knowledge: 'knowledge' } };
 const needOrderOf = (ib) => (ib && ib.needOrder && Array.isArray(ib.needOrder.groups) && ib.needOrder.of ? ib.needOrder : NEED_ORDER);
 /** The group of a section of Needs you (approve, answer, other, knowledge). */
@@ -1953,6 +1953,14 @@ async function viewInbox(arg, byItself = false, from = null, o = {}) {
     need('clicreds', 2, c.at, nrow({ key: `clicreds:${c.id}`, chip: 'Sign-ins', title: `Found on this machine: ${cliSummary(c.items)}`, at: c.at, card: cliCard(c),
       meta: `${many(c.items.length, 'sign-in')} of your CLIs · by reference, read-only`, actions: [h('button', { class: 'btn pri small', 'data-row-open': '', 'data-cli-row': String(c.id) }, 'Review')] }));
   }
+  // Claude of this profile (owner 2026-12-31): each profile connects its own; without it nothing here asks the model
+  if (ib.claude && (ib.claude.state === 'none' || ib.claude.state === 'refused')) {
+    const c = ib.claude;
+    need('claude', 0, c.at || Date.now(), nrow({ key: 'claude', chip: 'Sign-ins', tone: c.state === 'refused' ? 'bad' : undefined,
+      title: c.state === 'refused' ? 'Claude refused the sign-in of this profile: connect it again' : 'Connect Claude in this profile', at: c.at,
+      card: claudeBanner(c, 'inbox'), meta: c.state === 'refused' && c.connection ? `connection ${c.connection} · ${c.route}` : 'until then the model answers nothing in this profile',
+      actions: [h('a', { class: 'btn pri small', href: c.link || CLAUDE_LINK, 'data-claude-row': c.state }, 'Connect')] }));
+  }
   // the encrypted credentials file (docs/cli-credentials.md) and --whole-home (docs/laptop.md): a person, never a token
   for (const c of ib.credsFile || []) {
     if (c.locked) need('credsfile', 0, Date.now(), nrow({ key: c.id, chip: 'Credentials', tone: 'bad', title: `Credentials file locked — enter password`, card: credsUnlockCard(c),
@@ -1991,7 +1999,7 @@ async function viewInbox(arg, byItself = false, from = null, o = {}) {
     meta: [w.product || w.repo, `by ${w.createdBy.replace(/^mcp:/, '')}`].filter(Boolean).join(' · '), actions: [h('button', { class: 'btn pri small', 'data-row-open': '' }, 'Open')] }));
   // approved here a moment ago: what core did with it since, step by step as the task records it (not a promise)
   const ghosts = [...justApproved.values()].filter((x) => Date.now() - x.at < 90e3 && !ib.approvals.some((a) => a.task === x.task && a.step === x.step));
-  for (const [k, x] of justApproved) if (Date.now() - x.at >= 90e3) justApproved.delete(k);
+  for (const [k, x] of justApproved) if (Date.now() - x.at >= 90e3) { justApproved.delete(k); approvedEls.delete(k); }
   if (ghosts.length) ghostEls.push(h('h2', { 'data-sec': 'approved', 'data-n': 0 }, 'Just approved'));
   for (const x of ghosts) ghostEls.push(approvedCard(x));
   for (const a of ib.approvals) {
@@ -2377,28 +2385,67 @@ async function mountInbox(fl, ch, out, o = {}) {
 const justApproved = new Map();
 const STEP_WORD = { pending: 'not started', 'awaiting-approval': 'waits for approval', running: 'running', waiting: 'waiting on a check', done: 'done', failed: 'failed', skipped: 'skipped' };
 const STEP_CLS = { done: 'd', running: 'r', waiting: 'r', failed: 'x', 'awaiting-approval': 'w' };
+/** The "Just approved" cards on screen (task/step -> { el, list, sig }): one node per approval for its 90 s. */
+const approvedEls = new Map();
+/** One line of the sequence; a line drawn once does not fade in again when the page around it is drawn anew. */
+const aseqLine = (cls, state, ...kids) => {
+  const li = h('li', { class: cls, 'data-step-state': state }, h('i', { 'aria-hidden': 'true' }), h('span', {}, ...kids));
+  li.addEventListener('animationend', () => li.setAttribute('data-shown', ''), { once: true });
+  return li;
+};
+/** The lines of the sequence from the task as read now: [class, state, text parts]. */
+function approvedLines(x, v) {
+  const order = v.plan ? v.plan.steps.map((st) => st.id) : [];
+  const states = Object.fromEntries((v.steps || []).map((st) => [st.step, st.state]));
+  const from = Math.max(0, order.indexOf(x.step));
+  const out = order.slice(from, from + 4).map((id) => { const st = states[id] || 'pending'; return [STEP_CLS[st] || '', st, id, ` ${STEP_WORD[st] || st}`]; });
+  out.push([v.task.state === 'Done' ? 'd' : ['Blocked', 'Failed'].includes(v.task.state) ? 'x' : '', `task:${v.task.state}`, null, `the task: ${v.task.state}`]);
+  return out;
+}
 /**
  * A step approved here a moment ago: the approval, then the steps from it on with their states as the task holds them
  * now (read from the server, redrawn with every event), then the task's own state. Nothing is shown that did not happen.
+ * The same node for the whole 90 s (owner 2026-12-31: the card blinked on every event): each redraw of the Inbox moves it
+ * into the new page, reads the task again and patches only the lines that changed; a line already shown stays still.
  */
 function approvedCard(x) {
+  const key = `${x.task}/${x.step}`;
   const enc = encodeURIComponent(x.task);
-  const list = h('ol', { class: 'aseq', 'data-approved-steps': '' }, h('li', { class: 'd', 'data-step-state': 'approved' }, h('i', { 'aria-hidden': 'true' }), h('span', {}, `Approved by you at ${hm(x.at)}`)));
+  let c = approvedEls.get(key);
+  if (!c) {
+    const first = aseqLine('d', 'approved', `Approved by you at ${hm(x.at)}`);
+    const list = h('ol', { class: 'aseq', 'data-approved-steps': '' }, first);
+    const el = h('div', { class: 'card it approved', 'data-approved': key, role: 'status' },
+      h('div', { class: 'hd' }, h('span', { class: 'pill ok' }, 'approved'), h('span', { class: 'vb' }, `the step “${x.step}”`)),
+      h('span', { class: 'ti' }, x.title),
+      h('div', { class: 'ameta' }, h('a', { class: 'key', href: `#task/${enc}` }, x.task), ' · what core did since, as the task records it'),
+      list);
+    c = { el, list, sig: '', seq: 0, applied: 0 };
+    approvedEls.set(key, c);
+  }
+  const me = c;
+  const n = ++me.seq;
   api('GET', `/api/tasks/${enc}`).then((v) => {
-    const order = v.plan ? v.plan.steps.map((st) => st.id) : [];
-    const states = Object.fromEntries((v.steps || []).map((st) => [st.step, st.state]));
-    const from = Math.max(0, order.indexOf(x.step));
-    for (const id of order.slice(from, from + 4)) {
-      const st = states[id] || 'pending';
-      list.append(h('li', { class: STEP_CLS[st] || '', 'data-step-state': st }, h('i', { 'aria-hidden': 'true' }), h('span', {}, h('code', {}, id), ` ${STEP_WORD[st] || st}`)));
-    }
-    list.append(h('li', { class: v.task.state === 'Done' ? 'd' : ['Blocked', 'Failed'].includes(v.task.state) ? 'x' : '', 'data-step-state': `task:${v.task.state}` }, h('i', { 'aria-hidden': 'true' }), h('span', {}, `the task: ${v.task.state}`)));
-  }).catch(() => list.append(h('li', {}, h('i', { 'aria-hidden': 'true' }), h('span', {}, 'its steps show on the task page'))));
-  return h('div', { class: 'card it approved', 'data-approved': `${x.task}/${x.step}`, role: 'status' },
-    h('div', { class: 'hd' }, h('span', { class: 'pill ok' }, 'approved'), h('span', { class: 'vb' }, `the step “${x.step}”`)),
-    h('span', { class: 'ti' }, x.title),
-    h('div', { class: 'ameta' }, h('a', { class: 'key', href: `#task/${enc}` }, x.task), ' · what core did since, as the task records it'),
-    list);
+    if (n < me.applied) return; // a newer read is on screen already
+    me.applied = n;
+    const lines = approvedLines(x, v);
+    const sig = JSON.stringify(lines);
+    if (sig === me.sig) return; // nothing changed: nothing is touched
+    me.sig = sig;
+    const have = [...me.list.children].slice(1);
+    lines.forEach(([cls, st, id, text], i) => {
+      const li = have[i];
+      if (li && li.getAttribute('data-step-state') === st && li.textContent === `${id || ''}${text}`) return;
+      const parts = id ? [h('code', {}, id), text] : [text];
+      if (!li) { me.list.append(aseqLine(cls, st, ...parts)); return; }
+      // the same line, its state changed: patched in place (the node stays, it does not fade in again)
+      li.className = cls;
+      li.setAttribute('data-step-state', st);
+      li.lastElementChild.replaceChildren(...parts);
+    });
+    for (const li of have.slice(lines.length)) li.remove();
+  }).catch(() => { if (!me.sig) { me.sig = 'none'; me.list.append(aseqLine('', 'none', 'its steps show on the task page')); } });
+  return me.el;
 }
 /** A finding's links into the monitoring, and "Check now": the number at once, read-only. */
 function findingMetrics(f) {
@@ -2652,7 +2699,7 @@ function fixedAutoRow(it) {
  */
 const NEED_WORDS = { decisions: ['decision'], questions: ['question of a task', 'questions of tasks'], knowledge: ['knowledge question set', 'knowledge question sets'], approvals: ['approval'], ssh: ['server command'], issues: ['issue to approve', 'issues to approve'],
   security: ['security row'], sql: ['SQL change'], profiles: ['profile change'], config: ['settings change'], blocked: ['blocked task'], outbox: ['message to send', 'messages to send'],
-  workyou: ['work item waiting for you', 'work items waiting for you'], clicreds: ['set of sign-ins to connect', 'sets of sign-ins to connect'] };
+  workyou: ['work item waiting for you', 'work items waiting for you'], clicreds: ['set of sign-ins to connect', 'sets of sign-ins to connect'], claude: ['Claude to connect'] };
 const needWords = (x) => (x.sec === 'prod' ? prodWords() : many(x.n, ...(NEED_WORDS[x.sec] || [x.sec])));
 /** "Production: 3 problems": the Needs you tile and its list while the bell is red. */
 const prodWords = () => { const n = prodNow ? prodNow.count : 0; return `Production: ${n} problem${n === 1 ? '' : 's'}`; };

@@ -6,6 +6,10 @@
 //    sits in Needs you (owner 2026-12-30): the tasks with only knowledge left and what has no task are one quiet line
 //    under it, to To review filtered to those tasks (#knowledge/review?tasks=…); nothing expires.
 // F: the task page's Knowledge tab: what the task taught dop, what dop accepted from it, the facts it used, where it lands.
+// By import (owner 2026-12-31): the facts one import proposed are one group with its file, date and count, and one
+//    "Confirm all N from <file>"; the bar has "Confirm all on this page" (or "matching the filter"). One dialog says how
+//    many, how many look risky, what is held (secret-like, conflicting: they stay listed) and what waits in Clean-up;
+//    the server confirms them in one request (/api/knowledge/quick/confirm-all), Undo for 7 days.
 // One decision is decided once: every answer goes through /api/knowledge/quick/answer (or accept-all), so it is gone
 // everywhere. Only a person signed in here answers: the server refuses API and MCP tokens.
 // Uses the page's helpers (h, api, toast, refresh, many, ago, shell, knowledgeTabs, reviewModes, rvHref, nrow, failed).
@@ -104,6 +108,12 @@
 .kd-gr .no{color:var(--badt)}.kd-gr .yes{color:var(--okt)}
 .kd-check{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .kd-fold li .kd-seen{font-size:12px;color:var(--mute)}
+.kd-held{display:inline-block;padding:0 7px;border-radius:999px;font-size:12px;font-weight:600;background:var(--badbg);color:var(--badt)}
+.kd-done{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:8px 14px;border-radius:12px;background:var(--okbg);color:var(--okt);font-size:14px}
+.kd-done .sp{flex:1;min-width:200px}
+dialog.kd-cdlg{max-width:min(560px,calc(100vw - 32px));border-top-color:var(--pri)}
+dialog.kd-cdlg ul{margin:0 0 12px;padding-left:18px;font-size:13.5px;color:var(--ink2)}dialog.kd-cdlg li{margin:3px 0}
+dialog.kd-cdlg .kd-prog{font-size:13.5px;color:var(--mute);min-height:1.4em;margin:8px 0 0}
 .kd-fold .kd-foldbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 0}
 @media (max-width:760px){
   .kd-week{flex-direction:column;align-items:stretch;gap:12px}
@@ -164,6 +174,77 @@
       done();
     } catch (e) { btn.disabled = false; failed(e); }
   }
+  // ---------------------------------------------------------------- Confirm all: an import, the page, the filter
+  /** The facts a Confirm all takes: a fact with its Yes, not held. */
+  const yesOf = (it) => it.kind === 'fact' && !it.hold && it.answers.some((a) => a.action === 'accept');
+  const HOLD = { secret: 'looks like a secret', conflict: 'conflicts' };
+  const when = (at) => { if (!at) return ''; const d = new Date(at); return `${d.getDate()} ${MON[d.getMonth()]} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  /** The last Confirm all of this visit: its line with Undo stays on the list (the batches' Undo also stays 7 days). */
+  let lastConfirm = null;
+  const undoConfirm = async (btn) => {
+    const c = lastConfirm;
+    if (!c) return;
+    if (btn) btn.disabled = true;
+    try {
+      const r = await api('POST', '/api/knowledge/quick/undo', { batches: c.batches });
+      lastConfirm = null;
+      toast(`Undone: ${many(r.done.length, 'fact')} wait again${r.failed.length ? `, ${r.failed.length} could not be undone` : ''}`);
+    } catch (e) { if (btn) btn.disabled = false; failed(e); return; }
+    done();
+  };
+  /**
+   * One dialog for every Confirm all: how many, how many look risky (included), what is held (kept out, listed) and
+   * what waits in Clean-up; one request confirms them, with a progress line meanwhile.
+   */
+  function confirmDialog(from, o) {
+    const take = o.items.filter(yesOf);
+    const held = o.items.filter((x) => x.hold);
+    const risky = take.filter((x) => x.risky).length;
+    const n = take.length;
+    const go = h('button', { type: 'button', class: 'btn pri', 'data-desk-confirm-go': String(n), disabled: n ? null : '' }, `Confirm ${n}`);
+    const cancel = h('button', { type: 'button', class: 'btn', 'data-desk-confirm-cancel': '' }, 'Cancel');
+    const prog = h('p', { class: 'kd-prog', role: 'status', 'aria-live': 'polite', 'data-desk-confirm-progress': '' });
+    const heldBy = (k) => held.filter((x) => x.hold.kind === k).length;
+    const heldWords = [heldBy('secret') ? `${heldBy('secret')} ${HOLD.secret}` : '', heldBy('conflict') ? `${heldBy('conflict')} ${HOLD.conflict} with another fact` : ''].filter(Boolean).join(', ');
+    const d = h('dialog', { class: 'killdlg kd-cdlg', 'data-desk-confirm-dialog': o.key, 'aria-labelledby': 'kdcttl' },
+      h('h2', { id: 'kdcttl' }, o.title(n)),
+      h('p', { 'data-desk-confirm-sum': String(n) }, n ? `${many(n, 'fact')} become confirmed as your answer, in one go.` : 'Nothing here can be confirmed at once: answer each.'),
+      h('ul', {},
+        h('li', { 'data-desk-confirm-risky': String(risky) }, risky ? `${risky} of them look risky (a right, a rule or a correction, or dop's score is below the line): included; look at them first if unsure.` : 'None of them looks risky.'),
+        held.length ? h('li', { 'data-desk-confirm-held': String(held.length) }, `${many(held.length, 'fact')} held back and left in the list (${heldWords}): decide each by hand.`) : null,
+        o.cleanup ? h('li', { 'data-desk-confirm-cleanup': String(o.cleanup) }, `${o.cleanup} more ${o.cleanup === 1 ? 'waits' : 'wait'} in Clean-up as a possible duplicate or conflict: not included.`) : null,
+        h('li', {}, 'Undo takes them all back, for 7 days (here, or under Last batches).')),
+      prog, h('div', { class: 'row' }, go, cancel));
+    cancel.addEventListener('click', () => d.close());
+    d.addEventListener('close', () => { d.remove(); if (from && from.isConnected) from.focus(); });
+    go.addEventListener('click', async () => {
+      go.disabled = true; cancel.disabled = true;
+      const t0 = Date.now();
+      prog.textContent = `Confirming ${many(n, 'fact')} in one go…`;
+      const tick = setInterval(() => { prog.textContent = `Confirming ${many(n, 'fact')} in one go… ${Math.round((Date.now() - t0) / 1000)} s`; }, 1000);
+      try {
+        const r = await api('POST', '/api/knowledge/quick/confirm-all', { items: take.map((x) => ({ id: x.id, stamp: x.stamp })), what: o.key, ...(o.import ? { import: o.import } : {}) });
+        clearInterval(tick);
+        prog.textContent = `Confirmed ${r.confirmed} of ${n}${r.skipped.length ? `, ${r.skipped.length} skipped (changed since)` : ''}.`;
+        lastConfirm = r.confirmed ? { batches: r.batches, n: r.confirmed, what: o.done, held: held.length, skipped: r.skipped.length } : null;
+        d.close();
+        toast(`${o.done}: ${many(r.confirmed, 'fact')} confirmed${held.length ? `, ${held.length} held for you` : ''}`, lastConfirm ? () => undoConfirm(null) : undefined);
+        done();
+      } catch (e) { clearInterval(tick); prog.textContent = ''; go.disabled = false; cancel.disabled = false; failed(e); }
+    });
+    document.body.append(d);
+    d.showModal();
+    go.focus();
+  }
+  function confirmedLine() {
+    const c = lastConfirm;
+    if (!c) return null;
+    const u = h('button', { type: 'button', class: 'btn small', 'data-desk-confirm-undo': c.batches.join(',') }, 'Undo');
+    u.addEventListener('click', () => undoConfirm(u));
+    return h('div', { class: 'kd-done', role: 'status', 'data-desk-confirmed': String(c.n) },
+      h('span', { class: 'sp' }, `${c.what}: ${many(c.n, 'fact')} confirmed${c.held ? ` · ${c.held} held, still in the list` : ''}${c.skipped ? ` · ${c.skipped} skipped` : ''}. Undo for 7 days (also under Last batches).`), u);
+  }
+
   /** To review's address, also with its filter (?tasks=a,b): the page and its keys stay on while it is shown. */
   const onReview = () => location.hash.split('?')[0] === '#knowledge/review';
   const reviewTasks = () => {
@@ -204,12 +285,14 @@
     const sure = it.confidence !== null && it.confidence !== undefined ? `${Math.round(it.confidence * 100)}% sure` : '';
     const stepLink = it.step && it.origin && it.origin.kind === 'task' ? h('a', { href: taskHref(it.origin.ref), 'data-desk-step': it.step }, `step ${it.step}`) : null;
     const perm = it.permission ? h('span', { class: 'kd-perm', 'data-desk-person': '', title: `Always a person: ${it.permission}. Never added automatically, whatever the score.` }, 'a person decides') : null;
-    const meta = [o.showTask && it.origin && it.origin.kind === 'task' ? `${it.origin.ref} · ` : '', stepLink ? ['from ', stepLink, ' · '] : '', it.where ? `${it.where}` : '', sure ? ` · ${sure}` : '', it.score || perm ? ' ' : '', scorePill(it, scoreLine), perm ? [' ', perm] : null];
+    const held = it.hold ? h('span', { class: 'kd-held', 'data-desk-held': it.hold.kind, title: it.hold.why }, `held: ${HOLD[it.hold.kind] || it.hold.kind}`) : null;
+    const meta = [held ? [held, ' '] : null, o.showTask && it.origin && it.origin.kind === 'task' ? `${it.origin.ref} · ` : '', stepLink ? ['from ', stepLink, ' · '] : '', it.where ? `${it.where}` : '', sure ? ` · ${sure}` : '', it.score || perm ? ' ' : '', scorePill(it, scoreLine), perm ? [' ', perm] : null];
     const det = h('details', { class: 'kd-det', 'data-desk-detail': it.id },
       h('summary', {}, 'Details'),
       it.line !== it.text ? h('p', {}, it.text) : null,
       it.why ? h('p', {}, `Why: ${it.why}`) : null,
       it.permission ? h('p', { 'data-desk-perm-why': '' }, `A person decides: ${it.permission}`) : null,
+      it.hold ? h('p', { 'data-desk-held-why': '' }, `Held out of Confirm all: ${it.hold.why}`) : null,
       it.score ? h('div', {}, h('p', {}, `dop's score: ${pct(it.score.value)} of 100, checked ${ago(it.score.at)} by ${it.score.by === 'core' ? 'dop' : it.score.by}. What it rests on:`), groundsList(it.score)) : null,
       h('p', {}, h('a', { href: rvHref(it.id), 'data-desk-open': it.id }, 'Open in Details →')));
     const row = h('div', { class: 'kd-i', role: 'listitem', tabindex: '-1', 'data-desk-item': it.id, 'data-kind': it.kind, ...(it.rec ? { 'data-rec': it.rec.id } : {}) },
@@ -280,7 +363,7 @@
           seg(d.auto, 'kd-c-auto'), seg(d.person, 'kd-c-person'), seg(d.waiting, 'kd-c-wait')))),
         h('div', { class: 'kd-days', 'aria-hidden': 'true' }, st.days.map((d, i) => h('span', {}, dayWord(d.day, i === 0))))));
   }
-  function groupTitle(g) { return g.kind === 'task' ? `Task ${g.ref} · ${g.title}` : g.title; }
+  function groupTitle(g) { return g.kind === 'task' ? `Task ${g.ref} · ${g.title}` : g.kind === 'import' ? `Import ${g.title}` : g.title; }
   function groupCard(g, items) {
     const rec = recOf(items);
     const acc = rec.length ? h('button', { type: 'button', class: 'btn pri', 'data-desk-group-accept': g.key, title: 'Each preselected answer of this group, in one batch (Undo takes it back)' }, `Accept ${rec.length}`) : null;
@@ -289,11 +372,18 @@
     const yes = g.kind === 'task' ? acceptOf(items) : [];
     const all = yes.length ? h('button', { type: 'button', class: 'btn', 'data-desk-task-accept-all': g.ref, title: 'Yes to every item of this task, in one batch (Undo takes it back); answer one by one below instead' }, `Accept all from this task (${yes.length})`) : null;
     if (all) all.addEventListener('click', () => acceptPicked(all, yes, `Task ${g.ref}`));
+    // an import's group: confirm every fact it proposed at once (held ones stay; one Undo)
+    const im = g.kind === 'import' && g.import ? g.import : null;
+    const impN = im ? items.filter(yesOf).length : 0;
+    const imp = im && impN ? h('button', { type: 'button', class: 'btn pri', 'data-desk-import-confirm': im.batch, title: 'Yes to every fact of this import, in one go (Undo takes it back for 7 days); held ones stay for you' }, `Confirm all ${impN} from ${clip(im.file, 40)}`) : null;
+    if (imp) imp.addEventListener('click', () => confirmDialog(imp, { key: `import:${im.batch}`, import: im.batch, items, cleanup: im.cleanup, title: (n) => `Confirm all ${n} from ${im.file}?`, done: `${im.batch} · ${im.file}` }));
     const open = g.kind === 'task' ? h('a', { class: 'btn', href: taskHref(g.ref, 'knowledge'), 'data-desk-open-task': g.ref }, 'Open task')
       : h('a', { class: 'btn', href: rvHref(items[0].id), 'data-desk-open-group': g.key }, 'Open');
-    const meta = [`${g.n}${g.rec ? ` · ${g.rec} recommended` : ' · you decide each'}`, g.kind === 'task' && g.state ? ` · ${g.state}` : ''];
-    return h('section', { class: 'kd-g', 'data-desk-group': g.key, 'data-kind': g.kind, 'data-n': String(g.n), 'aria-label': groupTitle(g) },
-      h('div', { class: 'kd-gh' }, h('div', { class: 'kd-gt' }, h('b', {}, groupTitle(g)), h('span', {}, meta)), acc, all, open),
+    const meta = im
+      ? [`${many(g.n, 'fact')} to review`, im.at ? ` · imported ${when(im.at)}${im.by ? ` by ${im.by}` : ''}` : '', im.held ? ` · ${im.held} held` : '', im.risky ? ` · ${im.risky} look risky` : '', im.cleanup ? ` · ${im.cleanup} in Clean-up` : '']
+      : [`${g.n}${g.rec ? ` · ${g.rec} recommended` : ' · you decide each'}`, g.kind === 'task' && g.state ? ` · ${g.state}` : ''];
+    return h('section', { class: 'kd-g', 'data-desk-group': g.key, 'data-kind': g.kind, 'data-n': String(g.n), 'aria-label': groupTitle(g), ...(im ? { 'data-desk-import': im.batch } : {}) },
+      h('div', { class: 'kd-gh' }, h('div', { class: 'kd-gt' }, h('b', {}, groupTitle(g)), h('span', { 'data-desk-group-meta': '' }, meta)), im ? null : acc, im ? imp : all, im ? null : open),
       itemList(`g:${g.key}`, items, 5, { keys: true }));
   }
   function acceptedFold(list, title) {
@@ -372,16 +462,22 @@
     const scoredSays = v.scored && v.scored.n ? h('span', { class: 'muted small', 'data-desk-scored': `${v.scored.n}/${v.scored.below}/${v.scored.person}` }, ` · ${v.scored.n} scored, ${v.scored.below} below the line ${pct(v.scored.line)}${v.scored.person ? `, ${v.scored.person} only a person decides` : ''}${v.scored.on ? ' · adding at or above it by itself (Settings → Knowledge)' : ''}`) : null;
     const all = recN ? h('button', { type: 'button', class: 'btn pri', 'data-desk-accept-all': String(recN), title: 'Every preselected answer on this page, in one batch (Undo takes it back)' }, `Accept all recommended (${recN})`) : null;
     if (all) all.addEventListener('click', () => acceptRec(all, recOf(shown), 'All recommended'));
+    // Confirm all on this page, or matching the filter: every fact with its Yes (held ones stay), one dialog, one Undo
+    const yesN = shown.filter(yesOf).length;
+    const pageWord = only ? 'matching the filter' : 'on this page';
+    const conf = yesN ? h('button', { type: 'button', class: 'btn', 'data-desk-confirm-all': String(yesN), title: `Yes to every fact ${pageWord}, in one go (Undo takes it back for 7 days); held ones stay for you` }, `Confirm all ${pageWord} (${yesN})`) : null;
+    if (conf) conf.addEventListener('click', () => confirmDialog(conf, { key: only ? 'filter' : 'page', items: shown, cleanup: 0, title: (n) => `Confirm all ${n} ${pageWord}?`, done: `Confirm all ${pageWord}` }));
     const byGroup = new Map(v.groups.map((g) => [g.key, []]));
     for (const it of v.items) byGroup.get(it.group).push(it);
     const filter = only ? h('div', { class: 'kd-filter', 'data-desk-filter': String(only.size) },
       h('span', { class: 'sp' }, shown.length ? `From ${many(groups.length, 'task')} with only knowledge left: ${many(shown.length, 'item')} to check. Nothing expires; answer each, or accept a task at once.` : 'Nothing from these tasks waits any more.'),
       h('a', { class: 'btn small', href: '#knowledge/review', 'data-desk-show-all': String(v.total) }, `Show all ${v.total}`)) : null;
     const body = v.total
-      ? [filter, shown.length ? h('div', { class: 'kd-bar' }, h('span', { 'data-desk-says': '' }, `${shown.length} waiting, by where they came from.${recN ? ' Recommended answers are preselected.' : ''}`, scoredSays), h('span', { class: 'kd-check' }, check, all)) : null,
+      ? [filter, shown.length ? h('div', { class: 'kd-bar' }, h('span', { 'data-desk-says': '' }, `${shown.length} waiting, by where they came from.${recN ? ' Recommended answers are preselected.' : ''}`, scoredSays), h('span', { class: 'kd-check' }, check, conf, all)) : null,
+        confirmedLine(),
         ...groups.map((g) => groupCard(g, byGroup.get(g.key))),
         h('div', { class: 'kd-keys', 'data-desk-keys': '' }, h('kbd', {}, 'j'), ' ', h('kbd', {}, 'k'), ' move · ', h('kbd', {}, '1'), '–', h('kbd', {}, '4'), ' answer · ', h('kbd', {}, 'a'), ' the recommended one · ', h('kbd', {}, 's'), ' skip · ', h('kbd', {}, 'e'), ' edit · ', h('kbd', {}, 'u'), ' undo')]
-      : [h('div', { class: 'kd-empty', 'data-desk-empty': '' }, h('h3', {}, 'Nothing waits for you.'), h('p', { class: 'muted' }, 'New items come when dop learns something below the threshold, an agent proposes a fact, or the clean-up finds a duplicate.'))];
+      : [confirmedLine(), h('div', { class: 'kd-empty', 'data-desk-empty': '' }, h('h3', {}, 'Nothing waits for you.'), h('p', { class: 'muted' }, 'New items come when dop learns something below the threshold, an agent proposes a fact, or the clean-up finds a duplicate.'))];
     // what you press most comes right after the chart; the checks after tasks (to read, at times to decide) below it (owner 2026-12-30)
     shell([knowledgeTabs('review', v.total), reviewModes('list'), head, st ? weekChart(st) : null, ...body, afterSlot({ below: true }),
       v.snoozed ? h('p', { class: 'muted small', 'data-desk-snoozed': String(v.snoozed) }, `${many(v.snoozed, 'item')} skipped for now (back in 7 days).`) : null,

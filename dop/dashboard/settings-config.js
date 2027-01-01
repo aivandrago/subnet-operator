@@ -4,7 +4,10 @@
 /** A deleted resource as a card: who deleted it, when, why; Restore brings back the version before (the same revert as on its page). */
 function deletedCard(x, o = {}) {
   const b = h('button', { class: 'btn', 'data-restore': `${x.kind}/${x.name}` }, `Restore v${x.version - 1}`);
-  b.addEventListener('click', () => act(b, () => api('POST', '/api/config/revert', { kind: x.kind, name: x.name, workspace: x.workspace || undefined, version: x.version - 1, why: 'restored' }), `${x.kind}/${x.name} restored`));
+  // an archived knowledge node: its Restore brings back the node and its facts as they were (one restore, audited)
+  if (x.knowledge) { b.dataset.restoreNode = String(x.knowledge.archive); b.title = `The knowledge node comes back with its ${many(x.knowledge.facts, 'fact')}`; }
+  b.addEventListener('click', () => act(b, () => (x.knowledge ? api('POST', '/api/knowledge/nodes/restore', { archive: x.knowledge.archive })
+    : api('POST', '/api/config/revert', { kind: x.kind, name: x.name, workspace: x.workspace || undefined, version: x.version - 1, why: 'restored' })), `${x.kind}/${x.name} restored${x.knowledge && x.knowledge.facts ? `, with its ${many(x.knowledge.facts, 'fact')}` : ''}`));
   const page = `#config/${x.kind}/${encodeURIComponent(x.name)}${x.workspace ? '' : '/shared'}`;
   return h('div', { class: 'card', 'data-deleted': `${x.kind}/${x.name}` }, h('div', { class: 'hd' }, o.page === false ? h('span', { class: 'key' }, `${x.kind}/${x.name}`) : h('a', { class: 'key', href: page, 'data-deleted-page': '' }, `${x.kind}/${x.name}`), h('span', { class: 'pill' }, 'deleted'),
     h('span', { class: 'muted' }, `${x.by}, ${ago(x.at)}: ${x.why}`)), h('div', { class: 'row' }, b));

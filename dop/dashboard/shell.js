@@ -17,6 +17,38 @@ function h(tag, attrs, ...kids) {
   for (const c of kids.flat(Infinity)) if (c !== undefined && c !== null && c !== false) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
   return e;
 }
+/** What `kids` show, as one string: each element's tag and attributes, each text (read from the nodes, never parsed). */
+function kidsSig(kids) {
+  const one = (n) => {
+    if (!(n instanceof Node)) return `"${String(n)}`;
+    if (n.nodeType === 3) return `"${n.data}`;
+    if (n.nodeType !== 1) return '';
+    let x = `<${n.tagName}`;
+    for (const at of n.attributes) x += ` ${at.name}=${JSON.stringify(at.value)}`;
+    return `${x}>${[...n.childNodes].map(one).join('')}</>`;
+  };
+  return kids.map(one).join('');
+}
+/** The same string with the texts of the times ([data-ago] leaves) left out. */
+const kidsSigBare = (kids) => kidsSig(kids).replace(/( data-ago="">)"[^<]*/g, '$1');
+/**
+ * Puts `kids` into `el` in place of what it holds, only when they differ from what it shows now (owner 2026-12-31: the
+ * chat list blinked on every event): a redraw with the same data touches nothing, so the nodes, the hover, the focus and
+ * the scroll stay; when only the times moved on ("12s ago", a [data-ago] leaf), those texts follow in place. Compared
+ * with what is on screen, so anything changed there since (a button disabled) is drawn anew.
+ */
+function patchKids(el, ...kids) {
+  const xs = kids.flat(Infinity).filter((k) => k !== undefined && k !== null && k !== false);
+  const have = [...el.childNodes];
+  if (kidsSig(have) === kidsSig(xs)) return false;
+  if (kidsSigBare(have) === kidsSigBare(xs)) {
+    const now = [...el.querySelectorAll('[data-ago]')];
+    const next = xs.flatMap((k) => (k instanceof Element ? [...(k.matches('[data-ago]') ? [k] : []), ...k.querySelectorAll('[data-ago]')] : []));
+    if (now.length === next.length) { now.forEach((e, i) => { if (e.textContent !== next[i].textContent) e.textContent = next[i].textContent; }); return false; }
+  }
+  el.replaceChildren(...xs);
+  return true;
+}
 function ico(d, size) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   for (const [k, v] of Object.entries({ width: size || 15, height: size || 15, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v);
@@ -128,7 +160,8 @@ async function api(method, path, body, o) {
     }
     if (r && !cut && !gatewayDown(r.status, j)) {
       if (r.status === 401) { showLogin(); throw new Error('sign in'); }
-      if (!r.ok) { const e = new Error(j && j.error ? j.error : `The server answered ${r.status}${r.statusText ? ` ${r.statusText}` : ''}`); e.status = r.status; e.body = j; throw e; }
+      // a 413 that is not core's JSON came from a proxy in front of dop (its body size limit), before dop saw the request
+      if (!r.ok) { const e = new Error(j && j.error ? j.error : r.status === 413 ? 'The server in front of dop refused this as too large (HTTP 413) before it reached dop' : `The server answered ${r.status}${r.statusText ? ` ${r.statusText}` : ''}`); e.status = r.status; e.body = j; e.proxy = r.status === 413 && !(j && j.error); throw e; }
       return j;
     }
     if (!again || i >= RETRY_MS.length) {
@@ -171,8 +204,43 @@ async function act(btn, fn, done, o) {
  * proposal) opens that proposal to approve or reject right there; anything else is a toast with the message.
  */
 function failed(e) {
+  if (isClaudeError(e)) claudeKnown = null; // the banners ask again
   if (e && e.body && e.body.pending && typeof e.body.pending.id === 'number') pendingDialog(e.body.pending);
   else toast(e instanceof TypeError && /^(Failed to fetch|NetworkError|Load failed)/.test(e.message) ? DOWN_TEXT : e.message); // a raw fetch with no answer
+}
+
+// ---------------------------------------------------------------- Claude of this profile (owner 2026-12-31)
+/**
+ * Each profile connects its own Claude; none is shared across profiles. Without one, a model call never ends in a bare
+ * "internal error": core answers 409 `claude-not-connected` with the link, and the pages that need the model (Knowledge
+ * import, the Chat) show this line before anything is asked. GET /api/claude: { state: connected | none | refused, … }.
+ */
+const CLAUDE_LINK = '#connections/add/other/claude';
+const isClaudeError = (e) => !!(e && e.body && e.body.code === 'claude-not-connected');
+let claudeKnown = null;
+/** This profile's Claude state, read at most every 30 s (null: an older core, or not known). */
+async function claudeState() {
+  if (claudeKnown && Date.now() - claudeKnown.at < 30_000) return claudeKnown.v;
+  let v = null;
+  try { v = await api('GET', '/api/claude'); } catch (e) { if (e.message === 'sign in') throw e; v = null; }
+  claudeKnown = { at: Date.now(), v };
+  return v;
+}
+/** "Claude is not connected in this profile → Connect": null while Claude can sign in (or nothing is known). */
+function claudeBanner(c, where) {
+  if (!c || (c.state !== 'none' && c.state !== 'refused')) return null;
+  const refused = c.state === 'refused';
+  return h('div', { class: 'fix', role: 'note', 'data-claude-banner': where || '', 'data-claude-state': c.state },
+    h('b', {}, refused ? 'Claude refused the sign-in of this profile' : 'Claude is not connected in this profile'),
+    refused && c.why ? h('span', { class: 'muted small' }, ` — ${c.why}`) : null, ' ',
+    h('a', { class: 'btn small pri', href: c.link || CLAUDE_LINK, 'data-claude-connect': '' }, refused ? 'Connect again →' : 'Connect Claude →'),
+    h('div', { class: 'muted small' }, 'Each profile uses its own Claude (an API key or your subscription token); no other profile\'s is used here. Until then nothing in this profile asks the model.'));
+}
+/** A slot that fills itself with the banner once the state is read. */
+function claudeSlot(where) {
+  const el = h('div', { 'data-claude-slot': where });
+  claudeState().then((c) => { const b = claudeBanner(c, where); if (b) el.replaceChildren(b); }, () => {});
+  return el;
 }
 
 /**
@@ -2111,6 +2179,19 @@ function allowAlways(c, chat, o) {
   return box;
 }
 
+/** "W1 on db-1 until 21:00": a task allowance in the person's own time. */
+const allowanceText = (a) => `${a.tier} on ${(a.hosts || []).join(', ')} until ${new Date(a.until).toTimeString().slice(0, 5)}`;
+/**
+ * A task allowance in force (SPEC §5.10.17, Allow all for this task): "Allowance on: W1 on db-1 until 21:00 · End", on the card and the task
+ * header. End revokes it at once (anyone signed in may: ending is always safe).
+ */
+function allowanceLine(a, after) {
+  const end = h('button', { type: 'button', class: 'linkish', 'data-allowance-end': a.id }, 'End');
+  end.addEventListener('click', () => act(end, async () => { await api('POST', '/api/chat/allowance/end', { id: a.id }); if (after) await after(); }, 'allowance ended'));
+  return h('div', { class: 'small allowance-line', 'data-allowance': a.id, title: `Given by ${a.by}. W1 server commands on these hosts run without a card; deletes, stops, secrets and other hosts still ask.` },
+    h('b', {}, 'Allowance on: '), allowanceText(a), a.production && a.production.length ? h('span', { class: 'pill bad' }, 'production') : null, ' · ', end);
+}
+
 /** An argv as a person reads it: elements with spaces or quotes in single quotes. */
 const shq = (a) => (/^[A-Za-z0-9_./:=@%+,-]+$/.test(a) ? a : `'${a.replace(/'/g, `'\\''`)}'`);
 /**
@@ -2137,8 +2218,8 @@ function sshCard(d, chat, redraw, msg) {
   const extra = h('div', { 'data-ssh-extra': c.id });
   // `click`: the button that names the production host is the confirmation (the server records it as confirmed)
   // approved while the agent still answers there: core runs it when that answer is done (`queued`), and the toast says so
-  const send = (confirm) => post('approve', { ...(comment.value.trim() ? { comment: comment.value.trim() } : {}), ...(confirm ? { confirm } : {}), ...(ap.solo ? { solo: true } : {}), ...(ap.click || ap.solo ? { click: true } : {}) })
-    .then((r) => { toast(r && r.decision === 'queued' ? `approved: runs on ${c.host} when the agent's answer is done` : ap.solo ? `${done} (self-approved, solo owner)` : done); return after(); });
+  const send = (confirm, more) => post('approve', { ...(comment.value.trim() ? { comment: comment.value.trim() } : {}), ...(confirm ? { confirm } : {}), ...(ap.solo ? { solo: true } : {}), ...(ap.click || ap.solo ? { click: true } : {}), ...(more || {}) })
+    .then((r) => { toast(r && r.decision === 'queued' ? `approved: runs on ${c.host} when the agent's answer is done` : ap.solo ? `${done} (self-approved, solo owner)` : r && r.allowance ? `${done} · allowance on: ${allowanceText(r.allowance)}` : done); return after(); });
   const done = `runs on ${c.host}`;
   const needs = ap.stepUp || ap.confirm;
   const where = `${ap.target || c.host}${c.env ? ` · ${c.env}` : ''}`;
@@ -2166,6 +2247,14 @@ function sshCard(d, chat, redraw, msg) {
     if (ap.confirm) { askConfirm(); const i = extra.querySelector('input'); if (i) i.focus(); return; }
     act(ok, () => send(), null);
   });
+  // "Allow all for this task" (SPEC §5.10.17, Allow all for this task): core offers it (sshAllowance.offer) to a person signed in with a code while
+  // the two-person rule is off; a production host is named on the button, which confirms it as Run does
+  const aw = d.sshAllowance || null;
+  const of = aw && aw.offer && ap.may && !ap.stepUp && !ap.confirm && !ap.solo ? aw.offer : null;
+  const allowAll = of ? h('button', { class: of.production ? 'btn bad' : 'btn', 'data-ssh-allow-task': c.id, ...(of.production ? { 'data-host-run': of.host } : {}),
+    title: `Runs this command, then W1 commands of this ${of.task ? 'task' : 'conversation'} on ${of.host} run without asking for ${of.hours} h at most, or until the task ends. Never: deletes, stops, secrets, other hosts, anything that needs a second person.` },
+  of.adds ? `Run and add ${of.host}${of.production ? ' (production)' : ''} to the allowance` : `Allow all for this task${of.production ? ` · ${of.host} (production)` : ''}`) : null;
+  if (allowAll) allowAll.addEventListener('click', () => act(allowAll, () => send(null, { allowance: true }), null));
   const no = h('button', { class: 'btn bad', 'data-sshreject': c.id }, 'Reject');
   no.addEventListener('click', () => act(no, () => post('reject', { comment: comment.value }).then(after), 'rejected'));
   const own = !!(me && c.requester === me.name);
@@ -2185,7 +2274,10 @@ function sshCard(d, chat, redraw, msg) {
         !ap.may && ap.why ? h('div', { class: 'muted small', 'data-ssh-why': '' }, ap.why) : null,
         ap.may && ap.solo && !ap.confirm && !ap.rule ? h('div', { class: 'row muted small', 'data-solo-note': '' }, SOLO_NOTE) : null,
         ap.may && own && !ap.solo && twoPersonOff() ? h('div', { class: 'row muted small', 'data-self-note': '' }, 'It was asked in your conversation; you approve it (two-person rule is off).') : null,
-        h('div', { class: 'row' }, may ? ok : null, no, comment), refusedEl, extra, allow,
+        h('div', { class: 'row' }, may ? ok : null, allowAll, no, comment),
+        of ? h('div', { class: 'muted small', 'data-ssh-allow-note': '' }, `${of.adds ? `Adds ${of.host} to the allowance` : `Allow all: W1 commands on ${of.host} in this ${of.task ? 'task' : 'conversation'} run without a card for ${of.hours} h or until it ends`}. Deletes, stops, secrets, other hosts and anything above W1 still ask.`) : null,
+        aw && aw.active ? allowanceLine(aw.active, after) : null,
+        refusedEl, extra, allow,
         h('div', { class: 'muted small', 'data-words-note': '' }, 'Writing “yes” in the chat does not approve it: use the buttons.')]);
 }
 
@@ -2724,18 +2816,21 @@ function chatPanel(d, o) {
   drawScope();
   // an issue from this conversation: the button, its draft card under the conversation, the issues made from it
   const issueBtn = h('button', { class: 'btn', 'data-issue-new': '', hidden: true, title: 'Create an issue from this conversation (or type /issue)' }, '+ Issue');
+  // Archive (owner 2026-12-31): out of the person's list until something new is said in it; Undo in the toast
+  const archBtn = h('button', { class: 'btn', 'data-chat-archive': '', hidden: true, title: 'Archive this conversation: out of your list until something new is said in it (Show older and the search still find it)' }, 'Archive');
   const issueSlot = h('div', { class: 'issueslot', 'data-issueslot': '' });
   const issuesRow = h('div', { class: 'issues', 'data-chatissues': '', hidden: true });
   let issue = null;
   const filt = h('div', { class: 'fbar ttbar', role: 'group', 'aria-label': 'Show conversations about', 'data-tagfilter': '' });
   let tagSel = null; // the topic the list is filtered by
+  const olderOpen = new Set(); // the groups whose archived conversations are shown (N older · Show)
   if (d.topics) chatTopics = d.topics;
   let cur = null; // { id, context }: a conversation (id null until its first message); null: the list
   let busy = false;
   let seq = 0; // what is shown changed: an answer on its way for the one before is dropped
   let asked = 0, applied = 0; // draws of the same conversation may finish out of order: an older one never wins
   // the link to the context, unless it is the page the chat is on
-  const head = (label, href) => { title.textContent = label; where.hidden = !href || location.hash === href; if (href) where.href = href; curHref = href || null; drawChip(); };
+  const head = (label, href) => { if (title.textContent !== label) title.textContent = label; where.hidden = !href || location.hash === href; if (href) where.href = href; curHref = href || null; drawChip(); };
   // full width: what the conversation is about as a chip in its header, a link back to it (the page shows again)
   const chip = h('a', { class: 'cchip', 'data-chat-ctxchip': '', hidden: true });
   let curHref = null;
@@ -2753,7 +2848,7 @@ function chatPanel(d, o) {
     const kind = CTX_KIND[k] || k.charAt(0).toUpperCase() + k.slice(1);
     const ref = c === 'question' ? 'free' : c.slice(k.length + 1);
     chip.dataset.kind = k;
-    chip.replaceChildren(h('b', {}, kind), ref);
+    patchKids(chip, h('b', {}, kind), ref);
     if (curHref && k !== 'question') { chip.href = curHref; chip.title = `Open the ${kind.toLowerCase()} (back to the column)`; }
     else { chip.removeAttribute('href'); chip.title = k === 'question' ? 'A free question, about nothing in particular' : kind; }
   }
@@ -2761,6 +2856,7 @@ function chatPanel(d, o) {
   const show = (c) => {
     cur = c; seq++; err.textContent = ''; busy = false; send.disabled = false;
     closeIssue(); issueBtn.hidden = !c || !c.id || /^node:/.test(c.context || ''); issuesRow.hidden = true; issuesRow.replaceChildren();
+    archBtn.hidden = !c || !c.id; delete archBtn.dataset.archived; archBtn.textContent = 'Archive';
     crumb.hidden = fixed || !c || !d.agent;
     closeMenu(); tagsRow.hidden = true; tagsRow.replaceChildren();
     scopeRow.hidden = !(c && /^node:/.test(c.context || ''));
@@ -2807,33 +2903,45 @@ function chatPanel(d, o) {
   function drawTags(id, tags) {
     if (menu) return;
     tagsRow.hidden = !tags.length && !id;
-    tagsRow.replaceChildren(...tags.map((t) => id ? topicChip(t, { button: true, attrs: { 'aria-haspopup': 'menu', title: `${topicOf(t).meaning}. Click to change the topics`, onclick: (e) => openMenu(id, tags, e.currentTarget) } }) : topicChip(t)),
+    patchKids(tagsRow, ...tags.map((t) => id ? topicChip(t, { button: true, attrs: { 'aria-haspopup': 'menu', title: `${topicOf(t).meaning}. Click to change the topics`, onclick: (e) => openMenu(id, tags, e.currentTarget) } }) : topicChip(t)),
       id ? h('button', { class: 'ttag add', 'data-tagadd': '', 'aria-haspopup': 'menu', title: 'Add or remove a topic', onclick: (e) => openMenu(id, tags, e.currentTarget) }, tags.length ? '+' : '+ Topic') : '');
   }
+  /** A conversation's row in the list; `old`: one out of the list (archived), shown under N older. */
+  const listRow = (c, old) => h('a', { href: c.href || '#', 'data-chat': c.id, 'data-context': c.context, ...(old ? { 'data-archived': c.archived || 'hand', class: 'old' } : {}), ...(c.level && c.level !== 'info' ? { 'data-level': c.level, title: CHAT_LEVEL_TEXT[c.level] } : {}), onclick: (e) => { e.preventDefault(); openChat(c, true); } },
+    h('span', {}, c.unread ? h('i', { class: 'udot', 'data-unread': '', title: 'a new answer' }) : null,
+      c.waiting ? h('b', { class: 'lvl wait', 'data-waiting': String(c.waiting) }, c.waiting > 1 ? `${c.waiting} wait for you` : 'waits for you') : ['critical', 'high'].includes(c.level) ? h('b', { class: `lvl ${c.level}` }, c.level) : null,
+      c.context === 'question' ? c.title : c.label),
+    h('span', { class: 'muted' }, c.running ? 'answering…' : [c.context === 'question' ? '' : `${c.title} · `, h('span', { 'data-ago': '' }, ago(c.at)), old ? ` · ${c.archived === 'done' ? 'finished' : 'archived'}` : '']),
+    c.tags && c.tags.length ? h('span', { class: 'tline', 'data-chattagsof': c.id }, c.tags.map((t) => topicChip(t))) : null);
+  /** "N older · Show" under a group: the conversations out of the list (archived by hand, or a finished task's). */
+  const olderToggle = (g, n, open, flip) => h('p', { class: 'older muted small', 'data-chat-older': g },
+    `${n} older · `, h('button', { type: 'button', class: 'linkish', 'aria-expanded': String(open), 'data-chat-older-show': g, title: open ? 'Hide the archived conversations' : 'Show the archived conversations: archived by you, or about a finished task' , onclick: flip }, open ? 'Hide' : 'Show'));
   const drawList = async () => {
     const at = seq;
-    let r;
-    try { r = await api('GET', `/api/chat${tagSel ? `?tag=${encodeURIComponent(tagSel)}` : ''}`); } catch (e) { err.textContent = e.message; return; }
+    let r, old = null;
+    const q = tagSel ? `tag=${encodeURIComponent(tagSel)}` : '';
+    try { [r, old] = await Promise.all([api('GET', `/api/chat${q ? `?${q}` : ''}`), olderOpen.size ? api('GET', `/api/chat?archived=1${q ? `&${q}` : ''}`) : null]); } catch (e) { err.textContent = e.message; return; }
     if (at !== seq || cur) return;
     if (r.topics) chatTopics = r.topics;
     if (!tagSel) chatSeen(r.chats); // a filtered list is not all of them: the marks on the Inbox stay as they are
     const counts = r.counts || {};
+    const older = r.older || {};
     const shown = chatTopics.filter((t) => counts[t.slug] || t.slug === tagSel);
     filt.hidden = !shown.length;
-    filt.replaceChildren(...shown.map((t) => topicChip(t.slug, { button: true, attrs: { 'aria-pressed': String(t.slug === tagSel), 'data-tagfilter-tag': t.slug, title: `${t.meaning}. ${t.slug === tagSel ? 'Click again to show all' : 'Click to show only these'}`,
+    patchKids(filt, ...shown.map((t) => topicChip(t.slug, { button: true, attrs: { 'aria-pressed': String(t.slug === tagSel), 'data-tagfilter-tag': t.slug, title: `${t.meaning}. ${t.slug === tagSel ? 'Click again to show all' : 'Click to show only these'}`,
       onclick: () => { tagSel = tagSel === t.slug ? null : t.slug; drawList(); } }, kids: [h('b', {}, String(counts[t.slug] || 0))] })));
-    const groups = CHAT_GROUPS.filter(([g]) => (g !== 'findings' && !tagSel) || r.chats.some((c) => c.group === g));
+    const groups = CHAT_GROUPS.filter(([g]) => (g !== 'findings' && !tagSel) || r.chats.some((c) => c.group === g) || older[g]);
     if (tagSel && !groups.length) { list.replaceChildren(h('p', { class: 'muted small' }, `No conversation about ${topicOf(tagSel).label}.`)); return; }
-    list.replaceChildren(...groups.map(([g, label]) => {
+    patchKids(list, ...groups.map(([g, label]) => {
+      // the count is of the rows shown; the archived ones are under "N older"
       const cs = r.chats.filter((c) => c.group === g);
+      const open = olderOpen.has(g) && !!old;
+      const os = open ? old.chats.filter((c) => c.group === g) : [];
       return h('section', { 'data-chatgroup': g }, h('p', { class: 'lbl' }, label, cs.length ? ` · ${cs.length}` : ''),
-        cs.length ? cs.map((c) => h('a', { href: c.href || '#', 'data-chat': c.id, 'data-context': c.context, ...(c.level && c.level !== 'info' ? { 'data-level': c.level, title: CHAT_LEVEL_TEXT[c.level] } : {}), onclick: (e) => { e.preventDefault(); openChat(c, true); } },
-          h('span', {}, c.unread ? h('i', { class: 'udot', 'data-unread': '', title: 'a new answer' }) : null,
-            c.waiting ? h('b', { class: 'lvl wait', 'data-waiting': String(c.waiting) }, c.waiting > 1 ? `${c.waiting} wait for you` : 'waits for you') : ['critical', 'high'].includes(c.level) ? h('b', { class: `lvl ${c.level}` }, c.level) : null,
-            c.context === 'question' ? c.title : c.label),
-          h('span', { class: 'muted' }, c.running ? 'answering…' : `${c.context === 'question' ? '' : `${c.title} · `}${ago(c.at)}`),
-          c.tags && c.tags.length ? h('span', { class: 'tline', 'data-chattagsof': c.id }, c.tags.map((t) => topicChip(t))) : null))
-          : h('p', { class: 'muted small' }, g === 'tasks' ? 'Select a task or an approval to talk about it.' : g === 'incidents' ? 'Alerts and urgent findings: "Discuss" in Inbox → Findings.' : 'Ask about anything below.'));
+        cs.length ? cs.map((c) => listRow(c, false))
+          : h('p', { class: 'muted small' }, g === 'tasks' ? (older[g] ? 'Nothing open: the finished ones are below.' : 'Select a task or an approval to talk about it.') : g === 'incidents' ? 'Alerts and urgent findings: "Discuss" in Inbox → Findings.' : 'Ask about anything below.'),
+        older[g] ? olderToggle(g, older[g], open, () => { if (olderOpen.has(g)) olderOpen.delete(g); else olderOpen.add(g); drawList(); }) : null,
+        os.map((c) => listRow(c, true)));
     }));
   };
   const draw = async () => {
@@ -2850,8 +2958,12 @@ function chatPanel(d, o) {
     if (at !== seq || n < applied) return; // another conversation was opened meanwhile, or a newer draw is on screen
     applied = n;
     issueBtn.hidden = /^node:/.test(c.context || ''); // a chat about knowledge changes facts only, by cards
+    archBtn.hidden = false;
+    if (c.archived) archBtn.dataset.archived = c.archived; else delete archBtn.dataset.archived;
+    { const t = c.archived ? 'Unarchive' : 'Archive'; if (archBtn.textContent !== t) archBtn.textContent = t; }
+    archBtn.title = c.archived === 'done' ? 'Unarchive: its task is finished, so it left your list by itself; keep it in the list until you archive it' : c.archived ? 'Unarchive: back in your list' : 'Archive this conversation: out of your list until something new is said in it (Show older and the search still find it)';
     issuesRow.hidden = !(c.issues || []).length;
-    issuesRow.replaceChildren(...(c.issues || []).flatMap((i) => [h('span', { class: 'muted' }, 'Issue'), httpUrl(i.url) ? h('a', { href: httpUrl(i.url), target: '_blank', rel: 'noopener noreferrer', 'data-chatissue': i.key }, i.key) : h('b', { 'data-chatissue': i.key }, i.key),
+    patchKids(issuesRow, ...(c.issues || []).flatMap((i) => [h('span', { class: 'muted' }, 'Issue'), httpUrl(i.url) ? h('a', { href: httpUrl(i.url), target: '_blank', rel: 'noopener noreferrer', 'data-chatissue': i.key }, i.key) : h('b', { 'data-chatissue': i.key }, i.key),
       i.task && location.hash !== i.task ? h('a', { href: i.task, 'data-chatissue-task': i.key }, '→ its task') : null].filter(Boolean)));
     chatUnread.delete(c.context); chatUnread.delete(c.id);
     for (const x of list.querySelectorAll(`[data-chat="${c.id}"] [data-unread]`)) x.remove(); // read: the list shows it at once
@@ -2868,18 +2980,18 @@ function chatPanel(d, o) {
       if (i < 0) tail.push(sqlCard(ch)); else cards.set(i, [...(cards.get(i) || []), sqlCard(ch)]);
     }
     const made = c.messages.some((m) => m.data && m.data.issue);
-    const own = (m) => m.data && (m.data.issue || m.data.issueCard || m.data.issueSuggest || m.data.secretRefused || m.data.remembered || m.data.direct || m.data.directSuggest || m.data.accessRequest || m.data.answerDraft || m.data.budgetProposal || m.data.capped); // a card says it all
+    const own = (m) => m.data && (m.data.issue || m.data.issueCard || m.data.issueSuggest || m.data.secretRefused || m.data.remembered || m.data.direct || m.data.directSuggest || m.data.accessRequest || m.data.answerDraft || m.data.budgetProposal || m.data.capped || m.data.allowanceRan); // a card says it all
     // the Remember button of a person's own message: dop keeps it as one fact, confirmed as theirs (SPEC §5.6.14)
     const kept = new Set(c.messages.map((m) => m.data && m.data.remembered && m.data.remembered.of).filter(Boolean));
     const rememberBtn = (m) => (m.role === 'person' && !kept.has(m.id) && (!me || m.by === me.name) ? h('button', { type: 'button', class: 'linkish remember-me', 'data-remember-msg': m.id, title: 'Keep what you wrote as a fact dop knows (confirmed as yours, with Undo)',
       onclick: async (e) => { const btn = e.currentTarget; btn.disabled = true; try { await api('POST', `/api/chat/${encodeURIComponent(id)}/remember`, { message: m.id }); await draw(); } catch (x) { err.textContent = x.message; btn.disabled = false; } } }, '＋ Remember') : null);
     const kc = (m) => m.data && m.data.kchat;
     const said = (m) => (kc(m) ? [rich(m.text, { cite: (ref) => kcite(ref, kc(m).cites[ref], o) }), h('p', { class: 'muted small kfrom' }, `From ${many(kc(m).facts, 'fact')}${kc(m).docs ? `, ${many(kc(m).docs, 'doc excerpt')}` : ''} · ${KCHAT_SCOPE_TEXT[kc(m).scope] || ''}`)] : rich(m.text));
-    for (const x of [...log.children]) if (x !== noteSlot && x !== askBar) x.remove();
-    log.append(...c.messages.flatMap((m, i) => [h('div', { class: `msg ${m.role}${m.data && m.data.failed ? ' failed' : ''}${kc(m) && kc(m).unknown ? ' unknown' : ''}`, 'data-msg': m.role, 'data-at': m.at, ...(kc(m) ? { 'data-kchat-answer': m.id } : {}) }, m.role === 'person' ? [h('p', { style: 'white-space:pre-wrap' }, m.text), rememberBtn(m)] : own(m) ? null : said(m),
+    const msgs = [...c.messages.flatMap((m, i) => [h('div', { class: `msg ${m.role}${m.data && m.data.failed ? ' failed' : ''}${kc(m) && kc(m).unknown ? ' unknown' : ''}`, 'data-msg': m.role, 'data-at': m.at, ...(kc(m) ? { 'data-kchat-answer': m.id } : {}) }, m.role === 'person' ? [h('p', { style: 'white-space:pre-wrap' }, m.text), rememberBtn(m)] : own(m) ? null : said(m),
       m.data && m.data.remembered ? rememberedCard(m, id, draw) : null,
       m.data && Array.isArray(m.data.kfacts) ? factActionsCard(m, id, draw) : null,
       m.data && m.data.ssh ? sshCard(m.data, id, draw, m.id) : null,
+      m.data && m.data.allowanceRan ? h('div', { class: 'muted small allowance-ran', 'data-allowance-ran': m.data.allowanceRan.id }, `Ran under ${m.by && me && m.by === me.name ? 'your' : 'the'} task allowance on ${m.data.allowanceRan.host}: `, h('code', {}, (m.data.allowanceRan.argv || []).map(shq).join(' '))) : null,
       m.data && m.data.permissions ? h('div', { class: 'row' }, h('a', { class: 'btn small', href: rulesHref('permissions'), 'data-open-permissions': '' }, 'Open Settings → Access → Rules & approvals → Permissions')) : null,
       m.data && m.data.issue ? issueDoneCard(m.data.issue, m, id, draw) : null,
       m.data && m.data.direct && !m.data.issue ? directCard(m, id, draw) : null,
@@ -2901,7 +3013,14 @@ function chatPanel(d, o) {
       ...(c.running ? [h('div', { class: 'msg agent', 'data-running': '', 'data-at': Date.now() }, c.running.output
           ? [h('p', { class: 'muted' }, `Running on ${c.running.output.host}: `, h('code', {}, c.running.output.argv.map(shq).join(' '))), h('pre', { class: 'sshlive', 'data-ssh-live': c.running.output.card }, c.running.output.text || '…')]
           : h('p', { class: 'muted' }, c.running.looks.length ? `Looking: ${lookText(c.running.looks.at(-1))}…` : 'Thinking…'), h('button', { class: 'btn', onclick: () => api('POST', '/api/chat/stop', { chat: id }) }, 'Stop'))]
-        : c.messages.length && c.messages.at(-1).role === 'person' ? [h('div', { class: 'msg agent failed', 'data-at': Date.now() }, h('p', {}, 'No answer: dop was restarted. Ask again.'))] : []));
+        : c.messages.length && c.messages.at(-1).role === 'person' ? [h('div', { class: 'msg agent failed', 'data-at': c.messages.at(-1).at + 1 }, h('p', {}, 'No answer: dop was restarted. Ask again.'))] : [])];
+    // the same conversation drawn again with nothing new (an event of another chat, of a task): the nodes stay as they are
+    // (owner 2026-12-31: the open task chat blinked every few seconds); anything new or changed: drawn anew
+    const now = [...log.children].filter((x) => x !== noteSlot && x !== askBar && x !== empty);
+    if (kidsSig(now) !== kidsSig(msgs)) {
+      for (const x of now) x.remove();
+      log.append(...msgs);
+    }
     arrange();
     histSoon();
     if (low) log.scrollTop = log.scrollHeight;
@@ -2941,6 +3060,21 @@ function chatPanel(d, o) {
     f.start().then(() => { const t = f.querySelector('[data-issue-title]'); if (issue === f && t && !t.contains(document.activeElement)) t.focus(); });
   }
   issueBtn.addEventListener('click', () => openIssue());
+  const archive = async (id, on) => {
+    archBtn.disabled = true;
+    try { await api('POST', `/api/chat/${encodeURIComponent(id)}/${on ? 'archive' : 'unarchive'}`); } catch (e) { err.textContent = e.message; return false; } finally { archBtn.disabled = false; }
+    histSoon();
+    return true;
+  };
+  archBtn.addEventListener('click', async () => {
+    if (!cur || !cur.id) return;
+    const id = cur.id;
+    if (archBtn.dataset.archived) { if (await archive(id, false)) { toast('Back in your list'); draw(); } return; }
+    if (!(await archive(id, true))) return;
+    // archived: back to the list, where it is no more; Undo brings it back
+    if (!fixed) showList(); else draw();
+    toast('Archived: out of your list', async () => { if (await archive(id, false)) { toast('Back in your list'); if (cur && cur.id === id) draw(); else if (!cur) drawList(); } });
+  });
   const newQuestion = () => { show({ id: null, context: 'question' }); head('New question', null); tell(null); box.focus(); };
   const ask = async () => {
     const text = box.value.trim();
@@ -3049,14 +3183,17 @@ function chatPanel(d, o) {
   const histFold = h('button', { type: 'button', class: 'btn', 'data-chist-fold': '' });
   const histNew = h('button', { type: 'button', class: 'btn', 'data-chist-new': '', 'aria-label': 'New question', title: 'New question' }, ico(PLUS_ICON, 14));
   const hist = drawer || !d.agent ? null : h('aside', { class: 'chist', 'data-chat-history': '', 'aria-label': 'Your conversations' }, h('div', { class: 'chh' }, h('p', { class: 'lbl' }, 'Conversations'), histNew, histFold), histSearch, histList);
-  let histRows = null, histT = 0;
+  let histRows = null, histOld = null, histOlder = {}, histT = 0;
+  const histOpen = new Set(); // the groups of the rail whose archived conversations are shown
   function paintHist() {
     if (!hist || !histRows) return;
     const words = histSearch.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const hit = (c) => { const t = `${c.title || ''} ${c.label || ''} ${c.context || ''} ${(c.tags || []).join(' ')}`.toLowerCase(); return words.every((w) => t.includes(w)); };
     const xs = histRows.filter(hit).sort((a, b) => b.at - a.at);
-    if (!xs.length) { histList.replaceChildren(h('p', { class: 'muted small', 'data-chist-none': '' }, histRows.length ? 'No conversation matches.' : 'No conversations yet: ask a question.')); return; }
-    const row = (c) => h('a', { href: c.href || `#chat/${encodeURIComponent(c.id)}`, 'data-chist-item': c.id, 'aria-current': String(!!cur && cur.id === c.id),
+    const olds = (histOld || []).filter(hit).sort((a, b) => b.at - a.at);
+    const anyOlder = CHAT_GROUPS.some(([g]) => histOlder[g]);
+    if (!xs.length && !anyOlder) { patchKids(histList, h('p', { class: 'muted small', 'data-chist-none': '' }, histRows.length ? 'No conversation matches.' : 'No conversations yet: ask a question.')); return; }
+    const row = (c, old) => h('a', { href: c.href || `#chat/${encodeURIComponent(c.id)}`, 'data-chist-item': c.id, 'aria-current': String(!!cur && cur.id === c.id), ...(old ? { 'data-archived': c.archived || 'hand', class: 'old' } : {}),
       onclick: (e) => {
         if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
@@ -3065,14 +3202,25 @@ function chatPanel(d, o) {
         openChat(c, true);
       } },
       h('span', {}, c.unread ? h('i', { class: 'udot', title: 'a new answer' }) : null, c.context === 'question' ? c.title : c.label),
-      h('span', { class: 'muted' }, c.running ? 'answering…' : `${c.context === 'question' ? '' : `${c.title} · `}${ago(c.at)}`));
-    histList.replaceChildren(...CHAT_GROUPS.flatMap(([g, label]) => { const cs = xs.filter((c) => c.group === g); return cs.length ? [h('p', { class: 'lbl' }, label, ` · ${cs.length}`), ...cs.map(row)] : []; }));
+      h('span', { class: 'muted' }, c.running ? 'answering…' : [c.context === 'question' ? '' : `${c.title} · `, h('span', { 'data-ago': '' }, ago(c.at)), old ? ` · ${c.archived === 'done' ? 'finished' : 'archived'}` : '']));
+    patchKids(histList, ...CHAT_GROUPS.flatMap(([g, label]) => {
+      const cs = xs.filter((c) => c.group === g);
+      const n = histOlder[g] || 0;
+      if (!cs.length && !n) return [];
+      const open = histOpen.has(g) && !!histOld;
+      // the count is of the rows shown; the archived ones are under "N older"
+      return [h('p', { class: 'lbl' }, label, cs.length ? ` · ${cs.length}` : ''), ...cs.map((c) => row(c, false)),
+        n ? olderToggle(g, n, open, () => { if (histOpen.has(g)) histOpen.delete(g); else histOpen.add(g); drawHist(); }) : null,
+        ...(open ? olds.filter((c) => c.group === g).map((c) => row(c, true)) : [])].filter(Boolean);
+    }));
   }
   async function drawHist() {
     if (!hist || !chatFull()) return;
-    let r;
-    try { r = await api('GET', '/api/chat'); } catch { return; }
+    let r, old = null;
+    try { [r, old] = await Promise.all([api('GET', '/api/chat'), histOpen.size ? api('GET', '/api/chat?archived=1') : null]); } catch { return; }
     histRows = r.chats || [];
+    histOlder = r.older || {};
+    histOld = old ? old.chats || [] : null;
     paintHist();
   }
   function histSoon() { if (!hist || !chatFull()) return; clearTimeout(histT); histT = setTimeout(drawHist, 400); }
@@ -3108,7 +3256,7 @@ function chatPanel(d, o) {
     syncFull();
   }
   el.append(...(rail ? [rail] : []), ...(hist ? [hist] : []), h('div', { class: 'chd' }, h('p', { class: 'lbl' }, 'Chat'), d.agent && !fixed ? fresh : null, fullBtn, foldBtn, shut),
-    ...(d.agent || o.noAgentOk ? [h('div', { class: 'ct' }, d.agent && !fixed ? crumb : null, chip, title, where, issueBtn), tagsRow, scopeRow, issuesRow, body, issueSlot, err, h('div', { class: 'ask' }, box, send)] : [noChat()]));
+    ...(d.agent || o.noAgentOk ? [h('div', { class: 'ct' }, d.agent && !fixed ? crumb : null, chip, title, where, issueBtn, archBtn), tagsRow, scopeRow, issuesRow, body, issueSlot, err, claudeSlot('chat'), h('div', { class: 'ask' }, box, send)] : [noChat()]));
   /** What it shows first: a context, a conversation (an old #chat/<id> link), or the list. */
   const start = () => (!d.agent && !o.noAgentOk ? Promise.resolve() : o.context ? openContext(o.context) : o.id ? openChat({ id: o.id }) : showList());
   if (!o.context && !o.id) show(null);
@@ -3208,6 +3356,9 @@ function rememberedCard(m, chat, draw) {
     h('p', { class: 'krem-acts muted small' }, factLink(c.fact, where), ` · confirmed as yours${c.why ? ` · ${c.why}` : ''} · `,
       h('button', { type: 'button', class: 'linkish', 'data-remember-undo': c.fact, onclick: () => post('undo', {}) }, 'Undo'), ' · ',
       (c.choices || []).length > 1 ? h('button', { type: 'button', class: 'linkish', 'data-remember-move': c.fact, onclick: () => { moveRow.hidden = false; remMove.set(mk, moveSel.value); moveSel.focus(); } }, 'Move') : null),
+    // close facts that were there: for the person to judge, the fact is kept either way
+    (c.close || []).length ? h('div', { class: 'small', 'data-remember-close': c.close.length }, h('p', { class: 'muted' }, 'Close to what is there already. The same? Undo.'),
+      c.close.map((x) => h('p', {}, factLink(x.fact, c.where), ': ', x.text))) : null,
     moveRow, err);
 }
 
@@ -3390,6 +3541,46 @@ function knowledgeTabs(cur, waiting) {
   return [head, h('div', { class: 'itabs wrap', role: 'tablist', 'aria-label': 'Knowledge' }, tab('map', 'Overview'), tab('tree', 'Tree'), tab('review', 'To review', waiting), tab('kb', 'From git'))];
 }
 const kcount = (c) => h('span', { class: 'muted', 'data-counts': `${c.confirmed}/${c.proposed}/${c.chunks}` }, `${many(c.confirmed, 'fact')}${c.proposed ? `, ${c.proposed} to review` : ''}${c.chunks ? `, ${c.chunks} doc ${c.chunks === 1 ? 'chunk' : 'chunks'}` : ''}`);
+/**
+ * ⋯: the rare actions of a row in a menu at its end (the + Add / Export menus' component, details.addmenu). Keyboard:
+ * Enter or Space opens it, ↓/↑ move through it, Esc or a click outside closes it (the handlers below, for every such menu).
+ */
+function moreMenu(items, o = {}) {
+  const list = items.flat().filter(Boolean);
+  if (!list.length) return null;
+  for (const it of list) it.setAttribute('role', 'menuitem');
+  const sum = h('summary', { class: 'btn kmore-b', 'aria-label': o.label || 'More actions', title: o.label || 'More actions', 'aria-haspopup': 'menu' }, '⋯');
+  const menu = h('div', { class: 'menu', role: 'menu', 'aria-label': o.label || 'More actions', onclick: (e) => { if (e.target.closest('a')) e.currentTarget.closest('details').open = false; } }, list);
+  const d = h('details', { class: 'addmenu kxmenu kmore', ...(o.attrs || {}) }, sum, menu);
+  d.addEventListener('toggle', () => {
+    sum.setAttribute('aria-expanded', String(d.open));
+    if (!d.open) return;
+    // on a narrow screen the row wraps: a menu that would leave the screen on the left opens to the right instead
+    menu.classList.remove('left');
+    if (menu.getBoundingClientRect().left < 8) menu.classList.add('left');
+  });
+  d.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    if (!d.open) d.open = true;
+    const xs = [...menu.querySelectorAll('[role=menuitem]')].filter((x) => !x.disabled && x.offsetParent !== null);
+    const i = xs.indexOf(document.activeElement);
+    const next = i < 0 ? (e.key === 'ArrowDown' ? 0 : xs.length - 1) : (i + (e.key === 'ArrowDown' ? 1 : -1) + xs.length) % xs.length;
+    xs[next]?.focus();
+  });
+  return d;
+}
+// every + Add, Export / Import and ⋯ menu closes on a click outside it, and on Esc (before the drawer under it does)
+document.addEventListener('pointerdown', (e) => { for (const m of document.querySelectorAll('details.addmenu[open]')) if (!m.contains(e.target)) m.open = false; });
+window.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const open = [...document.querySelectorAll('details.addmenu[open]')];
+  if (!open.length) return;
+  e.preventDefault(); e.stopPropagation();
+  const back = open.find((m) => m.contains(document.activeElement)) || open[open.length - 1];
+  for (const m of open) m.open = false;
+  back.querySelector('summary')?.focus();
+}, true);
 /** Export / Import in the Knowledge head, and on a node's page for that node's branch. */
 function kxMenu(node) {
   const q = node ? `?node=${encodeURIComponent(node)}` : '';

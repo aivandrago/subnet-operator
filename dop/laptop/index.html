@@ -542,7 +542,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
       <a class="wide" href="/dop/#install">Install</a>
       <a class="wide" href="/dop/#hyperhands">Hyperhands</a>
           </div>
-    <span class="pill hide-sm"><span class="dot"></span>Stable · v1.9.0 · free</span>
+    <span class="pill hide-sm"><span class="dot"></span>Stable · v1.10.0 · free</span>
   </div>
 </nav>
 
@@ -700,9 +700,10 @@ dop local admin doctor</pre></div>
         <h3>In the dashboard</h3>
         <ul>
           <li>Open <a class="inline-link" href="http://127.0.0.1:8770">http://127.0.0.1:8770</a> and sign in: your name and the 6 digits from the authenticator.</li>
-          <li><b>Sources → + Add → Found on this machine</b>: what dop found, by group (clouds, Kubernetes, code hosting, trackers, SSH, registries, Claude Code MCP servers).</li>
+          <li><b>Connections → Add → Suggested from this machine</b>: what dop found, by group (clouds, Kubernetes, code hosting, trackers, SSH, registries, Claude Code MCP servers).</li>
           <li>Tick what you want → <b>Propose</b>. Safe items are ticked already. Admin-looking items are not: dop suggests a read-only one instead.</li>
-          <li><b>Inbox → Needs you</b>: approve your proposals with <b>Approve my own change (solo owner)</b>; it asks you to type the name of what you approve first.</li>
+          <li>The same card lists the sign-ins of your CLIs (gh, glab, git's credential helper, <code>~/.netrc</code>): <b>Connect selected</b> makes credentials that refer to them, read-only until you allow write per repository.</li>
+          <li><b>Inbox → Needs you</b>: approve your proposals with <b>Approve my own change</b>: one click, nothing to type; the audit records a self-approval.</li>
         </ul>
       </div>
       <div class="code reveal"><div class="code-head"><b>first-task.sh</b><span>dry-run</span></div>
@@ -723,10 +724,11 @@ dop local admin doctor</pre></div>
       <div class="card reveal">
         <h3>Fixes</h3>
         <ul>
-          <li><b><code>gh</code> keeps its token in the system keychain</b> (marked &ldquo;Keychain only&rdquo;): a container cannot reach it. Sign in to GitHub inside dop once (Sources → Systems), or switch gh to its own file: <code>gh auth login --insecure-storage</code>.</li>
+          <li><b><code>gh</code> keeps its token in the system keychain</b> (marked &ldquo;Keychain only&rdquo;): a container cannot reach it. Sign in to GitHub inside dop once (Connections), or switch gh to its own file: <code>gh auth login --insecure-storage</code>.</li>
           <li><b>MCP servers you signed in to with OAuth</b> (Atlassian, Slack, Linear…): sign in to them again in dop.</li>
           <li>Your own compose changes go in <code>compose.override.yaml</code> in the folder <code>dop local dir</code> prints: read last, never overwritten.</li>
-          <li>More: <a class="inline-link" href="https://github.com/aivandrago/devops-operator/blob/main/docs/laptop.md">Laptop guide</a>, <a class="inline-link" href="https://github.com/aivandrago/devops-operator/blob/main/docs/discover.md">Discover</a>, <a class="inline-link" href="https://github.com/aivandrago/devops-operator/blob/main/docs/sign-in.md">Sign-in</a>.</li>
+          <li><b>macOS says the binary cannot be opened</b>: it is signed ad hoc, not notarized. The install script removes the quarantine flag; a browser download needs <code>xattr -d com.apple.quarantine ~/.local/bin/dop</code> once.</li>
+          <li>More: <a class="inline-link" href="https://github.com/aivandrago/devops-operator/blob/main/docs/laptop.md">Laptop guide</a>, <a class="inline-link" href="https://github.com/aivandrago/devops-operator/blob/main/docs/discover.md">Discover</a>, <a class="inline-link" href="https://github.com/aivandrago/devops-operator/blob/main/docs/sign-in.md">Sign-in</a>, <a class="inline-link" href="https://github.com/aivandrago/devops-operator/blob/main/docs/link.md">dop link</a>.</li>
         </ul>
       </div>
       <div class="code reveal"><div class="code-head"><b>every-day.sh</b><span>the same dop command</span></div>
@@ -734,12 +736,39 @@ dop local admin doctor</pre></div>
 dop local logs -f core       <span class="c"># its logs</span>
 dop local down               <span class="c"># stop</span>
 dop local down -v            <span class="c"># remove everything, data too</span>
-<span class="c"># a newer dop: run install.sh again, then dop local up</span></pre></div>
+dop local update --check     <span class="c"># what a newer dop changes</span>
+dop local update             <span class="c"># update to it</span></pre></div>
     </div>
   </div>
 </section>
 
-<section id="from-source">
+<section id="link">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker b">A shared dop</div>
+      <h2>Your team runs dop on a server? Link your laptop.</h2>
+      <p>With <code>dop link</code>, your own tasks on a shared dop use the access of your laptop, and dop never holds a copy. While the link runs, a command that needs one of the sign-ins you picked runs here, with your own CLI, and only its result goes back. Ctrl+C ends it.</p>
+    </div>
+    <div class="code-grid">
+      <div class="code reveal"><div class="code-head"><b>link.sh</b><span>names only, no value sent</span></div>
+<pre>dop link https://dop.example.com     <span class="c"># signs in with the device code first</span>
+dop link --list                      <span class="c"># what this laptop could offer, nothing sent</span>
+dop link --offer kubectl:staging,aws:prod-read
+dop link --alias kubectl:my-prod=prod  <span class="c"># your context my-prod as dop's kubectl:prod</span></pre></div>
+      <div class="card reveal">
+        <h3>What runs here</h3>
+        <ul>
+          <li>Only <code>kubectl</code>, <code>helm</code>, <code>aws</code>, <code>terraform</code>, <code>gcloud</code>, <code>gh</code>, <code>glab</code> and <code>ssh</code>, in an empty folder, pinned to the context, profile or Host you picked.</li>
+          <li>A W1 command asks you in this terminal first; no answer in 2 minutes is no.</li>
+          <li>Only your own tasks and chats use it. One outbound connection; no port opens on the laptop.</li>
+          <li>The admin marks which credentials stay on the laptops (<code>heldBy: link</code>). <a class="inline-link" href="https://github.com/aivandrago/devops-operator/blob/main/docs/link.md">dop link guide</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="from-source" class="alt">
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker b">From source</div>
@@ -759,7 +788,7 @@ dop local admin api user add alice --roles platform-lead</pre></div>
 
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · DOP Operator · v1.9.0 · free · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · Articles: <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a> · <a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a> · <a href="/articles/dop-from-ticket-to-change/">From ticket to change</a> · <a href="/articles/hyperhands-service-as-a-software/">Hyperhands</a></span>
+    <span><a href="/">Hypersurgery</a> · DOP Operator · v1.10.0 · free · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · Articles: <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a> · <a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a> · <a href="/articles/dop-from-ticket-to-change/">From ticket to change</a> · <a href="/articles/hyperhands-service-as-a-software/">Hyperhands</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>

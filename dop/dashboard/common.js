@@ -440,8 +440,8 @@ function pagedTable(head, items, key, row, empty, attrs) {
 // ---------------------------------------------------------------- KurwaDB: dop's embedded store as an operator (owner 2026-12-26)
 /**
  * A card on Fleet → Operators beside dop core (its own drum icon and colour; Healthy, Degraded when the backup is too old,
- * Down when it cannot be written) and its page #op/kurwadb/<profile>: the cluster, the writer lease, the newest backup, the
- * writes and the tables. One profile at a time, picked on a chip. Data: GET /api/store/metrics; nothing is guessed.
+ * Down when it cannot be written) and its page #op/kurwadb/<profile>: the cluster's health, the writer lease, the newest backup, the
+ * writes and the tables. Only the profile it is opened in, never another (profiles are isolated). Data: GET /api/store/metrics; nothing is guessed.
  */
 const KW_SETTINGS = '#settings/infrastructure/health/store';
 const kwHref = (profile) => `#op/kurwadb/${encodeURIComponent(profile || (me && me.workspace) || '')}`;
@@ -515,7 +515,7 @@ const quickHint = () => h('p', { class: 'muted small', 'data-quick-hint': '' }, 
 function knowledgeTplCard(t, team) {
   return h('a', { class: 'card conn tpl', href: `#knowledge/template/${t.id}${team ? `/${encodeURIComponent(team)}` : ''}`, 'data-knowledge-template': t.id },
     h('div', { class: 'body' }, h('div', { class: 'ti' }, t.title), h('div', { class: 'muted' }, t.description),
-      h('div', { class: 'small muted' }, `${many(t.size, 'resource')} · ${many(t.facts, 'starter fact')} to fill in`)));
+      h('div', { class: 'small muted', 'data-tpl-size': '' }, `Only the name is needed · the rest is optional: up to ${many(t.size, 'resource')}, ${many(t.facts, 'starter fact')}`)));
 }
 // ---------------------------------------------------------------- one entity of the tree on its own page (SPEC §5.6.11)
 // #knowledge/node/<kind>/<name or node id>: a company, department, team, service (and the repositories, environments,
@@ -1418,7 +1418,7 @@ function inputForm(inputs, values, changed, refsOf) {
     else if (t === 'bool') { ctl = h('input', { type: 'checkbox', 'data-input': inp.name, 'aria-label': inp.label }); ctl.checked = v === true; ctl.addEventListener('change', () => { values[inp.name] = ctl.checked; changed(); }); }
     else {
       const dl = t === 'ref' ? `dl-in-${inp.name}` : null;
-      const box = h('input', { type: 'text', 'data-input': inp.name, 'aria-label': inp.label, list: dl, spellcheck: 'false', autocomplete: 'off', placeholder: t === 'list' ? 'comma separated' : '' });
+      const box = h('input', { type: 'text', 'data-input': inp.name, 'aria-label': inp.label, list: dl, spellcheck: 'false', autocomplete: 'off', placeholder: inp.example ? `e.g. ${inp.example}` : t === 'list' ? 'comma separated' : '' });
       box.value = v === undefined || v === null ? '' : Array.isArray(v) ? v.join(', ') : String(v);
       box.addEventListener('input', () => { values[inp.name] = t === 'list' ? box.value.split(',').map((x) => x.trim()).filter(Boolean) : box.value.trim(); changed(); });
       ctl = dl ? [box, h('datalist', { id: dl }, refsOf(inp.ref).map((n) => h('option', { value: n })))] : box;

@@ -588,7 +588,7 @@ html:not(.dark) .shot img.th-l { display: block; }
       <a class="wide" href="#install">Install</a>
       <a class="wide" href="#hyperhands">Hyperhands</a>
           </div>
-    <span class="pill hide-sm"><span class="dot"></span>Stable · v1.9.0 · free</span>
+    <span class="pill hide-sm"><span class="dot"></span>Stable · v1.10.0 · free</span>
   </div>
 </nav>
 
@@ -597,7 +597,7 @@ html:not(.dark) .shot img.th-l { display: block; }
   <div class="grid-bg"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow b">DOP Operator · v1.9.0 · free</div>
+      <div class="eyebrow b">DOP Operator · v1.10.0 · free</div>
       <h1>Your DevOps queue, worked by agents. <span class="grad-b">You approve the exact plan.</span></h1>
       <p class="lead">Agents work your DevOps tickets; you approve the exact plan.</p>
       <div class="cta">
@@ -607,7 +607,7 @@ html:not(.dark) .shot img.th-l { display: block; }
         <a class="btn btn-ghost" href="mailto:hello@hypersurgery.dev?subject=dop">Talk to us</a>
       </div>
       <div class="hero-meta facts">
-        <span class="fact-st">Stable · v1.9.0 · free</span>
+        <span class="fact-st">Stable · v1.10.0 · free</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Dry-run by default</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>No model on apply</span>
         <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Self-hosted: Kubernetes or Docker</span>
@@ -626,9 +626,9 @@ html:not(.dark) .shot img.th-l { display: block; }
         and lets <strong>one Claude agent per ticket</strong> do the work in an isolated worker: a pull request, a plan, a written cause.
         When something must change, <strong>you approve the exact plan</strong>, and the operator's own code, not the model, applies it.</p>
     <figure class="shot hero-shot reveal">
-      <img class="th-d" src="img/s-inbox-d.webp?v=20261226" width="1440" height="900" alt="The DOP Operator Inbox in the Dusk theme: big numbers on top (needs you, model spend, pollers at $0, sources, jobs), the tabs Needs you, Jobs and Findings, one row per thing that waits for a person, and the chat column on the right" loading="lazy"><img class="th-l" src="img/s-inbox-l.webp?v=20261226h" width="1440" height="900" alt="The DOP Operator Inbox in the Haze theme" loading="lazy">
+      <img class="th-d" src="img/s-inbox-d.webp?v=1100" width="1440" height="900" alt="The DOP Operator Inbox in the Dusk theme: big numbers on top (needs you, model spend, sources, open tasks, poller checks at $0), the tabs Needs you, Findings and Tasks, one row per thing that waits for a person, and the chat column on the right" loading="lazy"><img class="th-l" src="img/s-inbox-l.webp?v=1100" width="1440" height="900" alt="The DOP Operator Inbox in the Haze theme" loading="lazy">
       <span class="tag">example data</span>
-      <figcaption>The Inbox: Needs you, Jobs and Findings, the big numbers above, and a chat beside it.</figcaption>
+      <figcaption>The Inbox: Needs you, Findings and Tasks, the big numbers above, and a chat beside it.</figcaption>
     </figure>
   </div>
 </section>
@@ -656,7 +656,7 @@ html:not(.dark) .shot img.th-l { display: block; }
         <p class="hp-ns">Example: 1,240 checks settled by code with no model call; 3 items woke a model.</p>
       </div>
     </div>
-    <p class="section-note">The Sources page in the dashboard shows the same per feed: what it read, what code settled, what went to the model, and an estimate of the tokens saved.</p>
+    <p class="section-note">The Connections page in the dashboard shows the same per feed: what it read, what code settled, what went to the model, and an estimate of the tokens saved. An intake says its tickets as a person counts them: &ldquo;2 open &middot; 0 new today&rdquo;.</p>
 
     <div class="pl-ent" id="enterprise">
       <div class="pl-ent-h">
@@ -665,7 +665,7 @@ html:not(.dark) .shot img.th-l { display: block; }
       </div>
       <ul class="pl-points">
         <li><b>Predictable spend.</b> Watching ten services or a thousand costs no model calls; model spend comes from real tasks and is capped by per-task and per-day budgets and a kill switch.</li>
-        <li><b>A deterministic layer you can read.</b> Pollers are code set up in Settings, a query, a check, an interval, never a prompt. Every run, what it read and what it handed on are counted on the Sources page; every model call, approval and command lands in the audit log.</li>
+        <li><b>A deterministic layer you can read.</b> Pollers are code set up in Settings, a query, a check, an interval, never a prompt. Every run, what it read and what it handed on are counted on the Connections page; every model call, approval and command lands in the audit log.</li>
         <li><b>The operators need no AI.</b> SKT, Subnet, Alert, Ward and FinOps Operators are plain code, and DOP&rsquo;s pollers read them at no model cost. A model is called only when a task needs judgement, such as a fix or a chat, and it can be <a class="inline-link" href="#own-model">your own model</a> at $0 a token.</li>
         <li><b>Data stays put.</b> Pollers run inside your network, next to core. Nothing reaches a model until a task needs it, and what a task reads is redacted first.</li>
         <li><b>Your own AI model.</b> Run the cheap work on your own GPU or CPU at $0 a token, or switch on local-only mode so no prompt leaves your network. <a class="inline-link" href="#own-model">How</a></li>
@@ -723,9 +723,9 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
       <div class="safe-plain">
         <h3>Where it stands</h3>
         <ul>
-          <li><b>Stable, v1.9.0.</b> Signed images on a public registry and an install kit for Docker Compose or Kubernetes. It runs every day on our own infrastructure and tickets.</li>
+          <li><b>Stable, v1.10.0.</b> Signed images on a public registry and an install kit for Docker Compose or Kubernetes. It runs every day on our own infrastructure and tickets.</li>
           <li><b>Free.</b> No account, no pull token, no licence key. You pay only for your own model usage.</li>
-          <li><b>Claude first.</b> A Claude subscription token or an API key, plus your <a class="inline-link" href="#own-model">own model</a> for light or local-only work if you want.</li>
+          <li><b>Claude first.</b> A Claude subscription token or an API key, connected per profile, plus your <a class="inline-link" href="#own-model">own model</a> for light or local-only work if you want.</li>
         </ul>
         <p class="ver"><a class="inline-link" href="#install">Install it yourself</a>. Questions: <a class="inline-link" href="mailto:hello@hypersurgery.dev?subject=dop">hello@hypersurgery.dev</a>.</p>
       </div>
@@ -987,7 +987,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           It is open source under Apache-2.0.</p>
         <ul>
           <li><b>Hybrid search</b>: BM25 full text and 8-bit vectors fused by rank, with a small embedding model that runs in the same process, so a query needs no network call. A filter narrows the rows through the field index before anything is scored.</li>
-          <li><b>A vector index that checks itself</b>: from 5 000 vectors a short binary code picks the candidates and the 8-bit vectors rescore them. One search in 256 is also answered in full to measure recall, and the index widens its search if recall@10 drops below 0.95. An HNSW graph is there on request.</li>
+          <li><b>A vector index that checks itself</b>: from 5 000 vectors a short binary code picks the candidates and the 8-bit vectors rescore them; since store module 0.3.0 a finer copy of each new vector, kept on disk, scores the best results once more. One search in 256 is also answered in full to measure recall, and the index widens its search if recall@10 drops below 0.95. An HNSW graph is there on request.</li>
           <li><b>Budget counters that fail closed</b>: the spend of a task and of the day change in one durable write or not at all, an add over a limit is refused, and an error is never taken for “ok”.</li>
           <li><b>A hash-chained audit</b>: each row carries the hash of the one before it, and the whole chain can be verified at any time.</li>
           <li><b>A TTL cache</b> for answers that may be reused, such as review drafts.</li>
@@ -1046,6 +1046,8 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
       <div class="principle reveal"><div class="icon r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 15l4 4M21 15l-4 4"/></svg></div><div><h4>Redaction everywhere</h4><p>Every secret value it handed out is stripped from output before it reaches the model, the dashboard, a ticket or Slack.</p></div></div>
       <div class="principle reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h4>An audit you can verify</h4><p>Every call, approval, refusal and message in a hash-chained log, kept in KurwaDB, recorded in its three-replica cluster, and verified row by row. One kill switch stops every agent and revokes every credential.</p></div></div>
       <div class="principle reveal"><div class="icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><div><h4>Servers and databases under the same rules</h4><p>On SSH hosts a command is argv, never a shell; reads run, changes wait, destructive ones are refused, host keys are pinned after a person compares the fingerprint, and a production command is approved with one button that names the host. A SQL change gets a dry run and a row bound first, a person approves the exact statement, and the database client runs in a short-lived container or pod of its own.</p></div></div>
+      <div class="principle reveal"><div class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></div><div><h4>Your laptop's keys stay on your laptop</h4><p>With <a class="inline-link" href="#link">dop link</a>, the commands of your own tasks that need your kube context, AWS profile or ssh Host run on your laptop, and only the result goes back. dop never holds a copy; Ctrl+C ends it.</p></div></div>
+      <div class="principle reveal"><div class="icon r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></div><div><h4>A key per profile</h4><p>Each profile seals its secrets with a key of its own. One profile's store or the store key alone does not open another profile, and a connection or token copied into another profile does not work there. Roles and tokens are sealed too: editing the store raises nobody.</p></div></div>
       <div class="principle reveal"><div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><div><h4>AI suggests, people confirm</h4><p>What agents learn about your services waits for review. An AI suggestion for a fact shows where it came from and how sure it is; it is never saved, or confirmed, by itself.</p></div></div>
     </div>
     <p class="section-note reveal">Workers run without root, with a read-only filesystem and no capabilities. In Kubernetes they live in a
@@ -1066,33 +1068,34 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
         <span class="chip built">built</span>
         <h3>One Inbox, three tabs, a chat beside it</h3>
         <p><b>Needs you</b> is one compact row per decision, approval, server command, SQL change or reply to send, each with its button.
-          <b>Jobs</b> is everything dop works on, as a list or a <b>Timeline</b>. <b>Findings</b> holds what the operators and dop found.
+          <b>Tasks</b> is everything dop works on, as a list or a <b>Timeline</b>. <b>Findings</b> holds what the operators and dop found.
           Pick a row and the chat on the right is about that thing: the model gets the plan, the steps and the ticket, and says what it looked at.</p>
         <ul>
           <li><b>Kill switch</b> on the same page, per profile.</li>
+          <li>A profile without a working Claude sign-in says so in Needs you, <b>Connect Claude in this profile</b>, with the link to connect it.</li>
           <li>Works on a phone: the chat stacks under the list at 390 px.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-inbox-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The Inbox, Needs you tab, in the Dusk theme: big numbers on top, rows for approvals of PLAT-41 and PLAT-38, decisions, a blocked step and replies to send, and the chat column on the right"><img class="th-l" src="img/s-inbox-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The Inbox, Needs you tab, in the Haze theme"><figcaption>Needs you: one row per thing that waits for a person.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-inbox-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="The Inbox, Needs you tab, in the Dusk theme: big numbers on top, rows for approvals of PLAT-41 and PLAT-38, decisions, a blocked step and replies to send, and the chat column on the right"><img class="th-l" src="img/s-inbox-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="The Inbox, Needs you tab, in the Haze theme"><figcaption>Needs you: one row per thing that waits for a person.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
       <div>
         <span class="chip built">built</span>
-        <h3>Jobs on a timeline, and answers drafted for you</h3>
-        <p>The <b>Timeline</b> shows every job of the last day, week or month as a bar: when it started, where it waited, when it ended.
-          When dop needs to ask the requester something, the questions sit in the job's chat.</p>
+        <h3>Tasks on a timeline, and answers drafted for you</h3>
+        <p>The <b>Timeline</b> shows every task of the last day, week or month as a bar: when it started, where it waited, when it ended.
+          When dop needs to ask the requester something, the questions sit in the task's chat.</p>
         <ul>
           <li><b>Suggest answers</b>: dop drafts an answer to each question from what it can read (facts, settings, the repositories) and names where it found it. Unknown ones stay open for you. You edit, then send.</li>
           <li><b>Facts from your answers</b>: what lasts (who owns it, a change window, who approves) is kept as knowledge on the task's service, with Undo.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-suggest-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Jobs, PLAT-44 in Clarifying: dop asked three questions; Suggest answers drafted two of them with their sources and confidence and left one open"><img class="th-l" src="img/s-suggest-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The same job in the Haze theme"><figcaption>Suggest answers: two drafted with their sources, one left open.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-suggest-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="Tasks, PLAT-44 in Clarifying: dop asked three questions; Suggest answers drafted two of them with their sources and confidence and left one open"><img class="th-l" src="img/s-suggest-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="The same job in the Haze theme"><figcaption>Suggest answers: two drafted with their sources, one left open.</figcaption></figure>
     </div>
 
     <div class="shots2" style="margin-top:28px">
-      <figure class="shot reveal"><img class="th-d" src="img/s-timeline-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Jobs, Timeline: a bar per job over the last 24 hours, coloured by state"><img class="th-l" src="img/s-timeline-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Jobs, Timeline, Haze theme"><figcaption>Jobs → Timeline: what ran when, and where it waited.</figcaption></figure>
-      <figure class="shot reveal"><img class="th-d" src="img/s-task-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Task PLAT-41: the playbook, four plan steps with their tiers, the W1 apply waiting for approval, the estimate and the spend"><img class="th-l" src="img/s-task-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Task PLAT-41, Haze theme"><figcaption>A task: the plan, a tier per step, the cost.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-timeline-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="Tasks, Timeline: a bar per task over the last 24 hours, coloured by state"><img class="th-l" src="img/s-timeline-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="Tasks, Timeline, Haze theme"><figcaption>Tasks → Timeline: what ran when, and where it waited.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-task-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="Task PLAT-41: the playbook, four plan steps with their tiers, the W1 apply waiting for approval, the estimate and the spend"><img class="th-l" src="img/s-task-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="Task PLAT-41, Haze theme"><figcaption>A task: the plan, a tier per step, the cost.</figcaption></figure>
     </div>
 
     <div class="feat reveal" style="margin-top:72px">
@@ -1100,14 +1103,14 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
         <span class="chip built">built</span>
         <h3>Findings you can mute, file or fix</h3>
         <p>Security, cost and tuning findings from the operators, and the patterns dop finds in your own work, in one Inbox tab with sub-tabs:
-          <b>Proposals</b>, <b>Filed</b>, <b>Resolved alerts</b> and <b>Recipes and tags</b>. <b>By problem</b> groups the same issue across hosts.</p>
+          <b>Proposals</b>, <b>Filed</b>, <b>Resolved alerts</b>, <b>Muted</b> and <b>Recipes and tags</b>. <b>By problem</b> groups the same issue across hosts and clusters.</p>
         <ul>
-          <li><b>Mute</b> needs a reason; muted ones stay in a fold with who, why and until when.</li>
+          <li><b>Mute</b> needs a reason; muted ones wait in the <b>Muted</b> tab with who, why and until when.</li>
           <li><b>Ticket</b> drafts an issue in the repository of the service; <b>Fix</b> opens a task that proposes the change as a pull request.</li>
           <li><b>Discuss</b> opens the chat beside it, about that finding.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-findings-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Inbox, Findings, Proposals: approvals wait, disk full on CI runners, bucket access requests and a latency alert, each with its proposal and Mute, Ticket and Fix"><img class="th-l" src="img/s-findings-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Inbox, Findings, Haze theme"><figcaption>Inbox → Findings: proposals first, each with Mute, Ticket and Fix.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-findings-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="Inbox, Findings, Proposals, By problem: bucket access requests, approvals that wait, disk full on CI runners and kernel tuning results, each with its hosts, clusters and trend"><img class="th-l" src="img/s-findings-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="Inbox, Findings, Haze theme"><figcaption>Inbox → Findings, By problem: the same issue across hosts, with its trend.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
@@ -1119,15 +1122,16 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
         <ul>
           <li><b>＋ Issue</b>: a conversation becomes a Gitea, Jira or Linear issue, drafted from the chat. Labels and the assignee are picked from what Gitea lists for the repository; <b>Create</b> or <b>Create — dop takes it</b>.</li>
           <li><b>Topic tags</b> on every conversation, from a fixed vocabulary: Kubernetes, CI/CD, cloud, DNS and TLS…</li>
+          <li><b>Archive</b>: a finished task's conversation leaves the list by itself after 3 quiet days; <b>Archive</b> in the header does it by hand, with Undo. <b>N older · Show</b> brings them back.</li>
           <li>A secret is never kept as a fact, and an API token or an agent never stores one this way.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-remember-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="A chat: remember: billing database backups run at 01:30 CET; the answer Remembered on billing with the fact number, confirmed as yours, Undo"><img class="th-l" src="img/s-remember-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The chat with a remembered fact, Haze theme"><figcaption>Remembered on billing: one fact, confirmed as yours, with Undo.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-remember-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="A chat: remember: billing database backups run at 01:30 CET; the answer Remembered on billing with the fact number, confirmed as yours, Undo"><img class="th-l" src="img/s-remember-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="The chat with a remembered fact, Haze theme"><figcaption>Remembered on billing: one fact, confirmed as yours, with Undo.</figcaption></figure>
     </div>
 
     <div class="shots2" style="margin-top:28px">
-      <figure class="shot reveal"><img class="th-d" src="img/s-issue-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The New issue form drafted from a chat, for acme/infra, with the assignee picker open on four people from Gitea"><img class="th-l" src="img/s-issue-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The New issue form, Haze theme"><figcaption>＋ Issue: the assignee is picked from Gitea's list.</figcaption></figure>
-      <figure class="shot reveal shot-phone"><img class="th-d" src="img/s-job-phone-d.webp?v=20261226" width="390" height="844" loading="lazy" alt="A job on a phone: PLAT-44, dop asked three questions, Answer in the chat"><img class="th-l" src="img/s-job-phone-l.webp?v=20261226h" width="390" height="844" loading="lazy" alt="A job on a phone, Haze theme"><figcaption>A job on a phone.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-issue-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="The New issue form drafted from a chat, for acme/infra, with the assignee picker open on four people from Gitea"><img class="th-l" src="img/s-issue-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="The New issue form, Haze theme"><figcaption>＋ Issue: the assignee is picked from Gitea's list.</figcaption></figure>
+      <figure class="shot reveal shot-phone"><img class="th-d" src="img/s-job-phone-d.webp?v=1100" width="390" height="844" loading="lazy" alt="A task on a phone: PLAT-44, dop asked three questions, Answer in the chat"><img class="th-l" src="img/s-job-phone-l.webp?v=1100" width="390" height="844" loading="lazy" alt="A task on a phone, Haze theme"><figcaption>A task on a phone.</figcaption></figure>
     </div>
 
     <div class="feat reveal" style="margin-top:72px">
@@ -1139,18 +1143,19 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           knowledge and the tools of its service, so the context stays small and apart.</p>
         <ul>
           <li><b>Map</b>: the tree as a 3D map, dependencies as arrows, coloured by level, by use in tasks or by the age of the docs.</li>
-          <li><b>A node's page</b> in tabs: <b>Facts</b>, <b>Findings</b>, <b>Tasks</b> and <b>Docs</b>; hosts and clusters add <b>Status</b>, read from their servers and agents.</li>
+          <li><b>A node's page</b> in tabs: <b>Facts</b>, then <b>Findings</b>, <b>Tasks</b> and <b>Docs</b> when it has some; hosts and clusters add <b>Status</b>, read from their servers and agents. <b>Delete</b> takes a node and its facts away, with Undo.</li>
           <li><b>Sources</b>: a doc link, a repository file or an uploaded note, read again every day; a changed statement comes back as a correction to review.</li>
           <li><b>Recheck instead of asking</b>: before asking about an old fact, dop looks in the docs, the sources and the cluster, and only asks what it could not confirm.</li>
-          <li><b>Export and import</b> as JSON or Markdown, a branch or the whole tree, with a plan before anything is stored and one Undo.</li>
+          <li><b>Upload your own docs</b> (Markdown, text or a zip, up to 25 MB) from a node's <b>⋯</b> menu: each fact goes on the service, team or host it is about, and parts the text names that are not on the tree are listed as <b>New parts found</b> to rename, merge or leave out. <b>Confirm all N from &lt;file&gt;</b> takes a whole import at once.</li>
+          <li><b>Move knowledge to another profile or file</b>, in the same <b>⋯</b> menu: JSON or Markdown, a branch or the whole tree, with a plan before anything is stored and one Undo.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-knowledge-map-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Knowledge, Overview: the map of the example company Acme with its teams and services billing, gateway, invoices, shop and search, their environments, and dependencies as arrows"><img class="th-l" src="img/s-knowledge-map-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Knowledge map, Haze theme"><figcaption>The knowledge tree of an example company, as a map.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-knowledge-map-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="Knowledge, Overview: the map of the example company Acme with its teams and services billing, gateway, invoices, shop and search, their environments, and dependencies as arrows"><img class="th-l" src="img/s-knowledge-map-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="Knowledge map, Haze theme"><figcaption>The knowledge tree of an example company, as a map.</figcaption></figure>
     </div>
 
     <div class="shots2" style="margin-top:28px">
-      <figure class="shot reveal"><img class="th-d" src="img/s-knowledge-node-d.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Knowledge, the billing service: tabs Facts, Findings, Tasks and Docs; confirmed facts by section, two proposed facts waiting for review, Confirm all and Add a source"><img class="th-l" src="img/s-knowledge-node-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The billing node page, Haze theme"><figcaption>A service's page: Facts · Findings · Tasks · Docs.</figcaption></figure>
-      <figure class="shot reveal"><img class="th-d" src="img/s-host-status-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Knowledge, the host web-1, Status tab: its state, alerts, disk, when dop last read it, access and source, then its kernel tuning report from skt-agent"><img class="th-l" src="img/s-host-status-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The host web-1, Status tab, Haze theme"><figcaption>A host's Status tab, from what its agent reports.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-knowledge-node-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="Knowledge, the billing service: + Fact, Ask about this, Add a source, Confirm all, Delete and the ⋯ menu; its facts, docs, tasks and people in numbers, a map of its neighbours and the tabs Facts, Tasks and Docs"><img class="th-l" src="img/s-knowledge-node-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="The billing node page, Haze theme"><figcaption>A service's page: the row is short, the rest is in its ⋯ menu.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-host-status-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="Knowledge, the host web-1, Status tab: its state, alerts, disk, load, when dop last read it and its skt-agent report, access and source, then Run check over SSH"><img class="th-l" src="img/s-host-status-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="The host web-1, Status tab, Haze theme"><figcaption>A host's Status tab, from what its agent reports.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal" style="margin-top:72px">
@@ -1161,16 +1166,16 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
           <a href="/ward-operator/">Ward</a> and <a href="/finops-operator/">FinOps Operator</a> and rebuilds their dashboards from their objects.
           A settings change is shown field by field and proposed for approval.</p>
         <ul>
-          <li><b>Settings → Infrastructure</b>: Operators, Servers &amp; clusters, Workers and Cloud accounts in one place, with Health and the pollers.</li>
+          <li><b>Settings → Infrastructure</b>: Operators, Servers &amp; clusters, Workers and Health &amp; build in one place; the pollers are under Connections.</li>
           <li>Every finding has <b>Mute</b> (with a reason), <b>Ticket</b> and <b>Fix</b>.</li>
         </ul>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-operators-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Operators: a tile per operator (dop core, KurwaDB, SKT, Subnet, Alert, FinOps, Ward) with its state and Dashboard and Settings buttons"><img class="th-l" src="img/s-operators-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Operators, Haze theme"><figcaption>Settings → Infrastructure → Operators: one tile per operator.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-operators-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Operators: a tile per operator (dop core, KurwaDB, SKT, Subnet, Alert, FinOps, Ward) with its state, what it read, and Dashboard and Settings buttons"><img class="th-l" src="img/s-operators-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Operators, Haze theme"><figcaption>Settings → Infrastructure → Operators: one tile per operator.</figcaption></figure>
     </div>
 
     <div class="shots2" style="margin-top:28px">
-      <figure class="shot reveal"><img class="th-d" src="img/s-servers-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Servers and clusters: a cluster eks-staging and four servers web-1, web-2, db-1 and build-runner-3 with their access, when dop last saw them and their open findings"><img class="th-l" src="img/s-servers-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Servers and clusters, Haze theme"><figcaption>Settings → Infrastructure → Servers &amp; clusters: a name opens its status.</figcaption></figure>
-      <figure class="shot reveal"><img class="th-d" src="img/s-sources-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="Sources: items read per hour over 24 hours, poller checks at $0 with no model call, the share settled by code, and every feed with its state"><img class="th-l" src="img/s-sources-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="Sources, Haze theme"><figcaption>Sources: poller checks at $0, no model call.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-servers-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="Settings, Infrastructure, Servers and clusters: a cluster eks-staging and four servers web-1, web-2, db-1 and build-runner-3 with their access, when dop last saw them and their open findings"><img class="th-l" src="img/s-servers-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="Servers and clusters, Haze theme"><figcaption>Settings → Infrastructure → Servers &amp; clusters: a name opens its status.</figcaption></figure>
+      <figure class="shot reveal"><img class="th-d" src="img/s-sources-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="Connections, How each is read (pollers): today 502 items handled by code and 24 handed to the model, charts per hour over 24 hours of what code settled, the tokens saved, runs and errors, and items read"><img class="th-l" src="img/s-sources-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="The pollers page, Haze theme"><figcaption>Connections → Pollers: what code settled at $0, and what reached the model.</figcaption></figure>
     </div>
 
     <div class="feat reveal" style="margin-top:72px">
@@ -1178,9 +1183,10 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
         <span class="chip built">built</span>
         <h3>The embedded store, measured in the product</h3>
         <p>KurwaDB has its own page: calls and latency per kind, memory, disk per part, and the chains and their last verify.
-          The screenshot is from the move, when the page also compared KurwaDB with SQLite on the same reads and writes; SQLite is off since 27 December 2026. <a class="inline-link" href="#kurwadb">What KurwaDB is</a>.</p>
+          Charts per hour for the last 24 hours or 7 days show the changes written, the time of a write, the knowledge searches and the records kept.
+          The page shows only the profile it is opened in. <a class="inline-link" href="#kurwadb">What KurwaDB is</a>.</p>
       </div>
-      <figure class="shot"><img class="th-d" src="img/s-kurwadb-d.webp?v=20261226" width="1440" height="900" loading="lazy" alt="The KurwaDB page in DOP Operator: state healthy, calls per second, p50 and p99 per kind, KurwaDB against SQLite, memory and disk, the audit chain verified"><img class="th-l" src="img/s-kurwadb-l.webp?v=20261226h" width="1440" height="900" loading="lazy" alt="The KurwaDB page, Haze theme"><figcaption>KurwaDB inside dop during the move: healthy, side-by-side reads with SQLite with no difference.</figcaption></figure>
+      <figure class="shot"><img class="th-d" src="img/s-kurwadb-d.webp?v=1100" width="1440" height="900" loading="lazy" alt="The KurwaDB page in DOP Operator: healthy, the last backup, writes, conflicts and tables, then charts per hour of the changes written, the time of a write, the knowledge searches and the records kept"><img class="th-l" src="img/s-kurwadb-l.webp?v=1100" width="1440" height="900" loading="lazy" alt="The KurwaDB page, Haze theme"><figcaption>KurwaDB inside dop: healthy, with its charts of the last 24 hours.</figcaption></figure>
     </div>
 
     <div class="feat flip reveal">
@@ -1190,17 +1196,48 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
         <p>A W1 step, a server command or a SQL change waits for a person, with the exact command, the host and the reason in view.</p>
         <ul>
           <li><b>Production server commands</b>: one red button that names the host, <b>Run on db-1 (production)</b>; the audit records the host it confirmed.</li>
+          <li><b>Allow all for this task</b>, next to Run on a W1 server command: the next W1 commands of the same task on the same hosts run without a card, until the task ends or a few hours pass. Never deletes, stops, secrets or other hosts, and not while the two-person rule is on.</li>
           <li><b>Solo owner</b>: working alone, your own change has an explicit <b>Approve my own change</b> button, and the audit records a self-approval.</li>
           <li>A browser signed in with your one-time code stays signed in for 30 days after its last use; tokens and agents never approve.</li>
           <li>SQL changes get a dry run and a row bound first; workers stream every command, read-only, in Settings → Infrastructure → Workers.</li>
         </ul>
       </div>
-      <figure class="shot shot-phone"><img class="th-d" src="img/s-inbox-phone-d.webp?v=20261226" width="390" height="844" loading="lazy" alt="The Inbox on a phone: Needs you with its approvals, each with Approve and Reject"><img class="th-l" src="img/s-inbox-phone-l.webp?v=20261226h" width="390" height="844" loading="lazy" alt="The Inbox on a phone, Haze theme"><figcaption>On a phone: Needs you, with Approve and Reject on each row.</figcaption></figure>
+      <figure class="shot shot-phone"><img class="th-d" src="img/s-inbox-phone-d.webp?v=1100" width="390" height="844" loading="lazy" alt="The Inbox on a phone: Needs you with its approvals, each with Approve and Reject"><img class="th-l" src="img/s-inbox-phone-l.webp?v=1100" width="390" height="844" loading="lazy" alt="The Inbox on a phone, Haze theme"><figcaption>On a phone: Needs you, with Approve and Reject on each row.</figcaption></figure>
     </div>
 
-    <p class="section-note reveal"><b>Profiles</b> keep several jobs apart: each profile has its own credentials and
-      connections, models, agents, playbooks, policy, intakes, sign-ins and data. A new one starts in dry-run with the strictest
-      policy, and copying a profile never copies a secret.</p>
+    <div class="feat reveal" id="link" style="margin-top:72px">
+      <div>
+        <span class="chip built">built</span>
+        <h3>dop link: your credentials stay on your laptop</h3>
+        <p>Run <code>dop link</code> in a terminal and pick, by name, which of your kube contexts, AWS profiles, gcloud configurations,
+          gh and glab hosts and ssh Hosts dop may use. While it runs, a command of <b>your</b> tasks or your chat that needs one runs on your laptop with
+          your own CLI, and only the result, capped and redacted, goes back. Nobody else's task can use your link.</p>
+        <ul>
+          <li>Only <code>kubectl</code>, <code>helm</code>, <code>aws</code>, <code>terraform</code>, <code>gcloud</code>, <code>gh</code>, <code>glab</code> and <code>ssh</code>, in an empty folder, pinned to what you picked. One outbound connection; no port opens on the laptop.</li>
+          <li>A W1 command asks you in the terminal too, after dop's policy and approvers; no answer in 2 minutes is no.</li>
+          <li>A worker step that cannot run command by command can get a short-lived copy for that one step (15 minutes), after your yes. Never a long-lived secret.</li>
+          <li><b>Move to my laptop</b> in My sign-ins moves a personal sign-in stored in dop onto your link. Settings → People shows every person's link.</li>
+        </ul>
+        <p><a class="inline-link" href="https://github.com/aivandrago/devops-operator/blob/main/docs/link.md">How dop link works →</a></p>
+      </div>
+      <div class="code"><div class="code-head"><b>dop link</b><span>on your laptop</span></div>
+<pre>dop link https://dop.example.com
+<span class="c"># names only; no value is sent to dop</span>
+  1. kubectl:staging   cluster staging, namespace shop
+  2. aws:prod-read     eu-central-1, SSO
+  3. ssh:bastion       key id_ed25519
+Offer which to dop? 1,2
+
+Linked as anna, laptop anna@air: 2 credentials.
+14:02  PLAT-71 · plan (R)  kubectl get pods -n shop  → exit 0
+14:05  PLAT-71 · apply (W1) wants to run with kubectl:staging:
+    kubectl rollout restart deploy/web -n shop
+  Run it here? [y/N]</pre></div>
+    </div>
+
+    <p class="section-note reveal"><b>Profiles</b> keep several jobs apart: each profile has its own key, credentials and
+      connections, Claude connection, models, agents, playbooks, policy, intakes, sign-ins and data. A new one starts in dry-run with the strictest
+      policy, copying a profile never copies a secret, and an export with secrets needs a second approver.</p>
   </div>
 </section>
 
@@ -1238,7 +1275,7 @@ kubectl apply -f kubernetes/own-model/vllm.yaml   <span class="c"># GPU</span>
 <section id="install" class="alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="kicker b">Install · v1.9.0 · free</div>
+      <div class="kicker b">Install · v1.10.0 · free</div>
       <h2>One binary and Claude. No account needed.</h2>
       <p>The <code>dop</code> binary pulls our signed images from a public registry: nothing to build, no pull token
         and no licence key. A new install starts in dry-run: Claude plans and reads, and nothing outside changes.</p>
@@ -1271,7 +1308,8 @@ dop local run task new TEST-1 "Check what is visible in the cluster"</pre></div>
           <li>Podman works too, without admin rights on a Mac: <code>dop local up --engine podman --discover --solo-owner alice</code> (compose is Docker Compose v2 at Podman's socket). <a class="inline-link" href="https://github.com/aivandrago/devops-operator/blob/main/docs/laptop.md#podman">Podman on a laptop →</a></li>
           <li>A Claude subscription token or an Anthropic API key, Bedrock or Vertex.</li>
         </ul>
-        <p><a class="inline-link" href="/dop/laptop/">Step by step on your laptop, with the access you already have →</a></p>
+        <p><a class="inline-link" href="/dop/laptop/">Step by step on your laptop, with the access you already have →</a><br>
+          <a class="inline-link" href="https://github.com/aivandrago/devops-operator/blob/main/docs/link.md">A shared dop with your laptop's credentials: dop link →</a></p>
       </div>
     </div>
   </div>
@@ -1316,9 +1354,10 @@ dop local run task new TEST-1 "Check what is visible in the cluster"</pre></div>
       <h2>Short answers.</h2>
     </div>
     <div class="faq reveal">
-      <details><summary>Can I install it today?</summary><p>Yes. v1.9.0 is a stable release and free: install the <code>dop</code> binary, give it your Claude token and run <code>dop local up</code>; for a server, the kit with <code>docker compose up -d</code> or <code>kubectl apply -k kubernetes/</code>. See <a class="inline-link" href="#install">Install</a>. No account and no licence key.</p></details>
+      <details><summary>Can I install it today?</summary><p>Yes. v1.10.0 is a stable release and free: install the <code>dop</code> binary, give it your Claude token and run <code>dop local up</code>; for a server, the kit with <code>docker compose up -d</code> or <code>kubectl apply -k kubernetes/</code>. See <a class="inline-link" href="#install">Install</a>. No account and no licence key.</p></details>
       <details><summary>Does the model ever change production by itself?</summary><p>No. Production and access-granting steps are W1: a person approves the exact plan, and core applies that plan with fixed commands. The model is not called on apply.</p></details>
       <details><summary>Which model does it use?</summary><p>Claude, through a Claude subscription token or an API key. A small model sorts Slack chatter, larger ones triage, plan and work. A daily budget per model, and a page with the tokens spent.</p></details>
+      <details><summary>Do my laptop's keys have to go into dop?</summary><p>No. With <a class="inline-link" href="#link">dop link</a> the commands of your own tasks that need your kube context, AWS profile or ssh Host run on your laptop, and only their results go to dop. Ctrl+C ends it, and dop then refuses those credentials.</p></details>
       <details><summary>What if a ticket text tries to talk the agent into something?</summary><p>Ticket and chat text is treated as data. Tiers are enforced outside the model, a playbook the model names but code did not offer never runs, and tools that are not declared are never offered.</p></details>
       <details><summary>Does it post to Jira or Slack on its own?</summary><p>Not by default. Every message is a draft until a person presses Send; you can let chosen kinds go alone later. A new profile also starts in dry-run: it plans and writes nothing.</p></details>
       <details><summary>Is “dop” a different product?</summary><p>No. dop is just the short name of DOP Operator, used in the dashboard and in conversation.</p></details>
@@ -1327,13 +1366,13 @@ dop local run task new TEST-1 "Check what is visible in the cluster"</pre></div>
     </div>
     <div class="cta reveal" style="margin-top:28px"><a class="btn btn-primary" href="#install">Install <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <p class="notin reveal">Write to <a class="inline-link" href="mailto:hello@hypersurgery.dev?subject=dop">hello@hypersurgery.dev</a> with your ticket system,
-      your clouds and the kind of tickets you would hand over first. An early concept of the dashboard, from before the code, is still at <a class="inline-link" href="/dop/dashboard/">/dop/dashboard/</a>.</p>
+      your clouds and the kind of tickets you would hand over first. The dashboard on made-up data is at <a class="inline-link" href="/dop/dashboard/">/dop/dashboard/</a>.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span><a href="/">Hypersurgery</a> · DOP Operator · v1.9.0 · free · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · Articles: <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a> · <a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a> · <a href="/articles/dop-from-ticket-to-change/">From ticket to change</a> · <a href="/articles/hyperhands-service-as-a-software/">Hyperhands</a></span>
+    <span><a href="/">Hypersurgery</a> · DOP Operator · v1.10.0 · free · 2026 · <a href="/skt-operator/">SKT Operator</a> · <a href="/alert-operator/">Alert Operator</a> · <a href="/subnet-operator/">Subnet Operator</a> · <a href="/ward-operator/">Ward Operator</a> · <a href="/finops-operator/">FinOps Operator</a> · <a class="hhl" href="https://hyperhands.dev"><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="21" y="4" width="6" height="24" rx="3" fill="#2D4B66"/><rect x="8" y="13" width="16" height="6" rx="3" fill="#A8343F"/></svg>Hyperhands</a> · Articles: <a href="/articles/dop-tiers-instead-of-trust/">Tiers instead of trust</a> · <a href="/articles/dop-knowledge-an-agent-can-use/">Knowledge an agent can use</a> · <a href="/articles/dop-from-ticket-to-change/">From ticket to change</a> · <a href="/articles/hyperhands-service-as-a-software/">Hyperhands</a></span>
     <span>Contact: <a href="mailto:hello@hypersurgery.dev">hello@hypersurgery.dev</a></span>
   </div>
 </footer>

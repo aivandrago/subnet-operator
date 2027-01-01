@@ -181,6 +181,8 @@ async function viewTask(key) {
     whyBanner(v.why, t.key),
     taskCloseBlock({ ...t, closed: v.closed || null }),
     h('p', { class: 'sub' }, pill(t.state), ' · ', jl ? h('span', { 'data-job-agent': jl.agent || '' }, jl.agent ? ['Agent: ', h('a', { href: `#settings/ai/agents/${encodeURIComponent(jl.agent)}?recipe=${encodeURIComponent(jl.recipeName)}` }, jl.agentTitle), ` · recipe: ${jl.recipe}`] : `recipe: ${jl.recipe}`) : 'no recipe yet', ` · env ${t.env || '–'}${envWhy(v)} · tier ${t.tier || '–'} · spent $${v.spent.toFixed(2)}`, t.requester ? ` · requester ${t.requester}` : ''),
+    // "Allow all for this task" in force (SPEC §5.10.17, Allow all for this task): W1 on which hosts, until when, and End
+    v.allowance ? allowanceLine(v.allowance, null) : null,
     window.dopDesk ? window.dopDesk.taskTabs(key, kTab ? 'knowledge' : 'steps', kd ? kd.total : 0) : null];
   // the Knowledge tab: what it taught dop with its answers, what dop took in by itself, the facts it used, where it
   // lands; then the learn step's runs and the checks after it as they were (the Steps tab no longer has them)

@@ -808,9 +808,13 @@ async function viewSettingsAt(arg, q) {
 async function viewModels(rest) {
   // the old address of the Failures block lands on Jobs → Why tasks fail (owner 2026-12-28)
   if (rest === 'failures') { location.replace('#tasks/failures'); return; }
-  const [comp, signs, est, fails] = await Promise.all([systemComponents(), modelSignInsBlock(), estimatesBlock(), failuresLine()]);
+  const [comp, signs, est, fails, cl] = await Promise.all([systemComponents(), modelSignInsBlock(), estimatesBlock(), failuresLine(), claudeState().catch((e) => { if (e.message === 'sign in') throw e; return null; })]);
+  // this profile's own Claude (owner 2026-12-31): the Connect step when it has none, else where its sign-in comes from
+  const claude = cl ? (claudeBanner(cl, 'models') || h('p', { class: 'muted small', 'data-claude-ok': cl.via },
+    cl.via === 'connection' ? ['Claude signs in with this profile\'s own connection ', h('a', { href: `#connection/${encodeURIComponent(cl.connection)}` }, h('b', {}, cl.connection)), ` (${cl.route}).`]
+      : `Claude signs in with the credentials of this install (${cl.route}); connect Claude in this profile to use its own.`)) : null;
   shell([settingsTabs('ai/models', null, { meta: h('a', { href: '#settings/ai/agents', 'data-models-agents': '' }, 'Agents →') }),
-    comp, signs, est, fails]);
+    claude, comp, signs, est, fails]);
   if (rest === 'estimates') document.querySelector('[data-blk=estimates]')?.scrollIntoView({ block: 'start' });
 }
 
@@ -1552,7 +1556,7 @@ function profileRequest(r, d) {
     pass);
 }
 /** A profile; the current one (given its resources) also holds its own settings: the line and its Workspace resource. */
-function profileCard(p, res) {
+function profileCard(p) {
   const here = me && p.name === me.workspace;
   const c = p.counts || {};
   const why = h('input', { type: 'text', placeholder: 'why (optional)' });
@@ -1591,7 +1595,7 @@ function profileCard(p, res) {
     const c = (p.connections.named || {})[n];
     return c ? `${base}#config/Credential/${encodeURIComponent(c.credential)}${c.shared ? '/shared' : ''}` : `${base}#connections/add`;
   };
-  return h('div', { class: `card pcard${p.archived ? ' arch' : ''}${here ? ' here' : ''}${res ? ' wide' : ''}`, 'data-profile-card': p.name, 'data-current': here ? '' : null, style: colourOf(p) },
+  return h('div', { class: `card pcard${p.archived ? ' arch' : ''}${here ? ' here' : ''}`, 'data-profile-card': p.name, 'data-current': here ? '' : null, style: colourOf(p) },
     h('div', { class: 'hd' }, h('span', { class: 'pdot' }), h('span', { class: 'ti' }, p.title), h('span', { class: 'key' }, p.name),
       here ? h('span', { class: 'pill ok' }, 'this one') : null, p.archived ? h('span', { class: 'pill' }, 'archived') : null, p.need ? h('span', { class: 'pill you' }, `${p.need} need you`) : null),
     p.description ? h('div', { class: 'muted' }, p.description) : null,
@@ -1606,8 +1610,7 @@ function profileCard(p, res) {
       p.template.counts.proposed ? [' · ', h('a', { href: `/w/${encodeURIComponent(p.name)}/#inbox` }, 'approve its proposals there')] : null,
       p.template.error || p.template.failed.length ? h('div', { class: 'why' }, p.template.error || p.template.failed.join('; ')) : null) : null,
     p.archived ? h('div', { class: 'muted small' }, p.origin === 'folder' ? 'Its data is kept. A profile of the resource folder is deleted by removing it from the folder.' : 'Its data is kept. Delete moves its data folder to the trash folder of the data root; nothing is erased.') : null,
-    h('div', { class: 'row' }, buttons, why), editBox,
-    res ? h('div', { class: 'psettings', 'data-profile-settings': '' }, profileLine(true), kindGroup('Workspace', res, true)) : null);
+    h('div', { class: 'row' }, buttons, why), editBox);
 }
 function newProfileForm(d) {
   const box = h('div', { class: 'card pnew', 'data-new-profile': '', 'data-draft': '' });
@@ -1739,8 +1742,10 @@ function profileTemplatePicker(box, who) {
 async function viewProfiles() {
   const [d, res] = await Promise.all([api('GET', '/api/profiles/manage'), resourceData()]);
   const here = (p) => me && p.name === me.workspace;
-  // the profile you are in first, open with its own settings; the others after it in their order
+  // the profile you are in first, the others after it in their order; every card the same width in one grid, and the
+  // settings of the profile you are in in their own card under it (owner 2026-12-31: the first card spanned the page)
   const live = d.profiles.filter((p) => !p.archived).sort((a, b) => Number(here(b)) - Number(here(a)));
+  const cur = live.find(here);
   const arch = d.profiles.filter((p) => p.archived);
   const waiting = d.requests.filter((r) => r.status === 'proposed');
   const done = d.requests.filter((r) => r.status === 'failed');
@@ -1757,8 +1762,9 @@ async function viewProfiles() {
     waiting.length ? [h('h2', { 'data-tone': 'amber', 'data-blk': 'profile-requests' }, `Waiting for approval (${waiting.length})`), waiting.map((r) => profileRequest(r, d))] : null,
     done.length ? [h('h2', { 'data-tone': 'rose', 'data-blk': 'profile-failed' }, `Did not work (${done.length})`), done.map((r) => h('div', { class: 'card', 'data-profile-failed': r.id }, h('b', {}, `#${r.id} ${r.summary}`), h('div', { class: 'why' }, r.error)))] : null,
     h('h2', { 'data-tone': 'slate', 'data-blk': 'profiles' }, `Profiles (${live.length})`),
-    h('div', { class: 'pcards', 'data-profiles': '' }, live.map((p) => profileCard(p, here(p) ? res : null))),
-    arch.length ? [h('h2', { 'data-tone': 'slate', 'data-blk': 'archived' }, `Archived (${arch.length})`), h('p', { class: 'muted' }, 'Their loop and pollers are stopped and they are not in the switcher; their data stays. Restore brings one back as it was.'), h('div', { class: 'pcards', 'data-archived': '' }, arch.map(profileCard))] : null,
+    h('div', { class: 'pcards', 'data-profiles': '' }, live.map((p) => profileCard(p))),
+    cur ? h('div', { class: 'card psettings', 'data-profile-settings': cur.name, style: colourOf(cur) }, profileLine(true), kindGroup('Workspace', res, true)) : null,
+    arch.length ? [h('h2', { 'data-tone': 'slate', 'data-blk': 'archived' }, `Archived (${arch.length})`), h('p', { class: 'muted' }, 'Their loop and pollers are stopped and they are not in the switcher; their data stays. Restore brings one back as it was.'), h('div', { class: 'pcards', 'data-archived': '' }, arch.map((p) => profileCard(p)))] : null,
     d.pollers === 'external' ? h('p', { class: 'muted', 'data-profiles-pollers': '' }, 'Poller pods: each pod serves one profile (poller --ws <name>). A new profile has none of its own at first: its pollers run inline in core until a pod for it says hello. See Pollers.') : null,
     await exportImportBlock()]);
 }
@@ -1768,6 +1774,9 @@ let importPlan = null;
 async function exportImportBlock() {
   let reqs;
   try { reqs = await api('GET', '/api/profile/imports'); } catch (e) { if (e.message === 'sign in') throw e; return null; }
+  // exports with secrets wait for a second person (owner 2026-12-31)
+  let exps = { requests: [], approvers: [] };
+  try { exps = await api('GET', '/api/profile/exports'); } catch (e) { if (e.message === 'sign in') throw e; }
   const ws = me ? me.workspace : 'profile';
   const facts = h('input', { type: 'checkbox', 'data-export-facts': '' });
   const yamlBtn = h('button', { class: 'btn', 'data-export-yaml': '' }, 'Export YAML');
@@ -1788,8 +1797,11 @@ async function exportImportBlock() {
   encBtn.addEventListener('click', () => {
     if (mode.v === 'pass' && p1.value !== p2.value) { toast('The two passphrases differ'); return; }
     act(encBtn, async () => {
-      const r = await api('POST', '/api/profile/export/encrypted', { ...(mode.v === 'pass' ? { passphrase: p1.value } : { recipient: rc.value.trim() }), facts: facts.checked, totp: code.value.trim() });
-      p1.value = p2.value = code.value = '';
+      // the solo owner: this explicit button is the confirmation of their own request (the audit records it)
+      const r = await api('POST', '/api/profile/export/encrypted', { ...(mode.v === 'pass' ? { passphrase: p1.value } : { recipient: rc.value.trim() }), facts: facts.checked, totp: code.value.trim(), ...(soloYou() ? { solo: true } : {}) });
+      code.value = '';
+      if (r.waiting) { toast(r.note); return; }
+      p1.value = p2.value = '';
       saveFile(`${ws}.dop.age`, b64bytes(r.file), 'application/octet-stream');
       toast(`Encrypted export of ${ws}: ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}…`);
     }, undefined, { redraw: false });
@@ -1853,14 +1865,29 @@ async function exportImportBlock() {
       h('div', {}, `Connections with secrets: ${r.connections.map((c) => `${c.name} (${c.provider})`).join(', ')}`),
       h('div', { class: 'row' }, ok, no, own && !soloYou() && !anyoneYou() ? h('span', { class: 'muted small' }, 'Your own: a second person approves it.') : own && soloYou() ? h('span', { class: 'muted small', 'data-solo-note': '' }, SOLO_NOTE) : null));
   };
+  const expWaiting = exps.requests.filter((r) => r.status === 'waiting');
+  const myApproved = exps.requests.find((r) => me && r.by === me.name && r.status === 'approved');
+  const expCard = (r) => {
+    const own = me && r.by === me.name;
+    const ok = h('button', { class: 'btn pri', 'data-export-approve': r.id }, 'Approve');
+    ok.addEventListener('click', () => act(ok, () => api('POST', `/api/profile/exports/${r.id}/approve`, {}), `Export #${r.id} approved: ${r.by} may export once within an hour`));
+    const no = h('button', { class: 'btn', 'data-export-reject': r.id }, own ? 'Withdraw' : 'Reject');
+    no.addEventListener('click', () => act(no, () => api('POST', `/api/profile/exports/${r.id}/reject`, {}), `Export #${r.id} ${own ? 'withdrawn' : 'rejected'}`));
+    const to = r.detail.to === 'age' ? `the age key ${r.detail.recipient}` : 'a passphrase';
+    return h('div', { class: 'card', 'data-export-request': r.id }, h('b', {}, `#${r.id}: ${r.by} asks to export WITH secrets`), h('span', { class: 'muted' }, ` · ${ago(r.at)}`),
+      h('div', {}, `Encrypted for ${to}${r.detail.facts ? ', with confirmed facts' : ''}. The file opens every credential of this profile.`),
+      h('div', { class: 'row' }, own ? null : ok, no, own ? h('span', { class: 'muted small' }, `Your own: a second person approves it${exps.approvers.length ? ` (${exps.approvers.join(', ')})` : ''}.`) : null));
+  };
   return blk('profile-transfer', 'indigo', 'Export and import',
-    h('p', { class: 'sub' }, `This profile (${ws}) as one file. YAML has no secrets: each one is "<fill in>". The encrypted file has them, for a passphrase or an age key, and needs your one-time code now. An import never changes anything at once: it shows the changes, then they wait for approval.`),
+    h('p', { class: 'sub' }, `This profile (${ws}) as one file. YAML has no secrets: each one is "<fill in>". The encrypted file has them, for a passphrase or an age key: it needs your one-time code and a second person's approval. An import never changes anything at once: it shows the changes, then they wait for approval.`),
     waiting.length ? [h('h3', {}, `Imports waiting for approval (${waiting.length})`), waiting.map(reqCard)] : null,
+    expWaiting.length ? [h('h3', {}, `Exports with secrets waiting for approval (${expWaiting.length})`), expWaiting.map(expCard)] : null,
     h('div', { class: 'card', 'data-export': '' }, h('b', {}, 'Export'),
       h('div', { class: 'row' }, h('label', {}, facts, ' with confirmed knowledge facts'), yamlBtn),
       h('div', { role: 'radiogroup', 'aria-label': 'Encrypt for', class: 'apr' }, radio('pass', 'A passphrase'), radio('age', 'An age public key')),
       h('div', { class: 'row' }, p1, p2, rc, code, encBtn),
-      h('p', { class: 'muted small' }, 'The encrypted file opens every credential of this profile: keep it like a password. It opens with age -d too.')),
+      myApproved ? h('p', { class: 'muted small', 'data-export-approved': myApproved.id }, `Your export #${myApproved.id} is approved by ${myApproved.decidedBy}: export now, to the same target, within an hour.`) : null,
+      h('p', { class: 'muted small' }, `The encrypted file opens every credential of this profile: keep it like a password. It opens with age -d too. It needs the connections approver role${exps.approvers.length ? ` (${exps.approvers.join(', ')})` : ''}, your one-time code and a second person's approval; every export tells the approvers.`)),
     h('div', { class: 'card', 'data-import': '' }, h('b', {}, 'Import'),
       h('div', { class: 'row' }, fileIn, ipass, planBtn), ident, planSlot));
 }
@@ -2137,6 +2164,17 @@ async function viewPeople(q) {
       h('button', { class: 'btn', onclick: () => { navigator.clipboard && navigator.clipboard.writeText(x.link); toast('Copied'); } }, 'Copy')),
     h('div', { class: 'muted small' }, 'It is shown only now; a new link for the same person makes this one stop working.'),
     h('button', { class: 'btn small', onclick: () => { peopleLink = null; refresh(); } }, 'Done'));
+  // dop link (SPEC §9.1.9): the person's laptop link, the count of its credentials only; End link for admins and the person
+  const linkLine = (u) => {
+    const l = u.link;
+    if (!l) return null;
+    const live = l.state === 'online' || l.state === 'reconnecting';
+    const end = live && (v.manage || u.name === v.me) ? h('button', { type: 'button', class: 'btn small', 'data-person-link-end': u.name, onclick: (e) => { if (confirm(`End the dop link of ${u.name} (${l.laptop})? Its credentials are refused at once, and the laptop stops.`)) act(e.target, () => api('POST', `/api/people/${encodeURIComponent(u.name)}/link/end`, {}), `The link of ${u.name} ended`); } }, 'End link') : null;
+    return h('div', { class: 'muted small', 'data-person-link': u.name, 'data-link-state': l.state },
+      `linked: ${l.laptop}, ${many(l.credentials, 'credential')}, ${l.state}`, l.state === 'online' ? '' : ` · last seen ${ago(l.lastSeen)}`, end ? ' ' : null, end);
+  };
+  // roles changed in the store outside dop (or by an older dop): they count as none until an admin sets them again
+  const sealNote = (u) => (u.rolesUnsealed ? h('div', { class: 'why small', 'data-person-unsealed': u.name }, 'Its roles were changed outside dop: none apply until an admin sets them again (Change → Save).') : null);
   const rows = v.people.map((u) => {
     const acts = [];
     if (v.manage) {
@@ -2145,23 +2183,36 @@ async function viewPeople(q) {
         h('input', { type: 'email', placeholder: 'e-mail (optional)', value: u.email || '', 'data-person-email': u.name, 'aria-label': 'E-mail' }),
         h('button', { class: 'btn pri small', 'data-person-save': u.name, onclick: (e) => act(e.target, async () => { await api('POST', `/api/people/${encodeURIComponent(u.name)}`, { roles: ticked(box), email: ed.querySelector('[data-person-email]').value.trim() }); peopleOpen.delete(u.name); }, `${u.name} saved`) }, 'Save'));
       acts.push(h('button', { class: 'btn small', 'data-person-change': u.name, onclick: () => { ed.hidden = !ed.hidden; if (ed.hidden) peopleOpen.delete(u.name); else peopleOpen.add(u.name); } }, 'Change'),
-        h('button', { class: 'btn small', 'data-person-invite': u.name, onclick: (e) => { if (confirm(`A new invite link for ${u.name}: their current authenticator code stops working until they open it.`)) act(e.target, async () => { peopleLink = await api('POST', `/api/people/${encodeURIComponent(u.name)}/invite`, {}); }); } }, 'New invite link'),
+        h('button', { class: 'btn small', 'data-person-invite': u.name, onclick: (e) => { if (confirm(`A new invite link for ${u.name}: their current authenticator code stops working until they open it${u.lastSignIn || !u.invite ? ', their sessions end and they are told' : ''}.`)) act(e.target, async () => { const r = await api('POST', `/api/people/${encodeURIComponent(u.name)}/invite`, (u.lastSignIn || !u.invite) && soloYou() ? { solo: true } : {}); if (r.waiting) toast(r.note); else peopleLink = r; }); } }, 'New invite link'),
+        ...(u.signins || []).map((sv) => h('button', { class: 'btn small', 'data-person-revoke-signin': `${u.name}/${sv}`, title: `Delete ${u.name}'s own ${sv === 'jira' ? 'Jira' : 'Slack'} sign-in here and revoke it at the provider where it can be; the token is never shown`,
+          onclick: (e) => { if (confirm(`Revoke ${u.name}'s own ${sv === 'jira' ? 'Jira' : 'Slack'} sign-in? Their messages go out as dop until they connect again.`)) act(e.target, async () => { const r = await api('POST', `/api/people/${encodeURIComponent(u.name)}/signins/${sv}/revoke`, {}); toast(`${u.name}: ${r.note}`); }); } }, `Revoke ${sv === 'jira' ? 'Jira' : 'Slack'} sign-in`)),
         h('button', { class: 'btn bad small', 'data-person-remove': u.name, disabled: u.name === v.me && u.roles.some((r) => admin.has(r)) && v.people.filter((x) => x.roles.some((r) => admin.has(r))).length < 2 ? '' : null,
           onclick: (e) => { if (confirm(`Remove ${u.name}? They cannot sign in any more, and their sessions end now.`)) act(e.target, () => api('POST', `/api/people/${encodeURIComponent(u.name)}/remove`, {}), `${u.name} removed`); } }, 'Remove'));
       return [h('tr', { 'data-person': u.name },
         h('td', {}, h('b', {}, u.name), u.name === v.me ? h('span', { class: 'pill ok', style: 'margin-left:6px' }, 'you') : null, u.email ? h('div', { class: 'muted small', 'data-person-mail': '' }, u.email) : null),
-        h('td', { 'data-person-roles': '' }, u.roles.length ? u.roles.map(roleChip) : h('span', { class: 'muted' }, 'no role')),
+        h('td', { 'data-person-roles': '' }, u.roles.length ? u.roles.map(roleChip) : h('span', { class: 'muted' }, 'no role'), sealNote(u)),
         h('td', { class: 'muted', 'data-person-last': '' }, u.lastSignIn ? ago(u.lastSignIn) : u.invite ? 'invited, not signed in yet' : 'not in 90 days'),
-        h('td', { 'data-person-sessions': String(u.sessions) }, u.sessions ? h('a', { href: devicesHref(u.name), 'data-person-devices': u.name }, many(u.sessions, 'session')) : h('span', { class: 'muted' }, 'none')),
+        h('td', { 'data-person-sessions': String(u.sessions) }, u.sessions ? h('a', { href: devicesHref(u.name), 'data-person-devices': u.name }, many(u.sessions, 'session')) : h('span', { class: 'muted' }, 'none'), linkLine(u)),
         h('td', {}, h('div', { class: 'row', style: 'margin:0;justify-content:flex-end' }, acts))),
         h('tr', { class: 'pp-edit-row' }, h('td', { colspan: '5' }, ed))];
     }
     return h('tr', { 'data-person': u.name },
       h('td', {}, h('b', {}, u.name), u.name === v.me ? h('span', { class: 'pill ok', style: 'margin-left:6px' }, 'you') : null, u.email ? h('div', { class: 'muted small', 'data-person-mail': '' }, u.email) : null),
-      h('td', { 'data-person-roles': '' }, u.roles.length ? u.roles.map(roleChip) : h('span', { class: 'muted' }, 'no role')),
+      h('td', { 'data-person-roles': '' }, u.roles.length ? u.roles.map(roleChip) : h('span', { class: 'muted' }, 'no role'), sealNote(u)),
       h('td', { class: 'muted', 'data-person-last': '' }, u.lastSignIn ? ago(u.lastSignIn) : 'not in 90 days'),
-      h('td', { 'data-person-sessions': String(u.sessions) }, u.sessions ? h('a', { href: devicesHref(u.name), 'data-person-devices': u.name }, many(u.sessions, 'session')) : h('span', { class: 'muted' }, 'none')),
+      h('td', { 'data-person-sessions': String(u.sessions) }, u.sessions ? h('a', { href: devicesHref(u.name), 'data-person-devices': u.name }, many(u.sessions, 'session')) : h('span', { class: 'muted' }, 'none'), linkLine(u)),
       h('td', { class: 'muted' }, `added ${ago(u.added)}`));
+  });
+  // new invite links for people who sign in already, waiting for a second admin (two-person rule on)
+  const reqs = (v.requests || []).map((r) => {
+    const own = r.by === v.me;
+    const ok = h('button', { class: 'btn pri small', 'data-reinvite-approve': r.id }, 'Approve');
+    ok.addEventListener('click', () => act(ok, () => api('POST', `/api/people-requests/${r.id}/approve`, {}), `Approved: ${r.by} may make the new invite link for ${r.subject} within an hour`));
+    const no = h('button', { class: 'btn small', 'data-reinvite-reject': r.id }, own ? 'Withdraw' : 'Reject');
+    no.addEventListener('click', () => act(no, () => api('POST', `/api/people-requests/${r.id}/reject`, {}), `Request #${r.id} ${own ? 'withdrawn' : 'rejected'}`));
+    return h('div', { class: 'card', 'data-reinvite-request': r.id }, h('b', {}, `#${r.id}: ${r.by} asks for a new invite link for ${r.subject}`), h('span', { class: 'muted' }, ` · ${ago(r.at)}`),
+      h('div', { class: 'muted small' }, `${r.subject} signs in here already: whoever opens the new link signs in as them. Approved, their sessions end and they are told.`),
+      h('div', { class: 'row' }, own ? null : ok, no, own ? h('span', { class: 'muted small' }, 'Your own: another admin approves it.') : null));
   });
   let addForm = null;
   if (v.manage) {
@@ -2178,10 +2229,11 @@ async function viewPeople(q) {
     peopleLink ? linkBox(peopleLink) : null,
     !v.signIn ? h('div', { class: 'empty', 'data-people-none': '' }, 'This server has no sign-in with a code: it runs with a token. Add a person on the server: dop admin api user add <name> --roles <role>.')
       : blk('people', 'slate', `People (${v.people.length})${v.all ? '' : ' · you'}`,
+        reqs.length ? [h('h3', {}, `New invite links waiting for a second admin (${reqs.length})`), reqs] : null,
         addForm,
         v.people.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 't', 'data-people': '' }, h('tr', {}, ['Person', 'Roles', 'Last sign-in', 'Sessions', ''].map((x) => h('th', {}, x))), rows.flat())) : h('div', { class: 'empty' }, 'Nobody yet.'),
         v.manage ? null : h('p', { class: 'muted small', 'data-people-why': '' }, v.why || ''),
-        h('p', { class: 'muted small', 'data-people-manage': '' }, 'On the server too: ', h('code', {}, 'dop admin api user add <name> --roles a,b'), ' · ', h('code', {}, 'dop admin api user rm <name>'), '. Removing a person ends their sessions at once.')),
+        h('p', { class: 'muted small', 'data-people-manage': '' }, 'On the server too: ', h('code', {}, 'dop admin api user add <name> --roles a,b'), ' · ', h('code', {}, 'dop admin api user rm <name>'), '. Removing a person ends their sessions at once and revokes their own Jira and Slack sign-ins.')),
     devices]);
   after();
 }

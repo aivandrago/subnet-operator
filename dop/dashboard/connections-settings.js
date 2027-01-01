@@ -472,6 +472,11 @@ function sourcesPanel(hist, week, feeds, pl, count) {
       series: stack.filter((s, i) => i === 0 || sum(s.values) > 0), fmt: (v) => String(Math.round(v)) }),
     h('div', { class: 'ctl srcctl', role: 'group', 'aria-label': 'The sources in numbers, last 24 hours' }, t));
 }
+/**
+ * An intake's tickets as a person counts them (owner 2026-12-31: "1924 tickets today" was 2 open tickets × 962 looks):
+ * "2 open · 0 new today", the open ones of its last good look and the ones seen for the first time today.
+ */
+const ticketsNow = (c) => (c.tickets.open === null ? `${c.tickets.newToday} new today` : `${c.tickets.open} open · ${c.tickets.newToday} new today`);
 /** When a poller looks next: its last look and how often it looks (every loop tick when it has no interval of its own). */
 const nextLook = (c) => (!c.everyMs ? 'next look: every loop tick' : !c.last ? 'next look: soon' : c.last.at + c.everyMs <= Date.now() ? 'next look: now' : `next look ${hm(c.last.at + c.everyMs)}`);
 /**
@@ -499,6 +504,8 @@ async function feedsData() {
   const row = ({ r, o, c, st, how }, tix) => {
     const x = c && hist ? hist.components[c.id] || null : null;
     const unit = (n) => `${n} ${c && c.unit ? (n === 1 ? c.unit : `${c.unit}s`) : n === 1 ? 'event' : 'events'}`;
+    // an intake: its open tickets and the new ones (ticketsNow); the poller's own sums stay on its Pollers page
+    const day = () => (c && c.tickets ? ticketsNow(c) : `${unit(c ? c.today.read : 0)} today`);
     let sw2 = null, pend = null;
     if (o && !o.pending) {
       const why = h('input', { type: 'text', placeholder: o.enabled ? 'why (kept in the history)' : 'why', 'aria-label': `why ${o.name}` });
@@ -526,14 +533,14 @@ async function feedsData() {
     const lastText = !c || !c.last ? 'not read yet' : `last ${c.kind === 'filter' || !c.everyMs ? 'event' : 'look'} ${ago(c.last.at)}`;
     const line = err ? h('span', { class: 'ferr', 'data-last-error': '' }, err)
       : o && o.pending ? h('span', { class: 'why' }, `proposal #${o.pending.id} waits for approval`)
-        : h('span', {}, lastText, c ? ` · ${unit(c.today.read)} today` : '', pollerCost(r, c));
+        : h('span', {}, lastText, c ? ` · ${day()}` : '', pollerCost(r, c));
     const body = h('div', { class: 'fbody', id: bodyId, 'data-feed-body': '', hidden: open ? null : '' },
       how ? h('div', { class: 'muted' }, how) : null,
       h('div', { class: 'fstat' },
         h('span', { 'data-last-look': c && c.last ? (c.last.ok ? 'ok' : 'error') : 'never' }, lastText),
         // the poller's status in the row (owner 2026-12-29: Pollers is a details view of What dop reads): the next look, today's errors
         c && c.on && c.kind !== 'filter' ? h('span', { 'data-next-look': '' }, nextLook(c)) : null,
-        c ? h('span', { 'data-today': String(c.today.read) }, `${unit(c.today.read)} today`) : null,
+        c ? h('span', { 'data-today': String(c.today.read), ...(c.tickets ? { 'data-open': String(c.tickets.open ?? ''), 'data-new-today': String(c.tickets.newToday) } : {}) }, day()) : null,
         c && c.today.errors ? h('span', { class: 'ferr', 'data-errors-today': String(c.today.errors) }, many(c.today.errors, 'error') + ' today') : null,
         tix && c ? h('span', { class: 'pill zero', 'data-poller-zero': String(c.today.runs), title: 'Watched by a poller: plain code, no model call, no AI cost' }, `poller · ${num(c.today.runs)} ${c.today.runs === 1 ? 'check' : 'checks'} · $0`) : null,
         o && o.shared ? h('span', {}, 'shared') : null,
@@ -547,10 +554,14 @@ async function feedsData() {
         r.kind === 'Source' ? (hasDash(r.type) ? h('a', { href: dashHref(r.type, r.name), 'data-dash': r.name }, 'Dashboard') : h('a', { href: opHref(r.name), 'data-dash': r.name }, 'Operators')) : null),
       sw2, pend);
     const head = tix ? h('button', { class: 'fhd tixhd', 'aria-expanded': String(open), 'aria-controls': bodyId, 'data-feed-head': '', title: how ? `${how}. Details, the switch and links` : 'Details, the switch and links' },
-      h('b', { class: 'key' }, r.name), h('span', { class: 'sep', 'aria-hidden': 'true' }, '·'),
-      h('span', { class: `pill ${FEED_STATE[st][0]}`, 'data-state': st }, FEED_STATE[st][1]),
-      o && o.pending ? h('span', { class: 'pill you', 'data-waiting-approval': String(o.pending.id) }, 'Waiting for approval') : null,
-      h('span', { class: 'fline', 'data-feed-line': '' }, `${unit(c ? c.today.read : 0)} today · last ${tix.last || '—'}`),
+      // a column each (owner 2026-12-31: the name, its state, today and the last look ran over each other): the name cut
+      // with an ellipsis and its full name on hover, the rest whole; on a phone the state and the numbers wrap under it
+      h('b', { class: 'key', title: r.name }, r.name),
+      h('span', { class: 'tixmeta' },
+        h('span', { class: 'tixst' }, h('span', { class: `pill ${FEED_STATE[st][0]}`, 'data-state': st }, FEED_STATE[st][1]),
+          o && o.pending ? h('span', { class: 'pill you', 'data-waiting-approval': String(o.pending.id) }, 'Waiting for approval') : null),
+        h('span', { class: 'fline', 'data-feed-line': '' }, h('span', { class: 'tixtd' }, day()),
+          h('span', { class: 'sr' }, ' · '), h('span', { class: 'tixlast' }, `last ${tix.last || '—'}`))),
       h('span', { class: 'fchev', 'aria-hidden': 'true' }))
     : h('button', { class: 'fhd', 'aria-expanded': String(open), 'aria-controls': bodyId, 'data-feed-head': '', title: open ? 'Fold' : 'Details, the switch and links' },
       r.kind === 'Intake' ? mono(r.type) : badge(r.type || r.kind, true),
@@ -569,12 +580,13 @@ async function feedsData() {
     });
     // on a card: the switch on the line (off at once; on a never-on intake it becomes a proposal, as below)
     const quick = tix && o && !o.pending ? (() => {
-      const b = h('button', { class: `btn small${o.enabled ? '' : ' pri'}`, 'data-sw-quick': key, title: o.impact }, o.enabled ? 'Turn off' : 'Turn on');
+      const b = h('button', { class: `btn small tixsw${o.enabled ? '' : ' pri'}`, 'data-sw-quick': key, title: o.impact }, o.enabled ? 'Turn off' : 'Turn on');
       b.addEventListener('click', async () => { b.disabled = true; try { await switchOp(o, !o.enabled, ''); } catch (e) { failed(e); } finally { b.disabled = false; } });
       return b;
     })() : null;
     return h('div', { class: `feed${tix ? ' tixrow' : ''}${o && o.enabled ? '' : ' off'}${open ? ' open' : ''}`, 'data-feed': key, 'data-op': key, 'data-feed-state': st, 'data-switch': o ? (o.enabled ? 'on' : 'off') : 'none', hidden: feedFilter !== 'all' && st !== feedFilter ? '' : null },
-      tix ? h('div', { class: 'tixln' }, head, quick) : head, body);
+      // the switch's place is kept on a line without one, so the switches and the arrows line up row by row
+      tix ? h('div', { class: 'tixln' }, head, quick || h('span', { class: 'tixsw', 'data-sw-slot': '', 'aria-hidden': 'true' })) : head, body);
   };
   return { s, pl, d, hist, feeds, count, row, fresh, proposedRow };
 }

@@ -15,8 +15,13 @@ const KIND_HOME = { Policy: 'access/rules', Workspace: 'workspace/profiles',
   Playbook: 'ai/agents', Agent: 'ai/agents', ModelConfig: 'ai/models', ModelProvider: 'ai/models' };
 /** Credentials, tool servers and what dop reads are parts of Connections (owner 2026-12-28): their editors go back there. */
 const CN_HOME = { Credential: '#connections/audit', CloudAccount: '#connections/audit/cloud', ToolServer: '#connections', Intake: '#connections?f=reads', Source: '#connections?f=reads' };
-const kindHome = (kind) => CN_HOME[kind] || (KIND_HOME[kind] ? `#settings/${KIND_HOME[kind]}` : '#settings');
-const kindHomeLabel = (kind) => (CN_HOME[kind] ? { Credential: 'Every sign-in', CloudAccount: 'Every sign-in', ToolServer: 'Connections', Intake: 'Tickets & alerts', Source: 'Tickets & alerts' }[kind] : KIND_HOME[kind] ? setAt(KIND_HOME[kind]).it.label : 'Settings');
+/** OrgUnits and Services are nodes of the Knowledge Tree (owner 2026-12-31): their editors go back to that node (its id as the tree has it). */
+const KB_NODE = { OrgUnit: 'org', Service: 'service' };
+const kindHome = (kind, name) => (KB_NODE[kind] ? `#knowledge/tree${name ? `/${encodeURIComponent(`${KB_NODE[kind]}:${name}`)}` : ''}`
+  : CN_HOME[kind] || (KIND_HOME[kind] ? `#settings/${KIND_HOME[kind]}` : '#settings'));
+/** The first crumb of a resource page: Knowledge, Connections or Settings, by where its kind goes back to. */
+const kindRoot = (href) => (href.startsWith('#knowledge') ? ['Knowledge', '#knowledge'] : href.startsWith('#connections') ? ['Connections', '#connections'] : ['Settings', '#settings']);
+const kindHomeLabel = (kind) => (KB_NODE[kind] ? 'Knowledge Tree' : CN_HOME[kind] ? { Credential: 'Every sign-in', CloudAccount: 'Every sign-in', ToolServer: 'Connections', Intake: 'Tickets & alerts', Source: 'Tickets & alerts' }[kind] : KIND_HOME[kind] ? setAt(KIND_HOME[kind]).it.label : 'Settings');
 /** "Copy to profile…" and "Move to profile…" on a resource's page. */
 function transferBox(r, why) {
   const others = profiles.filter((p) => me && p.name !== me.workspace);
@@ -600,7 +605,7 @@ async function viewConfig(arg) {
  */
 function drawProposed(r) {
   const ui = KIND_UI[r.kind];
-  shell([crumbTrail(['Settings', '#settings'], [kindHomeLabel(r.kind), kindHome(r.kind), { 'data-kind-home': '' }], r.name),
+  shell([crumbTrail(kindRoot(kindHome(r.kind)), [kindHomeLabel(r.kind), kindHome(r.kind), { 'data-kind-home': '' }], r.name),
     h('div', { class: 'edhd', 'data-proposed-only': `${r.kind}/${r.name}` }, h('span', { class: 'pill' }, ui ? ui.title : r.kind), h('h1', {}, r.name),
       h('span', { class: 'muted' }, `not there yet · ${r.workspace ? 'this profile' : 'shared with every profile'}`)),
     proposalBox(r.proposal, { inbox: true }),
@@ -677,8 +682,8 @@ function drawEditor() {
         h('td', {}, ['superseded', 'rejected'].includes(v.status) ? back : null));
     }))) : h('div', { class: 'empty' }, r ? `As in ${r.origin}: no version saved here yet. Your first save starts the history.` : 'New: the history starts with your first save.');
   const agentOf = r && r.doc && r.doc.spec ? (ed.kind === 'Agent' ? r.name : ed.kind === 'Playbook' ? r.doc.spec.agent : null) : ed.kind === 'Playbook' && ed.doc && ed.doc.spec ? ed.doc.spec.agent : null;
-  const back = agentOf && (ed.kind === 'Agent' || ed.kind === 'Playbook') ? [`#settings/ai/agents/${encodeURIComponent(agentOf)}`, window.dopAgents ? window.dopAgents.titleOf({ name: agentOf }) : agentOf] : [kindHome(ed.kind), kindHomeLabel(ed.kind)];
-  shell([crumbTrail(back[0].startsWith('#connections') ? ['Connections', '#connections'] : ['Settings', '#settings'], back[0] === '#settings' || back[0] === '#connections' ? null : [back[1], back[0], { 'data-kind-home': '' }], title),
+  const back = agentOf && (ed.kind === 'Agent' || ed.kind === 'Playbook') ? [`#settings/ai/agents/${encodeURIComponent(agentOf)}`, window.dopAgents ? window.dopAgents.titleOf({ name: agentOf }) : agentOf] : [kindHome(ed.kind, r ? r.name : null), kindHomeLabel(ed.kind)];
+  shell([crumbTrail(kindRoot(back[0]), back[0] === '#settings' || back[0] === '#connections' ? null : [back[1], back[0], { 'data-kind-home': '' }], title),
     h('div', { class: 'edhd' }, h('span', { class: 'pill' }, ui ? ui.title : ed.kind || 'Resource'), h('h1', {}, title),
       r ? h('span', { class: 'muted' }, `${r.workspace ? 'this profile' : 'shared with every profile'} · from ${r.origin}`) : null),
     ui ? h('div', { class: 'explain' }, h('div', {}, ui.what), h('div', { class: 'appr' }, h('b', {}, 'Approval: '), ui.approval)) : null,

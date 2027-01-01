@@ -156,7 +156,7 @@ a>.n{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0
 .pdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pc,var(--wt));flex:none;margin-right:6px;vertical-align:0}
 .pline{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:0 0 12px}
-.pcard{border-top:4px solid var(--pc,var(--line));margin:0}.pcard.wide{grid-column:1/-1}.ft-card{display:flex;flex-direction:column;gap:10px;max-width:760px}.ft-switch{display:flex;gap:10px;align-items:center;font-size:15px}.ft-switch input{width:20px;height:20px}.ft-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}.ft-f{display:flex;flex-direction:column;gap:3px}.pp-roles{display:inline-flex;flex-wrap:wrap;gap:8px}.pp-role{font-size:13px;display:inline-flex;gap:4px;align-items:center}.pp-edit{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:6px 0}.pp-edit-row td{padding-top:0;border-top:0}.repo-edit{max-width:calc(100vw - 64px);display:flex;flex-direction:column;gap:4px;padding:6px 0}.repo-roles{display:flex;flex-direction:column;gap:4px}.repo-role{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.repo-role-hint,.repo-role [data-role-note]:not(:empty){flex-basis:100%;padding-left:24px}.repo-edit p{margin:2px 0}.pp-edit-row:has(.pp-edit[hidden]){display:none}.pp-add{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.pp-link{border-color:var(--amber,#d9a441)}.psettings{border-top:1px solid var(--line2);padding-top:10px}.psettings .pline{margin:0 0 8px}.pcard.arch{opacity:.8}.pcard>div{margin-top:6px}
+.pcard{border-top:4px solid var(--pc,var(--line));margin:0}.ft-card{display:flex;flex-direction:column;gap:10px;max-width:760px}.ft-switch{display:flex;gap:10px;align-items:center;font-size:15px}.ft-switch input{width:20px;height:20px}.ft-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}.ft-f{display:flex;flex-direction:column;gap:3px}.pp-roles{display:inline-flex;flex-wrap:wrap;gap:8px}.pp-role{font-size:13px;display:inline-flex;gap:4px;align-items:center}.pp-edit{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:6px 0}.pp-edit-row td{padding-top:0;border-top:0}.repo-edit{max-width:calc(100vw - 64px);display:flex;flex-direction:column;gap:4px;padding:6px 0}.repo-roles{display:flex;flex-direction:column;gap:4px}.repo-role{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.repo-role-hint,.repo-role [data-role-note]:not(:empty){flex-basis:100%;padding-left:24px}.repo-edit p{margin:2px 0}.pp-edit-row:has(.pp-edit[hidden]){display:none}.pp-add{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.pp-link{border-color:var(--amber,#d9a441)}.psettings{border-top:4px solid var(--pc,var(--line));margin:0 0 12px}.psettings .pline{margin:0 0 8px}.pcard.arch{opacity:.8}.pcard>div{margin-top:6px}
 .pcounts{display:flex;flex-wrap:wrap;gap:4px 12px}.pcounts b{font-variant-numeric:tabular-nums}
 .pform,.pedit{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;margin:8px 0}.pform label,.pedit label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink2)}
 .pform label.wide,.pedit label.wide{flex:1 1 260px}.pform .help{font-size:11.5px;color:var(--faint)}
@@ -219,6 +219,7 @@ main:has(.desk.withchat){max-width:1680px}
 .answercard{padding:10px 12px;margin:8px 0 2px;border-left:3px solid var(--amber,#d97706)}.answercard .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.answercard .answerq{margin:6px 0;padding-left:20px}.answercard .answerq li{margin:6px 0}.answercard textarea{width:100%;box-sizing:border-box;margin-top:3px;font:inherit}.answercard textarea[readonly]{background:var(--soft,transparent);border-style:dashed}.answercard .answertext{white-space:pre-wrap;margin-top:2px}.answercard[data-state=sent]{border-left-color:var(--green,#2f9e44)}.answercard:not([data-state=waiting]):not([data-state=sent]){border-left-color:var(--line)}.draftmark{margin:4px 0;color:var(--amber,#b45309)}
 .sshcard .risk{font-size:12px}.sshcard .risk[data-risk^=high]{color:var(--red,#c92a2a)}pre.sshlive{max-height:240px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:12px;margin:6px 0}.sshcard pre{margin:8px 0;white-space:pre-wrap;word-break:break-all}
 .sshcard [data-ssh-rule]{margin:6px 0 2px}.sshcard [data-words-note]{margin-top:4px}
+.allowance-line{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0 2px}.allowance-ran{margin:2px 0}.allowance-ran code{word-break:break-all}
 .budgetcard{padding:10px 12px;margin:8px 0 2px;border-left:3px solid var(--amber,#d97706)}.budgetcard .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.budgetcard table{border-collapse:collapse;margin:6px 0}.budgetcard table{width:100%}.budgetcard td{padding:2px 10px 2px 0}.budgetcard td.was,.budgetcard td.now{white-space:nowrap;text-align:right}.budgetcard td.was{color:var(--muted);text-decoration:line-through}.budgetcard td.now{font-weight:600}.budgetcard[data-state=applied]{border-left-color:var(--green,#2f9e44)}.budgetcard[data-state=rejected],.budgetcard[data-state=expired]{border-left-color:var(--line)}.budgetcard pre.diff span.add{color:var(--green,#2f9e44)}.budgetcard pre.diff span.del{color:var(--red,#c92a2a)}
 .cappedcard{padding:10px 12px;margin:8px 0 2px;border-left:3px solid var(--amber,#d97706)}.cappedcard .hd{display:flex;gap:8px;align-items:center}.cappedcard p{margin:6px 0}.cappedcard[data-state=continued]{border-left-color:var(--line)}
 details.aa{margin:6px 0 0}details.aa>summary{display:inline-block;list-style:none;cursor:pointer}details.aa>summary::-webkit-details-marker{display:none}
@@ -261,15 +262,23 @@ details.aa{margin:6px 0 0}details.aa>summary{display:inline-block;list-style:non
 .chatlist a .tline{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;white-space:normal}
 /* how urgent a conversation is: a stripe on the left and a light tint; info has none, done is quiet */
 .chatlist a[data-level]{border-left:3px solid transparent;padding-left:8px}
-.chatlist a[data-level=critical]{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent)}
-.chatlist a[data-level=high]{border-left-color:var(--you);background:color-mix(in srgb,var(--you) 8%,transparent)}
-.chatlist a[data-level=medium]{border-left-color:var(--you);background:color-mix(in srgb,var(--you) 7%,transparent)}
-.chatlist a[data-level=low]{border-left-color:var(--run);background:color-mix(in srgb,var(--run) 6%,transparent)}
+/* the level as a soft edge and a faint tint (owner 2026-12-31, «слишком большой контраст»): edges ≥ 3:1 on the page */
+.chatlist a[data-level=critical]{border-left-color:var(--bad-edge);background:color-mix(in srgb,var(--bad) 4%,transparent)}
+.chatlist a[data-level=high]{border-left-color:var(--you-edge);background:color-mix(in srgb,var(--you) 3.5%,transparent)}
+.chatlist a[data-level=medium]{border-left-color:var(--you-edge)}
+.chatlist a[data-level=low]{border-left-color:var(--run-edge)}
 .chatlist a[data-level=done]{border-left-color:var(--line,#d4d4d8);opacity:.72}
-.chatlist a[data-level]:hover{filter:brightness(.97)}
-.chatlist .lvl{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:0 5px;border-radius:4px;margin-right:5px;vertical-align:1px}
-.chatlist .lvl.critical{background:var(--bad);color:var(--prit)}.chatlist .lvl.high{background:var(--you);color:var(--prit)}.chatlist .lvl.medium{background:var(--you);color:var(--prit)}.chatlist .lvl.low{background:var(--run);color:var(--prit)}
-.chatlist .lvl.wait{background:var(--youbg);color:var(--yout);border:1px solid color-mix(in srgb,var(--you) 40%,var(--line))}
+.chatlist a[data-level]:hover{background:var(--hov)}
+/* muted badges: the state colour lightly over the panel, its text ≥ 4.5:1 */
+.chatlist .lvl{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:0 4px;border:1px solid transparent;border-radius:4px;margin-right:5px;vertical-align:1px}
+.chatlist .lvl.critical{background:var(--bad-soft);color:var(--bad-softt);border-color:color-mix(in srgb,var(--bad) 30%,var(--panel))}
+.chatlist .lvl.high,.chatlist .lvl.medium,.chatlist .lvl.wait{background:var(--you-soft);color:var(--you-softt);border-color:color-mix(in srgb,var(--you) 30%,var(--panel))}
+.chatlist .lvl.low{background:var(--run-soft);color:var(--run-softt);border-color:color-mix(in srgb,var(--run) 30%,var(--panel))}
+/* archived conversations (owner 2026-12-31): "N older · Show" under a group, their rows faint */
+.chatlist .older,.chist .chl .older{margin:2px 9px 0;font-size:12px}
+.chatlist .older .linkish,.chist .chl .older .linkish{border:0;background:none;padding:4px 2px;min-height:24px;color:var(--focus);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.chatlist a.old,.chist .chl a.old{opacity:.7}
+.chatlist a.old:hover,.chist .chl a.old:hover{opacity:1}
 /* decisions (SPEC §5.15): the chat's urgency colours as a stripe; options as big buttons, the recommended one stands out */
 .dcard{border-left:4px solid var(--line)}
 .dcard[data-level=critical]{border-left-color:var(--bad)}.dcard[data-level=high]{border-left-color:var(--you)}.dcard[data-level=medium]{border-left-color:var(--you)}.dcard[data-level=low]{border-left-color:var(--run)}
@@ -347,19 +356,20 @@ details.aa{margin:6px 0 0}details.aa>summary{display:inline-block;list-style:non
 .wfilt{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 .wfilt input[type=search]{min-width:200px;flex:1}
 @media (max-width:600px){.wfilt input[type=search]{min-width:0;width:100%}.wboard>summary{padding:9px 10px}}
-/* topic tags of a conversation: a fixed hue per topic (core topics.ts), light and dark from it. Soft pastel (owner
-   2026-12-29): saturation 35%, text 5.7:1 or more on its chip for every hue in both themes */
-.ttag{--s:35%;display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:500;line-height:1.5;white-space:nowrap;
-  background:hsl(var(--h,220) var(--s) 95.5%);color:hsl(var(--h,220) calc(var(--s) + 5%) 28%);border:1px solid hsl(var(--h,220) calc(var(--s) - 5%) 87%)}
-:root[data-theme=dark] .ttag{background:hsl(var(--h,220) calc(var(--s) - 17%) 21%);color:hsl(var(--h,220) var(--s) 82%);border-color:hsl(var(--h,220) calc(var(--s) - 22%) 33%)}
+/* topic tags of a conversation: a fixed hue per topic (core topics.ts). Quiet (owner 2026-12-31): the hue laid lightly
+   over the theme's own panel and ink (the soft tint tokens), so a chip sits close to the page in every theme; text
+   ≥ 4.5:1 on its chip (ui.chat-tone.browser.test.ts) */
+.ttag{--s:35%;--hc:hsl(var(--h,220) var(--s) var(--tint-l));display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:500;line-height:1.5;white-space:nowrap;
+  background:color-mix(in srgb,var(--hc) var(--tint-bg),var(--panel));color:color-mix(in srgb,var(--hc) var(--tint-ink),var(--ink));border:1px solid color-mix(in srgb,var(--hc) var(--tint-line),var(--panel))}
 .ttag[data-tag=other],.ttag[data-tagopt=other]{--s:8%}
 button.ttag{cursor:pointer;font-family:inherit}
-button.ttag:hover{filter:brightness(.97)}
+button.ttag:hover{background:color-mix(in srgb,var(--hc) var(--tint-hov),var(--panel))}
 .ttag.add{--s:0%;background:none;border-style:dashed}
 .ttbar{margin:0 0 10px;gap:5px}
 .ttbar .ttag{font-size:12px;padding:2px 9px}
 .ttbar .ttag b{font:600 .9em var(--mono);opacity:.75}
-.ttbar .ttag[aria-pressed=true]{box-shadow:0 0 0 2px var(--focus)}
+.ttbar .ttag[aria-pressed=true]{font-weight:650;background:color-mix(in srgb,var(--hc) var(--tint-on),var(--panel));border-color:color-mix(in srgb,var(--hc) var(--tint-edge),var(--ink))}
+.ttbar .ttag[aria-pressed=true] b{opacity:1}
 .ttags{position:relative;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .tmenu{position:absolute;top:calc(100% + 4px);left:0;z-index:8;min-width:230px;max-height:340px;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh),0 8px 24px rgba(0,0,0,.14);padding:5px;display:flex;flex-direction:column}
 .tmenu button{display:flex;align-items:center;gap:8px;padding:5px 8px;border:0;background:none;border-radius:7px;text-align:left;cursor:pointer;font-size:13px}
@@ -368,6 +378,7 @@ button.ttag:hover{filter:brightness(.97)}
 .tmenu button .ttag{font-size:11px}
 .tmenu .muted{font-size:11.5px;padding:4px 8px}
 .udot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--you);margin-right:7px;vertical-align:1px}
+.chatlist .udot{background:var(--you-edge)}
 .items [data-ctx]{cursor:pointer}
 .items .card.sel{box-shadow:0 0 0 2px var(--focus)}
 .items tr.sel td{background:var(--sel)}
@@ -949,6 +960,15 @@ a.hbar{cursor:pointer}a.hbar:hover .hl{color:var(--ink)}
 .addmenu .menu{position:absolute;right:0;top:calc(100% + 4px);z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:6px;width:min(300px,calc(100vw - 32px));display:flex;flex-direction:column}
 .addmenu .menu a{padding:8px 10px;border-radius:7px;text-decoration:none;color:var(--ink)}.addmenu .menu a:hover,.addmenu .menu a:focus-visible{background:var(--hov)}
 .addmenu .menu small{display:block;color:var(--mute)}
+.addmenu .menu button{padding:8px 10px;border-radius:7px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.addmenu .menu button:hover,.addmenu .menu button:focus-visible{background:var(--hov)}
+.addmenu .menu button.bad{color:var(--bad)}.addmenu .menu button.bad small{color:var(--mute)}
+/* ⋯ at the end of a row (moreMenu): a square button; its menu opens to the right when there is no room on the left */
+.kmore>summary.kmore-b{min-width:34px;padding-left:8px;padding-right:8px;text-align:center;font-weight:600;letter-spacing:1px}
+.kmore .menu.left{right:auto;left:0}
+/* Delete of a node: a quiet danger button at the end of the row; on a phone it folds into ⋯ */
+.kdel.btn{color:var(--bad)}.addmenu .menu button.kdel-m{display:none}
+@media (max-width:560px){.kdel.btn{display:none}.addmenu .menu button.kdel-m{display:block}}
+dialog.kadlg .err{margin:0 0 12px}
 .phd-acts{flex-wrap:nowrap}.kxmenu .menu{width:min(320px,calc(100vw - 32px))}
 .kxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;align-items:start}.kxgrid .card{margin:0}
 [data-kx-plan] .plist li{padding:6px 0;border-top:1px solid var(--line2)}[data-kx-plan] .plist li:first-child{border-top:0}[data-kx-plan] details>summary{cursor:pointer;font-weight:600;margin:8px 0 2px}
@@ -1263,7 +1283,7 @@ table.t .n{text-align:right;font-variant-numeric:tabular-nums}
 .day .lane.click:hover .tr{background:var(--wtbg)}
 .day .ll a.tlink{font-size:11.5px;margin-right:6px}
 .toast{position:fixed;right:18px;bottom:18px;background:var(--pri);color:var(--prit);padding:9px 14px;border-radius:9px;box-shadow:var(--sh);opacity:0;transition:opacity .2s}
-.toast.on{opacity:1;pointer-events:auto}
+.toast.on{opacity:1;pointer-events:auto;z-index:30} /* its Undo stays clickable above a drawer (the Tree's, the chat's) */
 .toast:not(.on){pointer-events:none} /* a hidden toast never covers the chat's Ask button */
 .toast button{margin-left:12px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:6px;padding:1px 8px;cursor:pointer}
 .sw{display:flex;gap:14px;align-items:flex-start}
@@ -1491,6 +1511,8 @@ ul.plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 @media (max-width:600px){.tsearch input,.fld input[type=text]{min-width:0;width:100%}.savebar input{min-width:0;width:100%}.packban .btn{width:100%;text-align:center}}
 .tpl:hover{border-color:var(--focus)}
 .savebar{padding:10px 0;margin-top:8px}
+.ktpl-more{padding:8px 0 2px}.ktpl-more>summary{cursor:pointer;font-weight:600;padding:4px 0}.ktpl-more>p{margin:4px 0 0}
+.ktpl-part>h4{margin:16px 0 0;font-size:13px;font-weight:600;color:var(--mute)}.ktpl-part .fld:last-child{border-bottom:1px solid var(--line2)}.ktpl-part:last-child .fld:last-child{border-bottom:0}
 .savebar input{flex:1;max-width:480px}
 /* services */
 .sdot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;background:var(--wt)}
@@ -1517,14 +1539,31 @@ a.btn{text-decoration:none;color:inherit;display:inline-block}a.btn.pri{color:va
 .sys .sysuses{border-top:1px solid var(--line2);margin-top:6px;padding-top:6px;display:flex;flex-direction:column;gap:10px}
 .sys .use h4{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
 .sys .use>.uses{border-top:0;margin:0;padding:0}
-.sys .tix{border:0;margin-top:2px}.sys .tixln{display:flex;align-items:center;gap:8px}
-.sys .tixhd{display:flex;align-items:center;flex-wrap:nowrap;gap:4px 8px;padding:6px 4px;flex:1;min-width:0}.sys .tixhd>*{flex:none}.sys .tixhd .fline{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.sys .tixhd .sep{color:var(--mute)}.sys .tixhd .fline{white-space:nowrap;font-size:12.5px;color:var(--ink2)}.sys .tixhd .fchev{margin-left:auto;flex:none}
+/* a reader's one line on a system's row (owner 2026-12-31): name · state · today · last look · arrow, a column each, and
+   the switch in a slot of its own that a line without a switch keeps empty; on a phone the state and numbers wrap under the name */
+.tixln{display:grid;grid-template-columns:minmax(0,1fr) 6.2em;align-items:center;gap:8px}
+.tixln>.tixsw{justify-self:stretch;text-align:center;white-space:nowrap}
+.fhd.tixhd{grid-template-columns:minmax(0,1.3fr) 10.5em minmax(7em,1fr) minmax(6em,.8fr) 12px;grid-template-rows:auto;gap:2px 12px;padding:6px 4px;min-width:0}
+.fhd.tixhd>*,.fhd.tixhd .fchev{grid-row:1}
+.tixhd .key{grid-column:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.tixhd .tixmeta,.fhd.tixhd .fline{display:contents}
+.tixhd .tixst{grid-column:2;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;min-width:0}
+.tixhd .tixst .pill{white-space:nowrap}
+.tixhd .tixtd,.tixhd .tixlast{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--ink2)}
+.tixhd .tixtd{grid-column:3;grid-row:1}.tixhd .tixlast{grid-column:4;grid-row:1}
+.fhd.tixhd .fchev{grid-column:5;justify-self:end}
+.tixrow .fbody{padding-left:4px}
+@media (max-width:700px){
+  .fhd.tixhd{grid-template-columns:minmax(0,1fr) 12px;grid-template-rows:auto auto;gap:3px 10px}
+  .tixhd .key{grid-column:1;grid-row:1}
+  .tixhd .tixmeta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;grid-column:1;grid-row:2;min-width:0}
+  .tixhd .tixst,.tixhd .tixtd,.tixhd .tixlast{grid-column:auto;grid-row:auto}
+  .fhd.tixhd .fchev{grid-column:2;grid-row:1/3}}
 .sys .ferr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .sys .unused{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}
 .linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--focus);text-decoration:underline;cursor:pointer}
 .sys .ferr{color:var(--badt);margin:2px 0 0;font-size:13px}
-.sys .reason,.sys .pend,:root .sys .uses li .key,.sys .tixhd .key{color:var(--ink)}.sys li a.key{text-decoration:underline;text-underline-offset:2px}
+.sys .reason,.sys .pend,:root .sys .uses li .key,.tixhd .key{color:var(--ink)}.sys li a.key{text-decoration:underline;text-underline-offset:2px}
 .sys>.row{margin-top:auto;padding-top:6px;flex-wrap:wrap;gap:6px}
 .sysadd .menu{right:auto;left:0}
 /* the system icons (owner 2026-12-22): a glyph on its accent, a ring in the colour of its state, a tip with the state in
@@ -1611,6 +1650,13 @@ td.od-empty{border:0;border-radius:0}
 .od-kv{margin-top:10px}.okc{color:var(--okt)}.badc{color:var(--badt)}
 /* KurwaDB page (owner 2026-12-26): profile and period chips, a fifth line colour, key-value tables */
 .kw-ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.kw-ctl a.chip{text-decoration:none;color:var(--ink2)}.kw-ctl a.chip[aria-current]{background:var(--sel);border-color:var(--focus);color:var(--ink)}
+.kw-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:12px}.kw-ch{min-width:0}.kw .kw-ch h5{margin:0}
+.kw-big{margin:0 0 8px;font-size:12.5px}.kw-big b{font-size:20px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kw-plot{padding-top:16px}.kw-max{position:absolute;top:0;right:0;font:11px var(--mono);color:var(--faint)}
+svg.spk.kw-svg{height:96px;--c:var(--acc)}.kw-svg .b{fill:var(--c)}.kw-svg .ax{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}svg.kw-svg .ln{stroke-width:2;stroke-linejoin:round}
+.kw-x{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--faint);margin-top:4px}.kw-none{padding:28px 0;margin:0}
+.od-grid>.kw-wide{grid-column:1/-1}.kw-col{display:grid;gap:20px;align-content:start;min-width:0}.kw-n>span:first-child{display:inline-block;min-width:64px;font-variant-numeric:tabular-nums}.kw-n .od-bar{display:inline-block;width:calc(100% - 76px);max-width:260px;vertical-align:middle}
+@media (max-width:760px){.kw-charts{grid-template-columns:minmax(0,1fr)}.kw-n .od-bar{display:none}}
 .kw .od-card>p{font-size:12.5px}.kw-kv{margin-top:10px;font-size:12.5px}.kw-kv td{padding:3px 8px 3px 0}
 .od-filters{display:flex;gap:8px;margin:0 0 10px}.od-filters input{flex:1;max-width:420px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--panel)}
 .od-list{margin:4px 0;padding-left:18px;font-size:12.5px}
@@ -1796,6 +1842,8 @@ a{color:var(--pri)}
 .aseq li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line2);font-size:13.5px;animation:seqin .18s ease-out both}
 .aseq li:first-child{border-top:0}
 .aseq li:nth-child(2){animation-delay:.12s}.aseq li:nth-child(3){animation-delay:.24s}.aseq li:nth-child(4){animation-delay:.36s}.aseq li:nth-child(5){animation-delay:.48s}.aseq li:nth-child(6){animation-delay:.6s}
+/* a line shown once stays still when the Inbox is drawn anew around it (it faded in again on every event) */
+.aseq li[data-shown]{animation:none}
 .aseq li i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--wt);flex:none}
 .aseq li.d i{background:var(--ok);border-color:var(--ok)}.aseq li.r i{background:var(--run);border-color:var(--run)}.aseq li.x i{background:var(--bad);border-color:var(--bad)}.aseq li.w i{background:var(--you);border-color:var(--you)}
 @keyframes seqin{from{opacity:0;transform:translateY(3px)}}
@@ -2137,9 +2185,9 @@ html[data-chatpos="drawer"] .desk.withchat.norail{grid-template-columns:minmax(0
 .chist .chl a>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chist .chl a>.muted{font-size:11.5px}
 .chist .chl a:hover{background:var(--hov)}
-.chist .chl a[aria-current=true]{background:var(--panel);box-shadow:inset 3px 0 0 var(--pri)}
+.chist .chl a[aria-current=true]{background:var(--panel);box-shadow:inset 3px 0 0 var(--pri-edge)}
 .chist .chl a:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-.chist .chl .udot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--you);margin-right:6px;vertical-align:middle}
+.chist .chl .udot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--you-edge);margin-right:6px;vertical-align:middle}
 html[data-chisthide] .chist{padding:16px 10px;align-items:center}
 html[data-chisthide] .chist .chh{flex-direction:column}
 html[data-chisthide] .chist .chh .lbl,html[data-chisthide] .chist input[type=search],html[data-chisthide] .chist .chl{display:none}
@@ -3213,3 +3261,14 @@ dialog.apsheet .ap-seg label{position:relative;display:block;min-width:0;margin:
 .tk-thumb img { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line, #ddd); display: block; }
 /* a snippet or text file posted in Slack: its text in place, like a comment */
 .tk-files pre.tk-text { flex-basis: 100%; max-height: 320px; overflow: auto; margin: 2px 0 4px; white-space: pre-wrap; word-break: break-word; }
+
+/* Soft tints (owner 2026-12-31, «слишком большой контраст» in the Inbox chat): a hue or a state colour laid lightly
+   over the theme's own surface and ink, so a chip sits close to the page in every theme instead of a white or solid
+   pill. --tint-l: the lightness a topic hue is taken at (dark themes lighter); the soft state tokens mix the theme's
+   state colours with its panel. Text on them stays ≥ 4.5:1, edges and dots ≥ 3:1 (ui.chat-tone.browser.test.ts). */
+:root{--tint-l:40%;--tint-bg:9%;--tint-hov:14%;--tint-on:20%;--tint-line:24%;--tint-edge:62%;--tint-ink:34%;
+  --you-soft:color-mix(in srgb,var(--you) 13%,var(--panel));--bad-soft:color-mix(in srgb,var(--bad) 12%,var(--panel));--run-soft:color-mix(in srgb,var(--run) 12%,var(--panel));
+  --you-edge:color-mix(in srgb,var(--you) 80%,var(--bg));--bad-edge:color-mix(in srgb,var(--bad) 80%,var(--bg));--run-edge:color-mix(in srgb,var(--run) 80%,var(--bg));--pri-edge:color-mix(in srgb,var(--pri) 80%,var(--bg));
+  --you-softt:color-mix(in srgb,var(--yout) 60%,var(--ink));--bad-softt:color-mix(in srgb,var(--badt) 60%,var(--ink));--run-softt:color-mix(in srgb,var(--runt) 60%,var(--ink))}
+:root[data-theme=dark]{--tint-l:76%;--tint-ink:24%;--tint-on:15%;--tint-hov:12%}
+

@@ -105,7 +105,9 @@ async function viewPollers(id) {
       c.on && c.everyMs ? h('div', { class: 'muted', 'data-next-look': '' }, nextLook(c)) : null,
       (() => { const x = runNowPart(c); return x ? h('div', { style: 'margin-top:4px' }, x) : null; })()),
     h('td', { 'data-trend': '' }, (() => { const x = of(c.id); return miniBars(x, `${c.name}, last ${span}: ${many(sum(x.runs), 'run')}, ${many(sum(x.errors), 'error')}`); })()),
-    h('td', { class: 'n', 'data-read': String(c.today.read) }, String(c.today.read), c.today.runs ? h('div', { class: 'muted' }, many(c.today.runs, 'run')) : null),
+    h('td', { class: 'n', 'data-read': String(c.today.read) }, String(c.today.read), c.today.runs ? h('div', { class: 'muted' }, many(c.today.runs, 'run')) : null,
+      // an intake's read adds up every open ticket of every look: what a person counts is under it
+      c.tickets ? h('div', { class: 'muted', 'data-tickets': '' }, ticketsNow(c)) : null),
     h('td', { class: 'n', 'data-code': String(c.today.byCode) }, String(c.today.byCode)),
     h('td', { class: 'n', 'data-model': String(c.today.byModel) }, String(c.today.byModel)),
     h('td', { class: 'n', 'data-tokens': String(c.today.tokens) }, c.today.tokens ? kilo(c.today.tokens) : '0'),
@@ -153,6 +155,7 @@ async function viewPoller(id) {
       h('dt', {}, 'Last run'), h('dd', { 'data-last': c.last ? (c.last.ok ? 'ok' : 'error') : 'never' }, c.last ? [ago(c.last.at), ' ', h('span', { class: `pill ${c.last.ok ? 'ok' : 'bad'}` }, c.last.ok ? 'ok' : 'error'), c.last.error ? ` ${c.last.error}` : ''] : 'not run yet'),
       c.on && c.everyMs ? [h('dt', {}, 'Next look'), h('dd', { 'data-next-look': '' }, nextLook(c).replace(/^next look:? /, ''))] : null,
       h('dt', {}, 'Run now'), h('dd', { 'data-run-now-dd': '' }, runNowPart(c, { why: true })),
+      c.tickets ? [h('dt', {}, 'Tickets'), h('dd', { 'data-tickets': '' }, `${ticketsNow(c)} (the read below counts each open ticket again on every look)`)] : null,
       h('dt', {}, 'Today'), h('dd', {}, `${many(c.today.runs, 'run')}, ${c.today.read} read, ${c.today.byCode} by code, ${c.today.byModel} to the model, ~${kilo(c.today.saved)} tokens saved`),
       h('dt', {}, 'Estimate'), h('dd', {}, `${c.estimate.perRun ? `${c.estimate.perRun} tokens a look, ` : ''}${c.estimate.perItem} tokens a ${c.unit} settled by code`)),
     h('h2', {}, 'Calls it makes'),
@@ -305,12 +308,94 @@ const usedHref = (r) => (r.kind === 'Agent' && window.dopAgents ? `#settings/ai/
  * messages they send from dop (the Reply box, Send on a reply card) go out under their name. Status, Connect,
  * Reconnect, Remove; the token is never shown. Without the workspace's sign-in app: what the admin sets up, exactly.
  */
+/**
+ * My sign-ins → dop link (SPEC §9.1.9): one line for the person's own laptop link: "linked: <laptop>, N credentials,
+ * online/offline", the names it offers, and how to start it. dop holds no value of them; nothing here changes them.
+ */
+/**
+ * My laptop → Move to my laptop (slice 3): each personal sign-in stored in dop (a reference to this person's CLIs, or a
+ * stored copy) that their link can hold. Move asks for the credential's name; the stored copy is then deleted.
+ */
+function linkMoves(lv) {
+  const list = (lv.movable || []);
+  if (!list.length) return null;
+  return h('div', { 'data-link-movable': '' },
+    h('h4', { style: 'margin:10px 0 4px' }, 'Stored in dop, can move to your laptop'),
+    h('p', { class: 'muted small' }, 'These personal sign-ins of yours are kept in dop. Moved, they are used only through your dop link, while it is up; a stored copy is deleted from dop. Shared credentials are not listed.'),
+    list.map((m) => {
+      const b = h('button', { type: 'button', class: 'btn small', 'data-link-move': m.credential, disabled: !m.offered, title: m.offered ? '' : `Offer ${m.link} in dop link first` }, m.kind === 'leftover' ? 'Delete the stored copy' : 'Move to my laptop');
+      b.addEventListener('click', () => {
+        const typed = prompt(`Move ${m.credential} to your laptop (${m.link})?${m.kind !== 'reference' ? ' Its stored copy is deleted from dop.' : ''} Type its name to confirm:`);
+        if (typed === null) return;
+        act(b, async () => { const r = await api('POST', '/api/me/link/move', { credential: m.credential, confirm: typed }); toast(r.note); });
+      });
+      return h('div', { class: 'row', style: 'gap:8px;align-items:center', 'data-link-move-row': m.credential },
+        h('b', {}, m.credential), h('span', { class: 'muted small' }, `${m.what} → ${m.link}${m.offered ? '' : ' (not offered by your link now)'}`), b);
+    }));
+}
+
+/**
+ * My laptop → Delegation (slice 3, off unless the Policy turns links.delegation on): let named colleagues' tasks use
+ * one of your link credentials for up to 24 h; your terminal asks you at every use. Revoke ends it at once.
+ */
+function linkDelegations(lv) {
+  if (!lv.delegation) return null;
+  const l = lv.link;
+  const mine = lv.delegations || [];
+  const toMe = lv.delegatedToMe || [];
+  const until = (t) => new Date(t).toLocaleString();
+  const rows = mine.map((d) => {
+    const b = h('button', { type: 'button', class: 'btn small', 'data-delegation-revoke': d.id }, 'Revoke');
+    b.addEventListener('click', () => act(b, () => api('POST', `/api/me/link/delegations/${encodeURIComponent(d.id)}/revoke`, {}), 'Delegation ended'));
+    return h('div', { class: 'row', style: 'gap:8px;align-items:center', 'data-delegation': d.id }, h('b', {}, d.credential), h('span', { class: 'small' }, `to ${d.to.join(', ')} until ${until(d.until)}`), b);
+  });
+  const creds = l ? l.credentials.map((c) => c.id) : [];
+  let form = null;
+  if (creds.length) {
+    const sel = h('select', { 'data-delegate-credential': '' }, creds.map((c) => h('option', { value: c }, c)));
+    const to = h('input', { placeholder: 'names, comma separated', 'data-delegate-to': '', size: 24 });
+    const hours = h('input', { type: 'number', min: '1', max: '24', value: '4', 'data-delegate-hours': '', style: 'width:5em' });
+    const why = h('input', { placeholder: 'why (optional)', 'data-delegate-why': '', size: 24 });
+    const go = h('button', { type: 'button', class: 'btn small', 'data-delegate': '' }, 'Delegate');
+    go.addEventListener('click', () => act(go, () => api('POST', '/api/me/link/delegations', { credential: sel.value, to: to.value.split(',').map((x) => x.trim()).filter(Boolean), hours: Number(hours.value), why: why.value }), 'Delegated: your terminal asks you at each use'));
+    form = h('div', { class: 'row', style: 'gap:6px;flex-wrap:wrap;align-items:center', 'data-delegate-form': '' }, sel, to, hours, h('span', { class: 'muted small' }, 'hours (at most 24)'), why, go);
+  }
+  return h('div', { 'data-link-delegations': '' },
+    h('h4', { style: 'margin:10px 0 4px' }, 'Delegation'),
+    h('p', { class: 'muted small' }, 'Let named colleagues\' tasks use one of your link credentials for a while (at most 24 h). It runs on your laptop, and your terminal asks you at every use. Revoke ends it at once.'),
+    rows.length ? rows : h('div', { class: 'muted small', 'data-delegations-none': '' }, 'You delegated nothing.'),
+    form,
+    toMe.length ? h('div', { class: 'small', 'data-delegated-to-me': '' }, 'Delegated to you: ', toMe.map((d) => `${d.credential} of ${d.owner} until ${until(d.until)}`).join('; ')) : null);
+}
+
+function linkCard(lv) {
+  if (!lv || lv.off) return null;
+  const extra = [linkMoves(lv), linkDelegations(lv)];
+  const l = lv.link;
+  const how = h('p', { class: 'muted small' }, 'Run ', h('code', {}, 'dop link'), ' in a terminal on your laptop: pick the kube contexts, AWS profiles, gcloud, gh/glab or ssh Hosts dop may use. Your tasks\' commands with them then run on your laptop and only the result comes back; the credentials never leave it. Ctrl+C ends it.');
+  if (!l) return h('div', { class: 'card signin', 'data-link': 'none' }, h('div', { class: 'hd', style: 'align-items:center;gap:8px' }, h('h3', { style: 'margin:0' }, 'My laptop (dop link)'), h('span', { class: 'pill', 'data-link-state': 'none' }, 'not linked')), how, extra);
+  const on = l.state === 'online';
+  const st = l.state === 'reconnecting' ? 'reconnecting' : on ? 'online' : 'offline';
+  const n = l.credentials.length;
+  const end = on || st === 'reconnecting' ? h('button', { type: 'button', class: 'btn small', 'data-link-end': '' }, 'End link') : null;
+  if (end) end.addEventListener('click', () => act(end, () => api('POST', `/api/people/${encodeURIComponent(lv.me || '')}/link/end`, {}), 'Link ended'));
+  return h('div', { class: 'card signin', 'data-link': st },
+    h('div', { class: 'hd', style: 'align-items:center;gap:8px' }, h('h3', { style: 'margin:0' }, 'My laptop (dop link)'), h('span', { class: `pill${on ? ' ok' : st === 'reconnecting' ? ' warn' : ' bad'}`, 'data-link-state': st }, st), end),
+    h('div', { 'data-link-line': '' }, `linked: ${l.laptop}, ${n} credential${n === 1 ? '' : 's'}, ${st}`),
+    h('div', { class: 'muted small', 'data-link-facts': '' }, [on ? `since ${ago(l.since)}` : st === 'reconnecting' ? `dop restarted; waiting for ${l.laptop} to link again (last seen ${ago(l.lastSeen)})` : `last seen ${ago(l.lastSeen)}${l.why ? ` (${l.why})` : ''}`, l.runs ? `${l.runs} command${l.runs === 1 ? '' : 's'} run` : null].filter(Boolean).join(' · ')),
+    n ? h('div', { class: 'muted small', 'data-link-creds': '' }, 'Offers: ', l.credentials.map((c) => c.id).join(', ')) : null,
+    on ? h('p', { class: 'muted small' }, 'While it is online, commands of your tasks and of your chats with these credentials run on your laptop; a W1 or higher one, and a short-lived copy for a step, ask you there first. Offline, dop refuses them.') : how,
+    extra);
+}
+
 async function viewMySignins(q) {
   const qs = new URLSearchParams((q || '').replace(/^\?/, ''));
   const crumbs = crumbTrail(['Connections', '#connections'], 'My sign-ins');
   let v;
+  const lp = api('GET', '/api/me/link').catch(() => null);
   try { v = await loadMySignins(true); } catch (e) { if (e.message === 'sign in') throw e; v = null; }
-  if (!v || v.off) { shell([crumbs, h('div', { class: 'phd' }, h('h1', {}, 'My sign-ins')), h('div', { class: 'empty', 'data-my-signins-off': '' }, 'My sign-ins are not on in this server, or only a person signed in to the dashboard has them.')]); return; }
+  const lcard = linkCard(await lp);
+  if (!v || v.off) { shell([crumbs, h('div', { class: 'phd' }, h('h1', {}, 'My sign-ins')), lcard, h('div', { class: 'empty', 'data-my-signins-off': '' }, 'My sign-ins are not on in this server, or only a person signed in to the dashboard has them.')]); return; }
   const back = qs.get('signin');
   const note = back && qs.get('connected') ? h('div', { class: 'card ok-note', role: 'status', 'data-my-signins-connected': back }, `${SIGNIN_TITLE[back] || back} is connected: what you send from dop now goes out as you.`)
     : back && qs.get('error') ? h('div', { class: 'why', role: 'alert', 'data-my-signins-failed': back }, `${SIGNIN_TITLE[back] || back} was not connected: ${qs.get('error')}`) : null;
@@ -345,7 +430,7 @@ async function viewMySignins(q) {
   };
   shell([crumbs, h('div', { class: 'phd', 'data-my-signins': '' }, h('h1', {}, 'My sign-ins')),
     h('p', { class: 'sub' }, 'Your own Jira and Slack. With them, what you send from dop (the Reply box, Send on a message card) is posted under your name, not as dop. Only you see and use them: no agent, token or automation can. Tokens are stored encrypted and never shown.'),
-    note, h('div', { class: 'signins', 'data-my-signin-list': '' }, v.signins.map(card)),
+    note, lcard, h('div', { class: 'signins', 'data-my-signin-list': '' }, v.signins.map(card)),
     h('p', { class: 'muted small' }, 'Remove revokes the Slack token at Slack. Atlassian has no revoke call: after Remove, also remove the app under your Atlassian account → Connected apps.')]);
 }
 

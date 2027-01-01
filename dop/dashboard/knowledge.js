@@ -189,7 +189,7 @@ const KMAP_SAT = ['repo', 'env', 'cloud'];
 const DAY_MS = 86_400_000;
 /** Back: to the page before (the map as it was left, or another entity), else the map. */
 const KNODE_REL = [['all', 'All'], ['parent', 'Above'], ['child', 'Below'], ['sat', 'Repositories and environments'], ['depends-on', 'Depends on'], ['needed-by', 'Needed by'], ['learned', 'Learned links']];
-const KNODE_FILTERS = [['all', 'All'], ['confirmed', 'Confirmed'], ['proposed', 'To review'], ['learned', 'Learned'], ['stale', 'Not checked for a while'], ['doubt', 'In doubt']];
+const KNODE_FILTERS = [['all', 'All'], ['confirmed', 'Confirmed'], ['proposed', 'To review'], ['learned', 'Learned'], ['stale', 'Not checked for a while'], ['doubt', 'In doubt'], ['archived', 'Archived']];
 /**
  * The right-hand part of a node is tabs (owner 2026-12-26): Facts · Findings · Tasks · Docs. The tab and a section of
  * the facts are in the address (?tab=…&sec=…, on #knowledge/node/… and on #knowledge/tree/<id>), so a live redraw,
@@ -287,12 +287,16 @@ async function knodeBody(kind, id, o = {}) {
   const head = h('div', { class: 'knode-h' }, h('span', { class: 'kdot', style: `--c:${mapColours()[KMAP_LEVEL[e.kind]] || mapColours().ot}` }),
     h('div', {}, h('h1', {}, e.title), h('div', { class: 'muted' }, `${cap(KIND_LABEL[e.kind] || e.kind)}${e.title !== e.name ? ` · ${e.name}` : ''}${e.description ? ` · ${e.description}` : ''}`,
       e.learned ? [' · ', h('span', { class: 'klearn' }, 'learned'), ` ${ago(e.learned.at)}, ${Math.round(e.learned.confidence * 100)}% sure`] : null)),
-    h('div', { class: 'row' }, e.kind === 'service' && !e.learned ? h('a', { class: 'btn', href: `#knowledge/service/${encodeURIComponent(e.name)}`, 'data-knode-docs-page': '' }, 'Docs import') : null,
-      branchBtn(e, d),
-      e.kind === 'task' ? null : h('button', { type: 'button', class: 'btn', 'data-ksrc-open': e.id, title: 'A link, a file in a repository or an uploaded .md/.txt: dop reads it, proposes its facts, and reads it again every day', onclick: (ev) => knodeSourcesPanel(e, ev.currentTarget) }, 'Add a source'),
+    // the main row: the things done often, and Delete; the rare ones (uploads, repository docs, export, settings) in ⋯ at its end
+    h('div', { class: 'row', 'data-knode-acts': e.id },
+      o.pane ? h('button', { type: 'button', class: 'btn', 'data-knode-add': '', onclick: () => o.onAdd && o.onAdd() }, '+ Fact')
+        : h('a', { class: 'btn', href: `#knowledge/tree/${encodeURIComponent(e.id)}?add=1`, 'data-knode-add': '' }, '+ Fact'),
       d.chat && d.chat.on ? h('button', { type: 'button', class: 'btn pri', 'data-knode-ask': e.id, onclick: () => askAbout(e.id), title: 'Chat about it: answers from what dop knows, with references; facts change only when you confirm' }, 'Ask about this') : null,
-      o.pane ? [h('button', { type: 'button', class: 'btn', 'data-knode-add': '', onclick: () => o.onAdd && o.onAdd() }, '+ Fact'), h('a', { class: 'btn', href: knodeHref(e), 'data-knode-open': e.id, title: 'This page on its own, with its sphere' }, 'Open page')]
-        : h('a', { class: 'btn', href: `#knowledge/tree/${encodeURIComponent(e.id)}?add=1`, 'data-knode-add': '' }, '+ Fact'), kxMenu(e.id)));
+      e.kind === 'task' ? null : h('button', { type: 'button', class: 'btn', 'data-ksrc-open': e.id, title: 'A link, a file in a repository or an uploaded .md/.txt: dop reads it, proposes its facts, and reads it again every day', onclick: (ev) => knodeSourcesPanel(e, ev.currentTarget) }, 'Add a source'),
+      branchBtn(e, d),
+      // Delete (owner 2026-12-31: a plain button, not hidden): quiet, at the end; on a phone it folds into ⋯
+      KNODE_ARCHIVABLE.has(e.kind) ? h('button', { type: 'button', class: 'btn ghost bad kdel', 'data-knode-delete': e.id, title: `Delete ${e.title} and its facts: Undo, or restore it from Settings → Recently deleted`, onclick: (ev) => knodeArchiveDialog(e, d, null, ev.currentTarget) }, 'Delete') : null,
+      knodeMore(e, d)));
   const facts = knodeFacts(d, url);
   const earlier = d.chat && d.chat.earlier.length ? blk('knode-earlier', 'indigo', `Earlier questions about this (${d.chat.earlier.length})`,
     h('ul', { class: 'knode-list', 'data-knode-earlier': '' }, d.chat.earlier.map((q) => h('li', {}, h('button', { type: 'button', class: 'linkish', onclick: () => askAbout(e.id) }, q.text), h('span', { class: 'muted' }, ` · ${ago(q.at)}`))))) : null;
@@ -444,6 +448,63 @@ async function knodeSourcesPanel(e, btn) {
   };
   await draw('url');
 }
+/** Kinds of node a person archives from its page (a repository, an environment, a host… go with their service). */
+const KNODE_ARCHIVABLE = new Set(['company', 'department', 'team', 'service']);
+/** ⋯ at the end of a node's row: Upload files, Docs from its repositories, Move knowledge, Settings of this node; Delete on a phone (the same menu as elsewhere). */
+function knodeMore(e, d) {
+  const q = `?node=${encodeURIComponent(e.id)}`;
+  const items = [
+    // Upload files: the Import page, where a Markdown or text file, or a zip of them, becomes documents and proposed facts
+    h('a', { href: `#knowledge/transfer/import${q}`, 'data-kx-import': '' }, 'Upload files (Markdown, zip)…', h('small', {}, 'read your own docs into this node: facts are proposed, files kept as documents')),
+    // the docs dop reads from the service's own git repositories (Settings → its Service: repos with docsPath)
+    e.kind === 'service' && !e.learned ? h('a', { href: `#knowledge/service/${encodeURIComponent(e.name)}`, 'data-knode-docs-page': '' }, 'Docs from its repositories…', h('small', {}, 'what dop reads from this service\'s git repositories, and Import now')) : null,
+    h('a', { href: `#knowledge/transfer/export${q}`, 'data-kx-export': '' }, 'Move knowledge to another profile or file…', h('small', {}, 'export this node\'s knowledge, or import a dop export')),
+    // the Service or OrgUnit it is made of, in Settings (a node only the learn step knows has none)
+    d.config ? h('a', { href: `#config/${d.config.kind}/${encodeURIComponent(d.config.name)}${d.config.shared ? '/shared' : ''}`, 'data-knode-settings': `${d.config.kind}/${d.config.name}` }, 'Settings of this node…', h('small', {}, `its ${d.config.kind}${d.config.shared ? ', shared with other profiles' : ''}: title, parent, owners, repositories`)) : null,
+    // the row's Delete, in here on a narrow screen only (app.css .kdel-m)
+    KNODE_ARCHIVABLE.has(e.kind) ? h('button', { type: 'button', class: 'bad kdel-m', 'data-knode-archive': e.id, onclick: (ev) => knodeArchiveDialog(e, d, ev.currentTarget.closest('details')) }, 'Delete', h('small', {}, 'it and its facts leave the tree; Undo, or restore it later')) : null,
+  ];
+  return moreMenu(items, { label: `More for ${e.title}`, attrs: { 'data-kx-menu': e.id, 'data-knode-more': e.id } });
+}
+/**
+ * Archive a node (knowledge-node-archive.ts): what goes with it (its facts), refused while nodes hang under it (archive
+ * those first). Undo in the toast; later from Settings → Recently deleted, or Knowledge → Tree's archived nodes.
+ */
+async function knodeArchiveDialog(e, d, menu, btn) {
+  if (menu) menu.open = false;
+  const from = menu ? menu.querySelector('summary') : btn || null;
+  let p;
+  try { p = await api('GET', `/api/knowledge/nodes/archive?node=${encodeURIComponent(e.id)}`); } catch (x) { failed(x); return; }
+  const go = h('button', { type: 'button', class: 'btn bad', 'data-knode-archive-go': e.id }, 'Delete');
+  const cancel = h('button', { type: 'button', class: 'btn', 'data-knode-archive-cancel': '' }, 'Cancel');
+  const stop = p.children.length ? `${p.children.length === 1 ? 'A node hangs' : `${p.children.length} nodes hang`} under it: ${p.children.slice(0, 5).map((c) => c.title).join(', ')}${p.children.length > 5 ? ', …' : ''}. Delete ${p.children.length === 1 ? 'it' : 'them'} first.` : p.why || '';
+  if (stop) go.disabled = true;
+  const dlg = h('dialog', { class: 'killdlg kadlg', 'data-knode-archive-dialog': e.id, 'aria-labelledby': 'kattl', 'aria-describedby': 'katxt' },
+    h('h2', { id: 'kattl' }, `Delete ${e.title}?`),
+    h('p', { id: 'katxt', 'data-knode-archive-what': '' }, p.facts ? `Its ${many(p.facts, 'fact')} ${p.facts === 1 ? 'goes' : 'go'} with it. ` : 'It has no facts. ',
+      'It leaves the Tree, search and what steps get; the history keeps it. ', p.backing === 'learned' ? 'Undo in the next seconds puts it back.' : 'You can restore it from Settings → Recently deleted.'),
+    stop ? h('p', { class: 'err', 'data-knode-archive-stop': '' }, stop) : null,
+    h('div', { class: 'row' }, go, cancel));
+  cancel.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => { dlg.remove(); if (from && from.isConnected) from.focus(); });
+  go.addEventListener('click', async () => {
+    go.disabled = true;
+    try {
+      const r = await api('POST', '/api/knowledge/nodes/archive', { node: e.id });
+      dlg.close();
+      toast(`${e.title} deleted${r.facts ? ` with its ${many(r.facts, 'fact')}` : ''}`, async () => {
+        try { await api('POST', '/api/knowledge/nodes/restore', { archive: r.archive }); toast(`${e.title} restored`); } catch (x) { failed(x); }
+        refresh();
+      });
+      // the node is gone: back to the tree (beside it, its drawer closes by itself)
+      if (!/^#knowledge\/tree/.test(location.hash)) location.hash = '#knowledge/tree';
+      refresh();
+    } catch (x) { go.disabled = false; failed(x); }
+  });
+  document.body.append(dlg);
+  dlg.showModal();
+  (stop ? cancel : go).focus();
+}
 /**
  * "Confirm all on <node>" (SPEC §5.6.16): the facts that wait for review on it (and, ticked, below it), one preview with
  * a box per fact (a correction of a person's fact is marked), one Confirm; Undo in the toast. A person only.
@@ -574,6 +635,18 @@ function knodeClaim(f) {
   return h('div', { class: 'small', 'data-fact-claimed': f.id }, c.doubt ? h('p', { style: 'margin:4px 0' }, h('span', { class: 'pill warn', 'data-fact-doubt': f.id }, 'in doubt'), ` ${c.doubt.why}`) : null, head ? h('div', { class: 'muted' }, head) : null,
     c.basis.length ? h('details', {}, h('summary', { class: 'muted' }, `Rests on ${many(c.basis.length, 'ground')}`), h('ul', { style: 'margin:4px 0' }, c.basis.map((g) => h('li', { 'data-ground': g.kind, 'data-ok': g.ok === undefined ? 'unchecked' : String(g.ok) }, g.text, h('span', { class: 'muted' }, g.ok === undefined ? ' · kept as text' : g.ok ? ' · holds' : ''))))) : null);
 }
+/** Archive a confirmed fact: the toast's Undo restores it as it was (`knowledge.fact.restored`, linked to the archive). */
+function factArchive(btn, id) {
+  return act(btn, async () => {
+    const r = await api('POST', `/api/knowledge/facts/${id}`, { action: 'retire' });
+    toast(`F${id} archived: kept in the history, no step gets it`, async () => {
+      try { await api('POST', `/api/knowledge/facts/${id}`, { action: 'restore', archive: r.archive }); toast(`F${id} restored`); } catch (x) { failed(x); }
+      refresh();
+    });
+  });
+}
+/** Restore an archived fact from its history (its latest archive). */
+function factRestore(btn, id) { return act(btn, () => api('POST', `/api/knowledge/facts/${id}`, { action: 'restore' }), `F${id} restored`); }
 /** One fact as a row: its text, where it came from, who stands behind it, and the actions dop has for facts. */
 function knodeFactRow(f, here) {
   const post = (b, body, msg) => act(b, () => api('POST', `/api/knowledge/facts/${f.id}`, body), msg);
@@ -595,13 +668,15 @@ function knodeFactRow(f, here) {
     save.addEventListener('click', () => post(save, { action: 'edit', text: t.value }, `F${f.id} saved`));
     row.append(h('div', { class: 'row kfe' }, t, save)); ed.disabled = true; t.focus();
   } }, 'Edit');
-  btns.push(ed);
+  if (f.status !== 'retired') btns.push(ed);
   // in doubt (SPEC §5.6.22): nothing code can check holds it any more; a person says how it is
   if (f.status === 'confirmed' && f.claim && f.claim.doubt) for (const [action, label, title, done] of [['still', 'Still true', 'It holds on your word; the grounds that no longer do are dropped', 'is still true'], ['ended', 'No longer true', 'It was true until today: kept in the past, no step gets it', 'ended today'], ['never', 'Never true', 'It was wrong all along: out of the past as well', 'was never true']]) {
     const b = h('button', { type: 'button', class: `btn${action === 'still' ? ' pri' : ''}`, 'data-fact-claim': action, title, onclick: () => post(b, { action }, `F${f.id} ${done}`) }, label);
     btns.push(b);
   }
-  if (f.status === 'confirmed') { const rt = h('button', { type: 'button', class: 'btn ghost', 'data-fact-retire': f.id, title: 'Archive it: kept in the history, no step gets it', onclick: () => post(rt, { action: 'retire' }, `F${f.id} archived: kept in the history, no step gets it`) }, 'Archive'); btns.push(rt); }
+  if (f.status === 'confirmed') { const rt = h('button', { type: 'button', class: 'btn ghost', 'data-fact-retire': f.id, title: 'Archive it: kept in the history, no step gets it; Undo puts it back', onclick: () => factArchive(rt, f.id) }, 'Archive'); btns.push(rt); }
+  // an archived fact (the Archived filter): Restore puts it back as it was before its archive
+  if (f.status === 'retired') { const rs = h('button', { type: 'button', class: 'btn', 'data-fact-restore': f.id, title: 'Back as it was before it was archived', onclick: () => factRestore(rs, f.id) }, 'Restore'); btns.push(rs); }
   const s = f.source;
   const from = f.origin ? h('a', { href: f.origin.href, 'data-fact-origin': f.origin.ref }, f.origin.ref) : null;
   const src = s.kind === 'learned' ? ['learned', from ? [' from ', from] : null] : s.kind === 'agent' ? [`proposed by ${s.by}`, from ? [' in ', from] : null] : s.kind === 'import' && /^src:/.test(s.note || '') ? ['from the source ', (s.evidence && s.evidence[0]) || s.why || ''] : s.kind === 'import' ? 'starter fact' : `${s.kind === 'chat' ? 'said in the chat' : 'added'} by ${s.by}`;
@@ -614,7 +689,8 @@ function knodeFactRow(f, here) {
       f.envs.map((x) => h('span', { class: 'chip env', 'data-env': x }, x)),
       h('span', { class: 'muted' }, f.node !== here ? `on ${f.where} · ` : '', src, f.confirmedBy ? ` · confirmed by ${f.confirmedBy}` : '', ` · ${f.updated !== f.created ? 'changed' : f.learned ? 'learned' : 'added'} ${ago(f.updated)}`, f.pr ? h('span', { 'data-fact-pr': `${f.pr.repo}#${f.pr.number}` }, ' · proposed in ', h('a', { href: f.pr.url, target: '_blank', rel: 'noopener' }, `${f.pr.repo}#${f.pr.number}`)) : null,
         f.confidence !== null ? ` · ${Math.round(f.confidence * 100)}% sure` : '')),
-    knodeClaim(f) || '', h('div', { class: 'kfa' }, btns));
+    // a fact without a claim has nothing here (DOM append would write "null")
+    ...[knodeClaim(f)].filter(Boolean), h('div', { class: 'kfa' }, btns));
   return row;
 }
 /** The fact list: search, filters, the environments, "with everything below", grouped rows, Show more. Only the list redraws. */
@@ -1024,6 +1100,7 @@ function factRow(f, opts = {}) {
     no.addEventListener('click', () => act(no, () => api('POST', `/api/knowledge/facts/${f.id}`, { action: 'reject' }), `F${f.id} rejected`));
     btns.push(ok, no);
   }
+  if (f.status === 'retired') { const rs = h('button', { class: 'btn', 'data-fact-restore': f.id, title: 'Back as it was before it was retired' }, 'Restore'); rs.addEventListener('click', () => factRestore(rs, f.id)); btns.push(rs); }
   if (f.status !== 'retired') {
     const ed = h('button', { class: 'btn', 'data-fact-edit': f.id }, 'Edit');
     ed.addEventListener('click', () => {
@@ -1039,7 +1116,7 @@ function factRow(f, opts = {}) {
     if (f.status === 'confirmed') btns.push(al);
     if (f.status === 'confirmed') {
       const rt = h('button', { class: 'btn', 'data-fact-retire': f.id }, 'Retire');
-      rt.addEventListener('click', () => act(rt, () => api('POST', `/api/knowledge/facts/${f.id}`, { action: 'retire' }), `F${f.id} retired: kept in the history, no step gets it`));
+      rt.addEventListener('click', () => factArchive(rt, f.id));
       btns.push(rt);
     }
   }
@@ -1062,7 +1139,11 @@ async function viewKnowledgeAddService(team) {
     h('div', { class: 'conns', 'data-service-templates': '' }, list.knowledge.filter((t) => t.scope === 'team').map((t) => knowledgeTplCard(t, team)),
       h('a', { class: 'card conn tpl blank', href: '#config/new/t/org-service', 'data-blank': 'Service' }, h('div', { class: 'body' }, h('div', { class: 'ti' }, 'Blank service'), h('div', { class: 'muted' }, 'Only the service, no starter facts.'))))]);
 }
-/** One knowledge template: its inputs, what it makes (resources and starter facts), then the result. */
+/**
+ * One knowledge template: what the top node needs (the company's name, or the service's), then "Add more now
+ * (optional)" folded with the rest, part by part; what it makes (resources and starter facts), then the result. A part
+ * left empty makes nothing (owner 2026-12-31: "I only wanted to create the company").
+ */
 async function viewKnowledgeTemplate(id, team) {
   const [list, v] = await Promise.all([loadTemplateList(true), api('GET', '/api/knowledge')]);
   const t = list.knowledge.find((x) => x.id === id);
@@ -1070,10 +1151,24 @@ async function viewKnowledgeTemplate(id, team) {
   const values = Object.fromEntries(t.inputs.map((i) => [i.name, i.default]));
   if (team && t.inputs.some((i) => i.name === 'team')) values.team = team;
   const units = v.nodes.filter((n) => ['company', 'department', 'team'].includes(n.kind)).map((n) => n.name);
-  const formBox = h('div', { class: 'card form2', id: 'ktplform' }, inputForm(t.inputs, values, () => schedule(), (kind) => (kind === 'OrgUnit' ? units : [])));
+  const refs = (kind) => (kind === 'OrgUnit' ? units : []);
+  const top = t.inputs.filter((i) => !i.section);
+  const sections = [];
+  for (const i of t.inputs.filter((x) => x.section)) {
+    const s = sections.find(([n]) => n === i.section);
+    if (s) s[1].push(i); else sections.push([i.section, [i]]);
+  }
+  const more = sections.length ? h('details', { class: 'ktpl-more', 'data-ktpl-more': '' }, h('summary', {}, 'Add more now (optional)'),
+    h('p', { class: 'muted small' }, 'Each part left empty makes nothing. You can add all of it later from the Tree.'),
+    sections.map(([name, inputs]) => h('div', { class: 'ktpl-part', 'data-ktpl-part': name }, h('h4', {}, name), inputForm(inputs, values, () => schedule(), refs)))) : null;
+  const formBox = h('div', { class: 'card form2', id: 'ktplform' }, inputForm(top, values, () => schedule(), refs), more);
+  // "Fill this in." waits until the field was touched: an empty form is not a list of errors
+  const touched = new Set();
+  formBox.addEventListener('input', (e) => { if (e.target.dataset && e.target.dataset.input) touched.add(e.target.dataset.input); });
   const summary = h('div', { 'data-summary': '' });
-  const save = h('button', { class: 'btn pri', 'data-knowledge-make': '', disabled: true }, t.scope === 'team' ? 'Add the service' : 'Make the tree');
-  const note = h('span', { class: 'muted small' });
+  const head = top.find((i) => i.name === 'companyTitle');
+  const save = h('button', { class: 'btn pri', 'data-knowledge-make': '', disabled: true }, t.scope === 'team' ? 'Add the service' : `Create ${head ? head.label.replace(/ name$/i, '').toLowerCase() : 'the tree'}`);
+  const note = h('span', { class: 'muted small', 'data-ktpl-note': '' });
   const factList = (facts, results) => h('ul', { class: 'plan', 'data-starter-facts': '' }, facts.map((f, i) => {
     const r = results ? results[i] : null;
     return h('li', { 'data-starter-fact': f.node, 'data-action': r ? r.status : 'proposed' },
@@ -1087,14 +1182,18 @@ async function viewKnowledgeTemplate(id, team) {
     try {
       const p = await api('POST', '/api/templates/knowledge/plan', { id, inputs: values });
       if (mine !== seq) return;   // an answer to older inputs
-      markInputs(formBox, p.problems);
+      const shown = Object.fromEntries(Object.entries(p.problems).filter(([k, m]) => touched.has(k) || m !== 'Fill this in.'));
+      markInputs(formBox, shown);
+      if (more && Object.keys(shown).some((k) => more.querySelector(`[data-fieldbox="${k}"]`))) more.open = true;
       const bad = Object.keys(p.problems).length;
       const make = p.items.filter((i) => ['create', 'propose', 'after'].includes(i.action)).length;
       save.disabled = !!bad || p.items.some((i) => i.action === 'error') || (!make && !p.facts.length);
-      note.textContent = bad ? 'Fix the fields marked above.' : p.items.some((i) => i.action === 'error') ? 'Something would not load: see the list.' : 'The tree is in force when made. The starter facts wait under To review: fill in each [to fill: …] part, then confirm it.';
-      summary.replaceChildren(h('h3', {}, 'Resources'), planList(p.items), h('h3', {}, `Starter facts (${p.facts.length})`),
-        p.facts.length ? factList(p.facts) : h('div', { class: 'empty' }, 'None.'),
-        h('p', { class: 'muted small' }, 'Starter facts are placeholders, never facts: no step gets one until a person has filled it in and confirmed it.'));
+      const missing = t.inputs.filter((i) => p.problems[i.name] === 'Fill this in.' && !shown[i.name]).map((i) => i.label);
+      note.textContent = Object.keys(shown).length ? 'Fix the fields marked above.' : missing.length ? `Fill in the ${missing[0].toLowerCase()} to go on.` : p.items.some((i) => i.action === 'error') ? 'Something would not load: see the list.'
+        : p.facts.length ? 'The tree is in force when made. The starter facts wait under To review: fill in each [to fill: …] part, then confirm it.' : 'It is in force when made. Add the rest later from the Tree.';
+      summary.replaceChildren(h('h3', {}, 'Resources'), planList(p.items),
+        ...(p.facts.length ? [h('h3', {}, `Starter facts (${p.facts.length})`), factList(p.facts),
+          h('p', { class: 'muted small' }, 'Starter facts are placeholders, never facts: no step gets one until a person has filled it in and confirmed it.')] : []));
     } catch (e) { summary.replaceChildren(h('div', { class: 'err' }, e.message)); }
   }
   function schedule() { clearTimeout(timer); timer = setTimeout(update, 250); }
@@ -1102,13 +1201,14 @@ async function viewKnowledgeTemplate(id, team) {
     const r = await api('POST', '/api/templates/knowledge/apply', { id, inputs: values });
     tplCache = null;
     shell([knowledgeTabs('', knowledgeCount + r.facts.filter((f) => f.status === 'proposed').length), h('h2', { 'data-blk': 'done' }, `${t.title}: what happened`), planList(r.results),
-      h('h3', {}, 'Starter facts'), factList(r.facts, r.facts),
-      h('div', { class: 'row', style: 'margin-top:14px' }, h('a', { class: 'btn pri', href: '#knowledge/review/details', 'data-fill-facts': '' }, 'Fill in the starter facts'), h('a', { class: 'btn', href: '#knowledge/tree' }, 'See the tree'))]);
+      ...(r.facts.length ? [h('h3', {}, 'Starter facts'), factList(r.facts, r.facts)] : []),
+      h('div', { class: 'row', style: 'margin-top:14px' }, r.facts.length ? h('a', { class: 'btn pri', href: '#knowledge/review/details', 'data-fill-facts': '' }, 'Fill in the starter facts') : null,
+        h('a', { class: `btn${r.facts.length ? '' : ' pri'}`, href: '#knowledge/tree', 'data-see-tree': '' }, 'See the tree'))]);
   }));
   shell([knowledgeTabs('', knowledgeCount),
     crumbTrail(['Knowledge', '#knowledge'], ['Tree', '#knowledge/tree'], team ? ['Service templates', `#knowledge/add-service/${encodeURIComponent(team)}`] : null),
     h('h2', { 'data-tone': 'green', 'data-blk': 'knowledge-template' }, t.title), h('p', { class: 'muted' }, t.description),
-    formBox, h('h2', { 'data-blk': 'what-will-be-created' }, 'What will be created'), summary, h('div', { class: 'row savebar' }, save), note]);
+    formBox, h('div', { class: 'row savebar' }, save, note), h('h2', { 'data-blk': 'what-will-be-created' }, 'What will be created'), summary]);
   update();
 }
 async function viewKnowledge(arg) {
@@ -1134,18 +1234,36 @@ async function viewKnowledge(arg) {
   return viewKnowledgeMap();
 }
 /** The page's choices, kept while it redraws: what to export, the file picked, its plan, the person's changes to it. */
-const kx = { at: '', node: '', scope: '', format: 'json', history: false, enc: 'none', file: null, plan: null, keep: false, map: {}, include: new Set(), done: null, auto: false, layout: 'folders', root: '', extract: false };
+const kx = { at: '', node: '', scope: '', format: 'json', history: false, enc: 'none', file: null, plan: null, keep: false, map: {}, include: new Set(), done: null, auto: false, layout: 'folders', root: '', extract: false, find: true, parts: {} };
 const KX_PLAN = { new: ['new', 'ok'], changed: ['changed', 'you'], same: ['the same', ''], duplicate: ['duplicate', 'run'], conflict: ['conflict', 'bad'], invalid: ['invalid', 'bad'], skipped: ['left out', ''] };
 // a person's own Markdown (not a dop export) goes as documents: folders as nodes or one node, read by the model on asking
 const kxBody = () => ({ file: kx.file.b64, name: kx.file.name, ...(kx.file.age ? (kx.file.pass ? { passphrase: kx.file.pass } : { identity: kx.file.ident }) : {}), keepStatus: kx.keep, map: kx.map, include: [...kx.include],
-  layout: kx.layout, ...(kx.root || kx.node ? { root: kx.root || kx.node } : {}), extract: kx.extract });
+  layout: kx.layout, ...(kx.root || kx.node ? { root: kx.root || kx.node } : {}), extract: kx.extract, find: kx.find, parts: kx.parts });
+/** The largest file an import takes (GET /api/knowledge/imports maxBytes; 25 MB before a core said it). */
+let kxMax = 25 * 1024 * 1024;
+const kxMb = (n) => (n < 1024 * 1024 ? `${Math.ceil(n / 1024)} KB` : `${Math.round((n / 1024 / 1024) * 10) / 10} MB`);
+/**
+ * An import call whose 413 says what to do: core's own (the file is over the limit) as it is; a proxy's (dop never saw
+ * the upload) with the limit and where the real cap is, so a file under the limit is not a mystery.
+ */
+async function kxSend(path, body) {
+  try { return await api('POST', path, body); } catch (e) {
+    if (e && e.status === 413) {
+      const size = kx.file && kx.file.size ? ` (${kxMb(kx.file.size)})` : '';
+      e.message = e.proxy
+        ? `The upload${size} was refused as too large by the server in front of dop (HTTP 413), before it reached dop. An import takes files up to ${kxMb(kxMax)}: the proxy's body limit for this address is lower (for nginx: client_max_body_size). Ask whoever runs it, or import a smaller file.`
+        : `${e.message}. Split it, or zip it (Markdown packs small).`;
+    }
+    throw e;
+  }
+}
 async function kxReplan() {
-  kx.plan = await api('POST', '/api/knowledge/import/plan', kxBody());
+  kx.plan = await kxSend('/api/knowledge/import/plan', kxBody());
   if (kx.plan.kind === 'documents') return;
   // opened from a node's menu: the branch of the file goes under that node, once
   if (kx.node && !kx.auto && kx.plan.scope && kx.plan.scope.node !== kx.node && !(kx.plan.scope.node in kx.map)) {
     kx.auto = true; kx.map[kx.plan.scope.node] = kx.node;
-    kx.plan = await api('POST', '/api/knowledge/import/plan', kxBody());
+    kx.plan = await kxSend('/api/knowledge/import/plan', kxBody());
   }
 }
 /** The import plan: what each node and fact becomes; the person may map nodes, leave them out, bring duplicates in. */
@@ -1180,7 +1298,7 @@ function kxPlanView(pl, nodes) {
   const nothing = !(n + c.create + c.learned);
   const go = h('button', { class: 'btn pri', 'data-kx-apply': '', disabled: nothing ? '' : null }, n ? `Import ${many(n, 'fact')}` : 'Import');
   go.addEventListener('click', () => act(go, async () => {
-    const r = await api('POST', '/api/knowledge/import', kxBody());
+    const r = await kxSend('/api/knowledge/import', kxBody());
     kxDone(r);
   }));
   const ks = pl.keepStatus;
@@ -1194,7 +1312,7 @@ function kxPlanView(pl, nodes) {
     h('div', { class: 'row' }, go, h('span', { class: 'muted small' }, 'One batch: Undo takes it all back.')));
 }
 function kxDone(r) {
-  kx.done = r; kx.plan = null; kx.file = null; kx.include = new Set(); kx.map = {}; kx.extract = false;
+  kx.done = r; kx.plan = null; kx.file = null; kx.include = new Set(); kx.map = {}; kx.extract = false; kx.parts = {};
   const c = r.batch.counts;
   toast(`Import ${r.batch.id}: ${many(c.facts, 'fact')}${c.docs ? `, ${many(c.docs, 'document')}` : ''}${c.nodes ? `, ${many(c.nodes, 'node')} created` : ''}${r.failed.length ? `; not imported: ${r.failed.length}` : ''}`);
 }
@@ -1220,7 +1338,8 @@ function kxDocsView(pl, nodes) {
     return h('li', { 'data-kx-folder': n.folder, 'data-action': n.action }, h('span', { class: `pill ${n.action === 'create' ? 'you' : n.action === 'skip' ? '' : 'run'}` }, n.action === 'create' ? 'new node' : n.action === 'skip' ? 'left out' : 'on'), ' ',
       h('b', {}, n.folder), n.action === 'use' && n.to ? h('span', { class: 'muted' }, ` → ${n.to}`) : null, ' ', pick, n.why ? h('div', { class: 'muted small' }, n.why) : null);
   }))) : null;
-  const label = (id) => { const x = nodes.find((m) => m.id === id); return x ? (x.kind === 'service' ? x.name : x.title) : (pl.nodes.find((m) => m.to === id) || {}).title || id; };
+  const parts = pl.parts || [];
+  const label = (id) => { const x = nodes.find((m) => m.id === id); return x ? (x.kind === 'service' ? x.name : x.title) : (pl.nodes.find((m) => m.to === id) || parts.find((m) => m.node === id) || {}).title || id; };
   const fileRows = h('details', { open: pl.files.length <= 12 ? '' : null, 'data-kx-files': '' }, h('summary', {}, `Files (${pl.files.length})`), h('ul', { class: 'plist' }, pl.files.slice(0, 300).map((f) =>
     h('li', { 'data-kx-docfile': f.path, 'data-action': f.action }, h('span', { class: `pill ${f.action === 'use' ? 'ok' : ''}` }, f.action === 'use' ? 'document' : 'left out'), ' ', h('b', {}, f.path), f.node ? h('span', { class: 'muted' }, ` → ${label(f.node)}`) : null,
       h('div', { class: 'muted small' }, [f.title !== f.path ? f.title : null, many(f.sections, 'section'), `${kilo(Math.ceil(f.chars / 4))} tokens`, f.encoding !== 'utf-8' ? `read as ${f.encoding}` : null, f.why].filter(Boolean).join(' · '))))),
@@ -1233,7 +1352,36 @@ function kxDocsView(pl, nodes) {
     ai.extracted ? h('div', {}, h('b', {}, `Read by ${ai.model || 'the knowledge model'}: ${many(pl.facts.length, 'fact')} found`), h('span', { class: 'muted' }, ` · spent ${kxUsd(ai.costUsd || 0)}${ai.unread ? ` · ${many(ai.unread, 'part')} not read (the cap of one import or today's budget): they are still stored as documents` : ''}${ai.dropped && ai.dropped.length ? ` · ${ai.dropped.length} dropped by the checks` : ''}`))
       : ai.on ? [h('div', {}, `The knowledge model (${ai.model}) can read ${many(ai.calls, 'part')} of about 20 000 characters and propose the facts they state, each with the file and heading it rests on. `,
         h('span', { class: 'muted' }, `Estimate: at most ${kxUsd(ai.estimateUsd)} (${kxUsd(ai.usdPerCall)} a part; cap of one import ${kxUsd(ai.capUsd)}; learning budget left today ${kxUsd(ai.leftUsd)}).${ai.unread ? ` ${many(ai.unread, 'part')} more stay documents only.` : ''}`)), h('div', { class: 'row' }, readBtn)]
-      : h('div', {}, h('b', {}, 'The knowledge model cannot read them now'), `: ${ai.why || 'no model'}. `, 'You can store the files as documents: they are searchable, and tasks on their nodes are given the parts that fit.'));
+      : h('div', {}, h('b', {}, 'The knowledge model cannot read them now'), `: ${ai.why || 'no model'}. `,
+        ai.connect ? [h('a', { class: 'btn small pri', href: ai.connect, 'data-kx-connect': '' }, 'Connect Claude →'), ' '] : null,
+        'You can store the files as documents: they are searchable, and tasks on their nodes are given the parts that fit.'));
+  // the services and teams the text names: the new ones to rename, merge, move or leave out; the facts each node here gets
+  const findSw = h('label', { class: 'row muted', 'data-kx-find': kx.find ? 'on' : 'off', title: 'Off: every fact goes on its file\'s node, as the folders say. Turning it on after a read without it reads the files again.' },
+    h('input', { type: 'checkbox', checked: kx.find ? '' : null, 'data-kx-find-sw': '', onchange: (e) => { kx.find = e.target.checked; re(e.target); } }), ' Find services and teams in the text');
+  const edit = (key, patch) => { kx.parts[key] = { ...(kx.parts[key] || {}), ...patch }; };
+  const orgs = nodes.filter((n) => ['company', 'department', 'team'].includes(n.kind));
+  const partRow = (p) => {
+    const name = h('input', { type: 'text', value: p.title, 'aria-label': `Name of ${p.name}`, 'data-kx-part-title': p.key, style: 'min-width:160px' });
+    name.addEventListener('change', () => { edit(p.key, { title: name.value.trim() }); re(name); });
+    const kind = dd({ ariaLabel: `Kind of ${p.name}`, value: p.kind, attrs: { 'data-kx-part-kind': p.key }, minWidth: 130, options: ['service', 'team', 'department', 'host', 'cluster'].map((k) => ({ value: k, label: KIND_LABEL[k] || k })) });
+    kind.addEventListener('change', () => { edit(p.key, { kind: kind.value }); re(kind); });
+    const what = dd({ ariaLabel: `What ${p.name} becomes`, value: p.action === 'merge' ? p.node : p.action, attrs: { 'data-kx-part-action': p.key }, minWidth: 220,
+      options: [{ value: 'create', label: 'A new node, to review' }, { value: 'skip', label: 'Leave it out (facts on their file\'s node)' }, ...factNodes(nodes).map((x) => ({ value: x.id, label: `Merge into ${x.label}` }))] });
+    what.addEventListener('change', () => { const v = what.value; edit(p.key, v === 'create' ? { skip: false, to: '' } : v === 'skip' ? { skip: true, to: '' } : { skip: false, to: v }); re(what); });
+    const up = p.action === 'create' ? dd({ ariaLabel: `Where ${p.name} hangs`, value: p.parent || '', attrs: { 'data-kx-part-parent': p.key }, minWidth: 200,
+      options: [...factNodes(orgs).map((x) => ({ value: x.id, label: `under ${x.label}` })), ...parts.filter((x) => x.action === 'create' && x.key !== p.key && x.kind !== 'service').map((x) => ({ value: x.node, label: `under ${x.kind} ${x.title} (new)` }))] }) : null;
+    if (up) up.addEventListener('change', () => { edit(p.key, { parent: up.value }); re(up); });
+    return h('li', { 'data-kx-part': p.key, 'data-action': p.action }, h('span', { class: `pill ${p.action === 'create' ? 'you' : p.action === 'skip' ? '' : 'run'}` }, p.action === 'create' ? `new ${p.kind}` : p.action === 'skip' ? 'left out' : 'merged'), ' ',
+      h('b', {}, p.title), p.action === 'create' && p.node ? h('span', { class: 'muted' }, ` · ${p.node}`) : null, h('span', { class: 'muted', 'data-kx-part-facts': p.facts }, ` · ${many(p.facts, 'fact')}`),
+      h('div', { class: 'row' }, name, kind, up, what),
+      p.sample && p.sample.length ? h('ul', { class: 'muted small', 'data-kx-part-sample': '' }, p.sample.map((x) => h('li', {}, x))) : null,
+      h('div', { class: 'muted small' }, [p.evidence && p.evidence.length ? `from ${p.evidence.slice(0, 3).join(', ')}${p.evidence.length > 3 ? ` and ${p.evidence.length - 3} more` : ''}` : null, p.why].filter(Boolean).join(' · ')));
+  };
+  const partRows = parts.length ? h('div', { 'data-kx-parts': parts.length }, h('h3', {}, `New parts found (${parts.length})`),
+    h('p', { class: 'muted small' }, 'Services and teams the text names that are not on this tree. A new one comes in to review (Review learned knowledge) with its facts proposed on it; rename it, merge it into a node here, change its kind or where it hangs, or leave it out.'),
+    h('ul', { class: 'plist' }, parts.map(partRow))) : null;
+  const onRows = (pl.onNodes || []).length ? h('div', { 'data-kx-on': '' }, h('h3', {}, 'Facts on nodes here'), h('ul', { class: 'plist' }, pl.onNodes.map((x) =>
+    h('li', { 'data-kx-on-node': x.node }, h('b', {}, label(x.node) || x.title), ' ', h('span', { class: 'pill ok' }, `+${many(x.facts, 'fact')}`))))) : null;
   const groups = ['new', 'duplicate', 'invalid', 'same'].map((k) => [k, pl.facts.filter((f) => f.plan === k || (k === 'duplicate' && f.plan === 'new' && kx.include.has(f.ref) && f.existing))]).filter(([, l]) => l.length);
   const factRow = (f) => {
     const can = f.plan === 'duplicate' && f.existing || (kx.include.has(f.ref) && f.existing);
@@ -1247,26 +1395,28 @@ function kxDocsView(pl, nodes) {
   const chips = h('div', { class: 'row', 'data-kx-counts': '' }, h('span', { class: 'pill ok', 'data-kx-count': 'files' }, many(c.files, 'document')), h('span', { class: 'pill', 'data-kx-count': 'sections' }, many(c.sections, 'section')),
     ...['new', 'duplicate', 'same', 'invalid'].map((k) => (c[k] ? h('span', { class: `pill ${KX_DOC[k][1]}`, 'data-kx-count': k }, `${c[k]} ${KX_DOC[k][0]}`) : null)),
     c.masked ? h('span', { class: 'pill bad', 'data-kx-count': 'masked' }, `${c.masked} secret${c.masked === 1 ? '' : 's'} masked`) : null,
-    c.create ? h('span', { class: 'pill you', 'data-kx-count': 'create' }, `${many(c.create, 'node')} to create`) : null);
+    c.create ? h('span', { class: 'pill you', 'data-kx-count': 'create' }, `${many(c.create, 'node')} to create`) : null,
+    c.parts ? h('span', { class: 'pill you', 'data-kx-count': 'parts' }, `${many(c.parts, 'new part')} to review`) : null);
   const facts = c.new;
   const go = h('button', { class: 'btn pri', 'data-kx-apply': 'facts', disabled: pl.empty ? '' : null }, `Import ${many(facts, 'fact')} and ${many(c.files, 'document')}`);
-  go.addEventListener('click', () => act(go, async () => kxDone(await api('POST', '/api/knowledge/import', { ...kxBody(), extract: true, mode: 'facts' }))));
+  go.addEventListener('click', () => act(go, async () => kxDone(await kxSend('/api/knowledge/import', { ...kxBody(), extract: true, mode: 'facts' }))));
   const docsOnly = h('button', { class: ai.extracted && facts ? 'btn' : 'btn pri', 'data-kx-apply': 'documents', disabled: pl.empty ? '' : null }, ai.extracted ? 'Store as documents only' : `Store ${many(c.files, 'file')} as documents only`);
-  docsOnly.addEventListener('click', () => act(docsOnly, async () => kxDone(await api('POST', '/api/knowledge/import', { ...kxBody(), extract: false, mode: 'documents' }))));
+  docsOnly.addEventListener('click', () => act(docsOnly, async () => kxDone(await kxSend('/api/knowledge/import', { ...kxBody(), extract: false, mode: 'documents' }))));
   return h('div', { class: 'card', 'data-kx-plan': '', 'data-kx-kind': 'documents' },
     h('div', { class: 'row', style: 'margin-top:0' }, h('b', { 'data-kx-foreign': '' }, pl.format === 'zip' ? 'Your own documents (not a dop export)' : pl.format === 'txt' ? 'Your own text (not a dop export)' : 'Your own Markdown (not a dop export)'),
       h('span', { class: 'muted' }, `${pl.file}${pl.encrypted ? ', encrypted' : ''} · into ${pl.name}`)),
     pl.empty ? h('div', { class: 'empty', 'data-kx-nothing': '' }, `Nothing to import: ${pl.empty}.`) : null,
-    chips, layout, h('div', { class: 'row' }, h('span', {}, folders && pl.layout === 'folders' ? 'Under' : 'On'), root), nodeRows, fileRows, skipped, aiBox, lists,
+    chips, layout, h('div', { class: 'row' }, h('span', {}, folders && pl.layout === 'folders' ? 'Under' : 'On'), root), nodeRows, fileRows, skipped, findSw, aiBox, partRows, onRows, lists,
     h('p', { class: 'muted small' }, 'The files are kept as documents on their nodes, to quote and search. Facts come in as proposed: they wait under To review. Secrets are masked in both.'),
     h('div', { class: 'row' }, ai.extracted && facts ? go : null, docsOnly, h('span', { class: 'muted small' }, 'One batch: Undo takes it all back.')));
 }
 async function viewKnowledgeTransfer(mode) {
   const q = new URLSearchParams(route().q.replace(/^\?/, ''));
   const node = q.get('node') || '';
-  if (kx.at !== `${mode}|${node}`) Object.assign(kx, { at: `${mode}|${node}`, node, scope: node, plan: null, file: null, done: null, map: {}, include: new Set(), keep: false, auto: false, layout: 'folders', root: '', extract: false });
+  if (kx.at !== `${mode}|${node}`) Object.assign(kx, { at: `${mode}|${node}`, node, scope: node, plan: null, file: null, done: null, map: {}, include: new Set(), keep: false, auto: false, layout: 'folders', root: '', extract: false, find: true, parts: {} });
   const [k, imps] = await Promise.all([api('GET', '/api/knowledge'), api('GET', '/api/knowledge/imports').catch((e) => { if (e.message === 'sign in') throw e; return { imports: [], error: e.message }; })]);
   const nodes = k.nodes || [];
+  if (imps && imps.maxBytes > 0) kxMax = imps.maxBytes;
   // export: the whole profile or a branch, JSON or Markdown, with or without the history, optionally encrypted
   const scope = dd({ ariaLabel: 'What to export', value: kx.scope, attrs: { 'data-kx-scope': '' }, minWidth: 260, options: [{ value: '', label: 'The whole knowledge base' }, ...factNodes(nodes).map((x) => ({ value: x.id, label: `${x.label} and below` }))] });
   scope.addEventListener('change', () => { kx.scope = scope.value; });
@@ -1301,12 +1451,13 @@ async function viewKnowledgeTransfer(mode) {
   const re = (el) => act(el, kxReplan);
   fileIn.addEventListener('change', async () => {
     const f = fileIn.files && fileIn.files[0];
-    kx.plan = null; kx.done = null; kx.map = {}; kx.include = new Set(); kx.auto = false; kx.extract = false; kx.root = ''; kx.layout = 'folders';
+    kx.plan = null; kx.done = null; kx.map = {}; kx.include = new Set(); kx.auto = false; kx.extract = false; kx.root = ''; kx.layout = 'folders'; kx.find = true; kx.parts = {};
     if (!f) { kx.file = null; return; }
-    if (f.size > 8 * 1024 * 1024) { toast('The file is larger than 8 MB'); kx.file = null; return; }
+    // the limit is said beside the picker; a larger file is refused here, before it is sent
+    if (f.size > kxMax) { toast(`${f.name} is ${kxMb(f.size)}: an import takes files up to ${kxMb(kxMax)}. Split it, or zip it (Markdown packs small).`); kx.file = null; fileIn.value = ''; return; }
     const u = new Uint8Array(await f.arrayBuffer());
     const age = new TextDecoder().decode(u.subarray(0, 22)) === 'age-encryption.org/v1\n';
-    kx.file = { name: f.name, b64: bytesB64(u), age };
+    kx.file = { name: f.name, b64: bytesB64(u), age, size: f.size };
     ipass.hidden = ident.hidden = !age;
   });
   const planBtn = h('button', { class: 'btn', 'data-kx-planbtn': '' }, 'Show the plan');
@@ -1316,12 +1467,13 @@ async function viewKnowledgeTransfer(mode) {
     act(planBtn, kxReplan);
   });
   const done = kx.done ? h('div', { class: 'card', 'data-kx-done': kx.done.batch.id }, h('b', {}, `Import ${kx.done.batch.id} stored`), ' ',
-    h('span', { class: 'muted' }, `${many(kx.done.batch.counts.facts, 'fact')} (${kx.done.batch.counts.confirmed} confirmed, ${kx.done.batch.counts.facts - kx.done.batch.counts.confirmed} to review)${kx.done.batch.counts.docs ? `, ${many(kx.done.batch.counts.docs, 'document')}` : ''}, ${kx.done.batch.counts.learned} learned, ${many(kx.done.batch.counts.nodes, 'node')} created`),
+    h('span', { class: 'muted' }, `${many(kx.done.batch.counts.facts, 'fact')} (${kx.done.batch.counts.confirmed} confirmed, ${kx.done.batch.counts.facts - kx.done.batch.counts.confirmed} to review)${kx.done.batch.counts.docs ? `, ${many(kx.done.batch.counts.docs, 'document')}` : ''}, ${kx.done.batch.counts.learned} learned, ${many(kx.done.batch.counts.nodes, 'node')} created${kx.done.batch.counts.found ? ` (${many(kx.done.batch.counts.found, 'new part')} to review)` : ''}`),
     kx.done.failed.length ? h('div', { class: 'fix small' }, `Not imported: ${kx.done.failed.slice(0, 5).join('; ')}`) : null,
     h('div', { class: 'row' }, h('a', { class: 'btn', href: '#knowledge/review' }, 'Review them'))) : null;
   const importCard = h('div', { class: 'card', 'data-kx-import-card': '' }, h('h3', { style: 'margin-top:0' }, kx.node ? `Import into ${kx.node}` : 'Import'),
+    claudeSlot('import'),
     h('p', { class: 'muted small' }, 'A knowledge export (JSON, a Markdown zip, or either encrypted), or your own notes: a Markdown or text file, or a zip of them (folders become nodes). You see the plan first: what is new, the same, a duplicate of a fact here, or in conflict. Nothing is stored until you import.'),
-    h('div', { class: 'row' }, fileIn, ipass, planBtn), ident,
+    h('div', { class: 'row' }, fileIn, ipass, planBtn), h('div', { class: 'muted small', 'data-kx-limit': String(kxMax) }, `Files up to ${kxMb(kxMax)}: a zip, an export or a Markdown or text file.`), ident,
     h('label', { class: 'row muted', title: 'Only for your own export of this same profile: confirmed facts stay confirmed (audited)' }, keep, ' Keep their confirmed status (my own export of this profile)'),
     done, kx.plan ? (kx.plan.kind === 'documents' ? kxDocsView(kx.plan, nodes) : kxPlanView(kx.plan, nodes)) : null);
   const list = (imps.imports || []).slice(0, 20);
@@ -2123,7 +2275,10 @@ async function viewKnowledgeNode(kind, id) {
   }
   const r = await knodeBody(kind, id);
   if (r.same) return;
-  shell([knowledgeTabs('', knowledgeCount), r.el]);
+  // a node's page: its own ⋯ has Move knowledge for its branch; the whole base's Export / Import stays on the other tabs
+  const tabs = knowledgeTabs('', knowledgeCount);
+  tabs[0].querySelector('[data-kx-menu=""]')?.remove();
+  shell([tabs, r.el]);
   if (r.d) { knode.d = r.d; knodeFocus(r.d); }
 }
 /**

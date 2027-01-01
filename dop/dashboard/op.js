@@ -47,46 +47,118 @@ async function viewOp(arg) {
   shell(h('div', { class: 'od', style: `--acc:var(--o-${opOf(type)[2]})`, 'data-op-dash': type, 'data-source': source }, head, notes, body,
     settings ? null : h('p', { class: 'od-foot' }, type === 'alertmanager' ? `The alerts this Alertmanager ${r.dashboard.mode === 'push' ? 'pushed here' : 'answered when dop read it'}, as the findings they became. Silenced and inhibited alerts are not read; nothing here is simulated.` : `The panels of ${opOf(type)[1]} Operator's own dashboard, filled with what dop read of its objects${type === 'skt' ? ' and of the reports of its machines' : ''}. Nothing here is simulated; a panel without data says so.`)));
 }
-const kwUs = (us) => (!us ? '0 µs' : us >= 1000 ? `${(us / 1000).toFixed(us >= 10_000 ? 0 : 1)} ms` : `${us < 10 ? us.toFixed(1) : Math.round(us)} µs`);
-/** The store's metrics of a profile: this one through api(), another through its own address (as the old Fleet map did). */
-async function kwFetch(profile) {
-  const q = '/api/store/metrics';
-  if (!profile || profile === me.workspace) return api('GET', q);
-  const r = await fetch(`/w/${encodeURIComponent(profile)}${q}`, { credentials: 'same-origin' });
-  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'you are not signed in to that profile' : `HTTP ${r.status}`);
-  return r.json();
-}
+/** The store's metrics of this profile; never another's (profiles are isolated from each other's data). */
+const kwFetch = (range) => api('GET', `/api/store/metrics?${range ? `range=${range}` : 'series=0'}`);
 const kwPill = (cls, text, attrs) => h('span', { class: `od-pill ${cls || ''}`, ...(attrs || {}) }, text);
 
 /**
- * The store cluster (DOP_STORE=kurwa): who leads, the voters, each replica's applied index and lag, the
- * last snapshot and backup, where the pods run and the writer lease. From the worker's look at
- * every replica (every few seconds), never a wait of core.
+ * The store cluster (DOP_STORE=kurwa), as its health only: replicas answering, the leader, the voters, each replica in
+ * step or behind, where the pods run and how this core reaches it. Profiles share the cluster, each in its own
+ * namespace, and never see each other's data: no log index, snapshot, term or count of the cluster (they grow with every
+ * profile's writes) is on a profile's page. From the worker's look at every replica, never a wait of core.
  */
 function kwClusterCard(c) {
-  const lagCls = (l) => (l === null ? 'bad' : l > 1000 ? 'bad' : l > 0 ? 'warn' : 'ok');
   const pl = c.placement;
   return h('section', { class: 'od-card', 'data-kw-card': 'cluster', 'data-kw-cluster': c.leader === null ? 'no-leader' : 'ok' },
     h('h4', {}, 'Store cluster', h('span', { class: 'od-count' }, `${c.reachable}/${c.addrs}`)),
-    h('p', { class: 'od-sub' }, `The data of this profile is in the store cluster (namespace ${c.namespace}): every write is committed by a majority of the replicas before it is answered.`),
+    h('p', { class: 'od-sub' }, 'The data of this profile is in the store cluster, in a namespace of its own: every write is committed by a majority of the replicas before it is answered.'),
     h('div', { class: 'od-tw' }, h('table', { class: 't kw-kv' },
-      h('tr', { 'data-kw-leader': c.leader === null ? 'none' : String(c.leader) }, h('td', { class: 'key' }, 'Leader'), h('td', {}, c.leader === null ? kwPill('bad', 'none reachable') : `replica ${c.leader}${c.term !== null ? ` · term ${c.term}` : ''}`)),
-      h('tr', {}, h('td', { class: 'key' }, 'Voters'), h('td', {}, c.voters.length ? `${c.voters.join(', ')}${c.learners.length ? ` · learners ${c.learners.join(', ')}` : ''}` : '—')),
+      h('tr', { 'data-kw-leader': c.leader === null ? 'none' : String(c.leader) }, h('td', { class: 'key' }, 'Leader'), h('td', {}, c.leader === null ? kwPill('bad', 'none reachable') : `replica ${c.leader}`)),
+      h('tr', {}, h('td', { class: 'key' }, 'Voters'), h('td', {}, c.voters.length ? c.voters.join(', ') : '—')),
       h('tr', { 'data-kw-placement': pl ? String(pl.nodes) : 'unknown' }, h('td', { class: 'key' }, 'Placement'), h('td', {}, pl ? (pl.error ? h('span', { class: 'muted' }, pl.error) : [`${pl.ready} of ${pl.pods} replicas ready, on ${many(pl.nodes, 'node')}`, pl.nodes < 2 && pl.pods > 1 ? [' ', h('span', { class: 'muted' }, '(one node: no protection from losing it)')] : null]) : h('span', { class: 'muted' }, 'not read (set DOP_STORE_CLUSTER_PODS)'))),
-      h('tr', {}, h('td', { class: 'key' }, 'Last snapshot'), h('td', {}, c.lastSnapshotIndex === null ? '—' : `log index ${c.lastSnapshotIndex}`)),
-      h('tr', { 'data-kw-backup': c.lastBackup ? 'yes' : 'none' }, h('td', { class: 'key' }, 'Last backup'), h('td', {}, c.lastBackup ? `${c.lastBackup.name || 'backup'}${c.lastBackup.at ? ` · ${ago(c.lastBackup.at)}` : ''}` : h('span', { class: 'muted' }, 'not reported by the replicas'))),
-      h('tr', { 'data-kw-lease': c.lease.held ? 'held' : 'not held' }, h('td', { class: 'key' }, 'Writer lease'), h('td', {}, c.lease.held ? kwPill('ok', 'held by this core') : [kwPill('warn', 'not held'), ' this core does not write the cluster'])),
       h('tr', { 'data-kw-client': c.client ? `${c.client.tls ? 'tls' : 'plain'}${c.client.token ? '+token' : ''}` : 'unknown' }, h('td', { class: 'key' }, 'Connection'), h('td', {}, c.client ? [
         kwPill(c.client.tls ? 'ok' : 'warn', c.client.tls ? 'mutual TLS' : 'no TLS'), ' ', kwPill(c.client.token ? 'ok' : 'warn', c.client.token ? 'client token' : 'no token'),
-        c.client.denied ? [' ', kwPill('bad', `token refused ${c.client.denied}×`)] : null,
-        !c.client.tls ? h('span', { class: 'muted' }, ' the network policy is the only boundary') : null,
-        ` · checkpoints ${c.client.checkpointKeyId ? `signed by the replicas' key ${c.client.checkpointKeyId}` : 'not made (no key id)'}`] : h('span', { class: 'muted' }, 'not reported'))),
+        !c.client.tls ? h('span', { class: 'muted' }, ' the network policy is the only boundary') : null] : h('span', { class: 'muted' }, 'not reported'))),
       c.down ? h('tr', { 'data-kw-down': '' }, h('td', { class: 'key' }, 'Away'), h('td', {}, kwPill('bad', `since ${ago(c.down.since)}`), ` ${c.down.why}`)) : null)),
-    odTable(['Replica', 'Id', 'State', 'Applied', 'Lag', 'Snapshot', 'Leader heard'], c.replicas.map((r) => h('tr', { 'data-kw-replica': r.addr, 'data-ok': r.ok ? 'yes' : 'no' },
-      h('td', { class: 'key' }, r.addr), h('td', {}, r.id === undefined ? '—' : String(r.id)), h('td', {}, r.ok ? r.state || '' : kwPill('bad', 'unreachable', { title: r.error || '' })),
-      h('td', {}, r.applied === undefined ? '—' : String(r.applied)), h('td', {}, r.ok ? kwPill(lagCls(r.lag), r.lag === null ? '—' : `${r.lag} behind`) : '—'),
-      h('td', {}, r.snapshot === undefined ? '—' : String(r.snapshot)), h('td', {}, r.leaderContactMs === null || r.leaderContactMs === undefined ? '—' : kwUs(r.leaderContactMs * 1000)))), 'No replica looked at yet.'),
+    odTable(['Replica', 'Id', 'State'], c.replicas.map((r) => h('tr', { 'data-kw-replica': r.addr, 'data-ok': r.ok ? 'yes' : 'no' },
+      h('td', { class: 'key' }, r.addr), h('td', {}, r.id === undefined ? '—' : String(r.id)),
+      h('td', {}, !r.ok ? kwPill('bad', 'unreachable') : r.lag === null ? kwPill('warn', 'not known') : r.lag > 1000 ? kwPill('bad', 'far behind') : r.lag > 0 ? kwPill('warn', 'catching up') : kwPill('ok', 'in step')))), 'No replica looked at yet.'),
     c.at ? h('p', { class: 'muted' }, `Looked at ${ago(c.at)}.`) : null);
+}
+
+const kwMs = (v) => (v === null ? '–' : v < 10 ? `${v.toFixed(v < 1 ? 2 : 1)} ms` : v < 10_000 ? `${Math.round(v)} ms` : `${(v / 1000).toFixed(0)} s`);
+const kwCount = (n) => n.toLocaleString('en-US');
+/**
+ * One measure per hour: bars of a count, or a line of a level or a time; an hour without data is a gap, never a zero.
+ * The pointer or the arrow keys give the hour and its exact numbers (`tip`), as the sparklines do.
+ */
+function kwChart(key, title, big, sub, at, values, o) {
+  const n = values.length, W = 600, H = 96;
+  const known = values.filter((v) => v !== null);
+  const week = n > 24;
+  const hour = (i) => `${week ? `${new Date(at[i]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} ` : ''}${hm(at[i])}`;
+  const head = [h('h5', {}, title), h('p', { class: 'kw-big' }, h('b', {}, big), ' ', h('span', { class: 'muted' }, sub))];
+  if (!known.length) return h('div', { class: 'kw-ch', 'data-kw-chart': key, 'data-points': '0' }, head, h('p', { class: 'kw-none muted' }, o.none || 'Nothing counted yet: the first numbers come within a minute.'));
+  const hi = Math.max(...known), low = Math.min(...known);
+  // a level (records) is drawn between its own ends, so a small change shows; a count or a time starts at zero
+  const span = o.level ? Math.max(hi - low, Math.max(1, hi * 0.01)) : hi || 1, base = o.level ? Math.max(0, (hi + low) / 2 - span / 2) : 0;
+  const slot = W / n, X = (i) => (i + 0.5) * slot, Y = (v) => H - 2 - ((v - base) / span) * (H - 8);
+  const parts = [];
+  if (o.bars) values.forEach((v, i) => { if (v) { const y = Math.min(Y(v), H - 3), gap = Math.min(2, slot * 0.25); parts.push(sv('rect', { class: 'b', x: i * slot + gap / 2, width: slot - gap, y, height: H - y, 'data-i': i })); } });
+  else {
+    let run = [];
+    const end = () => { if (run.length > 1) parts.push(sv('path', { class: 'ln', d: `M${run.map((i) => `${X(i).toFixed(1)} ${Y(values[i]).toFixed(1)}`).join('L')}` })); else if (run.length) parts.push(sv('path', { class: 'ln one', d: `M${(X(run[0]) - slot * 0.3).toFixed(1)} ${Y(values[run[0]]).toFixed(1)}h${(slot * 0.6).toFixed(1)}` })); run = []; };
+    values.forEach((v, i) => { if (v === null) end(); else run.push(i); });
+    end();
+  }
+  const gd = sv('line', { class: 'gd', x1: 0, x2: 0, y1: 0, y2: H });
+  const tip = h('span', { class: 'vtip', 'aria-hidden': 'true', 'data-kw-tip': key });
+  const last = values.findLastIndex((v) => v !== null);
+  const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', class: 'spk kw-svg', role: 'img', tabindex: '0', 'aria-label': `${title}, per hour, last ${week ? '7 days' : '24 hours'}: ${big} ${sub}` },
+    o.level ? null : sv('line', { class: 'ax', x1: 0, x2: W, y1: H - 0.5, y2: H - 0.5 }), parts, gd);
+  let cur = -1;
+  const show = (i) => {
+    cur = i;
+    svg.classList.toggle('hov', i >= 0);
+    if (i < 0) { vtipAt(tip, 0, null); return; }
+    gd.setAttribute('x1', X(i)); gd.setAttribute('x2', X(i));
+    vtipAt(tip, X(i) / W, [h('b', {}, hour(i)), ` ${values[i] === null ? 'not counted' : o.tip(i)}`]);
+  };
+  svg.addEventListener('pointermove', (e) => { const r = svg.getBoundingClientRect(); show(Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - r.left) / Math.max(1, r.width)) * n)))); });
+  svg.addEventListener('pointerleave', () => { if (document.activeElement !== svg) show(-1); });
+  svg.addEventListener('focus', () => show(cur >= 0 ? cur : last));
+  svg.addEventListener('blur', () => show(-1));
+  svg.addEventListener('keydown', (e) => {
+    const to = { ArrowLeft: Math.max(0, cur - 1), ArrowRight: Math.min(n - 1, cur + 1), Home: 0, End: n - 1, Escape: -1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); show(to);
+  });
+  return h('div', { class: 'kw-ch', 'data-kw-chart': key, 'data-points': String(known.length) }, head,
+    h('div', { class: 'vwrap kw-plot' }, h('span', { class: 'kw-max', 'aria-hidden': 'true' }, o.level && low < hi ? `${o.fmt(low)} – ${o.fmt(hi)}` : o.fmt(hi)), svg, tip),
+    h('div', { class: 'kw-x', 'aria-hidden': 'true' }, h('span', {}, hour(0)), h('span', {}, hour(n - 1))));
+}
+/** The history of the store: what was written and how fast, what was searched, how it grows. */
+function kwActivity(s) {
+  const tot = (xs) => xs.reduce((a, v) => a + (v || 0), 0);
+  const mean = (xs, ns) => { const n = tot(ns); return n ? xs.reduce((a, v, i) => a + (v || 0) * (ns[i] || 0), 0) / n : null; };
+  const peak = Math.max(0, ...s.maxMs.map((v) => v || 0));
+  const bad = tot(s.problems), rec = s.records.filter((v) => v !== null);
+  const grow = rec.length > 1 ? rec.at(-1) - rec[0] : 0;
+  const words = s.range === '7d' ? 'in 7 days' : 'in 24 hours';
+  const sAvg = mean(s.searchMs, s.searches), wAvg = mean(s.avgMs, s.txns);
+  return h('section', { class: 'od-card kw-wide', 'data-kw-card': 'activity', 'data-range': s.range }, h('h4', {}, 'Activity'),
+    h('p', { class: 'od-sub' }, `Per hour, kept for 7 days${s.since && s.since > s.at[0] ? `; counted since ${new Date(s.since).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} ${hm(s.since)}` : ''}. A gap is an hour nobody counted (core was off).`),
+    h('div', { class: 'kw-charts' },
+      kwChart('writes', 'Changes written', kwCount(tot(s.ops)), `${words}${bad ? ` · ${many(bad, 'conflict or failure', 'conflicts or failures')}` : ' · no conflict, no failure'}`, s.at, s.ops, { bars: true, fmt: kwCount, tip: (i) => `${kwCount(s.ops[i])} changes in ${kwCount(s.txns[i])} transactions${s.problems[i] ? ` · ${many(s.problems[i], 'conflict or failure', 'conflicts or failures')}` : ''}` }),
+      kwChart('time', 'Time of a write', kwMs(wAvg), `on average · slowest ${peak ? kwMs(peak) : '–'}`, s.at, s.avgMs, { fmt: kwMs, none: 'No write in this time.', tip: (i) => `${kwMs(s.avgMs[i])} on average · slowest ${kwMs(s.maxMs[i])}` }),
+      kwChart('searches', 'Knowledge searches', kwCount(tot(s.searches)), `${words}${sAvg === null ? '' : ` · ${kwMs(sAvg)} on average`}`, s.at, s.searches, { bars: true, fmt: kwCount, tip: (i) => `${kwCount(s.searches[i])} searches${s.searchMs[i] === null ? '' : ` · ${kwMs(s.searchMs[i])} on average`}` }),
+      kwChart('records', 'Records kept', rec.length ? kwCount(rec.at(-1)) : '–', rec.length > 1 ? `${grow > 0 ? '+' : grow < 0 ? '−' : ''}${kwCount(Math.abs(grow))} ${words}` : 'now', s.at, s.records, { level: true, fmt: kwCount, tip: (i) => `${kwCount(s.records[i])} records` })));
+}
+/** What the embedded store of this profile reports of itself; a number it does not report has no line (a store cluster's are every profile's together: never shown). */
+function kwEngine(e) {
+  const kv = (k, v, note) => h('tr', { 'data-kw-engine-row': k }, h('td', { class: 'key' }, k), h('td', {}, v, note ? h('span', { class: 'muted' }, ` ${note}`) : null));
+  const has = (k) => typeof e[k] === 'number';
+  return h('section', { class: 'od-card', 'data-kw-card': 'engine', 'data-scope': e.scope }, h('h4', {}, 'Engine'),
+    h('p', { class: 'od-sub' }, 'What the store of this profile reports of itself.'),
+    h('table', { class: 't kw-kv' },
+      has('docs') ? kv('Records', kwCount(e.docs)) : null,
+      has('vectors') ? kv('Vectors', e.vectors ? kwCount(e.vectors) : 'none', e.vectors ? 'for search by meaning' : 'search is by words only') : null,
+      has('vectorBytes') && e.vectors ? kv('Vectors in memory', kwBytes(e.vectorBytes)) : null,
+      has('vectorExactBytes') && e.vectors ? kv('Finer copies on disk', kwBytes(e.vectorExactBytes), 'the best results are scored again with them') : null,
+      has('vectorGraphs') && e.vectorGraphs ? kv('Vector graphs', `${e.graphsUsed || 0} of ${e.vectorGraphs} in use`, e.graphsUsed && has('graphRecall') ? `${Math.round(e.graphRecall * 1000) / 10}% of the exact answers found at the lowest` : '') : null,
+      has('walBytes') ? kv('Write log', kwBytes(e.walBytes), 'since the last snapshot') : null,
+      has('chainRows') ? kv('Audit chain', `${kwCount(e.chainRows)} rows`, has('chainBytes') ? kwBytes(e.chainBytes) : '') : null),
+    h('p', { class: 'muted' }, `Asked ${ago(e.at)}.`));
 }
 
 /**
@@ -99,7 +171,7 @@ function kwRecordBody(m) {
   const tables = m.tables || [];
   const cached = tables.filter((t) => t.mode === 'cache').length;
   const tiles = odTiles([
-    cl ? { l: 'Replicas', v: `${cl.reachable}/${cl.addrs}`, cls: cl.reachable === cl.addrs ? 'ok' : 'bad', s: `leader ${cl.leader === null ? 'none' : cl.leader} · most behind ${Math.max(0, ...cl.replicas.map((r) => r.lag || 0))}` } : null,
+    cl ? { l: 'Replicas', v: `${cl.reachable}/${cl.addrs}`, cls: cl.reachable === cl.addrs ? 'ok' : 'bad', s: `leader ${cl.leader === null ? 'none' : cl.leader}` } : null,
     { l: 'Last backup', v: b.lastOkAt ? ago(b.lastOkAt) : 'none', cls: bOk ? 'ok' : sb.level === 'late' ? 'warn' : 'bad', s: bOk ? [sb.period, sb.next].filter(Boolean).join(' · ') : (b.why || 'too old') },
     { l: 'Writes', v: tx.count, s: `${tx.ops} changes · ${tx.avgMs} ms each` },
     { l: 'Conflicts / failed', v: `${tx.conflicts} / ${tx.failures}`, cls: tx.failures ? 'bad' : 'ok', s: `${tx.readBacks} read back` },
@@ -115,21 +187,26 @@ function kwRecordBody(m) {
       kv('Opened', `${ago(m.opened.at)} in ${m.opened.ms} ms · ${m.opened.rows} rows`),
       kv('Writes', `${tx.count} transactions, ${tx.ops} changes · ${tx.avgMs} ms each · ${tx.conflicts} conflicts · ${tx.readBacks} read back · ${tx.failures} failed`),
       m.roundTrips !== undefined ? kv('Calls to the cluster', String(m.roundTrips)) : null));
-  const tbl = h('section', { class: 'od-card', 'data-kw-card': 'tables' }, h('h4', {}, 'Tables', h('span', { class: 'od-count' }, String(tables.length))),
+  const recs = m.records || {};
+  const nOf = (t) => (typeof recs[t.name] === 'number' ? recs[t.name] : t.rows);
+  const most = Math.max(1, ...tables.map((t) => nOf(t) || 0));
+  const sorted = [...tables].sort((x, y) => (nOf(y) || 0) - (nOf(x) || 0) || x.name.localeCompare(y.name));
+  const tbl = h('section', { class: 'od-card kw-wide', 'data-kw-card': 'tables' }, h('h4', {}, 'Tables', h('span', { class: 'od-count' }, String(tables.length))),
     h('p', { class: 'od-sub' }, 'In memory: kept whole in core and written through; by index: read from the store by their indexes.'),
-    odTable(['Table', 'Part', 'Read', 'Rows in memory'], tables.map((t) => h('tr', { 'data-kw-table': t.name }, h('td', { class: 'key' }, t.name), h('td', {}, t.part), h('td', {}, t.mode === 'cache' ? 'in memory' : 'by index'), h('td', {}, t.rows === null ? '—' : String(t.rows))))));
-  return [banner, tiles, h('div', { class: 'od-grid' }, m.view ? kwClusterCard(m.view) : null, rec, tbl)];
+    odTable(['Table', 'Records', 'Part', 'Read'], sorted.map((t) => h('tr', { 'data-kw-table': t.name, 'data-records': nOf(t) === null ? '' : String(nOf(t)) }, h('td', { class: 'key' }, t.name), h('td', { class: 'kw-n' }, h('span', {}, nOf(t) === null ? '—' : kwCount(nOf(t))), nOf(t) ? odBar(nOf(t) / most) : null), h('td', {}, t.part), h('td', {}, t.mode === 'cache' ? 'in memory' : 'by index')))));
+  return [banner, tiles, m.series ? kwActivity(m.series) : null, h('div', { class: 'od-grid' }, cl ? [kwClusterCard(cl), h('div', { class: 'kw-col' }, rec, m.engine && m.engine.scope !== 'cluster' ? kwEngine(m.engine) : null)] : [rec, m.engine && m.engine.scope !== 'cluster' ? kwEngine(m.engine) : null], tbl)];
 }
 
-async function viewKurwa(profile) {
-  if (!profile) { location.replace(kwHref(me.workspace)); return; }
+async function viewKurwa(profile, q) {
+  const range = new URLSearchParams((q || '').replace(/^\?/, '')).get('range') === '7d' ? '7d' : '24h';
+  const href = (r) => `${kwHref(me.workspace)}${r === '7d' ? '?range=7d' : ''}`;
+  // this profile's page only: another profile in the address (typed or kept from elsewhere) is this one's
+  if (profile !== me.workspace) { location.replace(href(range)); return; }
   clearTimeout(opT);
   opT = setTimeout(() => { if (route().view === 'op' && route().arg === `kurwadb/${profile}` && !document.hidden) refresh(true); }, 60e3);
   let r = null, err = null;
-  try { r = await kwFetch(profile); } catch (e) { if (e.message === 'sign in') throw e; err = e.message; }
+  try { r = await kwFetch(range); } catch (e) { if (e.message === 'sign in') throw e; err = e.message; }
   const m = r && r.store;
-  const all = (profiles.length ? profiles : [{ name: me.workspace, title: me.workspace }]).filter((p) => !p.archived);
-  if (!all.some((p) => p.name === profile)) all.push({ name: profile, title: profile });
   const rec = !!m && m.mode === 'record';
   const [hcls, word] = rec ? KW_RECORD[m.status] || KW_RECORD.down : ['off', 'not read'];
   const cl = rec && m.backend === 'kurwa' ? m.cluster : null;
@@ -143,8 +220,8 @@ async function viewKurwa(profile) {
       h('a', { href: KW_SETTINGS, 'data-settings-tab': '' }, 'Settings'),
       h('a', { href: OPS_HOME, 'data-op-back': 'kurwadb' }, 'Operators')));
   const ctl = h('div', { class: 'kw-ctl' },
-    all.length > 1 ? h('div', { class: 'opd-chips', role: 'group', 'aria-label': 'Profile' }, h('span', { class: 'muted' }, 'Profile'),
-      all.map((p) => h('a', { class: 'chip', href: kwHref(p.name), 'aria-current': p.name === profile ? 'page' : null, 'data-kw-profile': p.name }, p.title || p.name))) : null);
+    h('div', { class: 'opd-chips', role: 'group', 'aria-label': 'Period of the charts' }, h('span', { class: 'muted' }, 'Charts'),
+      [['24h', '24 hours'], ['7d', '7 days']].map(([k, t]) => h('a', { class: 'chip', href: href(k), 'aria-current': k === range ? 'true' : null, 'data-kw-range': k }, t))));
   const wrap = (...body) => shell(h('div', { class: 'od kw', style: '--acc:var(--o-kw)', 'data-op-dash': 'kurwadb', 'data-source': profile }, head, ctl, body));
   if (err) return wrap(h('div', { class: 'od-banner bad', 'data-kw-error': '' }, `The metrics of ${profile} cannot be read: ${err}.`));
   return wrap(rec ? kwRecordBody(m) : h('div', { class: 'od-banner', 'data-kw-off': '' }, `The core of ${profile} does not report its store.`));
