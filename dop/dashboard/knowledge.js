@@ -1354,6 +1354,7 @@ function kxDocsView(pl, nodes) {
         h('span', { class: 'muted' }, `Estimate: at most ${kxUsd(ai.estimateUsd)} (${kxUsd(ai.usdPerCall)} a part; cap of one import ${kxUsd(ai.capUsd)}; learning budget left today ${kxUsd(ai.leftUsd)}).${ai.unread ? ` ${many(ai.unread, 'part')} more stay documents only.` : ''}`)), h('div', { class: 'row' }, readBtn)]
       : h('div', {}, h('b', {}, 'The knowledge model cannot read them now'), `: ${ai.why || 'no model'}. `,
         ai.connect ? [h('a', { class: 'btn small pri', href: ai.connect, 'data-kx-connect': '' }, 'Connect Claude →'), ' '] : null,
+        /learning budget/.test(ai.why || '') ? [h('a', { class: 'btn small', href: `${BUDGETS_HASH}/learning`, 'data-kx-raise-budget': '' }, 'Raise the learning budget'), ' '] : null,
         'You can store the files as documents: they are searchable, and tasks on their nodes are given the parts that fit.'));
   // the services and teams the text names: the new ones to rename, merge, move or leave out; the facts each node here gets
   const findSw = h('label', { class: 'row muted', 'data-kx-find': kx.find ? 'on' : 'off', title: 'Off: every fact goes on its file\'s node, as the folders say. Turning it on after a read without it reads the files again.' },
@@ -2322,7 +2323,7 @@ function learnedSide(l) {
   // the learn step's state as chips at the top (owner 2026-12-30), as Tree's Budget chip; what it learns from is in Help → Knowledge
   const cost = st ? h('div', { class: 'row kt-intro', 'data-learn-state': '' },
     h('span', { class: 'pill', 'data-learn-model': st.model }, st.model),
-    h('a', { class: 'pill', href: '#settings/finance/spend', 'data-learn-spend': String(st.spentToday), title: st.costPerRun !== null ? `about $${st.costPerRun.toFixed(4)} a piece of work` : null }, `Today $${st.spentToday.toFixed(3)} of $${st.usdPerDay}`),
+    h('a', { class: 'pill', href: `${BUDGETS_HASH}/learning`, 'data-learn-spend': String(st.spentToday), 'data-learn-budget-of': String(st.usdPerDay), title: `${st.costPerRun !== null ? `About $${st.costPerRun.toFixed(4)} a piece of work. ` : ''}Change the learning budget` }, `Today $${st.spentToday.toFixed(3)} of $${st.usdPerDay}`),
     h('span', { class: 'pill', 'data-learn-min': String(st.minConfidence), title: 'Items this sure go in at once; the rest wait for review' }, `At once from ${Math.round(st.minConfidence * 100)}%`)) : null;
   return blk('recently-learned', 'green', h('h2', {}, `Recently learned (${l.recent.length})`), cost,
     l.recent.length ? h('ul', { class: 'klearn-list', 'data-learned-recent': '' }, l.recent.map(row)) : h('div', { class: 'empty', 'data-learned-empty': '' }, 'Nothing learned in the last 7 days yet. When a task ends (done, blocked or failed), dop reads what happened and adds what the next task should know.'),

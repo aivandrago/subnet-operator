@@ -318,6 +318,8 @@ const fdTrend = (g) => { const d = fdRise(g); return h('span', { class: `fd-tr $
 const fdSpark = (g, key) => h('span', { class: 'fd-spk' }, spk(g.days, { key: `fd-${key}`, label: `${g.label}: new findings a day, ${g.days.length} days`, color: fdRise(g) > 0 ? 'var(--bad)' : 'var(--run)',
   tip: (i) => [h('b', {}, i === g.days.length - 1 ? 'Today' : `${g.days.length - 1 - i} d ago`), ` ${g.days[i]} new`] }));
 const fdHostWord = (n) => (n === 1 ? 'host' : 'hosts');
+/** A host of a problem as a link to its page; none (a finding about no host, "—") is plain text, never a link to a host "—". */
+const fdHostLink = (host, bold) => (host === '—' ? h('span', { class: bold ? 'key muted' : 'muted', 'data-fd-nohost': '' }, '—') : bold ? h('a', { class: 'key', href: serverHref(host) }, h('b', {}, host)) : h('a', { href: serverHref(host) }, host));
 const fdMatch = (g, q) => !q || g.label.toLowerCase().includes(q) || g.hosts.some((x) => x.host.toLowerCase().includes(q));
 const fdGrpOk = (g) => impGrp === 'all' || g.src === (FD_GRP_SRC[impGrp] || impGrp);
 const fdEnvPill = (env) => h('span', { class: `pill ${env === 'production' ? 'bad' : ''}` }, env);
@@ -332,7 +334,7 @@ function fdRow(g, max, open) {
       h('span', { class: 'fd-cl muted' }, many(g.clusters, 'cluster')), fdSpark(g, g.key), fdTrend(g), h('span', { class: 'fd-n muted', 'data-fd-n': String(g.n) }, many(g.n, 'finding'))),
     h('div', { class: 'fd-top', 'data-fd-top': g.key },
       h('table', { class: 't' }, h('tr', {}, h('th', {}, 'Host'), h('th', {}, 'Cluster'), h('th', {}, 'Environment'), h('th', { class: 'n' }, 'Findings'), h('th', {}, 'Last seen')),
-        top.map((x) => h('tr', { 'data-fd-top-host': x.host }, h('td', { class: 'key' }, h('a', { href: serverHref(x.host) }, x.host)), h('td', {}, x.cluster), h('td', {}, fdEnvPill(x.env)), h('td', { class: 'n' }, fdNum(x.n)), h('td', {}, x.last ? ago(x.last) : '—')))),
+        top.map((x) => h('tr', { 'data-fd-top-host': x.host }, h('td', { class: 'key' }, fdHostLink(x.host)), h('td', {}, x.cluster), h('td', {}, fdEnvPill(x.env)), h('td', { class: 'n' }, fdNum(x.n)), h('td', {}, x.last ? ago(x.last) : '—')))),
       h('a', { href: patternsHref(patternsNow({ rule: g.key, tag: null })), class: 'fd-more', 'data-fd-all': g.key }, g.hostN === 1 ? 'The host with this problem and its finding →' : `All ${fdNum(g.hostN)} hosts with this problem →`)));
   d.addEventListener('toggle', () => {
     if (!fdOpen) fdOpen = new Set([...document.querySelectorAll('main .fd-row[open]')].map((e) => e.dataset.fdRule));
@@ -393,7 +395,7 @@ function fdRuleView(G, fs) {
   const bulk = bulkBar(sel, items.some((it) => it.f.ward), { all: () => items.map((it) => it.f) });
   const fsSel = { ...fs, select: (f, on) => { if (on) sel.set(f.id, f); else sel.delete(f.id); bulk.draw(); } };
   const paged = pagedCards(items, (it) => h('div', { class: 'fd-hf', 'data-fd-host': it.x.host },
-    h('div', { class: 'fd-hl' }, h('a', { class: 'key', href: serverHref(it.x.host) }, h('b', {}, it.x.host)), h('span', { class: 'muted' }, `cluster ${it.x.cluster}`), fdEnvPill(it.x.env), h('span', { class: 'muted' }, it.f.last ? `last seen ${ago(it.f.last)}` : '')),
+    h('div', { class: 'fd-hl' }, fdHostLink(it.x.host, true), h('span', { class: 'muted' }, `cluster ${it.x.cluster}`), fdEnvPill(it.x.env), h('span', { class: 'muted' }, it.f.last ? `last seen ${ago(it.f.last)}` : '')),
     findingCard(it.f, fsSel)), { 'data-fd-rule-list': g.key }, 'rule');
   return [crumb, blk('problem', 'rose', h('h2', {}, badge(g.src), ' ', g.label, ' ', h('span', { class: `pill ${g.sev === 3 ? 'bad' : g.sev === 2 ? 'you' : ''}`, 'data-fd-sev': FD_SEVW[g.sev] }, FD_SEVW[g.sev])),
     h('div', { class: 'fd-rnums', 'data-fd-rule-view': g.key },
@@ -2264,7 +2266,7 @@ function blockedCard(b, pick) {
   const raise = bud && bud.stops && /^task budget/.test(bud.stops) ? raiseBudgetButton(b.task, bud, 'inbox') : null;
   const budLine = bud ? h('div', { class: 'fix', 'data-budget-block': bud.stops ? 'spent' : 'free' },
     bud.stops ? `${cap(bud.stops)} still, so Retry is off: raise the budget in ` : `The budget was spent when it stopped; there is budget again now. Retry goes on${b.step ? ` from step “${b.step}”` : ''}. Budgets: `,
-    h('a', { href: bud.href || '#settings/finance/spend', 'data-budget-link': '' }, 'Settings → Finance → Spend'), bud.stops ? ', or wait for tomorrow\'s budget.' : '.') : null;
+    h('a', { href: bud.href || `${BUDGETS_HASH}/tasks`, 'data-budget-link': '' }, 'Settings → Budgets'), bud.stops ? ', or wait for tomorrow\'s budget.' : '.') : null;
   const replan = b.replan ? replanButton(b.task, b.step) : null;
   const ctx = `task:${b.task}`;
   return h('div', { ...pick(ctx), class: `card it${inboxSel === ctx ? ' sel' : ''}`, style: '--e:var(--bad)' },

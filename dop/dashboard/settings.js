@@ -378,59 +378,17 @@ async function budgetData() {
   return pol && pol.doc && !pol.proposedOnly ? pol : null;
 }
 /**
- * Settings → Finance → Spend & budget: the budget per day and per task as a plain form (owner 2026-12-27 "how do I
- * change the budget 10 > 30"). Saved as a new version of the Policy (/api/config/save): a Policy change waits for
- * approval, so the card then says which proposal waits, with the way to the Inbox. One change at a time.
+ * Settings → Finance → Spend & budget: what is spent, by day, task and model. The budgets are on Settings → Budgets
+ * (owner 2026-12-31): here one line with today's spend against the day budget, and the way there.
  */
 function budgetCard(pol, spentToday) {
-  if (!pol) return h('div', { class: 'card', 'data-budget-card': 'none' }, h('h2', { style: 'margin-top:0' }, 'Budget'), h('p', { class: 'muted' }, 'The Policy of this profile could not be read, so its budget is not shown here.'));
-  const b = (pol.doc.spec && pol.doc.spec.budgets) || {};
-  const href = `#config/Policy/${encodeURIComponent(pol.name)}${pol.workspace ? '' : '/shared'}`;
-  const chat = (pol.doc.spec && pol.doc.spec.chat) || {};
-  const num = (k, label, value = b[k], o = {}) => h('label', { class: 'row', style: 'gap:8px' }, h('span', { style: 'min-width:150px' }, label), '$ ',
-    h('input', { type: 'number', min: o.min ?? 0, step: o.step ?? 0.5, 'data-budget-set': k, value: value ?? '', placeholder: o.placeholder || 'no limit', style: 'width:90px', 'aria-label': `${label} in USD` }), o.note ? h('span', { class: 'muted small' }, o.note) : null);
-  const day = num('usdPerDay', 'Budget per day');
-  const task = num('usdPerTask', 'Budget per task');
-  // the most one chat reply may cost (the Policy's chat.usdPerReply; empty: the default 2)
-  const reply = num('usdPerReply', 'One chat reply', chat.usdPerReply, { min: 0.05, step: 0.5, placeholder: '2', note: 'a reply that reaches it offers Continue' });
-  const why = h('input', { type: 'text', 'data-budget-why': '', placeholder: 'Why? (optional, kept in the history)', style: 'min-width:280px' });
-  const save = h('button', { class: 'btn pri', 'data-budget-save': '' }, 'Save the budget');
-  const err = h('span', { class: 'err', role: 'alert', 'data-budget-err': '' });
-  const wait = pol.pending;
-  if (wait) { for (const x of [day, task, reply]) x.querySelector('input').disabled = true; why.disabled = true; save.disabled = true; }
-  save.addEventListener('click', () => {
-    err.textContent = '';
-    const doc = structuredClone(pol.doc);
-    doc.spec = doc.spec || {};
-    const next = { ...(doc.spec.budgets || {}) };
-    for (const [k, box] of [['usdPerDay', day], ['usdPerTask', task]]) {
-      const raw = box.querySelector('input').value.trim();
-      if (raw === '') { delete next[k]; continue; }
-      const n = Number(raw);
-      if (!Number.isFinite(n) || n < 0) { err.textContent = 'A budget is a number of dollars, 0 or more; empty means no limit.'; return; }
-      next[k] = n;
-    }
-    if (Object.keys(next).length) doc.spec.budgets = next; else delete doc.spec.budgets;
-    const per = reply.querySelector('input').value.trim();
-    const c = { ...(doc.spec.chat || {}) };
-    if (per === '') delete c.usdPerReply;
-    else { const n = Number(per); if (!Number.isFinite(n) || n < 0.05 || n > 50) { err.textContent = 'One chat reply costs between $0.05 and $50; empty means the default $2.'; return; } c.usdPerReply = n; }
-    if (Object.keys(c).length) doc.spec.chat = c; else delete doc.spec.chat;
-    act(save, async () => {
-      const r = await api('POST', '/api/config/save', { doc, why: why.value.trim() || `budget: $${next.usdPerDay ?? '–'} a day, $${next.usdPerTask ?? '–'} a task` });
-      toast(r.status === 'proposed' ? `Proposal #${r.id}: the budget waits for approval` : `saved: v${r.version} is in force`);
-    });
-  });
-  return h('div', { class: 'card', 'data-budget-card': pol.name, id: 'budget' },
-    h('h2', { style: 'margin-top:0' }, 'Budget'),
-    // live state as chips (owner 2026-12-30): today's spend and the Policy it comes from; what a budget does is in Help → Finance
+  const b = (pol && pol.doc.spec && pol.doc.spec.budgets) || {};
+  return h('div', { class: 'card', 'data-budget-card': pol ? pol.name : 'none', id: 'budget' },
     h('div', { class: 'row sec-meta', 'data-budget-meta': '' },
+      h('b', {}, 'Budgets'),
       spentToday !== null && spentToday !== undefined ? h('span', { class: 'pill', 'data-budget-today': String(spentToday) }, `Today ${usd(spentToday)}${b.usdPerDay !== undefined ? ` of $${b.usdPerDay}` : ''}`) : null,
-      h('a', { href, 'data-budget-policy': pol.name, title: 'A change to it waits for approval' }, `Policy ${pol.name}${pol.workspace ? '' : ' (shared)'} →`)),
-    wait ? h('div', { class: 'card ownline', 'data-budget-waits': String(wait.id) }, h('b', {}, 'A change waits for approval: '),
-      h('a', { href: '#inbox/config', 'data-budget-waits-link': String(wait.id) }, `#${wait.id}`), ` by ${wait.by}${wait.why ? ` (${wait.why})` : ''}. One change at a time: approve or reject it in the `, h('a', { href: '#inbox/config' }, 'Inbox'), ' first.') : null,
-    h('div', { class: 'col', style: 'display:grid;gap:8px;margin:10px 0' }, day, task, reply),
-    h('div', { class: 'row' }, why, save, err));
+      b.usdPerTask !== undefined ? h('span', { class: 'pill' }, `$${b.usdPerTask} a task`) : null,
+      h('a', { href: BUDGETS_HASH, 'data-budget-link': 'spend' }, 'Every budget: Settings → Budgets →')));
 }
 async function viewUsage() {
   const days = localStorage.getItem('dop-usage') || '7';
@@ -737,6 +695,11 @@ async function estimatesBlock() {
 async function viewSettingsAt(arg, q) {
   const parts = arg ? arg.split('/') : [];
   if (!parts.length) return viewSettingsHome();
+  // Budgets (owner 2026-12-31): its own address, #settings/budgets[/<row>]; the learning budget's old address leads there
+  if (parts[0] === 'budgets') return viewBudgets(parts.slice(1).join('/') || undefined, q);
+  // by its place in the menu too (Finance → Budgets), the same page
+  if (parts[0] === 'finance' && parts[1] === 'budgets') return viewBudgets(parts.slice(2).join('/') || undefined, q);
+  if (parts[0] === 'ai' && parts[1] === 'knowledge' && parts[2] === 'learning') { location.replace(`${BUDGETS_HASH}/learning`); return; }
   // Appearance is in the person's menu: its address opens the sheet over the Settings start (any person may see it;
   // Workspace has one item, Profiles, since the menu audit); the old one leads there
   if (parts[0] === 'workspace' && parts[1] === 'appearance') { await viewSettingsHome(); if (location.hash === AP_HASH) appearanceSheet(null, AP_HASH); return; }
@@ -796,9 +759,9 @@ async function viewSettingsAt(arg, q) {
     'infrastructure/health': () => viewHealth(rest), 'infrastructure/hyperhands': viewHyperhands,
     'infrastructure/operators': () => infraOperatorsTab(rest || ''), 'infrastructure/servers': () => infraServersTab(q),
     'infrastructure/workers': () => (rest ? infraWorkerScreen(rest) : infraWorkersTab()),
-    'finance/spend': viewUsage, 'ai/models': () => viewModels(rest), 'workspace/profiles': viewProfiles, 'workspace/deleted': viewDeleted,
+    'finance/spend': viewUsage, 'ai/models': () => viewModels(rest), 'workspace/profiles': () => viewProfiles(rest), 'workspace/deleted': viewDeleted,
     'ai/agents': () => (window.dopAgents ? (rest ? window.dopAgents.page(rest, q) : window.dopAgents.shelf()) : shell([settingsTabs(at), h('div', { class: 'empty' }, 'Not in this install.')])),
-    'ai/knowledge': () => (window.dopAuto ? window.dopAuto.settingsView() : shell([settingsTabs(at), h('div', { class: 'empty' }, 'Not in this install.')])),
+    'ai/knowledge': () => (window.dopAuto ? window.dopAuto.settingsView(rest) : shell([settingsTabs(at), h('div', { class: 'empty' }, 'Not in this install.')])),
   }[at];
   return page ? page() : viewSetupItem(at);
 }
@@ -1425,7 +1388,7 @@ async function viewRules(rest) {
         KIND_UI.Policy.fields[0].options.map(([k, label]) => h('div', { class: k === mode ? 'on' : 'muted', 'data-mode': k }, k === mode ? h('b', {}, `${label} (now)`) : label))),
       kindGroup('Policy', d, true),
       pr ? h('p', { class: 'small', 'data-rules-budget': pr.name }, 'Model budget: ', (() => { const bu = (d.spec(pr) && d.spec(pr).budgets) || {}; return h('b', {}, `${bu.usdPerDay !== undefined ? `$${bu.usdPerDay} a day` : 'no daily limit'}, ${bu.usdPerTask !== undefined ? `$${bu.usdPerTask} a task` : 'no limit per task'}`); })(),
-        ' · ', h('a', { href: '#settings/finance/spend', 'data-rules-budget-link': '' }, 'Change it in Spend & budget →')) : null,
+        ' · ', h('a', { href: BUDGETS_HASH, 'data-rules-budget-link': '' }, 'Change it in Budgets →')) : null,
       h('p', { class: 'muted small' }, 'Which commands may run, by role and environment: ', h('a', { href: rulesHref('permissions'), 'data-rules-to-perm': '' }, 'Permissions'), '. The two-person rule is ', h('b', { 'data-two-person-rule': twoPersonOff() ? 'off' : 'on' }, twoPersonOff() ? 'off' : 'on'), '.'))] },
     { id: 'permissions', label: 'Permissions', n: pp.list ? pp.count : 0, body: permErr || [h('div', { class: 'row sec-meta', 'data-perm-people': '' }, h('a', { href: '#settings/access/people' }, 'Roles: People →')), ...pp.list] },
     { id: 'test', label: 'Test a command', body: permErr || pp.test },
@@ -1515,14 +1478,6 @@ const COPY_LABEL = { ModelConfig: 'Models', ModelProvider: 'Model servers (own m
 const COUNT_LABEL = [['Credential', 'credential'], ['ModelConfig', 'model'], ['Agent', 'agent'], ['Playbook', 'recipe'], ['Intake', 'intake'], ['Source', 'source']];
 const AUTONOMY_TEXT = { 'dry-run': 'dry-run: plans only, writes nothing', assisted: 'assisted: every write waits for a person', auto: 'auto: W0 by the environment rule' };
 const OP_TEXT = { create: 'New profile', archive: 'Archive', restore: 'Restore', delete: 'Delete', move: 'Move' };
-/** "Profile: <title>" at the top of Setup: each profile is a setup of its own. */
-function profileLine(inProfiles) {
-  if (!me) return null;
-  const here = profiles.find((p) => p.name === me.workspace) || { name: me.workspace, title: me.workspace };
-  return h('div', { class: 'card ownline pline', 'data-profile-line': me.workspace, style: colourOf(here) },
-    h('b', {}, 'Profile: '), h('span', { class: 'pdot' }), h('b', {}, here.title), ' ', h('span', { class: 'muted' }, `(${me.workspace}) · its own credentials, models, agents, rules and data; nothing is shared with your other profiles. `),
-    inProfiles ? null : h('a', { href: '#settings/workspace/profiles', 'data-manage-profiles': '' }, 'Profiles →'));
-}
 function profileRequest(r, d) {
   const mine = me && r.by === me.name;
   const comment = h('input', { type: 'text', placeholder: 'comment (needed to reject)' });
@@ -1555,64 +1510,8 @@ function profileRequest(r, d) {
     h('div', {}, r.summary), r.why && r.why !== r.summary ? h('div', { class: 'muted' }, r.why) : null,
     pass);
 }
-/** A profile; the current one (given its resources) also holds its own settings: the line and its Workspace resource. */
-function profileCard(p) {
-  const here = me && p.name === me.workspace;
-  const c = p.counts || {};
-  const why = h('input', { type: 'text', placeholder: 'why (optional)' });
-  const act2 = (label, cls, path, body, done, attrs) => {
-    const b = h('button', { class: `btn${cls ? ` ${cls}` : ''}`, ...attrs }, label);
-    b.addEventListener('click', () => act(b, async () => { const r = await api('POST', path, { ...body(), why: why.value || undefined }); toast(r.status === 'proposed' ? (r.tier === 'now' ? `Proposed (#${r.id}): it grants nothing, so anyone here approves it, you too` : `Proposed (#${r.id}): a second person approves it${r.approvers && r.approvers.length ? ` (${r.approvers.join(', ')})` : ''}`) : done); await loadProfiles(); }));
-    return b;
-  };
-  const editBox = h('div', { class: 'pedit', hidden: true, 'data-edit-box': p.name });
-  const edit = h('button', { class: 'btn', 'data-edit-profile': p.name }, 'Edit');
-  edit.addEventListener('click', () => {
-    if (!editBox.hidden) { editBox.hidden = true; editBox.replaceChildren(); return; }
-    const t = h('input', { type: 'text', value: p.title, 'aria-label': 'Title', maxlength: '80' });
-    const col = h('input', { type: 'color', value: p.colour || '#3b5bdb', 'aria-label': 'Colour' });
-    const ds = h('input', { type: 'text', value: p.description || '', 'aria-label': 'Description', placeholder: 'what it is for', maxlength: '300' });
-    const save = h('button', { class: 'btn pri', 'data-save-profile': p.name }, 'Save');
-    save.addEventListener('click', () => act(save, async () => { await api('POST', `/api/profiles/${p.name}`, { title: t.value, colour: col.value, description: ds.value }); await loadProfiles(); }, `${p.name} saved`));
-    editBox.hidden = false;
-    editBox.dataset.draft = '';
-    editBox.replaceChildren(h('label', {}, 'Title ', t), h('label', {}, 'Colour ', col), h('label', { class: 'wide' }, 'Description ', ds), save);
-  });
-  const confirmName = h('input', { type: 'text', placeholder: `type ${p.name} to delete`, 'aria-label': 'Confirm the name', 'data-confirm-delete': p.name });
-  const buttons = p.archived
-    ? [act2('Restore', 'pri', `/api/profiles/${p.name}/restore`, () => ({}), `${p.name} restored`, { 'data-restore-profile': p.name }),
-      p.origin === 'created' ? [confirmName, act2('Delete', 'bad', `/api/profiles/${p.name}/delete`, () => ({ confirm: confirmName.value }), `${p.name} deleted`, { 'data-delete-profile': p.name })] : null]
-    : [here ? null : h('a', { class: 'btn', href: `/w/${p.name}/`, 'data-open-profile': p.name }, 'Switch'), edit,
-      act2('Archive', '', `/api/profiles/${p.name}/archive`, () => ({}), `${p.name} archived`, { 'data-archive-profile': p.name })];
-  const miss = p.connections.missing;
-  // the stored connections of a running profile are listed on its Credentials page; another profile opens at its own address
-  const live = !p.archived && p.running !== false;
-  const base = here ? '' : `/w/${encodeURIComponent(p.name)}/`;
-  // a name to enter again: its connection form (provider known from the copy), else the Credential that names it
-  const enterHref = (n) => {
-    const ph = (p.placeholders || []).find((x) => x.name === n);
-    if (ph && ph.provider) return `${base}${connectHref(ph.provider, n)}`;
-    const c = (p.connections.named || {})[n];
-    return c ? `${base}#config/Credential/${encodeURIComponent(c.credential)}${c.shared ? '/shared' : ''}` : `${base}#connections/add`;
-  };
-  return h('div', { class: `card pcard${p.archived ? ' arch' : ''}${here ? ' here' : ''}`, 'data-profile-card': p.name, 'data-current': here ? '' : null, style: colourOf(p) },
-    h('div', { class: 'hd' }, h('span', { class: 'pdot' }), h('span', { class: 'ti' }, p.title), h('span', { class: 'key' }, p.name),
-      here ? h('span', { class: 'pill ok' }, 'this one') : null, p.archived ? h('span', { class: 'pill' }, 'archived') : null, p.need ? h('span', { class: 'pill you' }, `${p.need} need you`) : null),
-    p.description ? h('div', { class: 'muted' }, p.description) : null,
-    h('div', { class: 'pcounts', 'data-counts': '' }, COUNT_LABEL.map(([k, w]) => h('span', { 'data-count': k }, h('b', {}, String(c[k] || 0)), ` ${c[k] === 1 ? w : `${w}s`}`))),
-    h('div', { 'data-connections': '' }, h('b', {}, 'Connections: '), live ? h('a', { href: `${base}#connections/audit/stored`, 'data-connections-link': p.name, title: here ? 'The stored connections: Connections → Every sign-in' : `Open ${p.title} on its stored connections` }, `${p.connections.set} set`) : `${p.connections.set} set`,
-      miss.length ? h('span', { class: 'why', 'data-missing': miss.join(',') }, ` · ${miss.length} to enter again: `, miss.map((n, i) => [i ? ', ' : '', live ? h('a', { href: enterHref(n), 'data-enter-again': n }, n) : n])) : h('span', { class: 'muted' }, ' · none missing')),
-    h('div', { 'data-autonomy': p.autonomy }, h('b', {}, 'Mode: '), AUTONOMY_TEXT[p.autonomy] || p.autonomy),
-    h('div', { class: 'muted' }, p.lastActivity ? `Last activity ${ago(p.lastActivity)}` : 'No activity yet',
-      p.origin === 'folder' ? ' · from the resource folder' : p.created ? ` · made by ${p.created.by} ${ago(p.created.at)}${p.created.from ? `, copied from ${p.created.from}` : ''}` : '',
-      p.archived ? ` · archived by ${p.archived.by} ${ago(p.archived.at)}` : ''),
-    p.template ? h('div', { 'data-template-outcome': p.template.id }, h('b', {}, 'From the template: '), p.template.title, h('span', { class: 'muted' }, ` · ${['saved', 'proposed', 'waiting', 'skipped', 'failed'].filter((k) => p.template.counts[k]).map((k) => `${p.template.counts[k]} ${k}`).join(', ') || 'nothing added'}`),
-      p.template.counts.proposed ? [' · ', h('a', { href: `/w/${encodeURIComponent(p.name)}/#inbox` }, 'approve its proposals there')] : null,
-      p.template.error || p.template.failed.length ? h('div', { class: 'why' }, p.template.error || p.template.failed.join('; ')) : null) : null,
-    p.archived ? h('div', { class: 'muted small' }, p.origin === 'folder' ? 'Its data is kept. A profile of the resource folder is deleted by removing it from the folder.' : 'Its data is kept. Delete moves its data folder to the trash folder of the data root; nothing is erased.') : null,
-    h('div', { class: 'row' }, buttons, why), editBox);
-}
-function newProfileForm(d) {
+/** The New profile form; `o.from` opens it as a copy of that profile (its page's Copy). */
+function newProfileForm(d, o) {
   const box = h('div', { class: 'card pnew', 'data-new-profile': '', 'data-draft': '' });
   const name = h('input', { type: 'text', 'aria-label': 'Name', placeholder: 'e.g. client-b', maxlength: '63', 'data-f': 'name' });
   const title = h('input', { type: 'text', 'aria-label': 'Title', placeholder: 'e.g. Client B (contract)', maxlength: '80', 'data-f': 'title' });
@@ -1630,6 +1529,7 @@ function newProfileForm(d) {
   const copy = mode('copy');
   const fromTpl = mode('template');
   from.disabled = true;
+  if (o && o.from) { empty.checked = false; copy.checked = true; from.value = o.from; from.disabled = false; copyBox.hidden = false; }
   for (const x of [name, title]) x.addEventListener('input', () => { if (tpl && !tplBox.hidden) tpl.schedule(); });
   const why = h('input', { type: 'text', placeholder: 'why (optional)', 'aria-label': 'Why' });
   const err = h('div', { class: 'err' });
@@ -1739,13 +1639,177 @@ function profileTemplatePicker(box, who) {
   }).catch((e) => box.replaceChildren(h('div', { class: 'err' }, e.message)));
   return { value, schedule };
 }
-async function viewProfiles() {
+/** The address of a profile's own page in Settings → Profiles. */
+const profileHref = (name) => `#settings/workspace/profiles/${encodeURIComponent(name)}`;
+const MODE_SHORT = { 'dry-run': 'dry-run', assisted: 'assisted', auto: 'auto' };
+/** The short health line of a profile in the list: its credentials, and whether a connection waits to be entered again. */
+const profileHealth = (p) => { const miss = p.connections.missing.length; return `${many((p.counts || {}).Credential || 0, 'credential')} · ${miss ? `${miss} to enter again` : 'none missing'}`; };
+/** What the list of profiles keeps while the page redraws: the search, the mode picked, the sort. */
+const profileList = { q: '', mode: '', sort: 'name', dir: 1 };
+/**
+ * One question before a profile change (owner 2026-12-31: no "why" box on every profile, the reason is asked here):
+ * the fields of the change, an optional why, OK and Cancel. `o.send(why)` does it; the dialog stays open on an error.
+ */
+function profileAsk(from, o) {
+  const why = h('textarea', { rows: '2', maxlength: '300', 'aria-label': 'Why', placeholder: 'it goes with the change', 'data-ask-why': '' });
+  const err = h('div', { class: 'err', role: 'alert', 'data-ask-err': '' });
+  const go = h('button', { type: 'button', class: `btn ${o.cls || 'pri'}`, 'data-ask-ok': o.key, disabled: o.ready && !o.ready() ? '' : null }, o.ok);
+  const cancel = h('button', { type: 'button', class: 'btn', 'data-ask-cancel': '' }, 'Cancel');
+  const d = h('dialog', { class: `killdlg pdlg${o.cls === 'bad' ? '' : ' calm'}`, 'data-profile-dialog': o.key, 'aria-labelledby': 'pdlgttl' },
+    h('h2', { id: 'pdlgttl' }, o.title), o.text ? h('p', {}, o.text) : null, o.fields || null,
+    h('label', {}, 'Why (optional)', why), err, h('div', { class: 'row' }, go, cancel));
+  if (o.ready) d.addEventListener('input', () => { go.disabled = !o.ready(); });
+  cancel.addEventListener('click', () => d.close());
+  d.addEventListener('close', () => { d.remove(); if (from && from.isConnected) from.focus(); });
+  go.addEventListener('click', async () => {
+    go.disabled = true; err.textContent = '';
+    try { const r = await o.send(why.value.trim() || undefined); d.close(); if (r !== false) { await loadProfiles(); refresh(); } } catch (e) { if (e.message === 'sign in') throw e; err.textContent = e.message; go.disabled = false; }
+  });
+  document.body.append(d);
+  d.showModal();
+  (o.focus || why).focus();
+  return d;
+}
+/** The toast of a proposed profile change. */
+const proposedText = (r, done) => (r.status === 'proposed' ? (r.tier === 'now' ? `Proposed (#${r.id}): it grants nothing, so anyone here approves it, you too` : `Proposed (#${r.id}): a second person approves it${r.approvers && r.approvers.length ? ` (${r.approvers.join(', ')})` : ''}`) : done);
+/** Archive, Restore and Delete: a proposal, asked in a dialog with its reason. */
+function profileOp(p, op, from) {
+  const confirm = op === 'delete' ? h('input', { type: 'text', placeholder: `type ${p.name} to delete`, 'aria-label': 'Confirm the name', 'data-confirm-delete': p.name, autocomplete: 'off' }) : null;
+  const TEXT = {
+    archive: [`Archive ${p.title}?`, 'Its loop and pollers stop and it leaves the switcher; its data stays. Restore brings it back as it was. Archiving needs a second person.', 'Archive', ''],
+    restore: [`Restore ${p.title}?`, 'It runs again as it was, with its data. Restoring needs a second person.', 'Restore', 'pri'],
+    delete: [`Delete ${p.title}?`, 'Its data folder moves to the trash folder of the data root; nothing is erased. Deleting needs a second person.', 'Delete', 'bad'],
+  }[op];
+  profileAsk(from, {
+    key: op, title: TEXT[0], text: TEXT[1], ok: TEXT[2], cls: TEXT[3], fields: confirm ? h('label', {}, 'Name', confirm) : null, focus: confirm,
+    ready: confirm ? () => confirm.value.trim() === p.name : null,
+    send: async (why) => { const r = await api('POST', `/api/profiles/${p.name}/${op}`, { ...(confirm ? { confirm: confirm.value.trim() } : {}), why }); toast(proposedText(r, `${p.name}: ${op} done`)); },
+  });
+}
+/** Edit: title, colour and description, in force at once; the reason goes into its history. */
+function profileEdit(p, from) {
+  const t = h('input', { type: 'text', value: p.title, 'aria-label': 'Title', maxlength: '80', 'data-edit-title': '' });
+  const col = h('input', { type: 'color', value: p.colour || '#3b5bdb', 'aria-label': 'Colour', 'data-edit-colour': '' });
+  const ds = h('input', { type: 'text', value: p.description || '', 'aria-label': 'Description', placeholder: 'what it is for', maxlength: '300', 'data-edit-description': '' });
+  profileAsk(from, {
+    key: 'edit', title: `Edit ${p.title}`, ok: 'Save', fields: h('div', { class: 'pedit' }, h('label', {}, 'Title ', t), h('label', {}, 'Colour ', col), h('label', { class: 'wide' }, 'Description ', ds)), focus: t,
+    send: async (why) => { await api('POST', `/api/profiles/${p.name}`, { title: t.value, colour: col.value, description: ds.value, why }); toast(`${p.name} saved`); },
+  });
+}
+/** The mode of a profile in words: the autonomy of the Policy it follows. */
+const modeLine = (p) => h('div', { 'data-autonomy': p.autonomy }, h('b', {}, 'Mode: '), AUTONOMY_TEXT[p.autonomy] || p.autonomy);
+/** Everything about one profile, on its own page (or the side panel): counts, connections, mode, settings, actions. */
+function profileDetail(p, d, res, o) {
+  const here = me && p.name === me.workspace;
+  const c = p.counts || {};
+  const miss = p.connections.missing;
+  // the stored connections of a running profile are listed on its Credentials page; another profile opens at its own address
+  const live = !p.archived && p.running !== false;
+  const base = here ? '' : `/w/${encodeURIComponent(p.name)}/`;
+  // a name to enter again: its connection form (provider known from the copy), else the Credential that names it
+  const enterHref = (n) => {
+    const ph = (p.placeholders || []).find((x) => x.name === n);
+    if (ph && ph.provider) return `${base}${connectHref(ph.provider, n)}`;
+    const x = (p.connections.named || {})[n];
+    return x ? `${base}#config/Credential/${encodeURIComponent(x.credential)}${x.shared ? '/shared' : ''}` : `${base}#connections/add`;
+  };
+  const copySlot = h('div', { 'data-copy-slot': p.name });
+  const btn = (label, attrs, fn, cls) => { const b = h('button', { type: 'button', class: `btn${cls ? ` ${cls}` : ''}`, ...attrs }, label); b.addEventListener('click', () => fn(b)); return b; };
+  const copy = live ? btn('Copy', { 'data-copy-profile': p.name, 'aria-expanded': 'false', title: 'A new profile copied from this one' }, (b) => {
+    const on = !copySlot.firstChild;
+    copySlot.replaceChildren(...(on ? [newProfileForm(d, { from: p.name })] : []));
+    b.setAttribute('aria-expanded', String(on));
+    if (on) copySlot.querySelector('[data-f=name]').focus();
+  }) : null;
+  const exportBtn = !live ? null : here
+    ? btn('Export', { 'data-export-profile': p.name }, () => { const x = document.querySelector('[data-blk=profile-transfer]'); if (x) { x.scrollIntoView({ block: 'start' }); const f = x.querySelector('button'); if (f) f.focus(); } })
+    : h('a', { class: 'btn', href: `${base}${profileHref(p.name)}`, 'data-export-profile': p.name, title: `Export opens in ${p.title}` }, 'Export');
+  const actions = p.archived
+    ? [btn('Restore', { 'data-restore-profile': p.name }, (b) => profileOp(p, 'restore', b), 'pri'), p.origin === 'created' ? btn('Delete', { 'data-delete-profile': p.name }, (b) => profileOp(p, 'delete', b), 'bad') : null]
+    : [here ? null : h('a', { class: 'btn pri', href: `/w/${p.name}/`, 'data-open-profile': p.name }, 'Switch'),
+      live ? btn('Edit', { 'data-edit-profile': p.name }, (b) => profileEdit(p, b)) : null, copy, exportBtn,
+      btn('Archive', { 'data-archive-profile': p.name }, (b) => profileOp(p, 'archive', b))];
+  const asks = d.requests.filter((r) => r.status === 'proposed' && r.input && r.input.name === p.name);
+  return h('div', { class: `ppage${p.archived ? ' arch' : ''}`, 'data-profile-page': p.name, 'data-profile-card': p.name, 'data-current': here ? '' : null, style: colourOf(p) },
+    o.back ? h('a', { href: '#settings/workspace/profiles', class: 'pl-back', 'data-profiles-back': '' }, '← All profiles') : null,
+    h('div', { class: 'card pp-head' },
+      h('div', { class: 'hd' }, h('span', { class: 'pdot' }), h('span', { class: 'ti', role: 'heading', 'aria-level': '3' }, p.title), h('span', { class: 'key' }, p.name),
+        here ? h('span', { class: 'pill ok', 'data-this-one': '' }, 'this one') : null, p.archived ? h('span', { class: 'pill' }, 'archived') : null, p.need ? h('span', { class: 'pill you' }, `${p.need} need you`) : null),
+      p.description ? h('div', { class: 'muted' }, p.description) : null,
+      h('div', { class: 'row pp-acts', 'data-profile-actions': p.name }, actions), copySlot),
+    asks.length ? h('div', { class: 'card', 'data-profile-asks': p.name }, h('b', {}, `Waiting for approval: `), asks.map((r, i) => [i ? ' · ' : '', `#${r.id} ${OP_TEXT[r.op] || r.op}`]), h('span', { class: 'muted' }, ' (see the top of Profiles)')) : null,
+    h('div', { class: 'card pp-sum' },
+      h('h3', {}, 'Summary'),
+      h('div', { class: 'pcounts', 'data-counts': '' }, COUNT_LABEL.map(([k, w]) => h('span', { 'data-count': k }, h('b', {}, String(c[k] || 0)), ` ${c[k] === 1 ? w : `${w}s`}`))),
+      h('div', { 'data-connections': '' }, h('b', {}, 'Connections: '), live ? h('a', { href: `${base}#connections/audit/stored`, 'data-connections-link': p.name, title: here ? 'The stored connections: Connections → Every sign-in' : `Open ${p.title} on its stored connections` }, `${p.connections.set} set`) : `${p.connections.set} set`,
+        miss.length ? h('span', { class: 'why', 'data-missing': miss.join(',') }, ` · ${miss.length} to enter again: `, miss.map((n, i) => [i ? ', ' : '', live ? h('a', { href: enterHref(n), 'data-enter-again': n }, n) : n])) : h('span', { class: 'muted' }, ' · none missing')),
+      modeLine(p),
+      h('div', { class: 'muted', 'data-made': '' }, p.lastActivity ? `Last activity ${ago(p.lastActivity)}` : 'No activity yet',
+        p.origin === 'folder' ? ' · from the resource folder' : p.created ? ` · made by ${p.created.by} ${ago(p.created.at)}${p.created.from ? `, copied from ${p.created.from}` : ''}` : '',
+        p.archived ? ` · archived by ${p.archived.by} ${ago(p.archived.at)}${p.archived.why ? `: ${p.archived.why}` : ''}` : ''),
+      p.template ? h('div', { 'data-template-outcome': p.template.id }, h('b', {}, 'From the template: '), p.template.title, h('span', { class: 'muted' }, ` · ${['saved', 'proposed', 'waiting', 'skipped', 'failed'].filter((k) => p.template.counts[k]).map((k) => `${p.template.counts[k]} ${k}`).join(', ') || 'nothing added'}`),
+        p.template.counts.proposed ? [' · ', h('a', { href: `/w/${encodeURIComponent(p.name)}/#inbox` }, 'approve its proposals there')] : null,
+        p.template.error || p.template.failed.length ? h('div', { class: 'why' }, p.template.error || p.template.failed.join('; ')) : null) : null,
+      p.archived ? h('div', { class: 'muted small' }, p.origin === 'folder' ? 'Its data is kept. A profile of the resource folder is deleted by removing it from the folder.' : 'Its data is kept. Delete moves its data folder to the trash folder of the data root; nothing is erased.') : null),
+    // its settings: the Workspace resource (title, colour, default model, Policy); read in the profile itself
+    h('div', { class: 'card psettings', 'data-profile-settings': p.name },
+      h('h3', {}, 'Settings'),
+      here && res ? kindGroup('Workspace', res, true)
+        : live ? h('p', { class: 'muted', 'data-settings-there': '' }, 'Its Workspace (title, colour, default model, Policy and mode) is edited in the profile itself. ', h('a', { href: `${base}${profileHref(p.name)}`, 'data-settings-link': p.name }, `Open the settings in ${p.title} →`))
+          : h('p', { class: 'muted' }, 'An archived profile is not running: restore it to change its settings.')),
+    here && o.transfer ? o.transfer : null);
+}
+/** Find and filter, once there are more than a few: the rows not matching are hidden in place (no redraw). */
+function profileFinder(rows, total) {
+  const find = h('input', { type: 'search', placeholder: 'Find a profile: title, name, what it is for', 'aria-label': 'Find a profile', 'data-profile-find': '', value: profileList.q, autocomplete: 'off', spellcheck: 'false' });
+  const mode = segmented({ name: 'pmode', label: 'Mode', options: [['', 'Any mode'], ['dry-run', 'dry-run'], ['assisted', 'assisted'], ['auto', 'auto']] }, profileList.mode, (v) => { profileList.mode = v; apply(); });
+  const n = h('span', { class: 'muted small', 'data-profile-found': '', 'aria-live': 'polite' });
+  const none = h('div', { class: 'empty small', 'data-profile-none': '', hidden: '' }, 'No profile matches.');
+  function apply() {
+    const words = profileList.q.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const r of rows()) {
+      const ok = words.every((w) => r.dataset.find.includes(w)) && (!profileList.mode || r.dataset.mode === profileList.mode);
+      r.hidden = !ok;
+      if (ok) shown++;
+    }
+    n.textContent = shown === total ? `${total} profiles` : `${shown} of ${total}`;
+    none.hidden = shown > 0;
+  }
+  find.addEventListener('input', () => { profileList.q = find.value; apply(); });
+  return { bar: h('div', { class: 'pl-find', 'data-profile-filter': '' }, find, mode, n), none, apply };
+}
+const findText = (p) => `${p.title} ${p.name} ${p.description || ''}`.toLowerCase();
+/** A: the profiles as a table, sortable by name and by last activity. */
+function profileTable(list) {
+  const sorted = [...list].sort((a, b) => (profileList.sort === 'last'
+    ? ((b.lastActivity || 0) - (a.lastActivity || 0)) * profileList.dir
+    : a.title.localeCompare(b.title) * profileList.dir));
+  const th = (k, label) => {
+    const on = profileList.sort === k;
+    const b = h('button', { type: 'button', class: 'pl-sort', 'data-sort': k }, label, h('span', { 'aria-hidden': 'true' }, on ? (profileList.dir > 0 ? (k === 'last' ? ' ↓' : ' ↑') : (k === 'last' ? ' ↑' : ' ↓')) : ''));
+    b.addEventListener('click', () => { if (on) profileList.dir = -profileList.dir; else { profileList.sort = k; profileList.dir = 1; } refresh(); });
+    return h('th', { scope: 'col', 'data-sort-col': k, 'aria-sort': on ? (profileList.dir > 0 === (k !== 'last') ? 'ascending' : 'descending') : null }, b);
+  };
+  return h('table', { class: 't pl-table', 'data-profiles': '' },
+    h('thead', {}, h('tr', {}, th('name', 'Profile'), h('th', { scope: 'col' }, 'Mode'), h('th', { scope: 'col' }, 'Health'), th('last', 'Last activity'))),
+    h('tbody', {}, sorted.map((p) => {
+      const here = me && p.name === me.workspace;
+      const miss = p.connections.missing.length;
+      const tr = h('tr', { class: 'click', 'data-profile-row': p.name, 'data-current': here ? '' : null, 'data-find': findText(p), 'data-mode': p.autonomy, style: colourOf(p) },
+        h('td', { class: 'pl-ti' }, h('span', { class: 'pdot' }), h('a', { href: profileHref(p.name), 'data-profile-open': p.name }, p.title), ' ', h('span', { class: 'key' }, p.name),
+          here ? h('span', { class: 'pill ok', 'data-this-one': '' }, 'this one') : null, p.archived ? h('span', { class: 'pill' }, 'archived') : null, p.need ? h('span', { class: 'pill you' }, `${p.need} need you`) : null),
+        h('td', { class: 'pl-mode', 'data-autonomy': p.autonomy }, MODE_SHORT[p.autonomy] || p.autonomy),
+        h('td', { class: `pl-health${miss ? ' why' : ''}`, 'data-health': '' }, profileHealth(p)),
+        h('td', { class: 'pl-last muted', 'data-last': String(p.lastActivity || 0) }, p.lastActivity ? ago(p.lastActivity) : 'no activity yet'));
+      tr.addEventListener('click', (e) => { if (!e.target.closest('a,button')) location.hash = profileHref(p.name); });
+      return tr;
+    })));
+}
+async function viewProfiles(rest) {
+  const pick = rest ? decodeURIComponent(rest.split('/')[0]) : null;
   const [d, res] = await Promise.all([api('GET', '/api/profiles/manage'), resourceData()]);
-  const here = (p) => me && p.name === me.workspace;
-  // the profile you are in first, the others after it in their order; every card the same width in one grid, and the
-  // settings of the profile you are in in their own card under it (owner 2026-12-31: the first card spanned the page)
-  const live = d.profiles.filter((p) => !p.archived).sort((a, b) => Number(here(b)) - Number(here(a)));
-  const cur = live.find(here);
+  const live = d.profiles.filter((p) => !p.archived);
   const arch = d.profiles.filter((p) => p.archived);
   const waiting = d.requests.filter((r) => r.status === 'proposed');
   const done = d.requests.filter((r) => r.status === 'failed');
@@ -1757,16 +1821,31 @@ async function viewProfiles() {
     if (!on) slot.replaceChildren(); else { slot.replaceChildren(h('p', { class: 'muted small', 'data-profiles-grants': '' }, grants), newProfileForm(d)); slot.querySelector('[data-f=name]').focus(); }
     add.setAttribute('aria-expanded', String(on));
   });
-  shell([settingsTabs('profiles', add),
-    slot,
+  const tops = h('div', { class: 'pl-tops' }, blocks([slot,
     waiting.length ? [h('h2', { 'data-tone': 'amber', 'data-blk': 'profile-requests' }, `Waiting for approval (${waiting.length})`), waiting.map((r) => profileRequest(r, d))] : null,
-    done.length ? [h('h2', { 'data-tone': 'rose', 'data-blk': 'profile-failed' }, `Did not work (${done.length})`), done.map((r) => h('div', { class: 'card', 'data-profile-failed': r.id }, h('b', {}, `#${r.id} ${r.summary}`), h('div', { class: 'why' }, r.error)))] : null,
-    h('h2', { 'data-tone': 'slate', 'data-blk': 'profiles' }, `Profiles (${live.length})`),
-    h('div', { class: 'pcards', 'data-profiles': '' }, live.map((p) => profileCard(p))),
-    cur ? h('div', { class: 'card psettings', 'data-profile-settings': cur.name, style: colourOf(cur) }, profileLine(true), kindGroup('Workspace', res, true)) : null,
-    arch.length ? [h('h2', { 'data-tone': 'slate', 'data-blk': 'archived' }, `Archived (${arch.length})`), h('p', { class: 'muted' }, 'Their loop and pollers are stopped and they are not in the switcher; their data stays. Restore brings one back as it was.'), h('div', { class: 'pcards', 'data-archived': '' }, arch.map((p) => profileCard(p)))] : null,
-    d.pollers === 'external' ? h('p', { class: 'muted', 'data-profiles-pollers': '' }, 'Poller pods: each pod serves one profile (poller --ws <name>). A new profile has none of its own at first: its pollers run inline in core until a pod for it says hello. See Pollers.') : null,
-    await exportImportBlock()]);
+    done.length ? [h('h2', { 'data-tone': 'rose', 'data-blk': 'profile-failed' }, `Did not work (${done.length})`), done.map((r) => h('div', { class: 'card', 'data-profile-failed': r.id }, h('b', {}, `#${r.id} ${r.summary}`), h('div', { class: 'why' }, r.error)))] : null]));
+  const transfer = await exportImportBlock();
+  const pollers = d.pollers === 'external' ? h('p', { class: 'muted', 'data-profiles-pollers': '' }, 'Poller pods: each pod serves one profile (poller --ws <name>). A new profile has none of its own at first: its pollers run inline in core until a pod for it says hello. See Pollers.') : null;
+  const one = pick ? d.profiles.find((p) => p.name === pick) : null;
+  if (pick && !one) {
+    shell([settingsTabs('profiles', add), h('div', { class: 'empty', 'data-profile-unknown': pick }, `No profile ${pick} here, or you are not signed in to it. `, h('a', { href: '#settings/workspace/profiles' }, 'All profiles'))]);
+    return;
+  }
+  // the list: search and the mode filter once there are more than 8; the archived ones folded at the bottom
+  const list = () => {
+    const body = profileTable(live);
+    const f = live.length > 8 ? profileFinder(() => body.querySelectorAll('[data-profile-row]'), live.length) : null;
+    const archBody = profileTable(arch);
+    archBody.removeAttribute('data-profiles');
+    archBody.setAttribute('data-archived-list', '');
+    if (f) f.apply();
+    return blk('profiles', 'slate', `Profiles (${live.length})`,
+      f ? f.bar : null, body, f ? f.none : null,
+      arch.length ? h('details', { class: 'sfold pl-arch', 'data-archived': '' },
+        h('summary', {}, h('span', { class: 'kt' }, `Archived (${arch.length})`), h('span', { class: 'muted' }, 'stopped, not in the switcher; their data stays')), archBody) : null);
+  };
+  // the list is a page; each profile is a page of its own (owner 2026-12-31, picked the table)
+  shell([settingsTabs('profiles', add), tops, one ? profileDetail(one, d, res, { back: true, transfer }) : [list(), pollers]]);
 }
 let importFile = null;
 let importPlan = null;

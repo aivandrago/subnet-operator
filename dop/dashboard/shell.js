@@ -193,6 +193,12 @@ function answerOf(method, path, body) {
   if (!p) { const q = go().finally(() => { if (inFlight.get(path) === q) inFlight.delete(path); }); inFlight.set(path, q); p = q; }
   return p;
 }
+/** An error that names Settings → Budgets with its address (a day budget is spent): that part is a link there. */
+function budgetErr(el, msg) {
+  const m = /^(.*?)Settings → Budgets \((#settings\/budgets[^)]*)\)(.*)$/s.exec(String(msg || ''));
+  if (!m) { el.textContent = msg; return; }
+  el.replaceChildren(m[1], h('a', { href: m[2], 'data-budget-err-link': '' }, 'Settings → Budgets'), m[3]);
+}
 async function act(btn, fn, done, o) {
   btn.disabled = true;
   const t0 = Date.now();
@@ -971,7 +977,7 @@ const UI_PARTS = {
   knowledge: ['agents.js', 'schedule.js', 'common.js', 'knowledge-settings.js', 'knowledge-tree.js', 'knowledge.js'],
   connections: ['agents.js', 'schedule.js', 'common.js', 'connect.js', 'connections-settings.js', 'connections.js'],
   op: ['agents.js', 'schedule.js', 'common.js', 'op.js'],
-  settings: ['agents.js', 'schedule.js', 'common.js', 'inbox-task-settings.js', 'knowledge-settings.js', 'connect.js', 'connections-settings.js', 'settings-config.js', 'settings.js'],
+  settings: ['agents.js', 'schedule.js', 'common.js', 'inbox-task-settings.js', 'knowledge-settings.js', 'connect.js', 'connections-settings.js', 'settings-config.js', 'budgets.js', 'settings.js'],
   config: ['agents.js', 'schedule.js', 'common.js', 'settings-config.js', 'config.js'],
   help: ['help.js'],
   device: ['device.js'],
@@ -2469,7 +2475,7 @@ function cappedCard(m, chat, draw) {
   return h('div', { class: 'card cappedcard', 'data-capped': m.id, 'data-state': now.continued ? 'continued' : now.open ? 'open' : 'closed' },
     h('div', { class: 'hd' }, h('span', { class: 'pill' }, 'Cost limit'), h('b', {}, `This reply stopped at ${usd0(c.usd)}`)),
     h('p', {}, `It ${c.spent ? `spent ${usd0(c.spent)}` : 'reached its limit'}${looked ? ` after looking at ${many(looked, 'thing')}` : ''} and had no answer yet. Continue goes on from there with what it found; or ask something narrower.`),
-    now.open ? h('div', { class: 'row' }, go, h('a', { class: 'small', href: '#settings/finance/spend', 'data-capped-settings': '' }, 'Limit per reply: Settings → Finance → Spend')) : h('div', { class: 'muted small', 'data-capped-state': now.continued ? 'continued' : 'closed' }, now.continued ? 'Continued below.' : 'The conversation went on: ask again to continue.'),
+    now.open ? h('div', { class: 'row' }, go, h('a', { class: 'small', href: '#settings/budgets/chat', 'data-capped-settings': '' }, 'Limit per reply: Settings → Budgets')) : h('div', { class: 'muted small', 'data-capped-state': now.continued ? 'continued' : 'closed' }, now.continued ? 'Continued below.' : 'The conversation went on: ask again to continue.'),
     err);
 }
 /**
@@ -3092,7 +3098,7 @@ function chatPanel(d, o) {
       if (!c.id) { c.id = r.id; body.replaceChildren(log); }
       await draw();
       log.scrollTop = log.scrollHeight;
-    } catch (e) { err.textContent = e.message; send.disabled = busy; }
+    } catch (e) { budgetErr(err, e.message); send.disabled = busy; }
   };
   send.addEventListener('click', ask);
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(); } });
@@ -4292,8 +4298,10 @@ const SETTINGS = [
     { id: 'health', old: 'health', label: 'Health & build', note: 'dop itself: the store, this version, drift, the pollers', kw: 'store kurwadb version build about drift folder yaml differs pollers pods heartbeat' },
     { id: 'hyperhands', label: 'Hyperhands service', note: 'our team works your queue through this dop', kw: 'link team queue outcomes service' },
   ] },
-  { id: 'finance', label: 'Finance', intro: 'What the models cost, and the budget it is held to.', items: [
-    { id: 'spend', old: 'tokens', label: 'Spend & budget', note: 'the budget per day and per task; tokens and dollars by day, task and model', kw: 'tokens cost usage dollars budget budgets limit limits spend spending per day per task daily usd model costs money' },
+  { id: 'finance', label: 'Finance', intro: 'What the models cost, and the budgets it is held to.', items: [
+    // every budget as a funnel (owner 2026-12-31): its own address, #settings/budgets (BUDGETS_HASH)
+    { id: 'budgets', label: 'Budgets', href: '#settings/budgets', note: 'every budget as a funnel: the day budget of the profile, then tasks, chat, knowledge, autofix and the rest, each with today\'s spend', kw: 'budget budgets limit limits cap caps per day per task per reply per step daily usd spending chat knowledge learning recheck vacuum autofix slack second opinion arbiter agent' },
+    { id: 'spend', old: 'tokens', label: 'Spend & budget', note: 'tokens and dollars by day, task and model; the budgets are on Budgets', kw: 'tokens cost usage dollars spend spending model costs money' },
   ] },
   { id: 'ai', label: 'AI', intro: 'The agents (each a role and the problems it solves), the models they run on and what they know.', items: [
     { id: 'agents', old: 'components', label: 'Agents', note: 'roles and the problems each solves: recipes, access, limits', kw: 'agent role problem recipe playbook steps runbook tools credentials access limits store' },
@@ -4342,7 +4350,7 @@ const SET_ADD = {
   'infrastructure/servers': 'page', 'infrastructure/operators': 'page', 'infrastructure/workers': 'page', 'workspace/profiles': 'page',
   'ai/agents': { href: '#config/new/Agent', label: '+ New agent', hint: 'A role and the problems it solves' },
   'infrastructure/health': null, 'infrastructure/hyperhands': null,
-  'finance/spend': null, 'access/rules': null, 'access/tokens': null, 'ai/models': null,
+  'finance/spend': null, 'finance/budgets': null, 'access/rules': null, 'access/tokens': null, 'ai/models': null,
   // the menu audit (owner 2026-12-29): the generic chooser adds nothing these pages are about. People adds a person in
   // its own form; Knowledge settings and Findings → tickets are switches; Recently deleted restores, it adds nothing
   'access/people': null, 'ai/knowledge': null, 'ai/findings-tickets': null, 'workspace/deleted': null,
@@ -4380,7 +4388,7 @@ function settingsSide(at) {
     const on = at.it === it;
     const a = { class: `sg-i${on ? ' on' : ''}`, 'data-set-item': `${g.id}/${it.id}`, 'data-settings-tab': it.old || it.id, 'aria-current': on ? 'page' : null };
     return it.sheet ? h('button', { type: 'button', ...a, 'aria-haspopup': 'dialog', onclick: (e) => appearanceSheet(e.currentTarget) }, it.label, h('span', { class: 'sg-ext', 'aria-hidden': 'true' }, '↗'))
-      : h('a', { href: setHref(g, it), ...a }, it.label, it.href ? h('span', { class: 'sg-ext', 'aria-hidden': 'true' }, '↗') : null);
+      : h('a', { href: setHref(g, it), ...a }, it.label, it.href && !it.href.startsWith('#settings/') ? h('span', { class: 'sg-ext', 'aria-hidden': 'true' }, '↗') : null);
   };
   const none = h('p', { class: 'sg-none', hidden: '', 'data-set-none': '' }, 'No setting matches.');
   // the Help sections that match the search, under the groups (links to #help/<section>; never list items, so the count of settings stays)

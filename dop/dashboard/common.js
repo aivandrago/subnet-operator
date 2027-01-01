@@ -527,7 +527,7 @@ const rvNodeHref = (n) => `#knowledge/node/${n.kind}/${encodeURIComponent(n.id)}
 const taskStepHref = (task, step) => `#task/${encodeURIComponent(task)}${step ? `?step=${encodeURIComponent(step)}` : ''}`;
 
 // ---------------------------------------------------------------- tokens
-const STAGE = { triage: 'Reading a new ticket', plan: 'Writing the plan', work: 'Doing the work', verify: 'Checking the result', report: 'Writing the report', 'slack-sort': 'Slack: is it for the team?', 'chat': 'Answering in the chat', 'external-agent': 'Other agents (kagent): tokens only, their price is not known here', 'slack-reply': 'Slack: drafting a reply', knowledge: 'Knowledge: suggesting values for blanks', 'knowledge-chat': 'Knowledge: answering about a node', 'second-opinion': 'Knowledge: the second opinion', arbiter: 'Knowledge: the arbiter (a third opinion)', failure: 'Why a task failed', autofix: 'Fixing a failed task', recheck: 'Knowledge: re-check after a task' };
+const STAGE = { triage: 'Reading a new ticket', plan: 'Writing the plan', work: 'Doing the work', verify: 'Checking the result', report: 'Writing the report', 'slack-sort': 'Slack: is it for the team?', 'chat': 'Answering in the chat', 'external-agent': 'Other agents (kagent): tokens only, their price is not known here', 'slack-reply': 'Slack: drafting a reply', knowledge: 'Knowledge: suggesting values for blanks', 'knowledge-chat': 'Knowledge: answering about a node', 'second-opinion': 'Knowledge: the second opinion', arbiter: 'Knowledge: the arbiter (a third opinion)', failure: 'Why a task failed', autofix: 'Fixing a failed task', recheck: 'Knowledge: re-check after a task', learn: 'Knowledge: learning from finished work', vacuum: 'Knowledge: the vacuum', outbox: 'Outbox: drafting a message', 'chat-issue': 'Chat: drafting an issue', 'ask-suggest': 'Suggesting answers to questions', 'finding-suggest': 'Suggesting on a finding', 'knowledge-discard': 'Knowledge: sorting out drafts', 'cost-explorer': 'AWS Cost Explorer (USD 0.01 a call)' };
 function stageTable(u) {
   const part = (x) => (u.total.tokens ? x.tokens / u.total.tokens : 0);
   return h('table', { class: 't', 'data-stages': '' },
@@ -660,6 +660,11 @@ async function saveRepoList(intake, shared, list, why) {
   toast(out && out.status === 'proposed' ? `Saved; it will apply after approval (#${out.id})` : 'Saved: it applies now');
   return out;
 }
+/**
+ * Settings → Budgets (budgets.js, owner 2026-12-31): every budget of the profile. `${BUDGETS_HASH}/<row>` opens a row's
+ * edit: day, tasks, agents, chat, knowledge (learning, recheck, vacuum, failures), second, knowledge-chat, autofix, other.
+ */
+const BUDGETS_HASH = '#settings/budgets';
 /** The code host of a knowledge base (or a picker group): its icon and name, e.g. GitHub. A component the Connections pages reuse. */
 const kbHostIcon = (host) => { const g = SYS_ICON[host] || SYS_ICON.git; return glyphTile(g[0], g[1]); };
 const kbHost = (host) => h('span', { class: 'kb-host', 'data-kb-host': host || 'gitea' }, kbHostIcon(host || 'gitea'), h('span', {}, REPO_HOSTS[host] || host || 'Gitea'));
@@ -1066,7 +1071,6 @@ const KIND_UI = {
       { k: 'credential', label: 'API key', help: 'An anthropic-api credential. Without it the key comes from the environment.', type: 'ref', ref: 'Credential', refType: () => 'anthropic-api', when: (s) => s.route === 'api' },
       { k: 'thinking', label: 'Thinking', type: 'select', options: [['adaptive', 'adaptive'], ['off', 'off']], more: true },
       { k: 'effort', label: 'Effort', type: 'select', options: [['low', 'low'], ['medium', 'medium'], ['high', 'high'], ['max', 'max']], more: true },
-      { k: 'budget.usdPerDay', label: 'Budget per day (USD)', type: 'number', more: true },
       { k: 'use', label: 'Used for', help: 'e.g. triage, plan, execute (comma separated).', type: 'list', more: true },
       { k: 'fallback', label: 'Then try', help: 'Models tried in this order when this one does not answer, comma separated.', type: 'list', more: true },
     ],

@@ -7,7 +7,7 @@
 //    under it, to To review filtered to those tasks (#knowledge/review?tasks=…); nothing expires.
 // F: the task page's Knowledge tab: what the task taught dop, what dop accepted from it, the facts it used, where it lands.
 // By import (owner 2026-12-31): the facts one import proposed are one group with its file, date and count, and one
-//    "Confirm all N from <file>"; the bar has "Confirm all on this page" (or "matching the filter"). One dialog says how
+//    "Confirm N from <file>"; the bar has "Confirm all N waiting facts" (or "Confirm N filtered facts"). One dialog says how
 //    many, how many look risky, what is held (secret-like, conflicting: they stay listed) and what waits in Clean-up;
 //    the server confirms them in one request (/api/knowledge/quick/confirm-all), Undo for 7 days.
 // One decision is decided once: every answer goes through /api/knowledge/quick/answer (or accept-all), so it is gone
@@ -375,8 +375,8 @@ dialog.kd-cdlg .kd-prog{font-size:13.5px;color:var(--mute);min-height:1.4em;marg
     // an import's group: confirm every fact it proposed at once (held ones stay; one Undo)
     const im = g.kind === 'import' && g.import ? g.import : null;
     const impN = im ? items.filter(yesOf).length : 0;
-    const imp = im && impN ? h('button', { type: 'button', class: 'btn pri', 'data-desk-import-confirm': im.batch, title: 'Yes to every fact of this import, in one go (Undo takes it back for 7 days); held ones stay for you' }, `Confirm all ${impN} from ${clip(im.file, 40)}`) : null;
-    if (imp) imp.addEventListener('click', () => confirmDialog(imp, { key: `import:${im.batch}`, import: im.batch, items, cleanup: im.cleanup, title: (n) => `Confirm all ${n} from ${im.file}?`, done: `${im.batch} · ${im.file}` }));
+    const imp = im && impN ? h('button', { type: 'button', class: 'btn pri', 'data-desk-import-confirm': im.batch, title: 'Facts that look like secrets or conflict stay for you' }, `Confirm ${impN} from ${clip(im.file, 40)}`) : null;
+    if (imp) imp.addEventListener('click', () => confirmDialog(imp, { key: `import:${im.batch}`, import: im.batch, items, cleanup: im.cleanup, title: (n) => `Confirm ${n} from ${im.file}?`, done: `${im.batch} · ${im.file}` }));
     const open = g.kind === 'task' ? h('a', { class: 'btn', href: taskHref(g.ref, 'knowledge'), 'data-desk-open-task': g.ref }, 'Open task')
       : h('a', { class: 'btn', href: rvHref(items[0].id), 'data-desk-open-group': g.key }, 'Open');
     const meta = im
@@ -462,11 +462,11 @@ dialog.kd-cdlg .kd-prog{font-size:13.5px;color:var(--mute);min-height:1.4em;marg
     const scoredSays = v.scored && v.scored.n ? h('span', { class: 'muted small', 'data-desk-scored': `${v.scored.n}/${v.scored.below}/${v.scored.person}` }, ` · ${v.scored.n} scored, ${v.scored.below} below the line ${pct(v.scored.line)}${v.scored.person ? `, ${v.scored.person} only a person decides` : ''}${v.scored.on ? ' · adding at or above it by itself (Settings → Knowledge)' : ''}`) : null;
     const all = recN ? h('button', { type: 'button', class: 'btn pri', 'data-desk-accept-all': String(recN), title: 'Every preselected answer on this page, in one batch (Undo takes it back)' }, `Accept all recommended (${recN})`) : null;
     if (all) all.addEventListener('click', () => acceptRec(all, recOf(shown), 'All recommended'));
-    // Confirm all on this page, or matching the filter: every fact with its Yes (held ones stay), one dialog, one Undo
+    // Confirm all N waiting facts, or N filtered facts: every fact with its Yes (held ones stay), one dialog, one Undo
     const yesN = shown.filter(yesOf).length;
-    const pageWord = only ? 'matching the filter' : 'on this page';
-    const conf = yesN ? h('button', { type: 'button', class: 'btn', 'data-desk-confirm-all': String(yesN), title: `Yes to every fact ${pageWord}, in one go (Undo takes it back for 7 days); held ones stay for you` }, `Confirm all ${pageWord} (${yesN})`) : null;
-    if (conf) conf.addEventListener('click', () => confirmDialog(conf, { key: only ? 'filter' : 'page', items: shown, cleanup: 0, title: (n) => `Confirm all ${n} ${pageWord}?`, done: `Confirm all ${pageWord}` }));
+    const confLabel = (n) => only ? `Confirm ${n} filtered facts` : `Confirm all ${n} waiting facts`;
+    const conf = yesN ? h('button', { type: 'button', class: 'btn', 'data-desk-confirm-all': String(yesN), title: 'Facts that look like secrets or conflict stay for you' }, confLabel(yesN)) : null;
+    if (conf) conf.addEventListener('click', () => confirmDialog(conf, { key: only ? 'filter' : 'page', items: shown, cleanup: 0, title: (n) => `${confLabel(n)}?`, done: only ? 'Filtered facts' : 'Waiting facts' }));
     const byGroup = new Map(v.groups.map((g) => [g.key, []]));
     for (const it of v.items) byGroup.get(it.group).push(it);
     const filter = only ? h('div', { class: 'kd-filter', 'data-desk-filter': String(only.size) },
